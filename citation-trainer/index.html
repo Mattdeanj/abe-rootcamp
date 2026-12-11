@@ -597,7 +597,7 @@ function render(){
   $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse';
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
   const keepQ=document.activeElement&&document.activeElement.id==='q';
-  $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics,sprint:vSprint}[S.tab]();
+  $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics,sprint:vSprint,casesheet:vCaseSheet}[S.tab]();
   if(S.tab==='exam'&&XS.focus){ const el=document.querySelector('#view [data-cid="'+XS.focus+'"]'); XS.focus=null; if(el){ el.classList.add('focus'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } }
   $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.'}[S.tab]||'';
   if(keepQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
@@ -658,6 +658,31 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); i
   else if(v==='drill'){ goDeck('Section sprint misses',SP.low||[]); } });
 document.addEventListener('keydown',e=>{ if(S.tab==='sprint'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&$('spans')){ e.preventDefault(); const b=document.querySelector('[data-sp="show"]'); if(b)b.click(); } });
 
+/* ---------- case sheets: printable answer sheet and examiner mode (job 52) ---------- */
+const CSH={sc:{},cid:null};
+function vCaseSheet(){
+  if(!XS.cases.length)return '<p>Loading cases…</p>';
+  const parts=location.hash.slice(1).split('/'), cid=parts[1]||XS.cases[0].id, mode=parts[2]==='examiner'?'examiner':'sheet';
+  const K=XS.cases.find(c=>c.id===cid)||XS.cases[0], n=XS.cases.indexOf(K)+1;
+  if(CSH.cid!==K.id){CSH.cid=K.id;CSH.sc={};}
+  const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
+  let h='<div class="bar noprint" style="margin-top:0;flex-wrap:wrap;gap:8px"><a class="btn sm" href="#exam">← Mock exam</a><select id="cshcase" aria-label="Case">'+XS.cases.map((c,i)=>'<option value="'+esc(c.id)+'"'+(c===K?' selected':'')+'>Case '+(i+1)+': '+esc(c.title)+'</option>').join('')+'</select><span class="seg" role="group" aria-label="View"><button data-cshm="" aria-pressed="'+(mode==='sheet')+'">Answer sheet</button><button data-cshm="/examiner" aria-pressed="'+(mode==='examiner')+'">Examiner mode</button></span></div>';
+  h+='<article class="sheet"><p class="kicker">Case '+n+' · '+esc(K.teeth)+'</p><h2 style="margin:0">'+esc(K.title)+'</h2><p class="note" style="margin:4px 0 12px">'+(mode==='sheet'?'ABE Rootcamp answer sheet: every question with its key points and the citations to quote.':'Examiner mode: read each question aloud, listen for the key points, and score the section 0 to 3. Do not show this screen to the candidate.')+'</p>';
+  h+='<div class="xcase" style="padding:12px 14px">'+row('Patient',K.patient)+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</div>';
+  if(mode==='examiner')h+='<p class="note">Start with: “Your patient is '+esc(K.patient)+'. '+esc(K.cc.replace(/^"|"$/g,''))+' Take a moment with the case details.” Then work through the sections in order.</p>';
+  let tot=0,cnt=0;
+  K.sections.forEach(sec=>{ const k=sec.n; h+='<h3 style="color:var(--gp);margin-top:22px;border-top:1px solid var(--line);padding-top:12px">'+k+'. '+esc(S.secs[k])+'</h3>';
+    sec.questions.forEach((q,i)=>{ const keys='<ul>'+q.key.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>', cs=q.cites.map(id=>esc(citeLabel(id))).join('; ');
+      if(mode==='sheet') h+='<p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>'+keys+(cs?'<p class="soft">Cite: '+cs+'</p>':'');
+      else h+='<p class="prompt" style="font-size:18px;margin:10px 0 4px">'+(i+1)+'. '+esc(q.q)+'</p><details><summary>Listen for</summary>'+keys+(cs?'<p class="soft">Cite: '+cs+'</p>':'')+'</details>'; });
+    if(sec.followup) h+='<p><i>Follow-up: '+esc(sec.followup)+'</i></p>';
+    if(mode==='examiner'){ const v=CSH.sc[k]; if(v!=null){tot+=v;cnt++;} h+='<div class="act noprint" role="group" aria-label="Score section '+k+'" style="margin:6px 0 4px">'+SCORE.map((nm,sc)=>'<button class="btn sm" data-csh="'+k+'" data-s="'+sc+'" aria-pressed="'+(v===sc)+'">'+sc+' · '+nm+'</button>').join('')+'</div>'; } });
+  if(mode==='examiner') h+='<div class="deckbar noprint" style="margin-top:16px"><span><b>Score so far:</b> '+(cnt?(tot/cnt).toFixed(1)+' of 3 over '+cnt+' of 10 sections':'no sections scored yet')+'. Aim for 2 or more on every section.</span><button class="btn sm" data-csh="reset">Clear scores</button></div>';
+  else h+='<div class="act noprint">'+printBtn('Print this answer sheet')+'</div>';
+  return h+'</article>'; }
+$('view').addEventListener('click',e=>{ const m=e.target.closest('[data-cshm]'); if(m&&S.tab==='casesheet'){ location.hash='casesheet/'+CSH.cid+m.dataset.cshm; return; } const t=e.target.closest('[data-csh]'); if(!t||S.tab!=='casesheet')return; if(t.dataset.csh==='reset')CSH.sc={}; else { const k=+t.dataset.csh, v=+t.dataset.s; CSH.sc[k]=CSH.sc[k]===v?undefined:v; if(CSH.sc[k]===undefined)delete CSH.sc[k]; } const y=window.scrollY; render(); window.scrollTo(0,y); });
+$('view').addEventListener('change',e=>{ if(e.target.id==='cshcase'){ const m=location.hash.endsWith('/examiner'); location.hash='casesheet/'+e.target.value+(m?'/examiner':''); } });
+
 /* ---------- mock oral exam ---------- */
 const XS={dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
 const SCORE=['Unsafe or not answered','Borderline','Competent','Excellent'];
@@ -702,6 +727,7 @@ function vExam(){
     const ed=S.meta.examday;
     h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Full exam day.</b> Three cases back to back in exam mode, 30 minutes each, with the clock running and the examiner reading each question aloud. One combined report at the end, section by section, like the real ABE.'+(ed?' Best so far '+ed.best.toFixed(1)+' of 3 ('+esc(ed.at)+').':'')+'</span><span style="display:flex;gap:8px;flex-wrap:wrap">'+(XS.tts?'<label class="soft" style="font-size:14px"><input type="checkbox" id="xvoice"'+(XS.voice?' checked':'')+'> Examiner voice</label>':'')+'<button class="btn main" data-x="daystart">Start exam day</button></span></div>';
     h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Section sprint.</b> About 8 questions from different cases on your two weakest exam sections, in 15 minutes.</span><a class="btn" href="#sprint">Start a sprint</a></div>';
+    h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Study with a partner.</b> Open any case as a printable answer sheet, or in examiner mode so a co-resident can ask the questions and score you on their own phone.</span><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'">Answer sheets</a><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'/examiner">Examiner mode</a></div>';
     h+='<div class="seg" id="xmode" role="group" aria-label="Exam mode" style="margin-bottom:14px"><button data-xm="practice" aria-pressed="'+(XS.mode!=='exam')+'">Practice: feedback after each answer</button><button data-xm="exam" aria-pressed="'+(XS.mode==='exam')+'">Exam: feedback at the end</button></div>';
     const nNo=XS.cases.filter(K=>!best[K.id]).length, nLow=XS.cases.filter(K=>best[K.id]&&best[K.id].best<2).length, xf=XS.filter;
     h+=' <div class="seg" role="group" aria-label="Show cases" style="margin-bottom:14px"><button data-xf="all" aria-pressed="'+(xf==='all')+'">All '+XS.cases.length+'</button><button data-xf="new" aria-pressed="'+(xf==='new')+'">Not tried '+nNo+'</button><button data-xf="low" aria-pressed="'+(xf==='low')+'">Best below 2.0 · '+nLow+'</button></div>';
@@ -937,7 +963,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sh]'); i
 const GROUPS={learn:[['lessons','Lessons'],['xray','Radiograph drill'],['sheets','Summaries'],['browse','All citations'],['listen','Listen']],drill:[['cards','Flashcards'],['quiz','Multiple choice'],['cases','Case drill'],['rapid','Rapid fire'],['pics','Picture quiz']]};
 const LAST={learn:'lessons',drill:'cards'};
 const viewKey=()=>S.tab==='lessons'&&S.lesson==='xray'?'xray':S.tab;
-const groupOf=v=>GROUPS.learn.some(x=>x[0]===v)?'learn':GROUPS.drill.some(x=>x[0]===v)?'drill':v==='sprint'?'exam':v;
+const groupOf=v=>GROUPS.learn.some(x=>x[0]===v)?'learn':GROUPS.drill.some(x=>x[0]===v)?'drill':v==='sprint'||v==='casesheet'?'exam':v;
 function shell(){ const vk=viewKey(), g=groupOf(vk); if(LAST[g])LAST[g]=vk;
   document.querySelectorAll('#tabs a').forEach(a=>{ const on=a.dataset.g===g; a.classList.toggle('on',on); if(on)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); if(LAST[a.dataset.g])a.setAttribute('href','#'+LAST[a.dataset.g]); });
   $('subnav').innerHTML=GROUPS[g]?GROUPS[g].map(([v,t])=>'<a href="#'+v+'"'+(v===vk?' class="on" aria-current="page"':'')+'>'+t+'</a>').join(''):''; { const sn=$('subnav'), on=sn.querySelector('.on'); if(on&&on.offsetLeft+on.offsetWidth>sn.clientWidth)sn.scrollLeft=on.offsetLeft-16; }
@@ -1168,7 +1194,7 @@ document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.targe
   else if(S.tab==='cases'&&S.cpick&&S.cpick.done&&e.key==='Enter'){e.preventDefault();caseGo(S.ci+1);}
   else if(S.tab==='quiz'&&S.quiz){ if(S.quiz.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=S.quiz.ch.length)answer(+e.key-1); else if(S.quiz.a!==null&&e.key==='Enter'){e.preventDefault();S.quiz=null;render();} } });
 const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson-')){sub=h.slice(7);h='lessons';} else if(h==='xray'){h='lessons';sub='xray';} else if(h.includes('/')){[h,sub]=h.split('/');}
-  const prev=S.tab+'/'+S.lesson; S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen','pics','sprint'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
+  const prev=S.tab+'/'+S.lesson; S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen','pics','sprint','casesheet'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
   if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ if(S.tab==='lessons'||S.tab==='listen')window.scrollTo(0,0); } };
 window.addEventListener('hashchange',route);
 

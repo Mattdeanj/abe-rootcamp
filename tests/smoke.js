@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 });
 const fails = [];
 const check = (ok, msg) => { if (!ok) { fails.push(msg); console.log('FAIL', msg); } };
-const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'progress'];
+const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'casesheet/m02', 'casesheet/m02/examiner', 'progress'];
 // A stand-in for the artifact runtime: no database (so progress stays in localStorage), instant voice, canned grading.
 const MOCK = () => {
   window.__saved = []; window.__spoken = [];
@@ -91,7 +91,14 @@ const MOCK = () => {
     await shot('sprint_done'); check(/Sprint results/.test(await p.locator('#view').innerText()), name + ' sprint did not finish');
     check(await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.sprint; return !!(m && m.hist.length === 1 && Object.keys(m.secs).length === 2); }), name + ' sprint result not stored');
     await p.click('[data-sp="drill"]'); await p.waitForTimeout(200); check(/Section sprint misses/.test(await p.locator('#view').innerText()), name + ' sprint drill deck not opened');
-    if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved))[0] === 'abe-rootcamp-1-radiographic-examination.html', name + ' printable copy not saved'); }
+    // case sheets: examiner scoring and the printable answer sheet
+    await p.goto(base + '#casesheet/m05/examiner'); await p.waitForTimeout(300);
+    check((await p.locator('.sheet details').count()) >= 20, name + ' examiner mode shows too few questions');
+    await p.click('[data-csh="1"][data-s="3"]'); await p.click('[data-csh="2"][data-s="1"]');
+    check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner score tally wrong');
+    await p.selectOption('#cshcase', 'm07'); await p.waitForTimeout(200); check(/casesheet\/m07\/examiner$/.test(p.url()), name + ' case switch lost examiner mode');
+    if (mock) { await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-furcation/.test(f)), name + ' answer sheet not saved: ' + (await p.evaluate(() => window.__saved)).join(',')); }
+    if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).includes('abe-rootcamp-1-radiographic-examination.html'), name + ' printable copy not saved'); }
     check(!errs.length, name + ' console errors: ' + errs.join(' | '));
     await ctx.close();
   }
