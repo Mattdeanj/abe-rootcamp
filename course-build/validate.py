@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""ABE Rootcamp: check that the course data is consistent. Run from anywhere: python3 course-build/validate.py
+
+Checks the literature map, the app's data files and the links between them (every citation id used in a
+lesson, case drill, mock case or film must exist in the map). Exits 1 and lists the problems if any are found.
+"""
+import json, os, re, sys
+import xml.dom.minidom
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+A = os.path.join(ROOT, 'citation-trainer')
+load = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding='utf-8'))
+errs = []
+def err(m): errs.append(m)
+
+m = load('literature-map', 'abe_literature_map.json')['citations']
+cit = load('citation-trainer', 'citations.json')
+ids = [c['id'] for c in cit]
+if len(set(ids)) != len(ids): err('citations.json: duplicate ids')
+KEYS = 'id section topic authors year finding cite_when reference verification verification_url'.split()
+if [{k: x[k] for k in KEYS} for x in m] != cit: err('citations.json is out of sync with the literature map: rerun add_citations.py or regenerate it')
+for c in cit:
+    if not re.fullmatch(r'S\d\d-\d\d\d', c['id']) or int(c['id'][1:3]) != c['section']: err(f"{c['id']}: id does not match section {c['section']}")
+    if not 1 <= c['section'] <= 10: err(f"{c['id']}: section out of range")
+    for k in ('topic', 'authors', 'year', 'finding', 'cite_when', 'reference'):
+        if not str(c.get(k, '')).strip(): err(f"{c['id']}: empty {k}")
+    if c['verification'] not in ('web', 'blicher', 'blicher_text', 'memory'): err(f"{c['id']}: unknown verification {c['verification']}")
+    if c['verification'] == 'web' and c['verification_url'] and not c['verification_url'].startswith('https://'): err(f"{c['id']}: verification_url is not https")
+known = set(ids)
+def cites(where, lst):
+    for i in lst:
+        if i not in known: err(f'{where}: unknown citation {i}')
+def svg(where, s):
+    try: xml.dom.minidom.parseString(s)
+    except Exception as e: err(f'{where}: svg does not parse ({e})')
+def unique(name, items):
+    seen = [x['id'] for x in items]
+    if len(set(seen)) != len(seen): err(f'{name}: duplicate ids')
+
+lessons = load('citation-trainer', 'lessons.json'); unique('lessons.json', lessons)
+for l in lessons:
+    w = 'lesson ' + l['id']
+    if not re.fullmatch(r'[a-z0-9]+', l['id']) or l['id'] == 'xray': err(f'{w}: id must be lowercase letters and digits (it is used in the page address)')
+    for k in ('title', 'lead', 'svg', 'caption', 'points', 'cites'):
+        if not l.get(k): err(f'{w}: missing {k}')
+    if not 1 <= l['section'] <= 10: err(f'{w}: section out of range')
+    if len(l['cites']) < 3: err(f'{w}: needs at least 3 citations for "Check yourself"')
+    if len(set(l['cites'])) != len(l['cites']): err(f'{w}: repeated citation')
+    cites(w, l['cites']); svg(w, l['svg'])
+    t = l.get('table')
+    if t and any(len(r) != len(t['head']) for r in t['rows']): err(f'{w}: table row width differs from its head')
+
+drills = load('citation-trainer', 'cases.json'); unique('cases.json', drills)
+for k in drills:
+    if not k['ans']: err(f"drill {k['id']}: no answers")
+    cites('drill ' + k['id'], k['ans'])
+
+films = load('citation-trainer', 'xray.json'); unique('xray.json', films)
+for x in films:
+    cites('film ' + x['id'], x['cites']); svg('film ' + x['id'], x['svg'])
+    if not x['ans']: err(f"film {x['id']}: no answer points")
+
+mock = load('citation-trainer', 'exam_cases.json'); unique('exam_cases.json', mock)
+if mock != load('mock-exam', 'cases.json'): err('citation-trainer/exam_cases.json differs from mock-exam/cases.json: copy it across after build_bank.py')
+if load('citation-trainer', 'rubric.json') != load('mock-exam', 'rubric.json'): err('citation-trainer/rubric.json differs from mock-exam/rubric.json')
+nq = 0
+for K in mock:
+    w = 'mock ' + K['id']
+    for k in ('title', 'teeth', 'patient', 'cc', 'history', 'exam', 'tests', 'images'):
+        if not K.get(k): err(f'{w}: missing {k}')
+    if [s['n'] for s in K['sections']] != list(range(1, 11)): err(f'{w}: must have sections 1 to 10 in order')
+    for s in K['sections']:
+        if not 2 <= len(s['questions']) <= 3: err(f"{w} section {s['n']}: {len(s['questions'])} questions (expected 2 or 3)")
+        if not s.get('followup'): err(f"{w} section {s['n']}: no follow-up")
+        for q in s['questions']:
+            nq += 1
+            if not q['key']: err(f"{w} section {s['n']}: question without key points: {q['q'][:50]}")
+            cites(f"{w} section {s['n']}", q['cites'])
+
+used = set(i for l in lessons for i in l['cites']) | set(i for k in drills for i in k['ans']) | set(i for x in films for i in x['cites']) | set(i for K in mock for s in K['sections'] for q in s['questions'] for i in q['cites'])
+print(f'{len(cit)} citations ({len(known - used)} not used outside the cards), {len(lessons)} lessons, {len(drills)} case drills, {len(films)} films, {len(mock)} mock cases ({nq} scored questions)')
+if '--unused' in sys.argv:
+    for c in cit:
+        if c['id'] not in used: print('  unused:', c['id'], c['authors'], c['year'], '|', c['topic'])
+if errs:
+    print(f'{len(errs)} problem(s):'); [print(' -', e) for e in errs]; sys.exit(1)
+print('All checks passed.')

@@ -8,9 +8,10 @@
          assigns the next free id per section, writes the map JSON + CSV and citation-trainer/citations.json,
          prints the new ids.
 """
-import json, csv, sys, unicodedata, re
-P = '/mnt/project-files/literature-map/abe_literature_map.json'
-T = '/mnt/project-files/citation-trainer/citations.json'
+import json, csv, os, sys, unicodedata, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = os.path.join(ROOT, 'literature-map', 'abe_literature_map.json')
+T = os.path.join(ROOT, 'citation-trainer', 'citations.json')
 def fold(s): return re.sub(r'[^a-z0-9 ]', ' ', unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().lower())
 d = json.load(open(P))
 if sys.argv[1] == 'check':

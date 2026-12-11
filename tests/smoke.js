@@ -1,0 +1,88 @@
+// Smoke test for the ABE Rootcamp app. Serves citation-trainer/ on a local port, opens every view at
+// desktop and phone width, and walks the main flows with the Claude runtime mocked (voice, grading, saving).
+// Run: node tests/smoke.js   (needs Playwright with Chromium). Exits non-zero on any failure.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const DIR = path.join(__dirname, '..', 'citation-trainer');
+const SHOTS = process.env.SHOTS || '';
+const TYPES = { '.html': 'text/html', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  const f = path.join(DIR, path.normalize(decodeURIComponent(req.url.split('?')[0])).replace(/^([/\\]|\.\.)+/, '') || 'index.html');
+  fs.readFile(f.endsWith(path.sep) || f === DIR ? path.join(DIR, 'index.html') : f, (e, b) => {
+    if (e) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'text/html' }); res.end(b);
+  });
+});
+const fails = [];
+const check = (ok, msg) => { if (!ok) { fails.push(msg); console.log('FAIL', msg); } };
+const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'exam', 'progress'];
+// A stand-in for the artifact runtime: no database (so progress stays in localStorage), instant voice, canned grading.
+const MOCK = () => {
+  window.__saved = []; window.__spoken = [];
+  const caps = {
+    tts: { speak: async t => { window.__spoken.push(typeof t === 'string' ? t : JSON.stringify(t)); await new Promise(r => setTimeout(r, 30)); }, stop() {}, pause() {}, resume() {}, onState() {} },
+    sample: { json: async () => ({ score: 2, hit: ['Named the diagnosis'], missed: ['Did not mention CBCT'], wrong: [], cites_credited: ['Bender 1961'], cites_missed: [], feedback: 'Solid answer.', probe: 'Why?' }) },
+    downloads: { save: async o => { window.__saved.push(o.filename); return { status: 'saved' }; } },
+  };
+  window.claude = { use: async n => caps[n] || null };
+};
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const base = 'http://localhost:' + server.address().port + '/index.html';
+  const browser = await chromium.launch();
+  for (const [name, w, h, scheme, mock] of [['desktop', 1200, 900, 'light', false], ['phone', 390, 800, 'dark', true]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
+    if (mock) await ctx.addInitScript(MOCK);
+    const p = await ctx.newPage(); const errs = [];
+    p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_|fonts\./.test(m.text())) errs.push(m.text()); });
+    p.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    const shot = async n => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, name + '-' + n.replace(/\W+/g, '_') + '.png') }); };
+    for (const v of VIEWS) {
+      await p.goto(base + '#' + v); await p.waitForTimeout(450);
+      check((await p.locator('#view').innerText()).trim().length > 40, name + ' #' + v + ' rendered almost nothing');
+      check(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), name + ' #' + v + ' scrolls sideways');
+      await shot(v);
+    }
+    // flashcards: reveal, grade, undo, star
+    await p.goto(base + '#cards'); await p.waitForTimeout(300);
+    await p.click('#reveal'); await p.click('[data-g="2"]');
+    check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');
+    await p.click('#undo'); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
+    await p.click('[data-g="0"]'); await p.click('.cardtools [data-star]');
+    check(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.star || {}).length) === 1, name + ' star not saved');
+    // search -> citation details -> where it comes up
+    await p.click('[data-open="search"]'); await p.fill('#sq', 'sjogren 1990'); await p.waitForTimeout(100);
+    check(await p.locator('.sres').count() >= 1, name + ' search found nothing for "sjogren 1990"'); await shot('search');
+    await p.keyboard.press('Enter'); await p.waitForTimeout(100);
+    check(/Sj.gren/.test(await p.locator('#dtitle').innerText()), name + ' citation details did not open'); await shot('cite');
+    check(await p.locator('.uses li').count() >= 1, name + ' citation details list no uses');
+    await p.keyboard.press('Escape');
+    // settings: exam date and pace on Home
+    await p.goto(base + '#home'); await p.click('[data-open="set"]');
+    const d = new Date(Date.now() + 40 * 864e5), ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    await p.fill('#sdate', ds); await p.dispatchEvent('#sdate', 'change'); await shot('settings'); await p.keyboard.press('Escape');
+    check(/40 days to your exam/.test(await p.locator('.plan').innerText()), name + ' countdown wrong: ' + (await p.locator('.plan').innerText()).slice(0, 60));
+    await p.click('[data-pace]'); check(await p.evaluate(() => JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.set.npd) > 20, name + ' pace button did not raise new cards'); await shot('home_plan');
+    // listen mode
+    await p.goto(base + '#listen'); await p.selectOption('#lnsrc', 'all'); await p.selectOption('#lngap', '3'); await p.click('[data-ln="start"]'); await p.waitForTimeout(400); await shot('listening');
+    check(/1 of 20/.test(await p.locator('#view').innerText()), name + ' listen did not start');
+    await p.click('[data-ln="skip"]'); await p.waitForTimeout(400); check(/2 of 20/.test(await p.locator('#view').innerText()), name + ' listen skip did not advance');
+    if (mock) check(await p.evaluate(() => window.__spoken.length) >= 1, name + ' listen did not speak');
+    await p.click('[data-ln="stop"]');
+    // mock exam: answer one question, see grading and the model answer
+    await p.goto(base + '#exam'); await p.waitForTimeout(300); await p.click('[data-x="start"]');
+    await p.fill('#xans', 'Deep distal caries near the pulp horn, widened PDL, no lesion (Bender and Seltzer 1961).'); await p.click('[data-x="submit"]'); await p.waitForTimeout(300);
+    if (mock) check(/2 of 3/.test(await p.locator('.xgrade').innerText()), name + ' Claude grade not shown');
+    else { await p.click('.xgrade input[data-kp] >> nth=0'); await p.click('[data-x="selfdone"]'); }
+    check(await p.locator('.xgrade .model').count() === 1, name + ' model answer missing'); await shot('exam_graded');
+    await p.click('[data-x="quit"]'); await p.waitForTimeout(200);
+    check(await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.exams; return !!(e && e.m01 && e.m01.secs && e.m01.hist.length === 1); }), name + ' exam result not stored with section scores');
+    await p.goto(base + '#progress'); await p.waitForTimeout(300); check(await p.locator('.ready .pill').count() === 1, name + ' progress shows no mock score'); await shot('progress2');
+    if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved))[0] === 'abe-rootcamp-1-radiographic-examination.html', name + ' printable copy not saved'); }
+    check(!errs.length, name + ' console errors: ' + errs.join(' | '));
+    await ctx.close();
+  }
+  await browser.close(); server.close();
+  console.log(fails.length ? fails.length + ' failure(s)' : 'smoke test passed');
+  process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

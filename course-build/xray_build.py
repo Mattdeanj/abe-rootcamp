@@ -1,5 +1,6 @@
 # Builds citation-trainer/xray.json: schematic periapical "films" for the radiograph drill (job 25)
-import json
+import json, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W,H=300,380
 BG='#20292d'; BONE='#5d6a6e'; DENT='#c9d1d3'; ENAM='#eef2f3'; CAN='#6e7a7e'; GPC='#f7f7f2'; DARK='#2b3539'; PDL='#3c474b'
 def film(body,label):
@@ -94,6 +95,7 @@ add('x20','Sinus floor and a molar',film(f'<path d="M14 14 L286 14 L286 40 Q150 
     'Blocked nose on one side for weeks; ENT found nothing. What do you see?',
     ['Periapical lesion on a molar root next to the sinus floor','Thickened sinus lining (mucositis) over the root','Odontogenic sinusitis from a necrotic pulp; test the tooth','CBCT shows more than periapicals; RCT resolves the sinus findings when it is the cause'],['S04-008','S01-008','S01-007'])
 
-json.dump(X,open('/mnt/project-files/citation-trainer/xray.json','w'),ensure_ascii=False)
-open('/tmp/work/svgview/index.html','w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:190px">'+x['svg']+'<div style="font:12px sans-serif">'+x['id']+'</div></div>' for x in X)+'</body></html>')
+json.dump(X,open(os.path.join(ROOT,'citation-trainer','xray.json'),'w'),ensure_ascii=False)
+if os.environ.get('XRAY_PREVIEW'):  # optional contact sheet of every film, e.g. XRAY_PREVIEW=/tmp/films.html
+    open(os.environ['XRAY_PREVIEW'],'w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:190px">'+x['svg']+'<div style="font:12px sans-serif">'+x['id']+'</div></div>' for x in X)+'</body></html>')
 print(len(X))

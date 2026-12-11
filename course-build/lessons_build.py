@@ -1,4 +1,5 @@
-import json
+import json, os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F='font-family="\'Source Sans 3\',system-ui,sans-serif"'
 def box(x,y,w,h,fill,stroke,txt,sub='',tc='#14181a',r=10,fs=15):
     t=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
@@ -591,7 +592,7 @@ for i,(n,a,sub) in enumerate(pai):
     b+=f'<text x="{x+64}" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">{a}</text>'
     for j,l in enumerate(sub.split('|')): b+=f'<text x="{x+64}" y="{122+j*16}" text-anchor="middle" font-size="12.5" fill="#3d4a4e">{l}</text>'
 b+=f'<text x="20" y="196" font-size="15" font-weight="700" fill="{GP}">Why films miss things</text>'
-tips=[('Cancellous bone hides lesions','visible only once the cortex|is eroded (Bender & Seltzer)'),('One angle is not enough','two angulations improve|reading (Brynolf)'),('Fractures need a parallel beam','within a few degrees|of the plane (Rud & Omnell)'),('Readers disagree','under half agreement between|examiners (Goldman)')]
+tips=[('Cancellous bone hides lesions','visible only once the cortex|is eroded (Bender &amp; Seltzer)'),('One angle is not enough','two angulations improve|reading (Brynolf)'),('Fractures need a parallel beam','within a few degrees|of the plane (Rud &amp; Omnell)'),('Readers disagree','under half agreement between|examiners (Goldman)')]
 for i,(a,sub) in enumerate(tips):
     x=20+(i%2)*345; y=210+(i//2)*72
     b+=box(x,y,335,62,OKS if i%2==0 else GR,LN,a,sub,fs=14)
@@ -602,7 +603,7 @@ b=''
 b+=f'<line x1="40" y1="90" x2="690" y2="90" stroke="#5b676b" stroke-width="3"/>'
 for x,t,sub in [(60,'Treatment','baseline film'),(230,'6 months','early check'),(420,'1 year','minimum review (ESE)'),(640,'4 years','last call on healing')]:
     b+=f'<circle cx="{x}" cy="90" r="9" fill="{GP}"/><text x="{x}" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#14181a">{t}</text><text x="{x}" y="118" text-anchor="middle" font-size="13" fill="#3d4a4e">{sub}</text>'
-b+=f'<text x="20" y="160" font-size="15" font-weight="700" fill="{OK}">Outcome terms (Friedman & Mor 2004)</text>'
+b+=f'<text x="20" y="160" font-size="15" font-weight="700" fill="{OK}">Outcome terms (Friedman &amp; Mor 2004)</text>'
 oc=[('Healed','normal clinical|and radiographic',OKS,OK),('Healing','lesion smaller,|no symptoms',OKS,OK),('Disease','new, larger, or same|lesion at 4 years',GPS,GP),('Functional','retained and|symptom-free',GR,LN)]
 for i,(a,sub,f,st) in enumerate(oc):
     b+=box(20+i*172,174,162,76,f,st,a,sub,fs=15)
@@ -616,7 +617,7 @@ for i,(t,v) in enumerate([('Cold',86),('EPT',81),('Heat',71)]):
     y=44+i*48; w=v*5
     b+=f'<text x="20" y="{y+24}" font-size="15" font-weight="700" fill="#14181a">{t}</text><rect x="80" y="{y}" width="{w}" height="34" rx="6" fill="{OK if i==0 else OKS}" stroke="{OK}"/><text x="{80+w+8}" y="{y+23}" font-size="15" font-weight="700" fill="{OK}">{v}%</text>'
 b+=f'<text x="20" y="214" font-size="15" font-weight="700" fill="{GP}">When a test can mislead</text>'
-for i,(a,sub) in enumerate([('Immature teeth','EPT unreliable;|cold is better (Fuss)'),('Recent trauma','no response, still vital|(Bhaskar & Rappaport)'),('Ibuprofen taken','blunts cold and|percussion (Read)'),('Calcified canal','weak or no response|(Robertson)')]):
+for i,(a,sub) in enumerate([('Immature teeth','EPT unreliable;|cold is better (Fuss)'),('Recent trauma','no response, still vital|(Bhaskar &amp; Rappaport)'),('Ibuprofen taken','blunts cold and|percussion (Read)'),('Calcified canal','weak or no response|(Robertson)')]):
     b+=box(20+i*172,228,162,70,GPS,GP,a,sub,fs=14)
 L21=svg(720,312,b,'Cold 86 percent, EPT 81 and heat 71 percent accurate; four situations where pulp tests mislead')
 
@@ -667,5 +668,96 @@ lessons+=[
   ["Laser Doppler / pulse oximetry","Blood flow","Availability; trauma cases benefit most"]]},
  "cites":["S02-001","S02-002","S02-003","S02-004","S02-005","S02-006","S02-007","S02-008","S02-009","S02-010","S02-012","S02-013"]}]
 
-json.dump(lessons,open('/mnt/project-files/citation-trainer/lessons.json','w'),ensure_ascii=False)
+# 22 Retreatment decision flow
+b=''
+b+=box(20,12,380,52,GR,LN,'Root-filled tooth with a periapical lesion','first rule out fracture and non-dental pain',fs=15)
+b+=arrow(210,64,210,90)
+b+=box(20,92,380,52,OKS,OK,'Is it disease?','symptoms, or lesion new, larger or unchanged at 4 years',tc=OK)
+b+=arrow(400,118,478,118,OK,'No',428,110)
+b+=box(480,92,300,52,GR,LN,'Monitor','smaller lesion, no symptoms: healing')
+b+=arrow(210,144,210,170,OK,'Yes',220,162)
+b+=box(20,172,380,52,OKS,OK,'Restorable, with no vertical root fracture?','ferrule, periodontal support, no narrow deep pocket',tc=OK)
+b+=arrow(400,198,478,198,GP,'No',428,190)
+b+=box(480,172,300,52,GPS,GP,'Extract','then implant or bridge')
+b+=arrow(210,224,210,250,OK,'Yes',220,242)
+b+=box(20,252,380,52,OKS,OK,'Cause in the canal and reachable from the crown?','poor root filling, missed canal, leaking restoration',tc=OK)
+b+=arrow(400,278,478,278,OK,'Yes',426,270)
+b+=box(480,252,300,52,OKS,OK,'Nonsurgical retreatment','82% healed (de Chevigny 2008)')
+b+=arrow(210,304,210,330,GP,'No',220,322)
+b+=box(20,332,380,52,FILM,FILM,'Apical microsurgery','about 94% success (Setzer 2010)',tc=BONE)
+b+=arrow(400,358,478,358,'#5b676b')
+b+=box(480,332,300,52,GR,LN,'Surgery not feasible?','intentional replantation (Torabinejad 2015)')
+L22=svg(800,396,b,'Decision flow for a root-filled tooth with a lesion: monitor if healing, extract if unrestorable or fractured, retreat if the cause is in the canal and reachable, otherwise microsurgery')
+
+# 23 Restorability: ferrule schematic + checklist
+DEN='#f4e6c8'
+b=''
+b+=f'<rect x="40" y="215" width="220" height="155" fill="{BONE}" stroke="{LN}"/>'
+b+=f'<rect x="40" y="193" width="220" height="22" fill="{GPS}" stroke="{LN}"/>'
+b+=f'<path d="M112 190 L122 340 Q150 366 178 340 L188 190 Z" fill="{DEN}" stroke="#8a9a9e" stroke-width="2"/>'
+b+=f'<path d="M104 190 L98 120 Q100 64 150 62 Q200 64 202 120 L196 190 Z" fill="#dfe5e8" stroke="#5b676b" stroke-width="2"/>'
+b+=f'<path d="M112 190 L118 160 L182 160 L188 190 Z" fill="{DEN}" stroke="#8a9a9e" stroke-width="1.5"/>'
+b+=f'<path d="M118 160 L124 98 L176 98 L182 160 Z" fill="{OKS}" stroke="{OK}" stroke-width="1.5"/>'
+b+=f'<rect x="146" y="290" width="8" height="52" fill="{GP}"/>'
+b+=f'<rect x="144" y="112" width="12" height="178" fill="#8a9a9e"/>'
+b+=f'<line x1="206" y1="160" x2="246" y2="160" stroke="{GP}" stroke-width="1.5"/><line x1="206" y1="190" x2="246" y2="190" stroke="{GP}" stroke-width="1.5"/><line x1="238" y1="162" x2="238" y2="188" stroke="{GP}" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>'
+b+=f'<text x="272" y="170" font-size="15" font-weight="700" fill="{GP}">Ferrule 1.5–2 mm</text><text x="272" y="187" font-size="13" fill="#3d4a4e">sound dentine, all round</text>'
+def lab(x1,y1,y,t,sub=''):
+    s=f'<line x1="{x1}" y1="{y1}" x2="266" y2="{y}" stroke="#5b676b" stroke-width="1.2"/><text x="272" y="{y+5}" font-size="14" font-weight="700" fill="#14181a">{t}</text>'
+    if sub: s+=f'<text x="272" y="{y+21}" font-size="13" fill="#3d4a4e">{sub}</text>'
+    return s
+b+=lab(198,84,78,'Crown','cuspal coverage')
+b+=lab(172,128,124,'Core')
+b+=lab(156,250,244,'Post','retains the core only')
+b+=lab(154,318,312,'Root filling')
+b+=f'<text x="46" y="209" font-size="13" fill="#5b676b">gingiva</text><text x="46" y="234" font-size="13" fill="#5b676b">bone</text>'
+b+=f'<text x="456" y="30" font-size="15" font-weight="700" fill="{OK}">Is the tooth restorable? Ask before access</text>'
+chk=[('Sound dentine above the margin?','1.5–2 mm ferrule (Juloski 2012)',OKS,OK),('No ferrule?','crown lengthening or extrusion, or extract',GPS,GP),('Crack or vertical root fracture?','VRF: extraction or root resection (Tamse 2006)',GPS,GP),('Definitive restoration planned?','cuspal coverage, placed promptly',OKS,OK)]
+for i,(a,s,f,st) in enumerate(chk):
+    y=46+i*80
+    b+=box(456,y,326,62,f,st,a,s)
+    b+=f'<circle cx="456" cy="{y+31}" r="13" fill="#fff" stroke="{st}" stroke-width="1.5"/><text x="456" y="{y+36}" text-anchor="middle" font-size="14" font-weight="700" fill="{st}">{i+1}</text>'
+L23=svg(800,380,b,'Section of a restored root-filled tooth showing crown, core, post, root filling and a 1.5 to 2 mm ferrule of sound dentine, with four restorability questions')
+
+lessons+=[
+{"id":"retreat","title":"Retreatment or surgery: how to decide","section":9,"minutes":7,
+ "lead":"When a root-filled tooth still has disease, the choice between monitoring, retreatment, microsurgery and extraction follows from three questions: is it really disease, is the tooth restorable, and can the cause be reached through the crown.",
+ "svg":L22,"caption":"Work down the left side. Each answer on the right has a number and a citation you can quote.",
+ "points":["Confirm the diagnosis first. Persistent lesions come mainly from infection left inside the canal; extraradicular infection, true cysts and foreign body reactions are less common causes (Nair 2006). About 5% of teeth have persistent pain 6 months or more after treatment, and roughly half of that is non-odontogenic (Nixdorf 2010).",
+  "Not every lesion needs treatment yet. Most healing shows by 1 year, but some lesions took up to 4 years (Ørstavik 1996). A smaller lesion without symptoms is healing, not disease (Friedman & Mor 2004), so monitor it.",
+  "Look for a vertical root fracture before planning anything: a narrow isolated pocket, a sinus tract near the gingival margin and a J-shaped or halo radiolucency, mostly in post-retained teeth (Tamse 1999). The root is then hopeless, and treatment is extraction or root resection (Tamse 2006).",
+  "Choose nonsurgical retreatment when the cause is inside the canal and you can reach it. It healed 82% and left 94% functional, and teeth with poor initial root fillings did better than well-filled ones because the cause was correctable (de Chevigny 2008). Ng 2011 found about 80% (strict) to 86% (loose) success.",
+  "Choose surgery when the root filling is already good, when coronal access is not practical, or when retreatment has already failed: a second retreatment succeeded in only about 47% (Allen 1989). Microsurgery succeeds in about 94% compared with 59% for traditional root-end surgery (Setzer 2010). The Toronto surgery cohort healed 74% with 94% functional (Barone 2010).",
+  "Extraction is the answer for an unrestorable or fractured tooth, not for a treatable one. Restored root-filled teeth and single implants had similar survival, about 97% at 6 or more years (Torabinejad 2007; Iqbal & Kim 2007). When surgery is not feasible, intentional replantation had about 88% survival (Torabinejad 2015)."],
+ "table":{"head":["Option","Choose it when","Outcome to quote","Cite"],"rows":[
+  ["Monitor","No symptoms and the lesion is smaller","Healing can take up to 4 years","Ørstavik 1996"],
+  ["Nonsurgical retreatment","Poor root filling; cause reachable through the crown","82% healed, 94% functional","de Chevigny 2008"],
+  ["Second retreatment","A retreatment has already failed","About 47% success, so consider surgery","Allen 1989"],
+  ["Apical microsurgery","Good root filling, or coronal access not practical","About 94% success (traditional surgery 59%)","Setzer 2010"],
+  ["Intentional replantation","Surgery is not feasible and the alternative is extraction","About 88% survival","Torabinejad 2015"],
+  ["Extraction, then implant","Unrestorable tooth or vertical root fracture","Implant and restored root-filled tooth both about 97% at 6+ years","Torabinejad 2007; Tamse 2006"]]},
+ "tablenote":"Say which criteria a number uses: healed and functional (Toronto), strict and loose (Ng), or survival (implant comparisons).",
+ "cites":["S05-007","S04-009","S10-001","S10-003","S02-016","S09-021","S09-005","S09-002","S09-023","S09-008","S09-006","S09-025","S09-012","S06-034"]},
+{"id":"restorability","title":"Restorability, ferrule and the coronal seal","section":6,"minutes":6,
+ "lead":"Decide whether the tooth can be restored before you open it. A root filling in a tooth with no ferrule, a crack through the root or no plan for a crown will not keep that tooth in the mouth.",
+ "svg":L23,"caption":"The ferrule is the band of sound dentine that the crown grips above its margin. The post only holds the core.",
+ "points":["Assess restorability before access: remove the old restoration and caries, then see how much sound dentine is left, where the margin will sit and whether there is a crack.",
+  "A 1.5–2 mm circumferential ferrule improves the fracture resistance of restored root-filled teeth (Juloski 2012). If the ferrule is missing, crown lengthening or orthodontic extrusion can expose sound tooth structure, but each has a cost in support or time. If neither is realistic, say the tooth is unrestorable.",
+  "Place a post only when the core needs it for retention; it does not strengthen the root. The typical signs of vertical root fracture were found mostly in post-retained teeth (Tamse 1999), and a confirmed fracture means extraction or root resection (Tamse 2006).",
+  "The coronal seal is part of the endodontic treatment. Restoration quality influenced periapical health more than root filling quality in one radiographic survey (Ray & Trope 1995), a meta-analysis found both matter and the best results come when both are good (Gillen 2011), and the coronal restoration was a key factor for success in a prospective study (Ng 2011). Place the definitive restoration promptly; a temporary filling is not a long-term seal.",
+  "Restoration decides survival. Four-year survival after root canal treatment was about 95%, and loss was linked to cracks, missing proximal contacts and lack of a crown (Ng 2011). Teeth without crowns were lost about six times more often (Aquilino & Caplan 2002), and most extractions among 1.46 million root-filled teeth were uncrowned teeth (Salehrabi & Rotstein 2004).",
+  "Cracks change the prognosis you quote: root-filled cracked teeth had 84% survival at 5 years, possibly worse with probing depth over 3 mm or as a terminal abutment (Leong 2020). If the tooth is not restorable, an implant is a sound alternative, with survival similar to a restored root-filled tooth (Torabinejad 2007)."],
+ "table":{"head":["Finding","Decision","Cite"],"rows":[
+  ["1.5–2 mm of sound dentine all round","Restorable: the crown will have a ferrule","Juloski 2012"],
+  ["Ferrule short or absent","Gain it by crown lengthening or extrusion, or do not keep the tooth","Juloski 2012"],
+  ["Core has too little retention","Post to retain the core only; do not expect it to strengthen the root","Tamse 1999"],
+  ["Posterior tooth after root filling","Cuspal coverage: uncrowned teeth were lost about six times more often","Aquilino & Caplan 2002"],
+  ["Temporary or leaking restoration","Restore definitively and promptly; the coronal seal affects periapical health","Ray & Trope 1995; Gillen 2011"],
+  ["Crack with probing over 3 mm, or terminal abutment","Guarded: survival possibly lower than the 84% at 5 years","Leong 2020"],
+  ["Confirmed vertical root fracture","Extraction or root resection","Tamse 2006"],
+  ["Unrestorable tooth","Extract; implant survival is similar to a restored root-filled tooth","Torabinejad 2007"]]},
+ "tablenote":"For the root filling itself, see Obturation and restoration. This lesson is about whether the tooth is worth filling and what goes on top.",
+ "cites":["S06-018","S02-016","S09-021","S06-016","S09-022","S09-001","S09-003","S06-017","S09-010","S09-024","S09-025"]}]
+
+json.dump(lessons,open(os.path.join(ROOT,'citation-trainer','lessons.json'),'w'),ensure_ascii=False)
 print(len(json.dumps(lessons)))

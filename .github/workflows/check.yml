@@ -1,0 +1,28 @@
+name: Check course
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Data is consistent
+        run: python3 course-build/validate.py
+      - name: Build scripts reproduce the committed data
+        run: |
+          python3 course-build/lessons_build.py
+          python3 course-build/xray_build.py
+          python3 mock-exam/build_bank.py
+          git diff --exit-code -- citation-trainer mock-exam
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App smoke test
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node tests/smoke.js
