@@ -14,6 +14,7 @@ ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral 
 - **Rapid fire:** name the study for a finding within 20 seconds.
 - **Listen:** hands-free audio review. You hear a finding, get a few seconds to name the study, then hear the answer.
 - **Memory pictures:** 21 classic studies carry an illustrated memory picture (Matt's own study images). It shows on the flashcard answer, in the citation details, in the lesson that cites the study, and All citations can be filtered to them.
+- **Picture quiz:** the memory pictures with the name hidden; name the study, then check yourself. Missed ones can be drilled as flashcards.
 - **Summaries:** one-page summaries for each section, to print or save.
 - **Search and citation details:** search every citation, lesson, case and film (press `/`). Any study name opens its details and a list of where it comes up.
 - **Exam date and pace:** set the exam date in Settings; Home counts down and checks the daily new-card pace against it.

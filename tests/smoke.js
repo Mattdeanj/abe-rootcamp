@@ -5,7 +5,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const DIR = path.join(__dirname, '..', 'citation-trainer');
 const SHOTS = process.env.SHOTS || '';
-const TYPES = { '.html': 'text/html', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html', '.json': 'application/json', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {
   const f = path.join(DIR, path.normalize(decodeURIComponent(req.url.split('?')[0])).replace(/^([/\\]|\.\.)+/, '') || 'index.html');
   fs.readFile(f.endsWith(path.sep) || f === DIR ? path.join(DIR, 'index.html') : f, (e, b) => {
@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 });
 const fails = [];
 const check = (ok, msg) => { if (!ok) { fails.push(msg); console.log('FAIL', msg); } };
-const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'exam', 'progress'];
+const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'progress'];
 // A stand-in for the artifact runtime: no database (so progress stays in localStorage), instant voice, canned grading.
 const MOCK = () => {
   window.__saved = []; window.__spoken = [];
@@ -63,7 +63,13 @@ const MOCK = () => {
     await p.fill('#sdate', ds); await p.dispatchEvent('#sdate', 'change'); await shot('settings'); await p.keyboard.press('Escape');
     check(/40 days to your exam/.test(await p.locator('.plan').innerText()), name + ' countdown wrong: ' + (await p.locator('.plan').innerText()).slice(0, 60));
     await p.click('[data-pace]'); check(await p.evaluate(() => JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.set.npd) > 20, name + ' pace button did not raise new cards'); await shot('home_plan');
-    // listen mode
+    // picture quiz and memory pictures
+    await p.goto(base + '#pics'); await p.click('[data-pq="start"]'); await p.waitForSelector('.pqimg img');
+    check(await p.waitForFunction(() => { const i = document.querySelector('.pqimg img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).then(() => true, () => false), name + ' picture did not load');
+    await p.click('[data-pq="show"]'); await p.click('[data-pq="miss"]'); await shot('picquiz');
+    for (let i = 1; i < 21; i++) { await p.click('[data-pq="show"]'); await p.click('[data-pq="got"]'); }
+    check(/20 of 21 named/.test(await p.locator('#view').innerText()), name + ' picture quiz did not finish with 20 of 21');
+    await p.goto(base + '#lesson-lesions'); await p.click('.picrow button'); await p.waitForSelector('#dlg[open] .dpic'); await p.keyboard.press('Escape');
     await p.goto(base + '#listen'); await p.selectOption('#lnsrc', 'all'); await p.selectOption('#lngap', '3'); await p.click('[data-ln="start"]'); await p.waitForTimeout(400); await shot('listening');
     check(/1 of 20/.test(await p.locator('#view').innerText()), name + ' listen did not start');
     await p.click('[data-ln="skip"]'); await p.waitForTimeout(400); check(/2 of 20/.test(await p.locator('#view').innerText()), name + ' listen skip did not advance');

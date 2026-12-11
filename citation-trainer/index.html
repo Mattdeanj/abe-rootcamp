@@ -225,6 +225,7 @@ header{flex-wrap:wrap}
 .plan p{margin:0;max-width:70ch}.plan .big{font-size:20px;margin:0 0 2px}
 .plan>div{flex:1 1 320px}
 .cardpic{display:flex;align-items:center;gap:12px;margin-top:12px;max-width:820px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}.cardpic img{width:132px;height:132px;border-radius:9px;object-fit:cover;flex:none}.cardpic span{font-size:14px;color:var(--soft)}.cardpic b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.pq{max-width:520px}.pqimg{width:100%;aspect-ratio:1/.83;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#0001}.pqimg img{display:block;width:100%;aspect-ratio:1;margin-top:-17%}.pqimg.full{aspect-ratio:1}.pqimg.full img{margin-top:0}
 .dpic{display:block;width:min(100%,340px);aspect-ratio:1;margin:2px auto 14px;border-radius:12px;cursor:zoom-in;background:#0001}.dpic.zoom{width:100%;cursor:zoom-out}
 .thumb{width:44px;height:44px;border-radius:7px;object-fit:cover;float:right;margin:0 0 4px 8px}
 .picrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0 22px}.picrow button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-align:center}.picrow img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.picrow span{display:block;padding:5px 4px}
@@ -580,6 +581,7 @@ function vProgress(){
   h+=part('#cases','Case drill',cd?cd+' of '+S.cases.length+' tried · '+cf+' perfect':'Not started');
   h+=part('#exam','Mock oral cases',tried.length?tried.length+' of '+XS.cases.length+' tried · average best '+(tried.reduce((a,K)=>a+ex[K.id].best,0)/tried.length).toFixed(1):'Not started');
   h+=part('#exam','Full exam day',ed?'Best '+ed.best.toFixed(1)+' of 3 · last '+esc(ed.at):'Not sat yet');
+  if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last '+S.meta.picq.last:'Not started');
   h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last '+rp.last:'Not started');
   h+=part('#browse','Starred citations',nst?nst+' starred':'None yet');
   h+='</div>';
@@ -595,7 +597,7 @@ function render(){
   $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse';
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
   const keepQ=document.activeElement&&document.activeElement.id==='q';
-  $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen}[S.tab]();
+  $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics}[S.tab]();
   if(S.tab==='exam'&&XS.focus){ const el=document.querySelector('#view [data-cid="'+XS.focus+'"]'); XS.focus=null; if(el){ el.classList.add('focus'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } }
   $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.'}[S.tab]||'';
   if(keepQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
@@ -802,6 +804,21 @@ async function initExamCaps(){ try{ const c=window.claude; if(!c||!c.use)return;
     if(S.tab==='exam')render(); }).catch(()=>{});
  }catch(e){} }
 
+/* ---------- picture quiz ---------- */
+const PQ={run:null};
+function pqStart(ids){ const a=(ids||Object.keys(S.pics||{}).filter(id=>S.data.some(c=>c.id===id))).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,miss:[],done:false}; }
+function vPics(){ const all=Object.keys(S.pics||{}); if(!all.length)return '<p class="note">No memory pictures are loaded yet.</p>';
+  const R=PQ.run; if(!R){ const m=S.meta.picq; return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start</button></div></div>'; }
+  if(R.done){ const got=R.ids.length-R.miss.length; return '<div class="pq"><h2 style="font-size:22px;margin-top:0">'+got+' of '+R.ids.length+' named</h2>'+(R.miss.length?'<p>Missed:</p>'+picRow(R.miss):'<p>Every picture named.</p>')+'<div class="act"><button class="btn main" data-pq="start">Go again</button>'+(R.miss.length?'<button class="btn" data-pq="deck">Drill the missed ones as flashcards</button>':'')+'</div></div>'; }
+  const id=R.ids[R.i], c=S.data.find(x=>x.id===id);
+  let h='<div class="pq"><p class="kicker">Picture '+(R.i+1)+' of '+R.ids.length+'</p><div class="pqimg'+(R.shown?' full':'')+'"><img src="'+picSrc(id)+'" alt="'+(R.shown?esc(S.pics[id]):'Memory picture with the name hidden')+'"></div>';
+  if(!R.shown)h+='<p>Which study is this? Say the author, year and finding.</p><div class="act"><button class="btn main" data-pq="show">Show answer <small>Space</small></button></div>';
+  else h+='<p style="margin-bottom:4px">'+clink(c)+' · '+esc(c.topic)+'</p><p>'+esc(c.finding)+'</p><div class="act"><button class="btn grade g0" data-pq="miss">Missed it <small>1</small></button><button class="btn grade g2" data-pq="got">Got it <small>2</small></button></div>';
+  return h+'</div>'; }
+function pqAct(a){ const R=PQ.run; if(a==='start'){pqStart();} else if(a==='deck'){ goDeck('Missed pictures',R.miss,'cards'); PQ.run=null; return; } else if(!R||R.done)return; else if(a==='show')R.shown=true; else if(R.shown){ if(a==='miss')R.miss.push(R.ids[R.i]); if(R.i<R.ids.length-1){R.i++;R.shown=false;} else { R.done=true; const got=R.ids.length-R.miss.length, p=S.meta.picq||{}; S.meta.picq={best:Math.max(p.of===R.ids.length?p.best||0:0,got),of:R.ids.length,last:got}; put('meta',S.meta); } }
+  render(); }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-pq]'); if(t)pqAct(t.dataset.pq); });
+document.addEventListener('keydown',e=>{ if(S.tab!=='pics'||!PQ.run||PQ.run.done||dlg.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return; if(e.key===' '&&!PQ.run.shown){e.preventDefault();pqAct('show');} else if(PQ.run.shown&&e.key==='1')pqAct('miss'); else if(PQ.run.shown&&e.key==='2')pqAct('got'); });
 /* ---------- rapid fire ---------- */
 const RS={sec:0,n:10,run:null,timer:null};
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss');
@@ -862,13 +879,13 @@ function vSheets(){ const k=SH.sec, rows=S.data.filter(c=>c.section===k);
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sh]'); if(t&&t.dataset.sh==='print'){ try{window.print();}catch(err){} } else if(t&&t.dataset.sh==='save')saveCopy(); });
 
 /* ---------- shell: grouped navigation, dialog, citation details, search, settings ---------- */
-const GROUPS={learn:[['lessons','Lessons'],['xray','Radiograph drill'],['sheets','Summaries'],['browse','All citations'],['listen','Listen']],drill:[['cards','Flashcards'],['quiz','Multiple choice'],['cases','Case drill'],['rapid','Rapid fire']]};
+const GROUPS={learn:[['lessons','Lessons'],['xray','Radiograph drill'],['sheets','Summaries'],['browse','All citations'],['listen','Listen']],drill:[['cards','Flashcards'],['quiz','Multiple choice'],['cases','Case drill'],['rapid','Rapid fire'],['pics','Picture quiz']]};
 const LAST={learn:'lessons',drill:'cards'};
 const viewKey=()=>S.tab==='lessons'&&S.lesson==='xray'?'xray':S.tab;
 const groupOf=v=>GROUPS.learn.some(x=>x[0]===v)?'learn':GROUPS.drill.some(x=>x[0]===v)?'drill':v;
 function shell(){ const vk=viewKey(), g=groupOf(vk); if(LAST[g])LAST[g]=vk;
   document.querySelectorAll('#tabs a').forEach(a=>{ const on=a.dataset.g===g; a.classList.toggle('on',on); if(on)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); if(LAST[a.dataset.g])a.setAttribute('href','#'+LAST[a.dataset.g]); });
-  $('subnav').innerHTML=GROUPS[g]?GROUPS[g].map(([v,t])=>'<a href="#'+v+'"'+(v===vk?' class="on" aria-current="page"':'')+'>'+t+'</a>').join(''):'';
+  $('subnav').innerHTML=GROUPS[g]?GROUPS[g].map(([v,t])=>'<a href="#'+v+'"'+(v===vk?' class="on" aria-current="page"':'')+'>'+t+'</a>').join(''):''; { const sn=$('subnav'), on=sn.querySelector('.on'); if(on&&on.offsetLeft+on.offsetWidth>sn.clientWidth)sn.scrollLeft=on.offsetLeft-16; }
   $('sub').hidden=S.tab!=='home'; }
 const sett=()=>S.meta.set||{};
 const npd=()=>sett().npd||20;
@@ -1095,7 +1112,7 @@ document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.targe
   else if(S.tab==='cases'&&S.cpick&&S.cpick.done&&e.key==='Enter'){e.preventDefault();caseGo(S.ci+1);}
   else if(S.tab==='quiz'&&S.quiz){ if(S.quiz.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=S.quiz.ch.length)answer(+e.key-1); else if(S.quiz.a!==null&&e.key==='Enter'){e.preventDefault();S.quiz=null;render();} } });
 const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson-')){sub=h.slice(7);h='lessons';} else if(h==='xray'){h='lessons';sub='xray';} else if(h.includes('/')){[h,sub]=h.split('/');}
-  const prev=S.tab+'/'+S.lesson; S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
+  const prev=S.tab+'/'+S.lesson; S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen','pics'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
   if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ if(S.tab==='lessons'||S.tab==='listen')window.scrollTo(0,0); } };
 window.addEventListener('hashchange',route);
 
