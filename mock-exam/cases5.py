@@ -208,7 +208,7 @@ def more5(Q,S):
       Q("How do you judge whether the tooth can be restored from the film?",["Measure caries depth to the crest","Need room for ferrule and biologic width"],["S06-018"])],
    "Why may a periapical film miss bone loss in cancellous bone?"),
  S(2,[Q("What is the pulp and apical diagnosis?",["Pulp necrosis, asymptomatic apical periodontitis"],["S04-001"]),
-      Q("What do you check to judge restorability?",["Remove caries first; measure sound tooth above the bone","Check cracks and periodontal status"],["S06-018","S02-014"])],
+      Q("What do you check to judge restorability?",["Remove caries first; measure sound tooth above the bone","Check cracks and periodontal status"],["S06-018","S02-014","S09-030"])],
    "Why remove all caries before deciding on treatment?"),
  S(3,[Q("Does the knee replacement need antibiotic prophylaxis?",["Generally no for dental procedures (ADA 2015)","Consult the surgeon only in special cases"],["S03-002"]),
       Q("Does his diabetes matter?",["Lower healing of lesions in diabetics","Check control; HbA1c 7.1% is acceptable"],["S03-003","S03-004"])],

@@ -78,6 +78,10 @@ for K in mock:
 
 used = set(i for l in lessons for i in l['cites']) | set(i for k in drills for i in k['ans']) | set(i for x in films for i in x['cites']) | set(i for K in mock for s in K['sections'] for q in s['questions'] for i in q['cites'])
 print(f'{len(cit)} citations ({len(known - used)} not used outside the cards), {len(lessons)} lessons, {len(drills)} case drills, {len(films)} films, {len(mock)} mock cases ({nq} scored questions)')
+pics = load('citation-trainer', 'pics.json')
+for i in pics:
+    if i not in ids: err(f'pics.json: unknown citation {i}')
+    if not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
 if '--unused' in sys.argv:
     for c in cit:
         if c['id'] not in used: print('  unused:', c['id'], c['authors'], c['year'], '|', c['topic'])

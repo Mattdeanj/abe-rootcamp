@@ -375,5 +375,52 @@
    "S06-014"
   ],
   "why": "Pooled RCTs found no significant healing difference between one and two visits (Sathorn 2005). What matters is disinfection: 94% healed with a negative culture at filling vs 68% with bacteria left (Sjögren 1997). Calcium hydroxide is the option when you cannot finish disinfecting (Sjögren 1991)."
+ },
+ {
+  "id": "c32",
+  "title": "Regeneration or apical plug after trauma",
+  "stem": "An 8-year-old's #9 is necrotic with an open apex and a periapical lesion a year after a crown fracture. The parents ask which treatment works better and whether the root will keep growing.",
+  "ask": "Which reviews support what you tell them?",
+  "ans": [
+   "S06-047",
+   "S09-028",
+   "S06-025"
+  ],
+  "why": "Regeneration and apexification had comparable success, above 85%, with regeneration better for root thickening and lengthening on weak evidence (Tewari 2025). Healing exceeded 81% whatever the pre-operative factor, but root development failed more often after trauma, in incisors and with an apical lesion (Vitali 2025), so promise healing, not root growth."
+ },
+ {
+  "id": "c33",
+  "title": "Hot lower molar: planning the anesthesia",
+  "stem": "A patient with symptomatic irreversible pulpitis on #19 says the last dentist could not get the tooth numb. You have an hour before the appointment.",
+  "ask": "Which studies support your premedication and injection plan?",
+  "ans": [
+   "S07-030",
+   "S07-031",
+   "S07-010",
+   "S07-008"
+  ],
+  "why": "The block alone often fails in irreversible pulpitis (Reader). A supplemental injection after a failed block or an extra injection given with it both improved success, with no difference between them (Rujirawan 2025). Pre-op ibuprofen (Parirokh 2010) or a systemic corticosteroid (RR 1.66, Alajlan 2024) raises block success."
+ },
+ {
+  "id": "c34",
+  "title": "Surgery on a tooth with a deep pocket",
+  "stem": "A well root-filled #4 with a post and crown has a persistent apical lesion. Probing finds a broad 7 mm distal pocket with crestal bone loss that joins the apical lesion; nothing suggests a vertical root fracture.",
+  "ask": "What do you tell the patient about the odds of microsurgery, and which studies back it?",
+  "ans": [
+   "S09-031",
+   "S09-008"
+  ],
+  "why": "Microsurgery succeeds in about 94% overall (Setzer 2010), but a combined endodontic-periodontal lesion carried 8.6 times the risk of failure of an isolated endodontic lesion, and an adequate root-end filling raised the chance of success 5.3 times (Zhang 2023). Quote a guarded prognosis."
+ },
+ {
+  "id": "c35",
+  "title": "Cracked molar: crown or composite?",
+  "stem": "A cracked #30 with reversible pulpitis has had its amalgam removed; the crack crosses the distal marginal ridge and stops above the pulp floor. The patient asks for a bonded composite instead of a crown to save money.",
+  "ask": "Which studies support your advice?",
+  "ans": [
+   "S09-029",
+   "S09-015"
+  ],
+  "why": "Vital cracked teeth restored directly without cuspal coverage had more pulpal complications (RR 3.2) than crowned ones, and root-filled cracked teeth without a full crown had an 11.3-fold higher risk of extraction (Zhang 2024). Even with a crown, about 21% with reversible pulpitis needed RCT within 6 months (Krell & Rivera 2007)."
  }
 ]
