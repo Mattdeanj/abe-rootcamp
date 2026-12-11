@@ -43,7 +43,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 37. [x] Literature top-up round 3: ~8 web-verified 2023-2026 studies (regenerative outcomes, cracked tooth, CBCT outcome, local anaesthesia in IP, final AAE/ESE terminology if published) via the abe-add-article steps.
 38. [x] Case bank doc: refresh "Cite:" lines in tabs for questions that gained cites in job 31 (m01 m02 m05 m06 m13 m16 m20 m23 m24).
 39. [x] Refresh the guide doc "How to use ABE Rootcamp" for the Dec 11 upgrade (Learn/Drill navigation, search, citation details, exam date, Listen, 23 lessons).
-41. [ ] Map doc (Claude Doc e47c3313): section tables are missing the 17 citations added on Dec 11 (S06-047..050, S07-030..032, S09-028..033, S01-017, S04-019, S05-024/025); regenerate from the map JSON.
+41. [x] Map doc (Claude Doc e47c3313): the 17 citations added on Dec 11 appended to the section tables (rev 87).
 42. [ ] Real radiographs for the Radiograph drill: needs de-identified image files from Matt (each under 10 MB); case-presentation decks are too large to fetch.
 40. [x] Link the 10 citations that no lesson, drill, film or mock case uses yet (`python3 course-build/validate.py --unused`).
 
@@ -83,6 +83,6 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 ## Technical notes for runs
 - Before publishing: `python3 course-build/validate.py && node tests/smoke.js`. Capabilities declared: db, user, sample, dictation, tts, downloads.
 - New saved fields in the meta doc: set {exam, npd}, star {id:1}, exams[id].secs and .hist. Theme choice is in localStorage (endo-trainer-v1-theme).
-- Map doc: Claude Doc e47c3313-61bb-4e2d-ae8c-f54dd5a6f18f, body node 2a5ab047-1335, last rev 85. Section table ids: s1 mf08xmzxtt8.57764, s2 .62493, s3 .67284, s4 .72154, s5 .19847, s6 .25791, s7 .33838, s8 .40021, s9 .44325, s10 .49900 (read hashes before replacing). Review notes paragraph with Check count: .52657.
+- Map doc: Claude Doc e47c3313-61bb-4e2d-ae8c-f54dd5a6f18f, body node 2a5ab047-1335, last rev 87. Section table ids: s1 mf08xmzxtt8.57764, s2 .62493, s3 .67284, s4 .72154, s5 .19847, s6 .25791, s7 .33838, s8 .40021, s9 .44325, s10 .49900 (read hashes before replacing). Review notes paragraph with Check count: .52657.
 - Regenerate a section table: python3 /tmp/work/regen.py N (container scratch; may be gone, rebuild from JSON if so). Trainer data: write citations.json from map JSON (fields id, section, topic, authors, year, finding, cite_when, reference, verification, verification_url) then publish_files.
 - Verification sources that work: WebSearch with exact title; JCDA pulp testing review pdf, PMC reference lists, scilit, university repositories. PubMed eutils blocked.
