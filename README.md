@@ -1,9 +1,9 @@
 # ABE Rootcamp
 
-ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral exam. It was built for endodontic co-residents and is not for sale. Learning the literature comes first: every part of the course is tied to a curated map of 248 citations, organised by the 10 sections ABE examiners score.
+ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral exam. It was built for endodontic co-residents and is not for sale. Learning the literature comes first: every part of the course is tied to a curated map of 255 citations, organised by the 10 sections ABE examiners score.
 
 ## What's in the course
-- **Literature map:** 248 citations. Each one has its finding, when to cite it, the full reference, and how the reference was verified.
+- **Literature map:** 255 citations. Each one has its finding, when to cite it, the full reference, and how the reference was verified.
 - **Flashcards:** spaced repetition in three directions (finding → study, study → finding, situation → study), with undo, starring, and multiple-choice tests.
 - **Lessons:** 25 visual lessons in exam-section order, each with a figure, a table, "Check yourself" questions, a citation deck and links to the drills and mock cases on the same topic.
 - **Radiograph drill:** 20 schematic films.

@@ -852,5 +852,19 @@ lessons+=[
  "tablenote":"Antibiotic prophylaxis for heart conditions is a different question: see Medical history.",
  "cites":["S04-001","S07-018","S06-045","S07-017","S07-016","S07-028","S07-029","S07-019","S08-001","S08-002","S08-003","S08-005","S08-004","S08-019","S07-014","S07-027","S08-012"]}]
 
+
+# Literature top-up round 4 (job 46): extra points and cites added to existing lessons
+EXTRA={
+ 'cbct':("Dose depends on the field of view and the settings, not on the word CBCT: adult effective doses ranged about 5-652 µSv for small fields, 9-560 µSv for medium and 46-1073 µSv for large (Ludlow 2015). Choose the smallest field that answers the question.",["S01-018"]),
+ 'vpt':("A 2024 meta-analysis of pulpotomy in mature teeth with irreversible pulpitis found 92.9% clinical and 78.5% radiographic success beyond 2 years, with no significant difference from root canal treatment or between full and partial pulpotomy (Li 2024).",["S06-051"]),
+ 'irrigation':("Activation helps cleaning, but healing trials are small. In an RCT of large lesions, 12-month volume reduction was 86.9% with laser activation, 85.4% with PUI and 74.5% with syringe irrigation, a difference that was not significant (Doğan 2024). The GentleWave single-arm study reported 97.4% healed or healing at 6 months, with no control group (Sigurdsson 2016).",["S06-053","S06-052"]),
+ 'restoration':("Bioceramic sealers with a single cone heal about as well as traditional obturation: a meta-analysis of 3 RCTs found no significant difference at 6-18 months (Elmsmari 2025), and in retreatment an RCT found comparable 1-year outcomes with BioRoot RCS and AH Plus (Pažin 2025).",["S09-035","S09-036"]),
+ 'emergencies':("A final rinse with cold saline (intracanal cryotherapy) lowered pain at 6 and 24 hours after instrumentation, though the evidence is low certainty (Almohaimede & Al-Madi 2021).",["S08-020"]),
+}
+for l in lessons:
+    if l['id'] in EXTRA:
+        pt,ids=EXTRA[l['id']]
+        if pt not in l['points']: l['points'].append(pt)
+        l['cites']+= [i for i in ids if i not in l['cites']]
 json.dump(lessons,open(os.path.join(ROOT,'citation-trainer','lessons.json'),'w'),ensure_ascii=False)
 print(len(json.dumps(lessons)))
