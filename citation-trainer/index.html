@@ -1012,7 +1012,7 @@ function lessonIndex(){ const read=S.meta.lessons||{}, chk=S.meta.lchk||{}, nRea
   return h; }
 
 /* ---------- listen mode ---------- */
-const LN={sec:0,src:'learn',gap:5,run:null};
+const LN={sec:0,src:'',gap:5,run:null};
 function lnPool(){ let a=S.data.filter(c=>!LN.sec||c.section===LN.sec);
   if(LN.src==='star')a=a.filter(c=>starred(c.id));
   else if(LN.src==='learn')a=a.filter(c=>DIRS.some(d=>{ const s=getS(c.id,d); return s&&status(s)!=='mastered'; }));
@@ -1034,6 +1034,7 @@ function lnStart(){ const pool=lnPool().map(c=>c.id); if(!pool.length)return; fo
 function lnStop(){ const R=LN.run; if(R&&!R.done){ R.stop=true; if(XS.tts)try{XS.tts.stop();}catch(e){} } LN.run=null; }
 function lnDraw(){ if(S.tab==='listen')render(); }
 function vListen(){ const R=LN.run;
+  if(!LN.src){ LN.src='learn'; if(!lnPool().length)LN.src='all'; }
   if(!R||R.done){ const pool=lnPool(), nst=S.data.filter(c=>starred(c.id)).length;
     let h='<p class="note" style="margin:0 0 14px;font-size:16px;max-width:760px">Hands-free review for the commute or the gym. You hear a finding, get a few seconds to name the study out loud, then hear the answer. Nothing is graded.</p>';
     if(R&&R.done)h+='<div class="deckbar"><span>Finished: '+R.ids.length+' citations heard.</span><button class="btn" data-ln="drill">Drill those as flashcards</button></div>';
