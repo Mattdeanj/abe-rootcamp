@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 });
 const fails = [];
 const check = (ok, msg) => { if (!ok) { fails.push(msg); console.log('FAIL', msg); } };
-const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'progress'];
+const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'progress'];
 // A stand-in for the artifact runtime: no database (so progress stays in localStorage), instant voice, canned grading.
 const MOCK = () => {
   window.__saved = []; window.__spoken = [];
@@ -84,6 +84,13 @@ const MOCK = () => {
     await p.click('[data-x="quit"]'); await p.waitForTimeout(200);
     check(await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.exams; return !!(e && e.m01 && e.m01.secs && e.m01.hist.length === 1); }), name + ' exam result not stored with section scores');
     await p.goto(base + '#progress'); await p.waitForTimeout(300); check(await p.locator('.ready .pill').count() === 1, name + ' progress shows no mock score'); await shot('progress2');
+    // section sprint: start on the default weakest sections, answer, score each question, see results and drill misses
+    await p.goto(base + '#sprint'); await p.waitForTimeout(300); await p.click('[data-sp="start"]'); await p.waitForTimeout(200);
+    const nsp = +(/of (\d+)/.exec(await p.locator('.xbar').innerText()) || [0, 0])[1]; check(nsp >= 6, name + ' sprint has too few questions: ' + nsp);
+    for (let i = 0; i < nsp; i++) { if (i === 0) await p.fill('#spans', 'Test answer'); await p.click('[data-sp="show"]'); await p.click('[data-sp="score"][data-s="' + (i % 4) + '"]'); }
+    await shot('sprint_done'); check(/Sprint results/.test(await p.locator('#view').innerText()), name + ' sprint did not finish');
+    check(await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.sprint; return !!(m && m.hist.length === 1 && Object.keys(m.secs).length === 2); }), name + ' sprint result not stored');
+    await p.click('[data-sp="drill"]'); await p.waitForTimeout(200); check(/Section sprint misses/.test(await p.locator('#view').innerText()), name + ' sprint drill deck not opened');
     if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved))[0] === 'abe-rootcamp-1-radiographic-examination.html', name + ' printable copy not saved'); }
     check(!errs.length, name + ' console errors: ' + errs.join(' | '));
     await ctx.close();
