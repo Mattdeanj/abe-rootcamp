@@ -10140,5 +10140,1595 @@
     "followup": "What are the AAE's primary, secondary and tertiary goals?"
    }
   ]
+ },
+ {
+  "id": "m37",
+  "title": "Teenager with an unsaveable first molar",
+  "teeth": "#30 (donor #32)",
+  "patient": "14-year-old girl, referred by her orthodontist",
+  "cc": "\"My dentist says my back tooth can't be fixed.\"",
+  "history": "Healthy. No medications. No allergies. In orthodontic assessment.",
+  "exam": "#30 has caries into the furcation and a draining sinus tract. #32 is unerupted.",
+  "tests": "#30: no response to cold. Percussion: tender. #29 and #31: normal.",
+  "images": "Panoramic and periapical films: #30 caries through the pulp floor with furcal and apical radiolucency. #32 developing, with about half to three-quarters of its root length formed and an open apex. Limited-field CBCT: #32 crown and root dimensions fit the #30 socket after extraction.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do you look for on the films?",
+      "key": [
+       "Caries into the furcation: unrestorable #30",
+       "Stage of root development of the donor #32",
+       "Space and bone at the recipient site"
+      ],
+      "cites": [
+       "S01-007"
+      ]
+     },
+     {
+      "q": "Why is a CBCT justified here?",
+      "key": [
+       "Planning: measure the donor and recipient site (and can be used for a replica)"
+      ],
+      "cites": [
+       "S01-007",
+       "S01-010"
+      ]
+     }
+    ],
+    "followup": "Which root stage gives the best results for a donor tooth?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "Is #30 restorable?",
+      "key": [
+       "No: caries through the pulp floor, no sound tooth to hold a restoration"
+      ],
+      "cites": [
+       "S06-018"
+      ]
+     },
+     {
+      "q": "Does the sinus tract change the plan?",
+      "key": [
+       "It confirms necrosis with a chronic abscess; source is #30"
+      ],
+      "cites": [
+       "S02-018"
+      ]
+     }
+    ],
+    "followup": "How would you confirm which tooth the sinus tract comes from?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Any medical concerns?",
+      "key": [
+       "Healthy",
+       "Growing patient: implants are not an option until growth ends"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     },
+     {
+      "q": "Antibiotics?",
+      "key": [
+       "Not routinely needed; localized infection removed with the tooth"
+      ],
+      "cites": [
+       "S07-016"
+      ]
+     }
+    ],
+    "followup": "Why is an implant a poor choice at 14?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis for #30?",
+      "key": [
+       "Pulp necrosis with chronic apical abscess, unrestorable"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Autotransplantation of #32 into the #30 site",
+       "Orthodontic space closure",
+       "Extraction and later implant or bridge"
+      ],
+      "cites": [
+       "S09-034"
+      ]
+     }
+    ],
+    "followup": "When would orthodontic space closure be better?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why does a transplant resorb?",
+      "key": [
+       "Injury to the PDL of the donor during handling"
+      ],
+      "cites": [
+       "S07-033"
+      ]
+     },
+     {
+      "q": "Why does root stage matter for the pulp?",
+      "key": [
+       "An open apex allows the pulp to revascularize; resorption was related to root development stage"
+      ],
+      "cites": [
+       "S07-033"
+      ]
+     }
+    ],
+    "followup": "What happens to the pulp of a donor tooth with an open apex?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you do it?",
+      "key": [
+       "Extract #30 atraumatically, prepare the socket",
+       "Remove #32 holding only the crown; keep the root moist; short extraoral time",
+       "Place slightly out of occlusion; flexible splint or suture"
+      ],
+      "cites": [
+       "S09-018",
+       "S07-033"
+      ]
+     },
+     {
+      "q": "Will the donor need root canal treatment?",
+      "key": [
+       "Not if the apex is open and it revascularizes; monitor",
+       "Start RCT if signs of necrosis or inflammatory resorption appear"
+      ],
+      "cites": [
+       "S06-033",
+       "S10-012"
+      ]
+     }
+    ],
+    "followup": "How would you manage a donor with a closed apex?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why keep the donor root moist?",
+      "key": [
+       "PDL cells die with drying; dry time predicts replacement resorption"
+      ],
+      "cites": [
+       "S09-018"
+      ]
+     },
+     {
+      "q": "What makes the PDL heal?",
+      "key": [
+       "Vital PDL on the root and minimal trauma"
+      ],
+      "cites": [
+       "S07-033"
+      ]
+     }
+    ],
+    "followup": "What storage medium would you use if the donor had to wait?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What can go wrong?",
+      "key": [
+       "Ankylosis (replacement resorption)",
+       "Inflammatory resorption",
+       "Pulp necrosis"
+      ],
+      "cites": [
+       "S09-034",
+       "S10-012"
+      ]
+     },
+     {
+      "q": "How often per year?",
+      "key": [
+       "About 2% ankylosis, 3% resorption, 3% pulp necrosis per year"
+      ],
+      "cites": [
+       "S09-034"
+      ]
+     }
+    ],
+    "followup": "How would ankylosis affect a growing patient?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Survival 97.8% at 5 years and 96.3% at 10 years for teeth with incomplete roots"
+      ],
+      "cites": [
+       "S09-034"
+      ]
+     },
+     {
+      "q": "How does that compare with an implant?",
+      "key": [
+       "Similar survival, plus it grows with the patient and keeps bone"
+      ],
+      "cites": [
+       "S09-025"
+      ]
+     }
+    ],
+    "followup": "What would you tell the parents about long-term outcome?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow it up?",
+      "key": [
+       "2 weeks, 1, 3, 6 months, then yearly: mobility, percussion tone, pulp tests, radiographs"
+      ],
+      "cites": [
+       "S10-011"
+      ]
+     },
+     {
+      "q": "What signs of success?",
+      "key": [
+       "Normal mobility, PDL space, continued root growth, pulp canal obliteration in revascularized teeth"
+      ],
+      "cites": [
+       "S04-011"
+      ]
+     }
+    ],
+    "followup": "What does pulp canal obliteration mean in a transplanted tooth?"
+   }
+  ]
+ },
+ {
+  "id": "m38",
+  "title": "Lower toothache when climbing stairs",
+  "teeth": "#18-#19",
+  "patient": "62-year-old man",
+  "cc": "\"My lower left back teeth ache, especially when I walk up hills.\"",
+  "history": "Hypertension, high cholesterol, smoker. Takes amlodipine and atorvastatin. No allergies.",
+  "exam": "#18 and #19 have small, sound fillings. No caries, no swelling, normal probing.",
+  "tests": "#18, #19, #20: normal cold response, no lingering. Percussion and palpation normal. An IANB did not relieve the ache that came on during the visit after he climbed stairs.",
+  "images": "Periapical radiographs: normal PDL spaces and lamina dura; no lesions.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Normal periapical tissues on #18 and #19"
+      ],
+      "cites": [
+       "S01-001"
+      ]
+     },
+     {
+      "q": "Does a normal film rule out dental disease?",
+      "key": [
+       "No, lesions in cancellous bone may not show; but tests are also normal here"
+      ],
+      "cites": [
+       "S01-001",
+       "S01-017"
+      ]
+     }
+    ],
+    "followup": "Would a CBCT help?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the tests tell you?",
+      "key": [
+       "Normal pulps and apical tissues: no dental source"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What does it mean that anaesthesia did not help?",
+      "key": [
+       "Pain from the heart is not relieved by local anaesthesia",
+       "Suggests a non-odontogenic source"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     }
+    ],
+    "followup": "How would you use a diagnostic block to localize pain?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "What in his history worries you?",
+      "key": [
+       "Cardiac risk factors: age, hypertension, cholesterol, smoking",
+       "Pain brought on by exertion"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     },
+     {
+      "q": "What do you do now?",
+      "key": [
+       "Stop dental treatment; urgent medical referral (emergency if pain is ongoing)"
+      ],
+      "cites": [
+       "S03-013",
+       "S03-017"
+      ]
+     }
+    ],
+    "followup": "What would you do if he became short of breath in the chair?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Normal pulp and apical tissues, #18 and #19",
+       "Suspected cardiac (anginal) referred pain"
+      ],
+      "cites": [
+       "S04-001",
+       "S03-013"
+      ]
+     },
+     {
+      "q": "What else can mimic toothache?",
+      "key": [
+       "Myofascial pain (masseter)",
+       "Sinusitis for upper teeth",
+       "Neuropathic pain"
+      ],
+      "cites": [
+       "S04-010",
+       "S04-008",
+       "S04-009"
+      ]
+     }
+    ],
+    "followup": "How would you tell myofascial pain from cardiac pain?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "How does heart pain reach the jaw?",
+      "key": [
+       "Convergence of visceral and trigeminal/cervical nerve inputs in the central nervous system"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     },
+     {
+      "q": "How common is referred pain from teeth?",
+      "key": [
+       "Common with pulpal pain, rising with pain intensity"
+      ],
+      "cites": [
+       "S02-011"
+      ]
+     }
+    ],
+    "followup": "Which teeth does pulpal pain refer to most often?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "Would you do a root canal?",
+      "key": [
+       "No: normal pulps; treatment would not help and delays diagnosis"
+      ],
+      "cites": [
+       "S04-009"
+      ]
+     },
+     {
+      "q": "What is your role?",
+      "key": [
+       "Recognise, refer, and document; resume dental care once cleared"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     }
+    ],
+    "followup": "What would you write in the referral?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why does exertion matter?",
+      "key": [
+       "Raises cardiac oxygen demand, reproducing ischaemic pain"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     },
+     {
+      "q": "Why are A-delta fibres not the cause here?",
+      "key": [
+       "Cold tests are normal: no pulpal hypersensitivity"
+      ],
+      "cites": [
+       "S05-014"
+      ]
+     }
+    ],
+    "followup": "What pulpal nerve fibres carry dull, aching pain?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What harm can come from treating the teeth?",
+      "key": [
+       "Unneeded RCT or extraction; missed heart attack"
+      ],
+      "cites": [
+       "S04-009"
+      ]
+     },
+     {
+      "q": "How common is non-dental pain after RCT?",
+      "key": [
+       "About 5% have persistent pain, roughly half non-odontogenic"
+      ],
+      "cites": [
+       "S04-009",
+       "S08-017"
+      ]
+     }
+    ],
+    "followup": "What would you do if he had already had root canal treatment for this pain?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the dental prognosis?",
+      "key": [
+       "Excellent: teeth are healthy"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What decides his overall outcome?",
+      "key": [
+       "Prompt cardiac diagnosis and treatment"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     }
+    ],
+    "followup": "When is it safe to resume elective dental treatment after a heart attack?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Contact to confirm he was seen; review teeth at the next recall"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     },
+     {
+      "q": "What would make you look at the teeth again?",
+      "key": [
+       "New pulp or percussion findings or a lesion"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     }
+    ],
+    "followup": "What would you do if the cardiologist found nothing?"
+   }
+  ]
+ },
+ {
+  "id": "m39",
+  "title": "Necrotic premolar in a patient on zoledronate",
+  "teeth": "#4",
+  "patient": "67-year-old woman",
+  "cc": "\"My upper tooth has a gum boil that keeps coming back.\"",
+  "history": "Breast cancer with bone metastases, on IV zoledronic acid monthly for 2 years. No allergies.",
+  "exam": "#4 has a large composite and a sinus tract on the buccal gingiva. Probing normal. No exposed bone anywhere.",
+  "tests": "#4: no response to cold or EPT. Percussion: slightly tender. #3 and #5: normal.",
+  "images": "Periapical film: #4 periapical radiolucency; gutta-percha traced through the sinus tract points to #4. Normal crestal bone.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Periapical radiolucency on #4; tracing confirms the source"
+      ],
+      "cites": [
+       "S02-018"
+      ]
+     },
+     {
+      "q": "What would make you suspect osteonecrosis?",
+      "key": [
+       "Exposed bone, sclerosis or sequestra, widened PDL without a pulp cause"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "How would you image suspected MRONJ?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "How do you confirm the diagnosis?",
+      "key": [
+       "Negative cold and EPT; sinus tract traced to #4"
+      ],
+      "cites": [
+       "S02-001"
+      ]
+     },
+     {
+      "q": "Does the sinus tract mean MRONJ?",
+      "key": [
+       "Not by itself; it is lined by granulation tissue and closes once the source is treated"
+      ],
+      "cites": [
+       "S02-018"
+      ]
+     }
+    ],
+    "followup": "What clinical sign defines MRONJ?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "What does zoledronate mean for treatment?",
+      "key": [
+       "High (oncologic) dose: higher MRONJ risk",
+       "Avoid extraction and bone surgery; prefer non-surgical RCT"
+      ],
+      "cites": [
+       "S03-007",
+       "S03-008"
+      ]
+     },
+     {
+      "q": "Who else do you involve?",
+      "key": [
+       "Her oncologist; record the drug, dose and duration"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "Would a drug holiday help?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Pulp necrosis with chronic apical abscess, #4",
+       "At risk for MRONJ"
+      ],
+      "cites": [
+       "S04-001",
+       "S03-007"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Non-surgical RCT (preferred)",
+       "Extraction carries MRONJ risk"
+      ],
+      "cites": [
+       "S03-008",
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "If the tooth were unrestorable, what would you do?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why are these patients at risk?",
+      "key": [
+       "Antiresorptive drug suppresses bone turnover; trauma or infection exposes bone that does not heal"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     },
+     {
+      "q": "What causes the apical lesion?",
+      "key": [
+       "Bacteria in the necrotic canal"
+      ],
+      "cites": [
+       "S05-001"
+      ]
+     }
+    ],
+    "followup": "Does a dental infection itself raise MRONJ risk?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you treat it?",
+      "key": [
+       "Non-surgical RCT with careful technique: rubber dam clamp off the gingiva, stay within the canal",
+       "Restore promptly"
+      ],
+      "cites": [
+       "S03-008",
+       "S03-016"
+      ]
+     },
+     {
+      "q": "Would you do apical surgery if it fails?",
+      "key": [
+       "Avoid if possible; consider retreatment or leaving a root in place rather than extraction"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "How would you avoid injuring the gingiva during treatment?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why stay inside the canal?",
+      "key": [
+       "Over-instrumentation of necrotic canals causes bacteremia and periapical trauma"
+      ],
+      "cites": [
+       "S03-016"
+      ]
+     },
+     {
+      "q": "Why place calcium hydroxide between visits?",
+      "key": [
+       "Kills bacteria that survive instrumentation"
+      ],
+      "cites": [
+       "S06-014"
+      ]
+     }
+    ],
+    "followup": "How does calcium hydroxide kill bacteria?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What complications are you watching for?",
+      "key": [
+       "Exposed bone or non-healing tissue (MRONJ)",
+       "Flare-up"
+      ],
+      "cites": [
+       "S03-007",
+       "S08-001"
+      ]
+     },
+     {
+      "q": "What if bone becomes exposed?",
+      "key": [
+       "Refer to oral surgery or oncology; antimicrobial rinses; avoid aggressive surgery"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "What stage would exposed bone without symptoms be?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis for the tooth?",
+      "key": [
+       "Good if RCT is done well and restored; pre-op lesion lowers healing a little"
+      ],
+      "cites": [
+       "S09-004"
+      ]
+     },
+     {
+      "q": "What is the MRONJ risk?",
+      "key": [
+       "Higher with oncologic doses than osteoporosis doses"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "How would her risk differ on oral alendronate?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Sinus tract closure in weeks; radiographs at 6 and 12 months, then yearly"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "What else at each visit?",
+      "key": [
+       "Check the soft tissues for exposed bone"
+      ],
+      "cites": [
+       "S03-007"
+      ]
+     }
+    ],
+    "followup": "What would you do if the lesion was unchanged at 1 year?"
+   }
+  ]
+ },
+ {
+  "id": "m40",
+  "title": "Swollen face in a patient with an artificial valve",
+  "teeth": "#13",
+  "patient": "58-year-old man",
+  "cc": "\"My cheek started swelling yesterday and the tooth is killing me.\"",
+  "history": "Mechanical aortic valve replaced 5 years ago, on warfarin (INR 2.8 this morning). No allergies. Temperature 37.4 °C.",
+  "exam": "Fluctuant swelling in the buccal vestibule next to #13. No trismus, no difficulty swallowing, no spread to the eye.",
+  "tests": "#13: no response to cold. Percussion: very tender. Palpation: tender, fluctuant. #12 and #14: normal.",
+  "images": "Periapical film: deep caries on #13 reaching the pulp, apical radiolucency.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What does the film show?",
+      "key": [
+       "Caries into the pulp and a periapical radiolucency on #13"
+      ],
+      "cites": [
+       "S01-001"
+      ]
+     },
+     {
+      "q": "Do you need a CBCT?",
+      "key": [
+       "No: the diagnosis is clear on a periapical film"
+      ],
+      "cites": [
+       "S01-007"
+      ]
+     }
+    ],
+    "followup": "What signs would make you image further?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What is the diagnosis by tests?",
+      "key": [
+       "Pulp necrosis with acute apical abscess, localized"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What signs would mean spreading infection?",
+      "key": [
+       "Fever, malaise, trismus, rapidly spreading swelling, difficulty swallowing"
+      ],
+      "cites": [
+       "S07-029"
+      ]
+     }
+    ],
+    "followup": "How do you check for spread to the floor of the mouth?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Does he need antibiotic prophylaxis?",
+      "key": [
+       "Yes: a prosthetic valve is a highest-risk condition, and the procedure manipulates gingiva and the periapical area"
+      ],
+      "cites": [
+       "S03-001",
+       "S03-018"
+      ]
+     },
+     {
+      "q": "What about the warfarin?",
+      "key": [
+       "Do not stop it; confirm the INR is in his usual range on the day; use local measures for bleeding"
+      ],
+      "cites": [
+       "S03-011"
+      ]
+     }
+    ],
+    "followup": "What prophylaxis regimen would you give?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Pulp necrosis with acute apical abscess, #13"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "Is this the same as needing therapeutic antibiotics?",
+      "key": [
+       "No: prophylaxis is for endocarditis risk; a localized abscess itself is treated by drainage"
+      ],
+      "cites": [
+       "S07-016",
+       "S03-018"
+      ]
+     }
+    ],
+    "followup": "When would he also need a course of antibiotics?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why does a valve patient need prophylaxis?",
+      "key": [
+       "Bacteremia from dental procedures can seed the valve (viridans streptococci)"
+      ],
+      "cites": [
+       "S03-018"
+      ]
+     },
+     {
+      "q": "When does bacteremia happen in endodontics?",
+      "key": [
+       "Mainly when instrumentation goes beyond the apex in necrotic canals"
+      ],
+      "cites": [
+       "S03-016"
+      ]
+     }
+    ],
+    "followup": "Is daily oral hygiene or the dental visit the bigger source of bacteremia?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you treat him today?",
+      "key": [
+       "Prophylaxis before the procedure",
+       "Open #13, clean the canal and drain through the tooth; incise the fluctuant swelling",
+       "Calcium hydroxide, seal, analgesics"
+      ],
+      "cites": [
+       "S03-018",
+       "S07-017",
+       "S06-014"
+      ]
+     },
+     {
+      "q": "Which analgesics?",
+      "key": [
+       "Acetaminophen; avoid NSAIDs with warfarin because of the bleeding interaction"
+      ],
+      "cites": [
+       "S03-017",
+       "S07-027"
+      ]
+     }
+    ],
+    "followup": "How would you control bleeding after the incision?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why does drainage work?",
+      "key": [
+       "Removes pus and bacteria; antibiotics cannot reach an undrained abscess well"
+      ],
+      "cites": [
+       "S07-017"
+      ]
+     },
+     {
+      "q": "What organisms are in the abscess?",
+      "key": [
+       "Polymicrobial, mostly anaerobes"
+      ],
+      "cites": [
+       "S05-010"
+      ]
+     }
+    ],
+    "followup": "Which antibiotics cover these organisms best?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What complications worry you?",
+      "key": [
+       "Infective endocarditis",
+       "Bleeding",
+       "Spread of infection"
+      ],
+      "cites": [
+       "S03-018",
+       "S03-011"
+      ]
+     },
+     {
+      "q": "What would make you send him to hospital?",
+      "key": [
+       "Fever, airway signs, spread to the eye or neck"
+      ],
+      "cites": [
+       "S07-029"
+      ]
+     }
+    ],
+    "followup": "What signs of endocarditis would you tell him to watch for?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis for the tooth?",
+      "key": [
+       "Good with complete RCT and a crown"
+      ],
+      "cites": [
+       "S09-004",
+       "S06-017"
+      ]
+     },
+     {
+      "q": "And the endocarditis risk?",
+      "key": [
+       "Low with prophylaxis and good oral health"
+      ],
+      "cites": [
+       "S03-018"
+      ]
+     }
+    ],
+    "followup": "Why does his oral hygiene matter for his heart?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Review in 2-3 days for swelling",
+       "Complete RCT; radiographs at 6 and 12 months"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "Does each later visit need prophylaxis?",
+      "key": [
+       "Yes, for each procedure that manipulates gingiva or the periapical region"
+      ],
+      "cites": [
+       "S03-018"
+      ]
+     }
+    ],
+    "followup": "What would you do if the swelling increased after 48 hours?"
+   }
+  ]
+ },
+ {
+  "id": "m41",
+  "title": "Hot lower molar with a white patch below the root",
+  "teeth": "#30",
+  "patient": "34-year-old man",
+  "cc": "\"Cold drinks set off a pain that won't stop.\"",
+  "history": "Healthy. No medications. No allergies.",
+  "exam": "#30 has a large, leaking MOD amalgam with recurrent caries. Probing normal.",
+  "tests": "#30: severe pain to cold lasting over a minute. Percussion: tender. #29 and #31: normal.",
+  "images": "Periapical film: deep recurrent caries near the pulp; a diffuse radiopacity around the mesial root apex, continuous with the PDL space.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What is the radiopacity?",
+      "key": [
+       "Condensing osteitis: diffuse sclerotic bone from low-grade inflammation, attached to the apex"
+      ],
+      "cites": [
+       "S04-005"
+      ]
+     },
+     {
+      "q": "How would you tell it from other radiopacities?",
+      "key": [
+       "Idiopathic osteosclerosis is not linked to the apex and the tooth tests normal",
+       "Cemento-osseous dysplasia mimics a lesion but the teeth test vital and it needs only monitoring"
+      ],
+      "cites": [
+       "S04-006"
+      ]
+     }
+    ],
+    "followup": "Where does cemento-osseous dysplasia usually occur?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the tests show?",
+      "key": [
+       "Lingering cold pain: symptomatic irreversible pulpitis",
+       "Percussion pain: symptomatic apical periodontitis"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "How reliable is cold?",
+      "key": [
+       "Cold has the best overall accuracy of the sensibility tests"
+      ],
+      "cites": [
+       "S02-001"
+      ]
+     }
+    ],
+    "followup": "Which test would you use to confirm vitality if cold was equivocal?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Any medical concerns?",
+      "key": [
+       "Healthy"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     },
+     {
+      "q": "Antibiotics?",
+      "key": [
+       "No: irreversible pulpitis is not an indication"
+      ],
+      "cites": [
+       "S07-018",
+       "S07-016"
+      ]
+     }
+    ],
+    "followup": "What would you say if he asked for antibiotics?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Symptomatic irreversible pulpitis with condensing osteitis, #30"
+      ],
+      "cites": [
+       "S04-001",
+       "S04-005"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Full pulpotomy or root canal treatment",
+       "Extraction if unrestorable"
+      ],
+      "cites": [
+       "S06-022",
+       "S06-051"
+      ]
+     }
+    ],
+    "followup": "Would you choose pulpotomy or RCT here, and why?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why does condensing osteitis form?",
+      "key": [
+       "Low-grade, long-standing pulpal inflammation stimulates bone formation instead of resorption"
+      ],
+      "cites": [
+       "S04-005"
+      ]
+     },
+     {
+      "q": "How did the pulp become inflamed?",
+      "key": [
+       "Bacteria reaching the pulp through recurrent caries"
+      ],
+      "cites": [
+       "S05-011"
+      ]
+     }
+    ],
+    "followup": "How close must bacteria be before pulpitis becomes irreversible?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you anaesthetize this tooth?",
+      "key": [
+       "IANB, then confirm with cold; supplemental articaine infiltration or intraosseous if needed"
+      ],
+      "cites": [
+       "S07-008",
+       "S07-009"
+      ]
+     },
+     {
+      "q": "What will you do after the pulp is removed?",
+      "key": [
+       "Clean and shape, obturate, restore with cuspal coverage"
+      ],
+      "cites": [
+       "S06-017"
+      ]
+     }
+    ],
+    "followup": "What would you do if the patient still felt pain on access?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why do inflamed pulps resist anaesthesia?",
+      "key": [
+       "Sensitised nociceptors and resistant sodium channels"
+      ],
+      "cites": [
+       "S07-008"
+      ]
+     },
+     {
+      "q": "What does pre-op ibuprofen do?",
+      "key": [
+       "Raises block success in irreversible pulpitis"
+      ],
+      "cites": [
+       "S07-010"
+      ]
+     }
+    ],
+    "followup": "What other premedication raises block success?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What complications are possible?",
+      "key": [
+       "Failed anaesthesia",
+       "Post-operative pain"
+      ],
+      "cites": [
+       "S07-008",
+       "S08-004"
+      ]
+     },
+     {
+      "q": "What would you do about post-op pain?",
+      "key": [
+       "Ibuprofen with acetaminophen"
+      ],
+      "cites": [
+       "S07-014"
+      ]
+     }
+    ],
+    "followup": "How common is pain after obturation?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What happens to the condensing osteitis?",
+      "key": [
+       "Most regress partly or completely after root canal treatment"
+      ],
+      "cites": [
+       "S04-005"
+      ]
+     },
+     {
+      "q": "What is the tooth prognosis?",
+      "key": [
+       "Good with RCT and a crown",
+       "Pulpotomy also has high success"
+      ],
+      "cites": [
+       "S09-001",
+       "S06-051"
+      ]
+     }
+    ],
+    "followup": "Would persistence of the radiopacity mean failure?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "6 and 12 months, then yearly up to 4 years"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "What shows success?",
+      "key": [
+       "No symptoms, normal PDL, regression of the radiopacity"
+      ],
+      "cites": [
+       "S04-005",
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "How long would you follow it before deciding?"
+   }
+  ]
+ },
+ {
+  "id": "m42",
+  "title": "Front tooth pushed up into the gum",
+  "teeth": "#8",
+  "patient": "16-year-old boy",
+  "cc": "\"I fell off my skateboard and my front tooth looks shorter.\"",
+  "history": "Healthy. Tetanus up to date. Injury 2 hours ago. No loss of consciousness.",
+  "exam": "#8 is intruded about 5 mm compared with #9. Not mobile. Gingiva torn labially. Lip laceration, no tooth fragments in it.",
+  "tests": "#8: no response to cold; high metallic percussion sound. #7 and #9: respond to cold, tender.",
+  "images": "Periapical films: #8 displaced apically with loss of the PDL space; closed apex. No root fracture.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Intrusion: tooth displaced apically with the PDL space obliterated",
+       "Mature root, no fracture"
+      ],
+      "cites": [
+       "S06-038"
+      ]
+     },
+     {
+      "q": "Why take more than one film?",
+      "key": [
+       "Different angles improve detection of fractures and displacement"
+      ],
+      "cites": [
+       "S01-002",
+       "S01-012"
+      ]
+     }
+    ],
+    "followup": "When would you take a CBCT after trauma?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "Why the metallic sound?",
+      "key": [
+       "The tooth is locked into bone"
+      ],
+      "cites": [
+       "S10-012"
+      ]
+     },
+     {
+      "q": "Does no response to cold mean the pulp is dead?",
+      "key": [
+       "Not right after trauma: nerve conduction can be disrupted while the pulp is still vital"
+      ],
+      "cites": [
+       "S02-008"
+      ]
+     }
+    ],
+    "followup": "How would you test the pulp over the next months?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Any medical concerns?",
+      "key": [
+       "Check tetanus and head injury"
+      ],
+      "cites": [
+       "S06-042"
+      ]
+     },
+     {
+      "q": "Antibiotics?",
+      "key": [
+       "Not routine for intrusion; consider for contaminated soft tissue"
+      ],
+      "cites": [
+       "S07-028"
+      ]
+     }
+    ],
+    "followup": "When are antibiotics indicated in dental trauma?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Intrusive luxation of #8, mature tooth",
+       "Lip laceration"
+      ],
+      "cites": [
+       "S06-038"
+      ]
+     },
+     {
+      "q": "What will happen to the pulp?",
+      "key": [
+       "Necrosis is almost certain: intrusion carries the highest risk, more so in mature teeth"
+      ],
+      "cites": [
+       "S09-017"
+      ]
+     }
+    ],
+    "followup": "Which luxation injury has the lowest risk of necrosis?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why does intrusion damage the pulp?",
+      "key": [
+       "Crushing of the apical vessels and the PDL"
+      ],
+      "cites": [
+       "S09-017"
+      ]
+     },
+     {
+      "q": "Why does it lead to resorption?",
+      "key": [
+       "Damaged root surface plus infected pulp drives inflammatory resorption; crushed PDL causes replacement resorption"
+      ],
+      "cites": [
+       "S05-021",
+       "S10-012"
+      ]
+     }
+    ],
+    "followup": "What two conditions does root resorption need?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you treat it?",
+      "key": [
+       "Reposition (surgically or orthodontically, by depth and guideline), flexible splint",
+       "Suture the gingiva"
+      ],
+      "cites": [
+       "S06-038",
+       "S06-042"
+      ]
+     },
+     {
+      "q": "When do you start root canal treatment?",
+      "key": [
+       "Within about 2 weeks, with calcium hydroxide as the first dressing"
+      ],
+      "cites": [
+       "S06-033",
+       "S06-038"
+      ]
+     }
+    ],
+    "followup": "Why not wait for signs of necrosis?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why calcium hydroxide early?",
+      "key": [
+       "Started early it prevented inflammatory resorption in replanted teeth"
+      ],
+      "cites": [
+       "S06-033"
+      ]
+     },
+     {
+      "q": "How does it kill bacteria?",
+      "key": [
+       "Hydroxyl ions damage membranes, proteins and DNA"
+      ],
+      "cites": [
+       "S07-020"
+      ]
+     }
+    ],
+    "followup": "How long would you leave it before obturation?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What complications can follow?",
+      "key": [
+       "Pulp necrosis",
+       "Inflammatory and replacement resorption",
+       "Marginal bone loss"
+      ],
+      "cites": [
+       "S09-017",
+       "S10-012"
+      ]
+     },
+     {
+      "q": "How do you spot replacement resorption?",
+      "key": [
+       "High metallic percussion sound and no mobility, often before a film shows it"
+      ],
+      "cites": [
+       "S10-012"
+      ]
+     }
+    ],
+    "followup": "What would ankylosis do in a 16-year-old?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Guarded: resorption is common after severe intrusion"
+      ],
+      "cites": [
+       "S09-017",
+       "S10-012"
+      ]
+     },
+     {
+      "q": "What improves it?",
+      "key": [
+       "Timely repositioning and early RCT"
+      ],
+      "cites": [
+       "S06-033",
+       "S06-038"
+      ]
+     }
+    ],
+    "followup": "What would you tell him and his parents?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow it up?",
+      "key": [
+       "2 weeks (splint), 4 weeks, 6-8 weeks, 6 months, 1 year, then yearly for 5 years"
+      ],
+      "cites": [
+       "S10-011"
+      ]
+     },
+     {
+      "q": "What do you check?",
+      "key": [
+       "Percussion tone, mobility, sinus tract, resorption on films"
+      ],
+      "cites": [
+       "S10-011",
+       "S10-012"
+      ]
+     }
+    ],
+    "followup": "What would you do if resorption appeared at 6 months?"
+   }
+  ]
  }
 ]
