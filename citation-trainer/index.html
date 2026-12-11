@@ -60,6 +60,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:820px}
 .btn{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer;font-weight:600}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.xopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 6px}
+.xopt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.xopt>b{font-size:16px}.xopt>span{color:var(--soft);font-size:14px;flex:1}
+.xbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.xbtns .btn{min-height:42px}.xbtns .btn.main{min-width:0}
+@media(max-width:600px){.xopt{padding:12px 14px}}
 .starthere{border:1px solid var(--line);border-left:4px solid var(--gp);border-radius:14px;padding:18px 20px;margin:0 0 22px;max-width:1000px}
 .starthere h2{margin:0 0 4px}.starthere>p{margin:0 0 14px;color:var(--soft)}
 .shsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}
@@ -406,6 +411,14 @@ function back(c,d){
 /* ---------- views ---------- */
 
 /* ---------- home ---------- */
+function contBar(){ // one-tap way back into unfinished work
+  const J=k=>{ try{return JSON.parse(localStorage.getItem(LS+k)||'null');}catch(e){return null;} };
+  const bar=(t,href,b)=>'<div class="deckbar cont" style="margin-bottom:18px;align-items:center"><span>'+t+'</span><a class="btn main" href="#'+href+'">'+b+'</a></div>';
+  const d=J('-day'); if(d&&!d.done&&d.cids)return bar('<b>Exam day in progress:</b> session '+(d.i+1)+' of 3.','exam','Resume exam day');
+  const e=J('-exam'); if(e&&!e.done&&e.items){ const K=(XS.cases||[]).find(k=>k.id===e.cid); return bar('<b>Unfinished mock case'+(K?':</b> '+esc(K.title):'.</b>')+' · question '+(Math.min(e.items.length,(e.ans||[]).filter(Boolean).length+1))+' of '+e.items.length+'.','exam','Resume the case'); }
+  const r=J('-sprint'); if(r&&!r.done&&r.items)return bar('<b>Section sprint in progress.</b>','sprint','Resume the sprint');
+  const l=J('-last'); if(l&&l.h&&Date.now()-l.at<7*DAY)return bar('<b>Last lesson you opened:</b> '+esc(l.t)+'.',l.h,'Go back to it');
+  return ''; }
 function vHome(){
   const {due,fresh}=queue(), nl=Math.min(newLeft(),fresh.length);
   const L=S.lessons, read=S.meta.lessons||{}, nRead=L.filter(l=>read[l.id]).length, nextL=L.find(l=>!read[l.id]);
@@ -420,7 +433,7 @@ function vHome(){
     +'<a href="#cases"><span class="n">3</span><b>Try a case drill</b>'+okm(cd)+'<span class="s">5 min. Pick the citations that back up the answer.</span></a>'
     +'</div><button class="btn" id="introdone">Got it, hide this</button></section>'
     :'<p class="note" style="margin:0 0 16px;font-size:16px;max-width:760px">A course for endodontic residents preparing for the ABE oral exam: learn the literature, work through visual lessons, and practise oral cases out loud.</p>';
-  h+=examPlan()+'<h2 style="margin-top:0">Today</h2><div class="hero">';
+  h+=contBar()+examPlan()+'<h2 style="margin-top:0">Today</h2><div class="hero">';
   h+='<a class="todo first" href="#cards"><span class="k">1 · REVIEW</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
   h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'"><span class="k">2 · LEARN</span><b>'+esc(nextL.title)+'</b><span>Next unread lesson · '+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam"><span class="k">3 · PRACTISE</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes')+'</span></a>':'';
@@ -616,6 +629,7 @@ function render(){
   $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics,sprint:vSprint,casesheet:vCaseSheet}[S.tab]();
   if(S.tab==='exam'&&XS.focus){ const el=document.querySelector('#view [data-cid="'+XS.focus+'"]'); XS.focus=null; if(el){ el.classList.add('focus'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } }
   $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.'}[S.tab]||'';
+  if(S.tab==='lessons'&&S.lesson){ const L0=S.lessons.find(l=>l.id===S.lesson); if(L0)try{localStorage.setItem(LS+'-last',JSON.stringify({h:'lesson-'+L0.id,t:L0.title,at:Date.now()}));}catch(e){} }
   if(keepQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
   const E=XS.ex; if(S.tab==='exam'&&E&&E.day&&!E.done&&XS.tts&&XS.voice&&!E.ans[E.qi]){ const k=E.cid+':'+E.qi; if(XS.spoke!==k){ XS.spoke=k; const K0=XS.cases.find(c=>c.id===E.cid); XS.tts.speak((E.qi===0&&K0?dayIntro(E,K0)+' ':'')+E.items[E.qi].q).catch(()=>{}); } }
 }
@@ -642,7 +656,7 @@ function vSprint(){
   if(!XS.cases.length)return '<p>Loading cases…</p>';
   spLoad(); const R=SP.run;
   if(!R){ const rank=spRank(), pick=SP.pick||rank.slice(0,2).map(x=>x.k), last=S.meta.sprint;
-    let h='<p class="note" style="margin:0 0 14px">A 15-minute sprint on your weakest exam sections: about 8 questions pulled from different mock cases, so you practise the same kind of question on different patients. Answer out loud or type, then check the model answer and score yourself.</p>';
+    let h='<a class="backl" href="#exam">← Mock exam</a><p class="note" style="margin:0 0 14px">A 15-minute sprint on your weakest exam sections: about 8 questions from different mock cases. Answer out loud or type, then check the model answer and score yourself.</p>';
     h+='<h2 style="margin-top:0">Pick the sections</h2><p class="soft" style="margin:0 0 10px">Ranked from weakest. Your mock scores come first; sections with no mock runs yet are ranked by citation cards.</p><div class="seg" role="group" aria-label="Sections" style="flex-wrap:wrap">';
     rank.forEach(x=>{ h+='<button data-sp="toggle" data-k="'+x.k+'" aria-pressed="'+pick.includes(x.k)+'">'+x.k+'. '+esc(S.secs[x.k])+' <small class="soft">'+(x.mock!=null?'mock '+x.mock.toFixed(1):Math.round(100*x.cards)+'% cards')+'</small></button>'; });
     h+='</div><div class="act"><button class="btn main" data-sp="start"'+(pick.length?'':' disabled')+'>Start the sprint <small>'+pick.length+' section'+(pick.length===1?'':'s')+'</small></button></div>';
@@ -739,11 +753,13 @@ function vExam(){
   if(XS.day&&XS.day.done&&XS.day.view==null)return dayReport();
   const E=XS.ex;
   if(!E){ const R=XS.rubric, best=(S.meta.exams||{});
-    let h='<p class="note" style="margin:0 0 14px">Practise the oral exam the way the ABE runs it: one case, all 10 sections, two or three questions each and an examiner follow-up, in about 30 minutes. Answer out loud with the microphone or type. '+(XS.sample?'Claude grades each answer against the key points and citations.':'Claude grading is not available here, so you will mark your own answers against the key points.')+'</p>';
+    let h='<p class="note" style="margin:0 0 14px">One case, all 10 ABE sections, about 30 minutes. Answer out loud or type. '+(XS.sample?'Claude grades each answer against the key points and citations.':'Grading is not available here, so you mark your own answers against the key points.')+'</p>';
     const ed=S.meta.examday;
-    h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Full exam day.</b> Three cases back to back in exam mode, 30 minutes each, with the clock running and the examiner reading each question aloud. One combined report at the end, section by section, like the real ABE.'+(ed?' Best so far '+ed.best.toFixed(1)+' of 3 ('+esc(ed.at)+').':'')+'</span><span style="display:flex;gap:8px;flex-wrap:wrap">'+(XS.tts?'<label class="soft" style="font-size:14px"><input type="checkbox" id="xvoice"'+(XS.voice?' checked':'')+'> Examiner voice</label>':'')+'<button class="btn main" data-x="daystart">Start exam day</button></span></div>';
-    h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Section sprint.</b> About 8 questions from different cases on your two weakest exam sections, in 15 minutes.</span><a class="btn" href="#sprint">Start a sprint</a></div>';
-    h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Study with a partner.</b> Open any case as a printable answer sheet, or in examiner mode so a co-resident can ask the questions and score you on their own phone.</span><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'">Answer sheets</a><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'/examiner">Examiner mode</a></div>';
+    h+='<div class="xopts">';
+    h+='<div class="xopt"><b>Full exam day</b><span>3 cases, 30 minutes each, clock running'+(XS.tts?', examiner reads aloud':'')+'. One combined report.'+(ed?' Best '+ed.best.toFixed(1)+' of 3.':'')+'</span><div class="xbtns">'+(XS.tts?'<label class="soft" style="font-size:14px"><input type="checkbox" id="xvoice"'+(XS.voice?' checked':'')+'> Voice</label>':'')+'<button class="btn main" data-x="daystart">Start exam day</button></div></div>';
+    h+='<div class="xopt"><b>Section sprint</b><span>About 8 questions on your two weakest sections, 15 minutes.</span><div class="xbtns"><a class="btn" href="#sprint">Start a sprint</a></div></div>';
+    h+='<div class="xopt"><b>Study with a partner</b><span>Printable answer sheets, or examiner mode on a co-resident\'s phone.</span><div class="xbtns"><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'">Answer sheets</a><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'/examiner">Examiner mode</a></div></div>';
+    h+='</div><h2 style="margin:22px 0 10px">Single cases</h2>';
     h+='<div class="seg" id="xmode" role="group" aria-label="Exam mode" style="margin-bottom:14px"><button data-xm="practice" aria-pressed="'+(XS.mode!=='exam')+'">Practice: feedback after each answer</button><button data-xm="exam" aria-pressed="'+(XS.mode==='exam')+'">Exam: feedback at the end</button></div>';
     const nNo=XS.cases.filter(K=>!best[K.id]).length, nLow=XS.cases.filter(K=>best[K.id]&&best[K.id].best<2).length, xf=XS.filter;
     h+=' <div class="seg" role="group" aria-label="Show cases" style="margin-bottom:14px"><button data-xf="all" aria-pressed="'+(xf==='all')+'">All '+XS.cases.length+'</button><button data-xf="new" aria-pressed="'+(xf==='new')+'">Not tried '+nNo+'</button><button data-xf="low" aria-pressed="'+(xf==='low')+'">Best below 2.0 · '+nLow+'</button></div>';
@@ -753,7 +769,7 @@ function vExam(){
     h+='</div>';
     if(R){ h+='<details class="xcase" style="margin-top:22px"><summary>How answers are scored</summary><div class="scroll"><table class="stack"><thead><tr><th>Score</th><th>Level</th><th>What it looks like</th></tr></thead><tbody>'+R.scale.map(x=>'<tr><td data-l="Score"><b>'+x.score+'</b></td><td data-l="Level">'+esc(x.label)+'</td><td data-l="What it looks like">'+esc(x.desc)+'</td></tr>').join('')+'</tbody></table></div><ul class="pts">'+R.criteria.map(c=>'<li><b>'+esc(c.name)+':</b> '+esc(c.desc)+'</li>').join('')+'</ul><p class="note">'+esc(R.format)+' '+esc(R.selfcheck)+'</p></details>'; }
     try{const od=JSON.parse(localStorage.getItem(LS+'-day')||'null'); if(od&&!od.done&&od.cids) return '<div class="deckbar"><span>You are in the middle of an exam day (session '+(od.i+1)+' of 3). Pick up where you left off?</span><button class="btn main" data-x="dayresume">Resume exam day</button><button class="btn" data-x="dayabandon">Abandon it</button></div>'+h;}catch(e){}
-    try{const old=JSON.parse(localStorage.getItem(LS+'-exam')||'null'); if(old&&!old.done&&old.items) h='<div class="deckbar"><span>You have an unfinished case. Pick up where you left off?</span><button class="btn" data-x="resume">Resume</button></div>'+h;}catch(e){}
+    try{const old=JSON.parse(localStorage.getItem(LS+'-exam')||'null'); if(old&&!old.done&&old.items) h='<div class="deckbar"><span>You have an unfinished case. Pick up where you left off?</span><button class="btn" data-x="resume">Resume the case</button></div>'+h;}catch(e){}
     return h; }
   const K=exCase(); if(E.done)return exReport(E,K);
   const it=E.items[E.qi], A=E.ans[E.qi];
