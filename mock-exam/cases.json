@@ -8241,7 +8241,8 @@
      {
       "q": "When would you call it a failure?",
       "key": [
-       "A lesion that is the same size or larger at 1 year, or new symptoms"
+       "A lesion that is larger at 1 year, new symptoms or a sinus tract, or a lesion unchanged after up to 4 years",
+       "A lesion that is the same size at 1 year is uncertain, not yet a failure: keep reviewing"
       ],
       "cites": [
        "S10-002",

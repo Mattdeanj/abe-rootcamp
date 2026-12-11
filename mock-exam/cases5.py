@@ -193,7 +193,7 @@ def more5(Q,S):
       Q("What affects healing time?",["Lesion size; healing often takes more than 1 year"],["S10-007","S10-001"])],
    "How would you explain the healing time to the patient?"),
  S(10,[Q("How do you follow it up?",["6 and 12 months, then yearly up to 4 years","Compare with PAI scores"],["S10-001","S01-004"]),
-       Q("When would you call it a failure?",["A lesion that is the same size or larger at 1 year, or new symptoms"],["S10-002","S10-004"])],
+       Q("When would you call it a failure?",["A lesion that is larger at 1 year, new symptoms or a sinus tract, or a lesion unchanged after up to 4 years","A lesion that is the same size at 1 year is uncertain, not yet a failure: keep reviewing"],["S10-002","S10-004"])],
    "What would a smaller lesion at 1 year mean in Friedman and Mor's terms?")]})
 
  C.append({"id":"m30","title":"Broken-down molar: save it or not?","teeth":"#30",
