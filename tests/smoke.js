@@ -63,7 +63,16 @@ const MOCK = () => {
       check(await p.locator('.lfig.zoom').count() === 1, name + ' lesson figure did not enlarge'); await shot('lfig_zoom');
       await p.evaluate(() => document.querySelector('.lfig').click());
     }
+    // quiz: four distinct options; a wrong pick explains what that option was
+    await p.goto(base + '#quiz'); await p.waitForTimeout(300);
+    const qn = await p.locator('.opts .opt').count(); check(qn === 4, name + ' quiz shows ' + qn + ' options');
+    for (let k = 0; k < 8; k++) { await p.click('.opts .opt >> nth=0'); await p.waitForTimeout(150);
+      if (await p.locator('.opts .opt.wrong').count()) break; await p.click('#nextq'); await p.waitForTimeout(150); }
+    check(await p.locator('.qwhy').count() === 1, name + ' quiz gave no explanation for a wrong pick'); await shot('quiz_wrong');
     // flashcards: reveal, grade, undo, star
+    await p.goto(base + '#cards'); await p.waitForTimeout(300); await p.click('.film.flip'); await p.waitForTimeout(150);
+    check(await p.locator('.grade').count() === 4, name + ' tapping the card did not flip it');
+    await p.click('[data-g="2"]'); await p.waitForTimeout(150);
     await p.goto(base + '#cards'); await p.waitForTimeout(300);
     await p.click('#reveal'); await p.click('[data-g="2"]');
     check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');

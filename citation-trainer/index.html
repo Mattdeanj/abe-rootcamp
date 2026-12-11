@@ -41,7 +41,7 @@ nav a{flex:none;padding:10px 14px;color:var(--soft);text-decoration:none;font-we
 nav a.on{color:var(--ink);border-color:var(--gp)}
 button{font:inherit}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
-.film{position:relative;background:linear-gradient(160deg,var(--film2),var(--film) 60%);color:var(--bone);border-radius:22px;padding:clamp(22px,4vw,40px);padding-top:46px;min-height:300px;max-width:820px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 30px -22px rgba(0,0,0,.6)}
+.film.flip{cursor:pointer}.film{position:relative;background:linear-gradient(160deg,var(--film2),var(--film) 60%);color:var(--bone);border-radius:22px;padding:clamp(22px,4vw,40px);padding-top:46px;min-height:300px;max-width:820px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 30px -22px rgba(0,0,0,.6)}
 .film::before{content:"";position:absolute;left:20px;top:18px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5b6d74,#0e1518);box-shadow:0 1px 0 rgba(255,255,255,.2)}
 .tag{position:absolute;top:14px;right:20px;font-size:13px;color:#b9c6c4}
 .kind{font-size:14px;color:#f39b7d;font-weight:600;margin:0 0 6px}
@@ -138,7 +138,7 @@ h2{font-size:22px;margin:30px 0 10px}
 textarea{display:block;width:100%;max-width:820px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;resize:vertical}
 textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .xyours{max-width:820px;margin-top:16px;border-left:4px solid var(--line);padding-left:14px}.xyours p{margin:4px 0;white-space:pre-wrap}
-.xnext{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0}.xnext p{margin:4px 0}.xnext a{color:inherit;font-weight:600;text-decoration-color:var(--gp);text-underline-offset:3px}.xgrade{max-width:820px;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.qwhy{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:10px 14px;margin:12px 0 0}.qwhy p{margin:2px 0}.xnext{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0}.xnext p{margin:4px 0}.xnext a{color:inherit;font-weight:600;text-decoration-color:var(--gp);text-underline-offset:3px}.xgrade{max-width:820px;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .xgrade ul{margin:4px 0 8px;padding-left:20px}.xgrade li{margin:3px 0}
 .xgrade ul.ok li::marker{color:var(--ok)}.xgrade ul.miss li::marker{color:var(--gp)}.xgrade ul.bad li::marker{color:var(--bad)}
 .xgrade ul.cl{list-style:none;padding:0}.xgrade ul.cl li{border-left:3px solid var(--gp);padding-left:10px;margin:6px 0}
@@ -193,7 +193,7 @@ textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .xfilm{max-width:340px;cursor:zoom-in;border-radius:14px;transition:max-width .2s}.xfilm.zoom{max-width:min(100%,640px);cursor:zoom-out}.xfilm svg{display:block;width:100%;height:auto}.lfig:focus-visible,summary:focus-visible,[role=button]:focus-visible,.xfilm:focus-visible{outline:3px solid var(--gp);outline-offset:3px}
 .coach{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:760px}.coach p{margin:0 0 6px}.coach ol{margin:0;padding-left:20px}.coach li{margin:4px 0}.coach a{color:var(--gp)}.linkb{background:none;border:0;padding:0;font:inherit;color:var(--gp);text-decoration:underline;cursor:pointer}
 nav .sh{display:none}
-@media(max-width:600px){.grade{flex:1 1 40%}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:calc(var(--vb,720px)*.9)}.lfig.zoom svg{min-width:calc(var(--vb,720px)*1.25)}.lfhint{display:block}.lfig{cursor:zoom-in}.lfig.zoom{cursor:zoom-out}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
+@media(max-width:600px){.grade{flex:1 1 40%}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:calc(var(--vb,720px)*.9)}.lfig.zoom svg{min-width:calc(var(--vb,720px)*1.25)}.lfhint{display:block}.act .btn.main{flex:1 1 100%}.bar select{flex:1 1 100%;max-width:none}.lfig{cursor:zoom-in}.lfig.zoom{cursor:zoom-out}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
 @media(prefers-reduced-motion:no-preference){.ans{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:20}
 .skip:focus{left:8px}
@@ -518,28 +518,40 @@ function vCards0(){
   if(!S.cur)S.cur=pick(false);
   if(!S.cur)return emptyState('cards');
   const {c,d}=S.cur,s=getS(c.id,d);
-  let h='<div class="film" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act">';
+  let h='<div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act">';
   if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small>Space</small></button>';
   else ['Again','Hard','Good','Easy'].forEach((n,g)=>{h+='<button class="btn grade g'+g+'" data-g="'+g+'">'+n+' <small>'+(g+1)+' · next in '+ivl(next(s,g))+'</small></button>'});
   h+='</div>'+(S.shown&&hasPic(c.id)?'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(S.pics[c.id])+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>':'')+'<div class="cardtools">'+starBtn(c.id)+(S.undo?'<button class="btn sm" id="undo">Undo last grade (Z)</button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">Details</button>':'')+'</div>';
-  return h+'<p class="note">Say the answer out loud before you flip, the way you would to an examiner.</p>';
+  return h+'<p class="note">Say the answer out loud before you flip, the way you would to an examiner. Tap the card to flip it.</p>';
 }
 function vQuiz(){ return deckBar()+vQuiz0(); }
 function vQuiz0(){
   const T=S.test;
   if(T&&T.n>=T.total&&!S.quiz)return testSummary();
   if(!S.quiz){ const p=S.ahead||(T?randPick():pick(false)); S.ahead=null; if(!p)return testBar()+emptyState('quiz');
-    const {c,d}=p; let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors);
-    if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors);
-    pool=pool.slice().sort(()=>Math.random()-.5); const ch=[c]; for(const x of pool){ if(ch.length>=4)break; if(!ch.some(y=>(d!=='s'?y.authors+y.year===x.authors+x.year:y.finding===x.finding)))ch.push(x); }
-    S.quiz={c,d,ch:ch.sort(()=>Math.random()-.5),a:null}; }
+    const {c,d}=p; S.quiz={c,d,ch:quizOpts(c,d),a:null}; }
   const {c,d,ch,a}=S.quiz;
   let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?back(c,d):'')+'</div><div class="opts">';
   ch.forEach((x,i)=>{ let cl='opt'; if(a!==null){ if(x===c)cl+=' right'; else if(i===a)cl+=' wrong'; }
-    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='f'?study(x)+' · '+esc(x.topic):d==='w'?study(x):esc(x.finding))+'</span></button>'; });
-  h+='</div>'; if(a!==null)h+='<div class="act"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small>Enter</small></button></div>';
+    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='s'?esc(x.finding):study(x))+'</span></button>'; });
+  h+='</div>';
+  if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+esc(w.finding))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small>Enter</small></button></div>';
   return h;
 }
+const QSTOP=new Set('with that this from were have more than after when which their there into also only about over less after before being both other between these those would could should without within study studies teeth tooth patients cases rate rates found showed'.split(' '));
+const qWords=t=>new Set((t||'').toLowerCase().match(/[a-z][a-z-]{3,}/g)?.filter(w=>!QSTOP.has(w))||[]);
+const qJac=(a,b)=>{ if(!a.size||!b.size)return 0; let n=0; a.forEach(w=>{if(b.has(w))n++;}); return n/(a.size+b.size-n); };
+function quizOpts(c,d){ // three plausible wrong answers: same section, similar topic, close in year; never duplicates
+  const ct=qWords(c.topic), cf=qWords(c.finding);
+  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors);
+  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors);
+  const sc=pool.map(x=>{ const tj=qJac(ct,qWords(x.topic)), fj=qJac(cf,qWords(x.finding));
+    // 'w' asks which study to cite: a near-identical topic could be just as right, so do not use one
+    if(d==='w'&&tj>0.5)return null;
+    const yr=Math.abs((parseInt(x.year)||0)-(parseInt(c.year)||0)), lr=Math.abs(x.finding.length-c.finding.length)/Math.max(60,c.finding.length);
+    return {x,v:2*tj+fj+(d!=='s'&&yr<=6?.25:0)-(d==='s'?.3*lr:0)+Math.random()*.35}; }).filter(Boolean).sort((a,b)=>b.v-a.v);
+  const ch=[c]; for(const {x} of sc){ if(ch.length>=4)break; if(!ch.some(y=>(d!=='s'?y.authors+y.year===x.authors+x.year:y.finding===x.finding)))ch.push(x); }
+  return ch.sort(()=>Math.random()-.5); }
 function randPick(){ const pool=[];S.data.filter(inSec).forEach(c=>dirs().forEach(d=>pool.push({c,d}))); return pool.length?pool[Math.floor(Math.random()*pool.length)]:null; }
 function testBar(){ const T=S.test; const where=S.sec?'section '+S.sec:'all sections';
   if(!T)return '<div class="testbar"><button class="btn" id="tstart">Take a 10-question test on '+where+'</button><span class="note" style="margin:0">Questions come from your current section and direction, due or not.</span></div>';
@@ -1202,8 +1214,10 @@ function caseSubmit(){ const K=S.cases[S.ci]; const sel=[...document.querySelect
   S.cpick={sel,done:true}; const prev=(S.meta.cases||{})[K.id]; S.meta.cases=Object.assign({},S.meta.cases,{[K.id]:Math.max(prev??0,Math.round(sc*100)/100)});
   const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(sc===1)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); render(); }
 function caseGo(i){ S.ci=(i+S.cases.length)%S.cases.length; S.cpick=null; render(); }
+function cardReveal(){ S.shown=true; render(); if(window.innerWidth<=600){ const g=document.querySelector('#view .grade'); if(g)g.closest('.act').scrollIntoView({block:'nearest',behavior:'smooth'}); } }
+$('view').addEventListener('click',e=>{ const f=e.target.closest('.film.flip'); if(f&&S.tab==='cards'&&!S.shown&&!e.target.closest('a,button')){cardReveal();} });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)return;
-  if(t.id==='reveal'){S.shown=true;render();}
+  if(t.id==='reveal')cardReveal();
   else if(t.id==='undo')undo();
   else if(t.dataset.g)grade(+t.dataset.g);
   else if(t.dataset.i!==undefined)answer(+t.dataset.i);
