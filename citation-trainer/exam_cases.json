@@ -586,7 +586,7 @@
       "q": "What lowers the prognosis?",
       "key": [
        "Risk of fracture during post removal",
-       "If this fails, a second retreatment has much lower success"
+       "If this fails, a second retreatment has much lower success, about 47% (Allen 1989)"
       ],
       "cites": [
        "S09-023"
@@ -992,7 +992,7 @@
      {
       "q": "How does alendronate affect your treatment plan?",
       "key": [
-       "MRONJ risk at osteoporosis doses is low, but rises with duration over about 4 years",
+       "MRONJ risk at osteoporosis doses is low, and higher with oncologic doses (AAOMS 2022)",
        "Prefer non-surgical options where possible",
        "If extraction is needed: atraumatic technique, informed consent, consult the prescriber"
       ],
@@ -1167,7 +1167,7 @@
      {
       "q": "How do cracked teeth do in general?",
       "key": [
-       "About 85% of cracked teeth survived 2 years after root canal treatment",
+       "About 85% of cracked teeth survived 2 years after root canal treatment (Tan 2006); 84% at 5 years in a meta-analysis (Leong 2020)",
        "Lower with terminal teeth, multiple cracks and deep pockets"
       ],
       "cites": [
@@ -1442,7 +1442,8 @@
      {
       "q": "What is the prognosis?",
       "key": [
-       "Class 3 success about 78%, class 4 about 12.5% (Heithersay)",
+       "Class 3 success about 78%, class 4 about 12.5% (Heithersay 1999)",
+       "In a 2026 multi-centre study survival was about 86% at 5 years; spread over 180 degrees did worse, and Heithersay class did not predict survival (Patel 2026)",
        "Better when caught early"
       ],
       "cites": [
@@ -2582,9 +2583,10 @@
       ]
      },
      {
-      "q": "And with surgery?",
+      "q": "What if you treated it surgically instead?",
       "key": [
-       "Microsurgery heals about 94% of cases"
+       "Endodontic microsurgery healed about 94% in a meta-analysis, against 59% for traditional surgery (Setzer 2010)",
+       "Surgery seals the apex but leaves the uncleaned canal; choose it when the canal cannot be found safely"
       ],
       "cites": [
        "S09-008"
@@ -3130,7 +3132,7 @@
      {
       "q": "If he needs root canal treatment, how do these teeth do?",
       "key": [
-       "About 85% survived 2 years",
+       "About 85% survived 2 years (Tan 2006), and 84% at 5 years in a meta-analysis (Leong 2020)",
        "Worse with terminal teeth, multiple cracks and deep pockets"
       ],
       "cites": [
@@ -3687,7 +3689,8 @@
       "key": [
        "Class 1-2 close to 100% with Heithersay's treatment",
        "Class 3 about 78%",
-       "Class 4 about 12%"
+       "Class 4 about 12% (Heithersay 1999)",
+       "A 2026 multi-centre study found Heithersay class did not predict survival, while spread over 180 degrees and internal repair did worse (Patel 2026)"
       ],
       "cites": [
        "S09-016",
@@ -4251,7 +4254,7 @@
      {
       "q": "What will you do when the tooth becomes infra-occluded?",
       "key": [
-       "Decoronation when infraocclusion is more than about 1 mm in a growing patient",
+       "Decoronation once infraocclusion develops in a growing patient, timed with the orthodontist",
        "Keeps the alveolar ridge width and height for a future implant"
       ],
       "cites": [
@@ -4947,12 +4950,15 @@
       ]
      },
      {
-      "q": "Does the latex allergy matter?",
+      "q": "What would you ask her dentist about the separation?",
       "key": [
-       "Use a non-latex rubber dam and gloves"
+       "File type, size and how long it had been used",
+       "Working length reached and whether the canal beyond the fragment was irrigated",
+       "Pre-operative pulp status, which shapes the prognosis"
       ],
       "cites": [
-       "S03-017"
+       "S08-008",
+       "S08-006"
       ]
      }
     ],
