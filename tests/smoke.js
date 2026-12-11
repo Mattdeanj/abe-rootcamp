@@ -56,6 +56,13 @@ const MOCK = () => {
     check(await p.locator('.xfilm.zoom').count() === 1, name + ' film did not enlarge'); await shot('xray_zoom');
     await p.click('.xfilm'); await p.waitForTimeout(150);
     check(await p.locator('.xfilm.zoom').count() === 0, name + ' film did not shrink');
+    // lesson figure: on a phone, tap to enlarge the text
+    if (w <= 600) {
+      await p.goto(base + '#lesson-retreat'); await p.waitForTimeout(300);
+      await p.evaluate(() => document.querySelector('.lfig').click()); await p.waitForTimeout(150);
+      check(await p.locator('.lfig.zoom').count() === 1, name + ' lesson figure did not enlarge'); await shot('lfig_zoom');
+      await p.evaluate(() => document.querySelector('.lfig').click());
+    }
     // flashcards: reveal, grade, undo, star
     await p.goto(base + '#cards'); await p.waitForTimeout(300);
     await p.click('#reveal'); await p.click('[data-g="2"]');

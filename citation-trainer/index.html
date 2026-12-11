@@ -120,7 +120,7 @@ h2{font-size:22px;margin:30px 0 10px}
 .lesson h2{font-size:clamp(26px,3.4vw,34px);margin:4px 0 10px}
 .lesson .lead{font-size:19px;line-height:1.5;margin:0 0 18px}
 .lfig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 6px}
-.lfig svg{display:block;width:100%;height:auto}
+.lfig svg{display:block;width:100%;height:auto}.lfhint{display:none;color:var(--soft);font-size:13px;margin:4px 0 0}
 .lesson figcaption{color:var(--soft);font-size:14px;margin:8px 0 0}
 .lesson ul.pts{padding-left:20px}.lesson ul.pts li{margin:8px 0}
 .cites{display:grid;gap:8px;margin-top:8px}
@@ -193,7 +193,7 @@ textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .xfilm{max-width:340px;cursor:zoom-in;border-radius:14px;transition:max-width .2s}.xfilm.zoom{max-width:min(100%,640px);cursor:zoom-out}.xfilm svg{display:block;width:100%;height:auto}.xfilm:focus-visible{outline:3px solid var(--gp);outline-offset:3px}
 .coach{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:760px}.coach p{margin:0 0 6px}.coach ol{margin:0;padding-left:20px}.coach li{margin:4px 0}.coach a{color:var(--gp)}.linkb{background:none;border:0;padding:0;font:inherit;color:var(--gp);text-decoration:underline;cursor:pointer}
 nav .sh{display:none}
-@media(max-width:600px){.grade{flex:1 1 40%}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:560px}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
+@media(max-width:600px){.grade{flex:1 1 40%}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:calc(var(--vb,720px)*.9)}.lfig.zoom svg{min-width:calc(var(--vb,720px)*1.25)}.lfhint{display:block}.lfig{cursor:zoom-in}.lfig.zoom{cursor:zoom-out}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
 @media(prefers-reduced-motion:no-preference){.ans{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:20}
 .skip:focus{left:8px}
@@ -459,7 +459,8 @@ function vLessons(){
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
   let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
-  h+='<figure class="lfig" style="margin:0">'+L.svg+'</figure><figcaption>'+esc(L.caption)+'</figcaption>';
+  const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
+  h+='<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1" role="button" tabindex="0" aria-pressed="'+!!LZ.on+'" aria-label="'+(LZ.on?'Shrink':'Enlarge')+' the figure">'+L.svg+'</figure><span class="lfhint">Swipe sideways to see the whole figure. Tap it to '+(LZ.on?'shrink':'enlarge')+' the text.</span><figcaption>'+esc(L.caption)+'</figcaption>';
   h+='<h2 style="font-size:22px">Key points</h2><ul class="pts">'+L.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>';
   if(L.table){ h+='<h2 style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i])+'">'+(i?'':'<b>')+esc(x)+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(L.tablenote)h+='<p class="note">'+esc(L.tablenote)+'</p>'; }
@@ -495,7 +496,9 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-xr]'); i
   if(v==='zoom')XR.zoom=!XR.zoom; else if(v==='show')XR.shown=true; else if(v==='next'){XR.i++;XR.shown=false;window.scrollTo(0,0);} else if(v==='prev'){XR.i--;XR.shown=false;window.scrollTo(0,0);}
   else if(v==='got'||v==='miss'){ const m=Object.assign({},S.meta.xray); m[XR.items[XR.i].id]=v==='got'?1:0; S.meta.xray=m; put('meta',S.meta); }
   render(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xr==='zoom'){e.preventDefault();XR.zoom=!XR.zoom;render();const f=document.querySelector('.xfilm');if(f)f.focus();return;} if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
+const LZ={on:false};
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('[data-lz]');if(!f||window.innerWidth>600)return;const sx=f.scrollLeft,r=f.scrollWidth?sx/f.scrollWidth:0;LZ.on=!LZ.on;f.classList.toggle('zoom',LZ.on);f.setAttribute('aria-pressed',LZ.on);f.setAttribute('aria-label',(LZ.on?'Shrink':'Enlarge')+' the figure');f.scrollLeft=r*f.scrollWidth;const h=f.parentNode.querySelector('.lfhint');if(h)h.textContent='Swipe sideways to see the whole figure. Tap it to '+(LZ.on?'shrink':'enlarge')+' the text.';});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.lz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xr==='zoom'){e.preventDefault();XR.zoom=!XR.zoom;render();const f=document.querySelector('.xfilm');if(f)f.focus();return;} if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
 function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(0,3);
   return {id:L.id,qs:pool.map(c=>{ const same=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&x.section===c.section); const other=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors);
     const ds=(same.length>=3?same:other).slice().sort(()=>Math.random()-.5).slice(0,3); const ch=[c,...ds].sort(()=>Math.random()-.5); return {c:c.id,ch:ch.map(x=>x.id),a:null}; })}; }

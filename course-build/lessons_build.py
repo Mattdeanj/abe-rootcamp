@@ -58,7 +58,7 @@ for i,(a,s) in enumerate(steps):
     col=OKS if i<4 else GR
     b+=f'<rect x="{x}" y="{y}" width="128" height="{h}" rx="10" fill="{col}" stroke="{OK if i<4 else LN}" stroke-width="1.5"/>'
     for j,l in enumerate(a.split('|')): b+=f'<text x="{x+64}" y="{y+22+j*17}" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">{l}</text>'
-    for j,l in enumerate(s.split('|')): b+=f'<text x="{x+64}" y="{y+22+len(a.split("|"))*17+4+j*15}" text-anchor="middle" font-size="12.5" fill="#3d4a4e">{l}</text>'
+    for j,l in enumerate(s.split('|')): b+=f'<text x="{x+64}" y="{y+22+len(a.split("|"))*17+4+j*15}" text-anchor="middle" font-size="13" fill="#3d4a4e">{l}</text>'
 b+=arrow(30,30,690,30,GP)
 b+=f'<text x="30" y="20" font-size="13" font-weight="600" fill="{GP}">More pulp removed</text>'
 b+=f'<text x="20" y="342" font-size="13" fill="{OK}" font-weight="600">Blue = vital pulp therapy with a calcium silicate cement (MTA, Biodentine)</text>'
@@ -96,14 +96,14 @@ for i,(n,t,note,wk) in enumerate(rows):
     b+=f'<text x="{176+w}" y="{y+23}" font-size="13" font-weight="700" fill="#14181a">{t}</text>'
     if note: b+=f'<text x="{176+w+(78 if t.startswith("up") else 48)}" y="{y+23}" font-size="13" fill="#3d4a4e">{note}</text>'
 for k in range(5):
-    b+=f'<line x1="{170+k*75}" y1="36" x2="{170+k*75}" y2="320" stroke="{LN}" stroke-dasharray="3 4"/><text x="{170+k*75}" y="334" text-anchor="middle" font-size="12" fill="#5b676b">{k} wk</text>'
+    b+=f'<line x1="{170+k*75}" y1="36" x2="{170+k*75}" y2="320" stroke="{LN}" stroke-dasharray="3 4"/><text x="{170+k*75}" y="334" text-anchor="middle" font-size="13" fill="#5b676b">{k} wk</text>'
 L5=svg(720,344,b,'Splint durations: two weeks for subluxation, extrusion and avulsion; four weeks for lateral luxation, intrusion, root and alveolar fractures')
 
 # 6 Resorption map on a tooth
 b=''
 b+=f'<path d="M300 30 Q360 10 420 30 L430 120 L412 330 Q360 370 308 330 L290 120 Z" fill="{BONE}" stroke="#8a9a9e" stroke-width="2"/>'
 b+=f'<path d="M352 60 L356 330 L364 330 L368 60 Z" fill="#c9a07a"/>'
-b+=f'<line x1="270" y1="120" x2="450" y2="120" stroke="#8a9a9e" stroke-dasharray="4 4"/><text x="460" y="124" font-size="12" fill="#5b676b">bone crest</text>'
+b+=f'<line x1="270" y1="120" x2="450" y2="120" stroke="#8a9a9e" stroke-dasharray="4 4"/><text x="460" y="124" font-size="13" fill="#5b676b">bone crest</text>'
 # lesions
 b+=f'<circle cx="298" cy="135" r="14" fill="{GP}"/>'   # ECR
 b+=f'<ellipse cx="360" cy="210" rx="18" ry="26" fill="{FILM}"/>'  # internal
@@ -116,7 +116,7 @@ lab=[(298,135,30,110,'External cervical (invasive)','below the epithelial attach
 for x,y,tx,ty,t,s,c,anc in lab:
     lx=tx+(250 if anc=='end' else 0)
     b+=f'<line x1="{x}" y1="{y}" x2="{lx+(6 if anc=="end" else -6)}" y2="{ty-4}" stroke="{c}" stroke-width="1.5"/>'
-    b+=f'<text x="{lx}" y="{ty-8}" text-anchor="{anc}" font-size="14" font-weight="700" fill="{c}">{t}</text><text x="{lx}" y="{ty+9}" text-anchor="{anc}" font-size="12.5" fill="#3d4a4e">{s}</text>'
+    b+=f'<text x="{lx}" y="{ty-8}" text-anchor="{anc}" font-size="14" font-weight="700" fill="{c}">{t}</text><text x="{lx}" y="{ty+9}" text-anchor="{anc}" font-size="13" fill="#3d4a4e">{s}</text>'
 L6=svg(720,380,b,'Where each type of root resorption sits: external cervical at the neck, internal in the canal, inflammatory and replacement on the root surface')
 
 lessons=[
@@ -227,11 +227,11 @@ rows=[('Initial RCT','Toronto, de Chevigny 2008',86,OK),('Initial RCT','Ng 2011 
 b=f'<text x="20" y="24" font-size="14" font-weight="700" fill="#14181a">Percent of teeth healed, by treatment and study</text>'
 for i,(n,src,v,c) in enumerate(rows):
     y=40+i*44
-    b+=f'<text x="20" y="{y+16}" font-size="14" font-weight="700" fill="#14181a">{n}</text><text x="20" y="{y+32}" font-size="12" fill="#5b676b">{src}</text>'
+    b+=f'<text x="20" y="{y+16}" font-size="14" font-weight="700" fill="#14181a">{n}</text><text x="20" y="{y+32}" font-size="13" fill="#5b676b">{src}</text>'
     w=v*4.2
     b+=f'<rect x="230" y="{y+6}" width="{w}" height="26" rx="5" fill="{c}"/><text x="{236+w}" y="{y+25}" font-size="14" font-weight="700" fill="#14181a">{v}%</text>'
 for k in (0,50,100):
-    b+=f'<line x1="{230+k*4.2}" y1="36" x2="{230+k*4.2}" y2="306" stroke="{LN}" stroke-dasharray="3 4"/><text x="{230+k*4.2}" y="322" text-anchor="middle" font-size="12" fill="#5b676b">{k}%</text>'
+    b+=f'<line x1="{230+k*4.2}" y1="36" x2="{230+k*4.2}" y2="306" stroke="{LN}" stroke-dasharray="3 4"/><text x="{230+k*4.2}" y="322" text-anchor="middle" font-size="13" fill="#5b676b">{k}%</text>'
 b+=f'<text x="20" y="346" font-size="13" fill="#3d4a4e">Functional retention (asymptomatic and in use) is higher still: about 94–95% in the Toronto studies.</text>'
 L7=svg(720,356,b,'Healing rates: initial treatment about 86 to 89 percent, retreatment 82, microsurgery 94, traditional surgery 59, Toronto surgery 74')
 
@@ -273,7 +273,7 @@ b=f'<line x1="40" y1="60" x2="690" y2="60" stroke="{LN}" stroke-width="3"/>'
 for i,(yr,who,a1,a2) in enumerate(ev):
     x=75+i*142
     b+=f'<circle cx="{x}" cy="60" r="9" fill="{GP}"/><text x="{x}" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#14181a">{yr}</text>'
-    b+=f'<text x="{x}" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="{GP}">{who}</text><text x="{x}" y="110" text-anchor="middle" font-size="12.5" fill="#3d4a4e">{a1}</text><text x="{x}" y="126" text-anchor="middle" font-size="12.5" fill="#3d4a4e">{a2}</text>'
+    b+=f'<text x="{x}" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="{GP}">{who}</text><text x="{x}" y="110" text-anchor="middle" font-size="13" fill="#3d4a4e">{a1}</text><text x="{x}" y="126" text-anchor="middle" font-size="13" fill="#3d4a4e">{a2}</text>'
 b+=box(20,160,330,150,OKS,OK,'Primary infection','many species (polymicrobial)|mostly Gram-negative anaerobes|Prevotella, Porphyromonas, Fusobacterium',tc='#14181a')
 b+=box(370,160,330,150,GPS,GP,'Persistent infection','few species|mostly Gram-positive facultatives|E. faecalis, also Candida',tc='#14181a')
 L10=svg(720,322,b,'Landmark studies showing bacteria cause apical periodontitis, and how primary and persistent root canal flora differ')
@@ -355,10 +355,10 @@ lessons+=[
 b=''
 b+=f'<path d="M60 40 Q130 20 200 40 L205 120 L188 330 Q130 360 72 330 L55 120 Z" fill="{BONE}" stroke="#8a9a9e" stroke-width="2"/>'
 b+=f'<clipPath id="tc"><path d="M60 40 Q130 20 200 40 L205 120 L188 330 Q130 360 72 330 L55 120 Z"/></clipPath><g clip-path="url(#tc)"><rect x="40" y="20" width="180" height="90" fill="{OKS}"/><rect x="40" y="110" width="180" height="44" fill="{GPS}"/><rect x="40" y="154" width="180" height="200" fill="{OKS}"/></g><path d="M60 40 Q130 20 200 40 L205 120 L188 330 Q130 360 72 330 L55 120 Z" fill="none" stroke="#8a9a9e" stroke-width="2"/><path d="M124 60 L127 330 L133 330 L136 60 Z" fill="#c9a07a"/><circle cx="160" cy="138" r="7" fill="{GP}"/>'
-b+=f'<line x1="30" y1="132" x2="230" y2="132" stroke="#8a9a9e" stroke-dasharray="4 4"/><text x="30" y="126" font-size="12" fill="#5b676b">bone crest</text>'
-b+=f'<text x="212" y="80" font-size="14" font-weight="700" fill="{OK}">Coronal</text><text x="212" y="96" font-size="12.5" fill="#3d4a4e">good: seal and restore</text>'
-b+=f'<text x="212" y="136" font-size="14" font-weight="700" fill="{GP}">Crestal</text><text x="212" y="152" font-size="12.5" fill="#3d4a4e">worst: pocket can form</text>'
-b+=f'<text x="212" y="240" font-size="14" font-weight="700" fill="{OK}">Mid-root and apical</text><text x="212" y="256" font-size="12.5" fill="#3d4a4e">good if repaired soon</text>'
+b+=f'<line x1="30" y1="132" x2="230" y2="132" stroke="#8a9a9e" stroke-dasharray="4 4"/><text x="30" y="126" font-size="13" fill="#5b676b">bone crest</text>'
+b+=f'<text x="212" y="80" font-size="14" font-weight="700" fill="{OK}">Coronal</text><text x="212" y="96" font-size="13" fill="#3d4a4e">good: seal and restore</text>'
+b+=f'<text x="212" y="136" font-size="14" font-weight="700" fill="{GP}">Crestal</text><text x="212" y="152" font-size="13" fill="#3d4a4e">worst: pocket can form</text>'
+b+=f'<text x="212" y="240" font-size="14" font-weight="700" fill="{OK}">Mid-root and apical</text><text x="212" y="256" font-size="13" fill="#3d4a4e">good if repaired soon</text>'
 b+=f'<text x="30" y="372" font-size="13" fill="#3d4a4e">Perforation prognosis (Fuss &amp; Trope 1996): small, fresh, away from the crest is best.</text>'
 b+=f'<text x="420" y="34" font-size="14" font-weight="700" fill="#14181a">Separated instrument</text>'
 b+=box(420,48,280,52,GR,LN,'Can you see it with','the microscope?',fs=14)
@@ -373,7 +373,7 @@ b=f'<text x="20" y="24" font-size="14" font-weight="700" fill="#14181a">One comm
 st=[('During shaping','NaOCl','dissolves tissue,|kills and removes biofilm',GP,190),('After shaping','17% EDTA','about 1 minute;|removes smear layer',OK,150),('Final rinse','NaOCl','or saline; activate|with ultrasonics (PUI)',GP,150),('Optional','CHX','only after drying or|a saline flush',"#8a6bd1",150)]
 x=20
 for when,name,sub,c,w in st:
-    b+=f'<text x="{x}" y="52" font-size="12.5" fill="#5b676b">{when}</text>'
+    b+=f'<text x="{x}" y="52" font-size="13" fill="#5b676b">{when}</text>'
     b+=box(x,60,w-10,110,c+'22' if c.startswith('#') and len(c)==7 else GR,c,name,sub,fs=17)
     x+=w+12
 b+=f'<rect x="20" y="196" width="680" height="64" rx="10" fill="{GPS}" stroke="{GP}"/><text x="360" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">Never mix NaOCl and chlorhexidine in the canal</text><text x="360" y="242" text-anchor="middle" font-size="13" fill="#3d4a4e">They form a brown precipitate with para-chloroaniline that blocks tubules (Basrani 2007).</text>'
@@ -451,7 +451,7 @@ lessons+=[
 def vroot(x,paths,lab,sub):
     t=f'<path d="M{x-26} 40 Q{x} 30 {x+26} 40 L{x+18} 230 Q{x} 246 {x-18} 230 Z" fill="{BONE}" stroke="#8a9a9e" stroke-width="2"/>'
     for p in paths: t+=f'<path d="{p}" fill="none" stroke="{GP}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    t+=f'<text x="{x}" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#14181a">{lab}</text><text x="{x}" y="288" text-anchor="middle" font-size="12.5" fill="#3d4a4e">{sub}</text>'
+    t+=f'<text x="{x}" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#14181a">{lab}</text><text x="{x}" y="288" text-anchor="middle" font-size="13" fill="#3d4a4e">{sub}</text>'
     return t
 def P(x,pts): return 'M'+' L'.join(f'{x+dx} {y}' for dx,y in pts)
 b=''
@@ -482,7 +482,7 @@ L15=svg(720,290,b,'Ray and Trope: good restorations had far less periapical infl
 def tooth(x,crack,lab,sub,col):
     t=f'<path d="M{x-40} 60 Q{x-40} 30 {x-20} 32 Q{x} 40 {x+20} 32 Q{x+40} 30 {x+40} 60 L{x+34} 130 L{x+22} 250 L{x+6} 252 L{x} 160 L{x-6} 252 L{x-22} 250 L{x-34} 130 Z" fill="{BONE}" stroke="#8a9a9e" stroke-width="2"/>'
     t+=f'<path d="{crack}" fill="none" stroke="{col}" stroke-width="3.5" stroke-linecap="round"/>'
-    t+=f'<text x="{x}" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">{lab}</text><text x="{x}" y="298" text-anchor="middle" font-size="12" fill="#3d4a4e">{sub}</text>'
+    t+=f'<text x="{x}" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">{lab}</text><text x="{x}" y="298" text-anchor="middle" font-size="13" fill="#3d4a4e">{sub}</text>'
     return t
 b=''
 items=[('M{x} 36 L{x} 70','Craze line','enamel only','#8a9a9e'),
@@ -609,7 +609,7 @@ for i,(n,a,sub) in enumerate(pai):
     b+=f'<rect x="{x}" y="40" width="128" height="120" rx="10" fill="{fill}" stroke="{LN}" stroke-width="1.5"/>'
     b+=f'<text x="{x+64}" y="76" text-anchor="middle" font-size="28" font-weight="700" fill="{GP if i>=2 else OK}">{n}</text>'
     b+=f'<text x="{x+64}" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">{a}</text>'
-    for j,l in enumerate(sub.split('|')): b+=f'<text x="{x+64}" y="{122+j*16}" text-anchor="middle" font-size="12.5" fill="#3d4a4e">{l}</text>'
+    for j,l in enumerate(sub.split('|')): b+=f'<text x="{x+64}" y="{122+j*16}" text-anchor="middle" font-size="13" fill="#3d4a4e">{l}</text>'
 b+=f'<text x="20" y="196" font-size="15" font-weight="700" fill="{GP}">Why films miss things</text>'
 tips=[('Cancellous bone hides lesions','visible only once the cortex|is eroded (Bender &amp; Seltzer)'),('One angle is not enough','two angulations improve|reading (Brynolf)'),('Fractures need a parallel beam','within a few degrees|of the plane (Rud &amp; Omnell)'),('Readers disagree','under half agreement between|examiners (Goldman)')]
 for i,(a,sub) in enumerate(tips):
