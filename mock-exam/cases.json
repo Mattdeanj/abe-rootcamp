@@ -2573,7 +2573,8 @@
      {
       "q": "What is the prognosis if you find and treat the canal?",
       "key": [
-       "Similar to other teeth with a lesion"
+       "Similar to other teeth with a lesion: initial treatment succeeds about 83-89% (Ng 2011)",
+       "Lower if the canal cannot be negotiated to length"
       ],
       "cites": [
        "S09-001",
@@ -5199,7 +5200,7 @@
       ],
       "cites": [
        "S01-012",
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -5236,7 +5237,7 @@
        "Photographs and baseline tests of the neighbours"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      }
     ],
@@ -5246,13 +5247,13 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy; tetanus current",
        "Check for head injury signs"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -5277,7 +5278,7 @@
        "Concussion or subluxation of #9"
       ],
       "cites": [
-       "S06-032",
+       "S06-038",
        "S09-019"
       ]
      },
@@ -5331,7 +5332,6 @@
        "Monitor the pulp; no RCT unless necrosis develops"
       ],
       "cites": [
-       "S06-032",
        "S06-038"
       ]
      },
@@ -5342,7 +5342,7 @@
        "Calcium silicate barrier at the fracture level"
       ],
       "cites": [
-       "S06-032",
+       "S06-038",
        "S06-024"
       ]
      }
@@ -5368,7 +5368,7 @@
        "Rigid splints are no longer recommended"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      }
     ],
@@ -5695,7 +5695,7 @@
       ]
      },
      {
-      "q": "What lowers it?",
+      "q": "What would lower that prognosis?",
       "key": [
        "Lesion size, incomplete removal of the invagination, missed spaces"
       ],
@@ -5730,7 +5730,7 @@
       ]
      }
     ],
-    "followup": "Would you use CBCT to judge healing?"
+    "followup": "If the lesion looks the same at 1 year, what would you do?"
    }
   ]
  },
@@ -5991,7 +5991,7 @@
       ]
      }
     ],
-    "followup": "What is the 4-year survival of root-filled teeth?"
+    "followup": "How would you explain to her why the antibiotics did not work?"
    },
    {
     "n": 10,
@@ -6018,7 +6018,7 @@
       ]
      }
     ],
-    "followup": "If the sinus symptoms persist after treatment, who do you refer to?"
+    "followup": "What would you expect the sinus lining to look like once the tooth has healed?"
    }
   ]
  },
@@ -6530,7 +6530,7 @@
      {
       "q": "What is the prognosis?",
       "key": [
-       "Hopeless for the root"
+       "Hopeless for the root: a vertical root fracture needs extraction or root resection (Tamse 2006)"
       ],
       "cites": [
        "S09-021"
@@ -6598,7 +6598,7 @@
        "Soft tissue film of the lip to look for a fragment"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -6636,7 +6636,7 @@
        "Baseline tests and photos"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      }
     ],
@@ -6646,19 +6646,20 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy; tetanus current",
        "Check for head injury and other injuries; think of child abuse if the story does not fit"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
       "q": "Does she need antibiotics?",
       "key": [
-       "No"
+       "No: a vital pulp exposure with no infection is not an indication",
+       "Reserve antibiotics for spreading or systemic infection"
       ],
       "cites": [
        "S07-016",
@@ -6679,7 +6680,7 @@
        "Concussion of #9 possible"
       ],
       "cites": [
-       "S06-032",
+       "S06-038",
        "S04-001"
       ]
      },
@@ -6733,7 +6734,7 @@
       "cites": [
        "S06-020",
        "S06-019",
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -6927,7 +6928,7 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy; none affect treatment"
       ],
@@ -7436,7 +7437,7 @@
        "No root or alveolar fracture visible"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -7446,7 +7447,6 @@
        "CBCT only if needed"
       ],
       "cites": [
-       "S06-032",
        "S06-038"
       ]
      }
@@ -7471,7 +7471,7 @@
        "The root is locked in the bone after the displacement"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      }
     ],
@@ -7481,13 +7481,13 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy; tetanus current",
        "Rule out head injury"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -7496,7 +7496,7 @@
        "Not routinely for a luxation"
       ],
       "cites": [
-       "S06-032",
+       "S06-038",
        "S07-016"
       ]
      }
@@ -7513,7 +7513,7 @@
        "Concussion or subluxation of #8 and #10"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -7567,7 +7567,6 @@
        "Confirm position on a radiograph; suture the gingiva"
       ],
       "cites": [
-       "S06-032",
        "S06-038"
       ]
      },
@@ -7578,7 +7577,7 @@
        "Start RCT as soon as necrosis is diagnosed, before resorption begins; do not wait for a sinus tract"
       ],
       "cites": [
-       "S06-032",
+       "S06-038",
        "S09-017"
       ]
      }
@@ -7594,7 +7593,7 @@
        "Allows physiological movement, which helps PDL healing"
       ],
       "cites": [
-       "S06-032"
+       "S06-038"
       ]
      },
      {
@@ -7689,7 +7688,7 @@
       ]
      }
     ],
-    "followup": "When would you call the pulp necrotic?"
+    "followup": "Why can a luxated tooth fail to respond to cold for weeks and still recover?"
    }
   ]
  },
@@ -8037,9 +8036,10 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy"
+       "No: healthy, with no condition that changes treatment",
+       "Still confirm medications, allergies and blood pressure at each visit"
       ],
       "cites": [
        "S03-017"
@@ -8867,9 +8867,10 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy"
+       "No: healthy, with no condition that changes treatment",
+       "Still confirm medications, allergies and blood pressure at each visit"
       ],
       "cites": [
        "S03-017"
@@ -9300,7 +9301,8 @@
      {
       "q": "Does the accident change tooth outcome?",
       "key": [
-       "Not on its own"
+       "Not on its own: outcome depends on disinfection and the final seal, as for any root canal treatment",
+       "Complete the treatment once the acute phase settles"
       ],
       "cites": [
        "S09-001"
@@ -9401,7 +9403,7 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy; bruxism is a risk factor"
       ],
@@ -9669,7 +9671,7 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy; anxiety: consider sedation"
       ],
@@ -9937,7 +9939,7 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy",
        "Consider compliance and the anaesthetic choice for regeneration"
@@ -10207,7 +10209,7 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Healthy",
        "Growing patient: implants are not an option until growth ends"
@@ -10217,7 +10219,7 @@
       ]
      },
      {
-      "q": "Antibiotics?",
+      "q": "Would you prescribe antibiotics? Why or why not?",
       "key": [
        "Not routinely needed; localized infection removed with the tooth"
       ],
@@ -10900,7 +10902,8 @@
      {
       "q": "What is the MRONJ risk?",
       "key": [
-       "Higher with oncologic doses than osteoporosis doses"
+       "Higher with oncologic doses than with osteoporosis doses (AAOMS 2022)",
+       "Prefer non-surgical RCT over extraction or surgery; drug holidays are not routinely supported"
       ],
       "cites": [
        "S03-007"
@@ -11112,7 +11115,8 @@
      {
       "q": "What organisms are in the abscess?",
       "key": [
-       "Polymicrobial, mostly anaerobes"
+       "Polymicrobial and anaerobe-dominated, with variable antibiotic susceptibility (Baumgartner & Xia 2003)",
+       "So drainage matters more than the choice of drug"
       ],
       "cites": [
        "S05-010"
@@ -11154,7 +11158,8 @@
      {
       "q": "What is the prognosis for the tooth?",
       "key": [
-       "Good with complete RCT and a crown"
+       "Good with complete RCT and a crown: about 86% healed and 95% functional at 4-6 years in the Toronto study",
+       "Healing is lower with a pre-operative lesion; the valve does not change the tooth's prognosis"
       ],
       "cites": [
        "S09-004",
@@ -11164,7 +11169,8 @@
      {
       "q": "And the endocarditis risk?",
       "key": [
-       "Low with prophylaxis and good oral health"
+       "A prosthetic valve is in the AHA highest-risk group, so prophylaxis is indicated (Wilson 2021)",
+       "AHA 2021 stresses daily oral hygiene over antibiotics for lowering risk"
       ],
       "cites": [
        "S03-018"
@@ -11265,16 +11271,17 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy"
+       "No: healthy, with no condition that changes treatment",
+       "Still confirm medications, allergies and blood pressure at each visit"
       ],
       "cites": [
        "S03-017"
       ]
      },
      {
-      "q": "Antibiotics?",
+      "q": "Would you prescribe antibiotics? Why or why not?",
       "key": [
        "No: irreversible pulpitis is not an indication"
       ],
@@ -11530,7 +11537,7 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
        "Check tetanus and head injury"
       ],
@@ -11539,7 +11546,7 @@
       ]
      },
      {
-      "q": "Antibiotics?",
+      "q": "Would you prescribe antibiotics? Why or why not?",
       "key": [
        "Not routine for intrusion; consider for contaminated soft tissue"
       ],
@@ -11692,7 +11699,7 @@
       ]
      },
      {
-      "q": "What improves it?",
+      "q": "What improves that prognosis?",
       "key": [
        "Timely repositioning and early RCT"
       ],
@@ -11796,16 +11803,17 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy"
+       "No: healthy, with no condition that changes treatment",
+       "Still confirm medications, allergies and blood pressure at each visit"
       ],
       "cites": [
        "S03-017"
       ]
      },
      {
-      "q": "Antibiotics?",
+      "q": "Would you prescribe antibiotics? Why or why not?",
       "key": [
        "No: not indicated for pulpitis"
       ],
@@ -11954,7 +11962,7 @@
       ]
      },
      {
-      "q": "What lowers it?",
+      "q": "What would lower that prognosis?",
       "key": [
        "Uncontrolled bleeding, a poor seal, irreversible inflammation"
       ],
@@ -12043,7 +12051,8 @@
      {
       "q": "How would you confirm it?",
       "key": [
-       "Exploratory flap to see the fracture line"
+       "Exploratory flap to see the fracture line",
+       "CBCT axial slices help, but the root filling lowers specificity (Hassan 2009)"
       ],
       "cites": [
        "S02-016",
@@ -12322,16 +12331,17 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy"
+       "No: healthy, with no condition that changes treatment",
+       "Still confirm medications, allergies and blood pressure at each visit"
       ],
       "cites": [
        "S03-017"
       ]
      },
      {
-      "q": "Antibiotics?",
+      "q": "Would you prescribe antibiotics? Why or why not?",
       "key": [
        "No systemic antibiotics for a localized chronic infection"
       ],
@@ -12392,7 +12402,7 @@
       ]
      }
     ],
-    "followup": "Where do the stem cells come from?"
+    "followup": "What would you change if you tried regeneration again?"
    },
    {
     "n": 6,
@@ -12594,9 +12604,10 @@
       ]
      },
      {
-      "q": "Antibiotics now?",
+      "q": "Would you prescribe antibiotics now?",
       "key": [
-       "No: asymptomatic apical periodontitis"
+       "No: asymptomatic apical periodontitis with no swelling or systemic signs",
+       "Antibiotics are not recommended for apical periodontitis or a localized abscess (ADA 2019)"
       ],
       "cites": [
        "S07-016"
@@ -12724,7 +12735,7 @@
      {
       "q": "Does visit number change flare-ups?",
       "key": [
-       "No meaningful difference"
+       "No meaningful difference in post-operative pain or flare-ups between single and multiple visits (Sathorn 2008)"
       ],
       "cites": [
        "S08-005"
@@ -12739,7 +12750,8 @@
      {
       "q": "What is the prognosis?",
       "key": [
-       "Good, slightly lower than without a lesion"
+       "Good: about 86% healed and 95% functional at 4-6 years in the Toronto study",
+       "A pre-operative lesion lowers healing somewhat (de Chevigny 2008; Ng 2011)"
       ],
       "cites": [
        "S09-004",
@@ -12749,7 +12761,8 @@
      {
       "q": "What decides healing most?",
       "key": [
-       "Disinfection and a good coronal seal"
+       "Disinfection: 94% healed with a negative culture at filling vs 68% when bacteria remained (Sjögren 1997)",
+       "Adequate root filling and coronal restoration together give the best results (Gillen 2011)"
       ],
       "cites": [
        "S09-026",
@@ -12775,10 +12788,12 @@
      {
       "q": "What if it is smaller but not gone at 1 year?",
       "key": [
-       "Healing: keep monitoring"
+       "Healing, not failure: keep reviewing",
+       "Most healing shows by 1 year, but some lesions take up to 4 years (Ørstavik 1996)"
       ],
       "cites": [
-       "S10-003"
+       "S10-003",
+       "S10-001"
       ]
      }
     ],
@@ -12810,7 +12825,7 @@
       ]
      },
      {
-      "q": "Anything to plan for?",
+      "q": "Is there anything on the film you need to plan around?",
       "key": [
        "Mental foramen near the premolar apex: relevant for anaesthesia and any surgery"
       ],
@@ -12954,7 +12969,8 @@
      {
       "q": "Why stay within the canal?",
       "key": [
-       "Over-instrumentation causes bacteremia"
+       "Bacteremia was rare when instrumentation stayed within the canal but occurred when necrotic canals were over-instrumented (Baumgartner 1976)",
+       "Matters more for a patient at cardiac risk"
       ],
       "cites": [
        "S03-016"
@@ -13004,7 +13020,8 @@
      {
       "q": "What is the prognosis?",
       "key": [
-       "Good for the tooth"
+       "Good: initial treatment healed about 83-89% in Ng 2011, and 86% healed with 95% functional at 4-6 years in the Toronto study",
+       "Neither the pacemaker nor the antiplatelet drugs lower it; a pre-operative lesion does"
       ],
       "cites": [
        "S09-001",
@@ -13099,7 +13116,8 @@
      {
       "q": "Is she healed?",
       "key": [
-       "Healing, and functional"
+       "Healing and functional in Friedman & Mor terms: no symptoms, lesion smaller",
+       "Not healed radiographically yet; after surgery this may be incomplete healing (scar)"
       ],
       "cites": [
        "S10-003"
@@ -13112,18 +13130,20 @@
     "n": 3,
     "questions": [
      {
-      "q": "Any medical concerns?",
+      "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy"
+       "No: healthy, with no condition that changes treatment",
+       "Still confirm medications, allergies and blood pressure at each visit"
       ],
       "cites": [
        "S03-017"
       ]
      },
      {
-      "q": "Antibiotics?",
+      "q": "Would you prescribe antibiotics? Why or why not?",
       "key": [
-       "No"
+       "No: there is no spreading infection or systemic involvement",
+       "Antibiotics do not treat pulpitis, apical periodontitis or a localized abscess (ADA 2019)"
       ],
       "cites": [
        "S07-016"
@@ -13155,7 +13175,7 @@
       ]
      }
     ],
-    "followup": "When would you biopsy?"
+    "followup": "What would make you re-operate rather than keep waiting?"
    },
    {
     "n": 5,
@@ -13187,7 +13207,8 @@
      {
       "q": "What do you do now?",
       "key": [
-       "Nothing surgical: monitor"
+       "Nothing surgical while she is symptom-free: keep monitoring",
+       "Persisting radiolucencies after surgery are often scar tissue (42% on histology in Kruse 2017), and CBCT over-calls them as disease"
       ],
       "cites": [
        "S10-014",
@@ -13248,7 +13269,8 @@
      {
       "q": "Is a scar a complication?",
       "key": [
-       "No: it is a form of healing"
+       "No: incomplete healing (scar) is one of the healing categories of Rud, Andreasen and Jensen 1972",
+       "It needs review, not treatment"
       ],
       "cites": [
        "S10-009"

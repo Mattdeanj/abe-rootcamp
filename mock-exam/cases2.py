@@ -111,7 +111,7 @@ def more(Q,S):
  S(8,[Q("You perforate labially. What do you do?",["Stop and confirm with an apex locator or radiograph","Repair immediately with MTA","Tell the patient; prognosis depends on size, location and time to repair"],["S08-010","S08-011"]),
       Q("What other risks are specific to calcified canals?",["Ledges and instrument separation","Weakening the root while searching"],["S08-007"])],
    "How does the location of a perforation change its prognosis?"),
- S(9,[Q("What is the prognosis if you find and treat the canal?",["Similar to other teeth with a lesion"],["S09-001","S09-004"]),
+ S(9,[Q("What is the prognosis if you find and treat the canal?",["Similar to other teeth with a lesion: initial treatment succeeds about 83-89% (Ng 2011)","Lower if the canal cannot be negotiated to length"],["S09-001","S09-004"]),
       Q("And with surgery?",["Microsurgery heals about 94% of cases"],["S09-008"])],
    "What does a perforation do to the prognosis?"),
  S(10,[Q("How would you evaluate healing?",["Radiographs at 6 and 12 months; continue up to 4 years if healing is incomplete"],["S10-004","S10-001"]),
