@@ -501,5 +501,76 @@
    "S01-018"
   ],
   "why": "The AAE/AAOMR 2025 statement supports limited field of view CBCT selectively, when 2D imaging is not enough (Sousa Melo 2025). Dose depends on field of view and settings: adult effective doses ranged about 5-652 µSv for small fields and 46-1073 µSv for large (Ludlow 2015), so choose the smallest field that answers the question."
+ },
+ {
+  "id": "c43",
+  "title": "Deep caries in a young adult",
+  "stem": "A 22-year-old has brief, sharp pain to cold on #19 that stops within seconds. The bitewing shows caries reaching the inner quarter of the dentin. The tooth is normal to percussion.",
+  "ask": "Which sources guide how you remove the caries and what you place if the pulp is exposed?",
+  "ans": [
+   "S06-037",
+   "S05-011",
+   "S06-019"
+  ],
+  "why": "The ESE 2019 position statement recommends selective caries removal in deep lesions and calcium silicate cements for capping or pulpotomy of exposed vital pulps (Duncan 2019). The reason to avoid exposure is biological: inflammation became severe and irreversible once bacteria were within about 0.5 mm of the pulp (Reeves & Stanley 1966). If you do expose it, MTA direct caps of carious exposures in young permanent teeth had about 98% favourable outcomes over up to 9 years (Bogen 2008)."
+ },
+ {
+  "id": "c44",
+  "title": "One bad root on a crowned molar",
+  "stem": "Crowned, root-filled #30 has a 9 mm narrow pocket on the distal only and a sinus tract near the gingival margin. The film shows a J-shaped radiolucency along the distal root. The mesial root looks sound and the patient wants to keep the tooth.",
+  "ask": "Which sources do you use to name the problem and justify removing only the distal root?",
+  "ans": [
+   "S02-016",
+   "S09-021",
+   "S01-011"
+  ],
+  "why": "A narrow isolated pocket, a sinus tract near the margin and a J-shaped lesion are the typical findings of a vertical root fracture (Tamse 1999). The fractured root is hopeless, and treatment is extraction or root resection (Tamse 2006), so hemisection keeps the sound mesial half. CBCT axial slices detected fractures better than periapicals, though root filling material lowers specificity (Hassan 2009)."
+ },
+ {
+  "id": "c45",
+  "title": "A regenerative case that did not heal",
+  "stem": "Twelve months after regenerative treatment of immature #9 in a 10-year-old, the sinus tract is still there, the lesion has not shrunk and the root walls have not thickened.",
+  "ask": "Which sources support switching to apexification, and what outcome can you quote?",
+  "ans": [
+   "S06-047",
+   "S06-024",
+   "S09-020"
+  ],
+  "why": "An umbrella review found regenerative treatment and apexification had comparable success, above 85%, with neither superior (Tewari 2025), so moving to an apical barrier is a sound fallback. An MTA apical barrier healed in about 90% of open-apex teeth (Mente 2013), and MTA apexification healed in about 94% after 10 years (Pace 2014)."
+ },
+ {
+  "id": "c46",
+  "title": "One visit or two for a large lesion",
+  "stem": "#12 is necrotic with an 8 mm apical radiolucency and no swelling. The patient asks whether you can finish in one appointment.",
+  "ask": "Which sources do you cite on healing and pain, and on what a calcium hydroxide dressing adds?",
+  "ans": [
+   "S06-046",
+   "S08-005",
+   "S06-014"
+  ],
+  "why": "A meta-analysis of 3 RCTs found single-visit treatment healed slightly more often (about 6%), but the difference was not significant (Sathorn 2005), and there was no meaningful difference in post-operative pain or flare-ups (Sathorn 2008). The argument for two visits is microbial: a 7-day calcium hydroxide dressing eliminated bacteria that survived instrumentation (Sjögren 1991)."
+ },
+ {
+  "id": "c47",
+  "title": "Pacemaker and two antiplatelet drugs",
+  "stem": "A 74-year-old with a pacemaker takes aspirin and clopidogrel after a coronary stent. #20 needs root canal treatment and the patient asks whether the medicines must stop and whether your devices are safe.",
+  "ask": "Which sources answer both questions?",
+  "ans": [
+   "S03-012",
+   "S03-010"
+  ],
+  "why": "Apex locators and electric pulp testers did not interfere with pacemakers or implantable defibrillators in the patients tested (Wilson 2006). Do not routinely stop aspirin or clopidogrel before dental surgery: bleeding is manageable locally and stopping raises thrombotic risk (Napeñas 2009)."
+ },
+ {
+  "id": "c48",
+  "title": "Shadow still there after surgery",
+  "stem": "A year after apical microsurgery on #8, the patient is symptom-free with no sinus tract, but a small radiolucency with an irregular outline remains at the apex.",
+  "ask": "Which sources do you use to classify the finding and decide what to do next?",
+  "ans": [
+   "S10-009",
+   "S10-014",
+   "S10-004"
+  ],
+  "why": "Rud, Andreasen and Jensen classified healing after apical surgery as complete, incomplete (scar), uncertain or unsatisfactory (Rud 1972). In re-operated teeth, 42% of persisting radiolucencies were scar tissue with no inflammation on histology, while CBCT called every case non-healed (Kruse 2017). With no symptoms, keep reviewing: the ESE recommends review at least at 1 year and up to 4 years if healing is incomplete (ESE 2006)."
  }
 ]

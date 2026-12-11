@@ -115,6 +115,24 @@ add('x24','File past the end of the root',film(incisor(root_end=320)+f'<path d="
     'Working length film during treatment of a necrotic tooth. What is wrong, and what risk does it carry?',
     ['File tip about 2 mm beyond the radiographic apex','Working length too long: confirm with an apex locator and shorten','Over-instrumentation of necrotic canals pushes bacteria and debris out (bacteremia, flare-up)','With an overlong length, irrigant can be extruded: sodium hypochlorite accident'],['S06-007','S03-016','S08-012'])
 
+# ---- round 4 (job 58) ----
+add('x25','A line across the root',film(incisor()+f'<path d="M118 228 L182 214" stroke="{DARK}" stroke-width="6"/>','Single incisor with a dark horizontal line crossing the middle third of the root'),
+    'A 19-year-old was hit in the face 3 days ago. The incisor is slightly mobile and responds to cold. What do you see, and what decides the outcome?',
+    ['Thin radiolucent line crossing the root in the middle third: horizontal root fracture','A fracture shows only when the beam runs nearly parallel to its plane: take more than one angle','Reposition if displaced and splint flexibly; treat the coronal segment only if it becomes necrotic','Healing type depends on root development, displacement and splinting'],['S01-012','S09-019','S06-038'])
+add('x26','Ballooned canal that breaks through',film(incisor()+blob(150,200,22,30,CAN)+blob(180,204,16,20,DARK,.9),'Incisor whose canal widens into an oval in the mid-root, with the defect reaching the side of the root and a radiolucency beside it'),
+    'The tooth is symptom-free with a pink spot near the gingiva. What do you see, and what changes the prognosis?',
+    ['Oval enlargement of the canal centred on it: internal resorption, confirm with a shifted film','Here the defect reaches the root surface with a lateral lesion: perforating internal resorption','Prognosis is that of a perforation: size, location relative to the crestal bone and time to repair','Remove the pulp tissue, then repair the perforating defect with a calcium silicate cement; perforations repaired with MTA healed in about 86%'],['S04-014','S08-010','S08-011'])
+add('x27','Small shadow after apical surgery',film(incisor(root_end=300,fill=True)+f'<rect x="140" y="278" width="20" height="12" fill="#fff"/>'+f'<path d="M150 300 q20 2 22 14 q-4 10 -16 8 q-8 8 -16 0 q-6 -10 10 -22 z" fill="{DARK}" opacity=".75"/>','Root-filled incisor with a shortened root, a bright root-end filling and a small irregular radiolucency beside the apex'),
+    'One year after microsurgery the patient has no symptoms and no sinus tract. Healed or not?',
+    ['Root resected with a dense root-end filling in place','Small, irregular radiolucency set off to the side of the apex','Fits incomplete healing (scar tissue) in the Rud, Andreasen and Jensen scheme','Many such lesions are scar tissue on histology; review at intervals rather than re-operate'],['S10-009','S10-014','S10-004'])
+mhalf=(f'<path d="M70 70 Q110 46 150 52 L150 170 L74 170 Z" fill="#fff"/>'
+       f'<path d="M80 165 Q70 260 92 330 L118 330 Q120 240 140 190 L150 168 Z" fill="{DENT}" stroke="{PDL}" stroke-width="4"/>'
+       f'<path d="M104 150 Q96 240 104 322" stroke="{GPC}" stroke-width="6" fill="none"/>'
+       f'<rect x="168" y="176" width="54" height="150" rx="20" fill="{BONE}" opacity=".5"/>')
+add('x28','A molar with only one root',film(mhalf,'Lower molar region with only the mesial half and mesial root present, restored with a crown, and bone filling the distal site'),
+    'Two years ago the distal root of this lower molar was removed because of a vertical root fracture. What do you check?',
+    ['Mesial half kept as a single-rooted tooth under a crown; distal site filled with bone','The distal root was hopeless once fractured, so root resection was the alternative to extraction','Check the furcation side of the mesial root for a narrow pocket or new lesion','Full cuspal coverage matters: uncrowned root-filled teeth were lost about six times more often'],['S09-021','S02-016','S06-017'])
+
 json.dump(X,open(os.path.join(ROOT,'citation-trainer','xray.json'),'w'),ensure_ascii=False)
 if os.environ.get('XRAY_PREVIEW'):  # optional contact sheet of every film, e.g. XRAY_PREVIEW=/tmp/films.html
     open(os.environ['XRAY_PREVIEW'],'w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:190px">'+x['svg']+'<div style="font:12px sans-serif">'+x['id']+'</div></div>' for x in X)+'</body></html>')
