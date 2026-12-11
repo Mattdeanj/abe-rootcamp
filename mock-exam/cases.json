@@ -11730,5 +11730,1582 @@
     "followup": "What would you do if resorption appeared at 6 months?"
    }
   ]
+ },
+ {
+  "id": "m43",
+  "title": "Deep cavity in a young adult",
+  "teeth": "#19",
+  "patient": "24-year-old woman",
+  "cc": "\"Cold drinks hurt on my lower left, but it goes away quickly.\"",
+  "history": "Healthy. No medications. No allergies.",
+  "exam": "#19 has a large occlusal-distal carious lesion. No swelling. Probing normal.",
+  "tests": "#19: sharp pain to cold that stops within 2 seconds of removing it. Percussion and palpation normal. #18 and #20: normal.",
+  "images": "Bitewing and periapical films: radiolucent caries reaching the inner quarter of dentin, close to the distal pulp horn. Normal PDL and lamina dura.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Deep caries near the pulp horn",
+       "Normal periapical tissues"
+      ],
+      "cites": [
+       "S01-001"
+      ]
+     },
+     {
+      "q": "Can the film tell you whether the pulp will be exposed?",
+      "key": [
+       "Not reliably: plan for a possible exposure and for selective caries removal"
+      ],
+      "cites": [
+       "S06-037"
+      ]
+     }
+    ],
+    "followup": "Why might a periapical lesion not show yet even if the pulp were necrotic?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the tests tell you?",
+      "key": [
+       "Short, sharp response that resolves: reversible pulpitis",
+       "Normal apical tests"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "How well does clinical diagnosis match the pulp's real state?",
+      "key": [
+       "About 96% agreement for normal/reversible pulpitis, 84% for irreversible"
+      ],
+      "cites": [
+       "S02-003"
+      ]
+     }
+    ],
+    "followup": "What would make you change the diagnosis to irreversible pulpitis?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Any medical concerns?",
+      "key": [
+       "Healthy"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     },
+     {
+      "q": "Antibiotics?",
+      "key": [
+       "No: not indicated for pulpitis"
+      ],
+      "cites": [
+       "S07-016"
+      ]
+     }
+    ],
+    "followup": "Which patients need special care before vital pulp therapy?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Reversible pulpitis with normal apical tissues, #19"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Selective (partial) caries removal and a sealed restoration",
+       "If the pulp is exposed: direct pulp cap or partial pulpotomy with a calcium silicate"
+      ],
+      "cites": [
+       "S06-037",
+       "S06-019"
+      ]
+     }
+    ],
+    "followup": "How would a grading of pulpitis help choose the treatment?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "What drives the pulp's inflammation?",
+      "key": [
+       "Bacteria and their products through the dentin; severity rises as they approach the pulp"
+      ],
+      "cites": [
+       "S05-011"
+      ]
+     },
+     {
+      "q": "Why does remaining dentin matter?",
+      "key": [
+       "Remaining dentin thickness is the main factor for pulp survival; under 0.5 mm injury rises"
+      ],
+      "cites": [
+       "S05-018"
+      ]
+     }
+    ],
+    "followup": "How close must bacteria be for pulpitis to become irreversible?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you manage the caries?",
+      "key": [
+       "Rubber dam, clean the periphery fully, leave leathery dentin over the pulp (selective removal), seal with a bonded restoration"
+      ],
+      "cites": [
+       "S06-037"
+      ]
+     },
+     {
+      "q": "And if the pulp is exposed?",
+      "key": [
+       "Disinfect with sodium hypochlorite, control bleeding, cap with MTA or another calcium silicate, seal immediately"
+      ],
+      "cites": [
+       "S06-019",
+       "S06-037"
+      ]
+     }
+    ],
+    "followup": "What would you do if bleeding did not stop within a few minutes?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why use a calcium silicate rather than calcium hydroxide?",
+      "key": [
+       "Thicker, more uniform dentin bridges with less inflammation"
+      ],
+      "cites": [
+       "S06-021"
+      ]
+     },
+     {
+      "q": "Why can an inflamed pulp heal?",
+      "key": [
+       "Removing bacteria lets the pulp repair; exposed pulps without bacteria heal with dentin bridges"
+      ],
+      "cites": [
+       "S05-001"
+      ]
+     }
+    ],
+    "followup": "What is the role of the seal over the cap?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What can go wrong?",
+      "key": [
+       "Pulp necrosis later",
+       "Post-operative sensitivity",
+       "Failure of the restoration's seal"
+      ],
+      "cites": [
+       "S06-019"
+      ]
+     },
+     {
+      "q": "How would you recognise failure?",
+      "key": [
+       "Lingering pain, spontaneous pain, loss of response, or a lesion"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     }
+    ],
+    "followup": "What would you do if the tooth became symptomatic at 3 months?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Good: MTA caps of carious exposures in young teeth had about 98% favourable outcomes"
+      ],
+      "cites": [
+       "S06-019"
+      ]
+     },
+     {
+      "q": "What lowers it?",
+      "key": [
+       "Uncontrolled bleeding, a poor seal, irreversible inflammation"
+      ],
+      "cites": [
+       "S06-037"
+      ]
+     }
+    ],
+    "followup": "How does age affect vital pulp therapy outcomes?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Pulp tests and radiographs at 6 and 12 months, then yearly"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "What signs show success?",
+      "key": [
+       "Normal cold response, no symptoms, no lesion; a dentin bridge if capped"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "When would you consider the outcome healed?"
+   }
+  ]
+ },
+ {
+  "id": "m44",
+  "title": "Lower molar with one bad root",
+  "teeth": "#30",
+  "patient": "58-year-old man",
+  "cc": "\"There is a bump on my gum by my crowned molar.\"",
+  "history": "Type 2 diabetes, well controlled (HbA1c 6.8%), on metformin. No allergies.",
+  "exam": "#30 has a crown with good margins and a root filling done 8 years ago. Sinus tract at the level of the distal root. Narrow 9 mm pocket on the distal-buccal; elsewhere 2-3 mm. #29 and #31 are sound abutment candidates.",
+  "tests": "#30: no response (root filled). Percussion mildly tender. Mobility normal.",
+  "images": "Periapical film: J-shaped radiolucency along the distal root to its apex; the mesial root and its periapex look normal. Limited-field CBCT: bone loss along the buccal of the distal root only; furcation bone intact; roots well separated.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What does the J-shaped lesion suggest?",
+      "key": [
+       "Vertical root fracture of the distal root"
+      ],
+      "cites": [
+       "S02-016"
+      ]
+     },
+     {
+      "q": "What does the CBCT add?",
+      "key": [
+       "Bone loss pattern on one root only; furcation intact; root separation for resection"
+      ],
+      "cites": [
+       "S01-011",
+       "S01-007"
+      ]
+     }
+    ],
+    "followup": "Why can CBCT miss the fracture line itself?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "Which clinical signs support a fracture?",
+      "key": [
+       "Narrow isolated deep pocket and a sinus tract near the gingival margin"
+      ],
+      "cites": [
+       "S02-016",
+       "S02-017"
+      ]
+     },
+     {
+      "q": "How would you confirm it?",
+      "key": [
+       "Exploratory flap to see the fracture line"
+      ],
+      "cites": [
+       "S02-016",
+       "S01-011"
+      ]
+     }
+    ],
+    "followup": "What does a two-sinus-tract pattern suggest?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Does his diabetes matter?",
+      "key": [
+       "Well controlled: proceed; diabetes is associated with poorer endodontic outcomes and tooth loss"
+      ],
+      "cites": [
+       "S03-004",
+       "S03-003"
+      ]
+     },
+     {
+      "q": "What else do you check?",
+      "key": [
+       "Glycemic control on the day; healing after surgery"
+      ],
+      "cites": [
+       "S03-005"
+      ]
+     }
+    ],
+    "followup": "How would poorly controlled diabetes change your plan?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Previously treated, chronic apical abscess, #30",
+       "Vertical root fracture of the distal root"
+      ],
+      "cites": [
+       "S04-001",
+       "S02-016"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Root resection (hemisection) keeping the mesial half",
+       "Extraction and implant"
+      ],
+      "cites": [
+       "S09-021",
+       "S09-025"
+      ]
+     }
+    ],
+    "followup": "When is hemisection better than extraction?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why did the root fracture?",
+      "key": [
+       "Loss of tooth structure, wedging forces from a post or obturation, occlusal load"
+      ],
+      "cites": [
+       "S08-015",
+       "S02-016"
+      ]
+     },
+     {
+      "q": "Why does a fractured root have a hopeless prognosis?",
+      "key": [
+       "Bacteria in the fracture line cannot be removed; bone loss continues"
+      ],
+      "cites": [
+       "S09-021"
+      ]
+     }
+    ],
+    "followup": "What role did the root filling technique play?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you do a hemisection?",
+      "key": [
+       "Confirm the mesial root's root filling is sound",
+       "Section through the furcation, remove the distal half, smooth the furcal margin",
+       "Restore the mesial half as a premolar or abutment"
+      ],
+      "cites": [
+       "S09-021"
+      ]
+     },
+     {
+      "q": "What about the restoration?",
+      "key": [
+       "Re-crown; consider splinting or a bridge if mobility or load is a concern"
+      ],
+      "cites": [
+       "S06-017"
+      ]
+     }
+    ],
+    "followup": "Why must the root filling of the kept root be adequate first?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why does the furcation matter?",
+      "key": [
+       "Intact furcation bone and separate roots make resection possible"
+      ],
+      "cites": [
+       "S02-019"
+      ]
+     },
+     {
+      "q": "How does the periodontium heal after removing the fractured root?",
+      "key": [
+       "Inflammation from the fracture is removed with it"
+      ],
+      "cites": [
+       "S09-021"
+      ]
+     }
+    ],
+    "followup": "How would a Glickman class III furcation change the plan?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What can go wrong?",
+      "key": [
+       "Fracture of the remaining root",
+       "Periodontal breakdown",
+       "Caries at the cut surface"
+      ],
+      "cites": [
+       "S09-021"
+      ]
+     },
+     {
+      "q": "What are the risks of the implant alternative?",
+      "key": [
+       "Surgery, cost, peri-implantitis; implants and root-filled teeth had similar failure rates, and smoking raised implant failure"
+      ],
+      "cites": [
+       "S09-013"
+      ]
+     }
+    ],
+    "followup": "What would make you choose extraction instead?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Fair for the resected tooth with good restoration and hygiene",
+       "Implants and restored root-filled teeth have similar survival"
+      ],
+      "cites": [
+       "S09-025",
+       "S09-012"
+      ]
+     },
+     {
+      "q": "What matters most for long-term success?",
+      "key": [
+       "Restoration and periodontal maintenance"
+      ],
+      "cites": [
+       "S09-022"
+      ]
+     }
+    ],
+    "followup": "How would you explain the choice to the patient?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Healing at 2 weeks, then periodontal and radiographic review at 6 and 12 months"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "What would you watch for?",
+      "key": [
+       "Probing depths, mobility, caries at the root surface"
+      ],
+      "cites": [
+       "S02-019"
+      ]
+     }
+    ],
+    "followup": "What would a new pocket on the mesial root mean?"
+   }
+  ]
+ },
+ {
+  "id": "m45",
+  "title": "Regenerative case that did not heal",
+  "teeth": "#9",
+  "patient": "10-year-old boy",
+  "cc": "\"My front tooth still has a pimple on the gum.\"",
+  "history": "Healthy. Hit #9 two years ago; regenerative endodontic treatment was done 9 months ago with triple antibiotic paste then a blood clot and MTA.",
+  "exam": "#9 is grey at the cervical third. Sinus tract on the labial gingiva. Not mobile.",
+  "tests": "#9: no response to cold or EPT. Percussion mildly tender. #8 and #10: normal.",
+  "images": "Periapical film: open apex, thin walls unchanged in length or thickness since treatment, periapical radiolucency slightly larger than 9 months ago. MTA barrier in the cervical third.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Lesion larger, no increase in root length or wall thickness: failed regeneration"
+      ],
+      "cites": [
+       "S06-044"
+      ]
+     },
+     {
+      "q": "Why compare films taken with the same projection?",
+      "key": [
+       "Changes in root length and width can only be judged on matched films"
+      ],
+      "cites": [
+       "S06-025"
+      ]
+     }
+    ],
+    "followup": "What would healing have looked like at 9 months?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the signs tell you?",
+      "key": [
+       "Persistent sinus tract and lesion: infection remains"
+      ],
+      "cites": [
+       "S02-018"
+      ]
+     },
+     {
+      "q": "Why is the crown grey?",
+      "key": [
+       "Staining from minocycline in the paste or from MTA"
+      ],
+      "cites": [
+       "S06-044"
+      ]
+     }
+    ],
+    "followup": "How reliable is EPT in this tooth?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Any medical concerns?",
+      "key": [
+       "Healthy"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     },
+     {
+      "q": "Antibiotics?",
+      "key": [
+       "No systemic antibiotics for a localized chronic infection"
+      ],
+      "cites": [
+       "S07-016"
+      ]
+     }
+    ],
+    "followup": "What would you ask about the original injury?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Previously initiated therapy with chronic apical abscess, #9",
+       "Failed regenerative treatment"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Re-do disinfection and attempt regeneration again",
+       "Apexification with an MTA apical plug"
+      ],
+      "cites": [
+       "S06-044",
+       "S06-024"
+      ]
+     }
+    ],
+    "followup": "Which would you choose and why?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why do regenerative cases fail?",
+      "key": [
+       "Persistent bacteria in the canal; stem cells survive only in a disinfected canal"
+      ],
+      "cites": [
+       "S06-026",
+       "S05-006"
+      ]
+     },
+     {
+      "q": "What about the irrigants used?",
+      "key": [
+       "High-concentration sodium hypochlorite harms stem cells; 1.5% then EDTA is advised"
+      ],
+      "cites": [
+       "S06-026"
+      ]
+     }
+    ],
+    "followup": "Where do the stem cells come from?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you do apexification?",
+      "key": [
+       "Remove the MTA and medicament, disinfect with sodium hypochlorite, calcium hydroxide dressing",
+       "Place a 3-5 mm MTA apical plug, then backfill and seal"
+      ],
+      "cites": [
+       "S06-024",
+       "S06-014"
+      ]
+     },
+     {
+      "q": "How do you treat the discoloration?",
+      "key": [
+       "Remove the staining material from the crown; internal bleaching later if needed"
+      ],
+      "cites": [
+       "S06-044"
+      ]
+     }
+    ],
+    "followup": "Why not leave calcium hydroxide for months to form a barrier?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why avoid long-term calcium hydroxide?",
+      "key": [
+       "It weakens dentin in immature teeth and raises fracture risk"
+      ],
+      "cites": [
+       "S07-022"
+      ]
+     },
+     {
+      "q": "How does calcium hydroxide kill bacteria?",
+      "key": [
+       "Hydroxyl ions damage membranes, proteins and DNA"
+      ],
+      "cites": [
+       "S07-020"
+      ]
+     }
+    ],
+    "followup": "How long would you leave the dressing before the plug?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What are the risks now?",
+      "key": [
+       "Cervical root fracture of the thin walls",
+       "Continued discoloration"
+      ],
+      "cites": [
+       "S07-022"
+      ]
+     },
+     {
+      "q": "How would you strengthen the tooth?",
+      "key": [
+       "Bonded composite in the canal after the plug"
+      ],
+      "cites": [
+       "S06-024"
+      ]
+     }
+    ],
+    "followup": "What would you tell the parents about fracture risk?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis with apexification?",
+      "key": [
+       "MTA apexification healed about 94% at 10 years"
+      ],
+      "cites": [
+       "S09-020"
+      ]
+     },
+     {
+      "q": "How does it compare with regeneration?",
+      "key": [
+       "Comparable success; regeneration better for root growth"
+      ],
+      "cites": [
+       "S06-047",
+       "S09-028"
+      ]
+     }
+    ],
+    "followup": "Is root development still possible after apexification?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "3, 6 and 12 months, then yearly"
+      ],
+      "cites": [
+       "S06-044"
+      ]
+     },
+     {
+      "q": "What counts as success?",
+      "key": [
+       "Sinus tract closed, lesion healing, no symptoms"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "When would you consider extraction?"
+   }
+  ]
+ },
+ {
+  "id": "m46",
+  "title": "One visit or two for a big lesion?",
+  "teeth": "#12",
+  "patient": "41-year-old woman",
+  "cc": "\"My dentist found a shadow on an x-ray of my upper tooth.\"",
+  "history": "Healthy. Penicillin allergy (rash). No medications.",
+  "exam": "#12 has a large mesial composite. No swelling, no sinus tract. Probing normal.",
+  "tests": "#12: no response to cold or EPT. Percussion and palpation normal. #11 and #13: normal.",
+  "images": "Periapical film: 7 mm periapical radiolucency at #12. One straight canal.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Periapical radiolucency on #12 with an intact restoration"
+      ],
+      "cites": [
+       "S01-001"
+      ]
+     },
+     {
+      "q": "Does lesion size tell you if it is a cyst?",
+      "key": [
+       "No: only histology tells; most lesions are granulomas or abscesses"
+      ],
+      "cites": [
+       "S04-002",
+       "S04-019"
+      ]
+     }
+    ],
+    "followup": "What percentage of lesions are true cysts?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the tests show?",
+      "key": [
+       "No response: pulp necrosis",
+       "No symptoms: asymptomatic apical periodontitis"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "How sure are negative cold and EPT?",
+      "key": [
+       "Negative cold and EPT are reliable signs of necrosis"
+      ],
+      "cites": [
+       "S02-001"
+      ]
+     }
+    ],
+    "followup": "Why test the neighbouring teeth?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Does the penicillin allergy matter?",
+      "key": [
+       "Only if antibiotics become indicated; record the reaction"
+      ],
+      "cites": [
+       "S07-029"
+      ]
+     },
+     {
+      "q": "Antibiotics now?",
+      "key": [
+       "No: asymptomatic apical periodontitis"
+      ],
+      "cites": [
+       "S07-016"
+      ]
+     }
+    ],
+    "followup": "What would you give for a spreading infection in this patient?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Pulp necrosis with asymptomatic apical periodontitis, #12"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "One visit or two?",
+      "key": [
+       "Either is acceptable: healing and pain were not significantly different",
+       "Two visits with calcium hydroxide if canals cannot be dried or time runs out"
+      ],
+      "cites": [
+       "S06-046",
+       "S08-005"
+      ]
+     }
+    ],
+    "followup": "What would make you choose two visits?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "What causes the lesion?",
+      "key": [
+       "Bacteria in the necrotic canal, mostly anaerobes, in biofilms"
+      ],
+      "cites": [
+       "S05-002",
+       "S05-006"
+      ]
+     },
+     {
+      "q": "Why does a negative culture matter?",
+      "key": [
+       "Teeth healed 94% when the canal was culture-negative at filling vs 68% when bacteria remained"
+      ],
+      "cites": [
+       "S09-026"
+      ]
+     }
+    ],
+    "followup": "What does that tell you about disinfection?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you treat it?",
+      "key": [
+       "Rubber dam, working length with apex locator, shaping, sodium hypochlorite with activation, EDTA final rinse",
+       "Obturate when dry; otherwise calcium hydroxide for 7 days"
+      ],
+      "cites": [
+       "S06-007",
+       "S06-011",
+       "S06-014"
+      ]
+     },
+     {
+      "q": "Why EDTA?",
+      "key": [
+       "Removes the smear layer so irrigant and sealer reach the tubules"
+      ],
+      "cites": [
+       "S06-011"
+      ]
+     }
+    ],
+    "followup": "Why must you not mix sodium hypochlorite and chlorhexidine?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "What does calcium hydroxide add between visits?",
+      "key": [
+       "A 7-day dressing eliminated bacteria that survived instrumentation"
+      ],
+      "cites": [
+       "S06-014"
+      ]
+     },
+     {
+      "q": "How does it work?",
+      "key": [
+       "High pH from hydroxyl ions"
+      ],
+      "cites": [
+       "S07-020"
+      ]
+     }
+    ],
+    "followup": "Which organism resists calcium hydroxide?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What are the risks?",
+      "key": [
+       "Flare-up (about 3-8%)",
+       "Post-operative pain"
+      ],
+      "cites": [
+       "S08-001",
+       "S08-002"
+      ]
+     },
+     {
+      "q": "Does visit number change flare-ups?",
+      "key": [
+       "No meaningful difference"
+      ],
+      "cites": [
+       "S08-005"
+      ]
+     }
+    ],
+    "followup": "Who is at higher risk of a flare-up?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Good, slightly lower than without a lesion"
+      ],
+      "cites": [
+       "S09-004",
+       "S09-001"
+      ]
+     },
+     {
+      "q": "What decides healing most?",
+      "key": [
+       "Disinfection and a good coronal seal"
+      ],
+      "cites": [
+       "S09-026",
+       "S09-022"
+      ]
+     }
+    ],
+    "followup": "How long can healing take?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "1 year, then up to 4 years if healing is incomplete"
+      ],
+      "cites": [
+       "S10-004",
+       "S10-001"
+      ]
+     },
+     {
+      "q": "What if it is smaller but not gone at 1 year?",
+      "key": [
+       "Healing: keep monitoring"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "When would you consider surgery?"
+   }
+  ]
+ },
+ {
+  "id": "m47",
+  "title": "Pacemaker and blood thinners",
+  "teeth": "#20",
+  "patient": "74-year-old man",
+  "cc": "\"My lower tooth aches when I bite.\"",
+  "history": "Coronary stent 8 months ago, on aspirin and clopidogrel. Pacemaker for heart block. Hypertension (lisinopril). No allergies.",
+  "exam": "#20 has a large amalgam with recurrent caries. No swelling. Probing normal.",
+  "tests": "#20: no response to cold. Percussion: tender. Palpation: normal. #19 and #21: normal.",
+  "images": "Periapical film: recurrent caries into the pulp, widened apical PDL, small periapical radiolucency.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "What do the films show?",
+      "key": [
+       "Caries into the pulp, early apical lesion"
+      ],
+      "cites": [
+       "S01-001"
+      ]
+     },
+     {
+      "q": "Anything to plan for?",
+      "key": [
+       "Mental foramen near the premolar apex: relevant for anaesthesia and any surgery"
+      ],
+      "cites": [
+       "S01-007"
+      ]
+     }
+    ],
+    "followup": "Would you take a CBCT?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the tests show?",
+      "key": [
+       "Pulp necrosis with symptomatic apical periodontitis"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "Can you use EPT and an apex locator with his pacemaker?",
+      "key": [
+       "Yes: they did not interfere with pacemakers or ICDs in patients tested"
+      ],
+      "cites": [
+       "S03-012"
+      ]
+     }
+    ],
+    "followup": "Which electrical devices would you still avoid near a pacemaker?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Should he stop aspirin and clopidogrel?",
+      "key": [
+       "No: do not stop dual antiplatelet therapy, especially within a year of a stent; manage bleeding locally"
+      ],
+      "cites": [
+       "S03-010"
+      ]
+     },
+     {
+      "q": "Who do you talk to?",
+      "key": [
+       "His cardiologist if any surgery is considered"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     }
+    ],
+    "followup": "What local measures control bleeding?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Pulp necrosis with symptomatic apical periodontitis, #20"
+      ],
+      "cites": [
+       "S04-001"
+      ]
+     },
+     {
+      "q": "What are the options?",
+      "key": [
+       "Non-surgical RCT and a crown",
+       "Extraction"
+      ],
+      "cites": [
+       "S09-001"
+      ]
+     }
+    ],
+    "followup": "Why is RCT safer than extraction for him?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "What causes the apical inflammation?",
+      "key": [
+       "Bacteria from the necrotic pulp; cytokines drive bone resorption"
+      ],
+      "cites": [
+       "S05-001",
+       "S05-016"
+      ]
+     },
+     {
+      "q": "Why can a necrotic tooth be tender?",
+      "key": [
+       "Inflammation of the apical PDL"
+      ],
+      "cites": [
+       "S05-016"
+      ]
+     }
+    ],
+    "followup": "Which cytokines drive bone resorption?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "How do you treat him?",
+      "key": [
+       "Short morning visits, blood pressure check, local anaesthetic with limited epinephrine",
+       "Non-surgical RCT; avoid over-instrumentation",
+       "Crown afterwards"
+      ],
+      "cites": [
+       "S03-017",
+       "S03-016",
+       "S06-017"
+      ]
+     },
+     {
+      "q": "Which analgesics?",
+      "key": [
+       "Acetaminophen preferred; use NSAIDs with caution given his cardiovascular disease and antiplatelet drugs"
+      ],
+      "cites": [
+       "S03-014",
+       "S07-027"
+      ]
+     }
+    ],
+    "followup": "How would you manage pain if acetaminophen were not enough?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why stay within the canal?",
+      "key": [
+       "Over-instrumentation causes bacteremia"
+      ],
+      "cites": [
+       "S03-016"
+      ]
+     },
+     {
+      "q": "Does he need endocarditis prophylaxis?",
+      "key": [
+       "No: a stent and pacemaker are not highest-risk conditions"
+      ],
+      "cites": [
+       "S03-018"
+      ]
+     }
+    ],
+    "followup": "Which cardiac conditions do need prophylaxis?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What could go wrong?",
+      "key": [
+       "Bleeding",
+       "Cardiac event in the chair"
+      ],
+      "cites": [
+       "S03-010",
+       "S03-013"
+      ]
+     },
+     {
+      "q": "What would chest pain or jaw pain on exertion mean?",
+      "key": [
+       "Possible cardiac ischaemia: stop and call emergency services"
+      ],
+      "cites": [
+       "S03-013"
+      ]
+     }
+    ],
+    "followup": "What is in your emergency kit for this?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Good for the tooth"
+      ],
+      "cites": [
+       "S09-001",
+       "S09-004"
+      ]
+     },
+     {
+      "q": "Does age lower healing?",
+      "key": [
+       "Not by itself; systemic disease may"
+      ],
+      "cites": [
+       "S03-005"
+      ]
+     }
+    ],
+    "followup": "How would you discuss prognosis with him?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Review symptoms in a week; radiograph at 6-12 months"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "What counts as success?",
+      "key": [
+       "No symptoms, lesion healing"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "What would you do if he needed apical surgery later?"
+   }
+  ]
+ },
+ {
+  "id": "m48",
+  "title": "Shadow still there a year after surgery",
+  "teeth": "#8",
+  "patient": "52-year-old woman",
+  "cc": "\"My dentist says the x-ray still shows a shadow after my surgery last year.\"",
+  "history": "Healthy. Apical microsurgery on #8 12 months ago (MTA root-end filling). No symptoms since.",
+  "exam": "#8 has a crown. No swelling, no sinus tract, healed scar in the mucosa. Probing 2-3 mm. Not mobile.",
+  "tests": "#8: no response (root filled). Percussion and palpation normal.",
+  "images": "Periapical film: resected root with a root-end filling; small irregular radiolucency at the apex, asymmetric and not continuous with the PDL, with bone trabeculae growing in. Pre-surgery film showed an 8 mm lesion.",
+  "sections": [
+   {
+    "n": 1,
+    "questions": [
+     {
+      "q": "How do you read the film?",
+      "key": [
+       "Incomplete healing (scar): irregular, asymmetric radiolucency separate from the root end"
+      ],
+      "cites": [
+       "S10-009"
+      ]
+     },
+     {
+      "q": "Would a CBCT help?",
+      "key": [
+       "It may overcall failure: CBCT called every persisting radiolucency non-healed, though 42% were scar tissue on histology"
+      ],
+      "cites": [
+       "S10-014"
+      ]
+     }
+    ],
+    "followup": "What are Rud and Molven's four categories?"
+   },
+   {
+    "n": 2,
+    "questions": [
+     {
+      "q": "What do the clinical findings tell you?",
+      "key": [
+       "No symptoms, no sinus tract, normal tests: clinically healthy"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     },
+     {
+      "q": "Is she healed?",
+      "key": [
+       "Healing, and functional"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "What would change your mind?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "Any medical concerns?",
+      "key": [
+       "Healthy"
+      ],
+      "cites": [
+       "S03-017"
+      ]
+     },
+     {
+      "q": "Antibiotics?",
+      "key": [
+       "No"
+      ],
+      "cites": [
+       "S07-016"
+      ]
+     }
+    ],
+    "followup": "Which conditions slow bone healing?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Previously treated with normal apical tissues clinically; radiographic incomplete healing (scar), #8"
+      ],
+      "cites": [
+       "S04-001",
+       "S10-009"
+      ]
+     },
+     {
+      "q": "What else could the radiolucency be?",
+      "key": [
+       "Persistent disease, a cyst, or a non-endodontic lesion"
+      ],
+      "cites": [
+       "S04-007"
+      ]
+     }
+    ],
+    "followup": "When would you biopsy?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "Why does a scar form?",
+      "key": [
+       "Both cortical plates were lost; fibrous tissue fills the defect instead of bone"
+      ],
+      "cites": [
+       "S10-009"
+      ]
+     },
+     {
+      "q": "Why can a lesion persist after a good root filling?",
+      "key": [
+       "Extraradicular infection, cyst, foreign body or scar"
+      ],
+      "cites": [
+       "S05-007"
+      ]
+     }
+    ],
+    "followup": "Which persistent lesions will never heal without surgery?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "What do you do now?",
+      "key": [
+       "Nothing surgical: monitor"
+      ],
+      "cites": [
+       "S10-014",
+       "S10-004"
+      ]
+     },
+     {
+      "q": "When would you re-operate?",
+      "key": [
+       "Symptoms, a sinus tract, or a lesion that grows"
+      ],
+      "cites": [
+       "S10-003"
+      ]
+     }
+    ],
+    "followup": "What would a re-operation involve?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "What makes surgical healing likely?",
+      "key": [
+       "Microscope, ultrasonic preparation and MTA root-end filling"
+      ],
+      "cites": [
+       "S09-009",
+       "S06-029",
+       "S06-030"
+      ]
+     },
+     {
+      "q": "Why MTA?",
+      "key": [
+       "Less leakage than amalgam, IRM or Super EBA; biocompatible"
+      ],
+      "cites": [
+       "S06-030"
+      ]
+     }
+    ],
+    "followup": "What does the bevel angle do?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What complications can follow surgery?",
+      "key": [
+       "Persistent disease, scar, recession, paraesthesia in the mandible"
+      ],
+      "cites": [
+       "S08-013",
+       "S09-006"
+      ]
+     },
+     {
+      "q": "Is a scar a complication?",
+      "key": [
+       "No: it is a form of healing"
+      ],
+      "cites": [
+       "S10-009"
+      ]
+     }
+    ],
+    "followup": "How would you consent for apical surgery on an upper incisor?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Good: about 94% success with microsurgery, and cases healed early stay stable"
+      ],
+      "cites": [
+       "S09-008",
+       "S09-007"
+      ]
+     },
+     {
+      "q": "When does most healing show?",
+      "key": [
+       "Most surgical cases heal within 1 year, most by 7 months"
+      ],
+      "cites": [
+       "S10-010"
+      ]
+     }
+    ],
+    "followup": "What did Barone find about healing after surgery?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow up?",
+      "key": [
+       "Clinical and radiographic review yearly up to 4 years"
+      ],
+      "cites": [
+       "S10-004"
+      ]
+     },
+     {
+      "q": "What do you tell her?",
+      "key": [
+       "The shadow is likely scar; keep monitoring; come back with symptoms"
+      ],
+      "cites": [
+       "S10-014"
+      ]
+     }
+    ],
+    "followup": "When would you stop following her?"
+   }
+  ]
  }
 ]
