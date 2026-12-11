@@ -1,0 +1,60 @@
+{
+ "scale": [
+  {
+   "score": 3,
+   "label": "Excellent",
+   "desc": "Correct and complete. Reasoning is explicit, alternatives are weighed, and the answer is backed by the right literature with a sense of its level of evidence. Uses current terminology."
+  },
+  {
+   "score": 2,
+   "label": "Competent",
+   "desc": "Correct and safe. Covers the key points and gives a reason. Citations may be thin or general. This is the level to aim for on every section."
+  },
+  {
+   "score": 1,
+   "label": "Borderline",
+   "desc": "Partly correct. Misses key points, needs prompting, or gives an answer without a reason."
+  },
+  {
+   "score": 0,
+   "label": "Unsafe or not answered",
+   "desc": "Incorrect in a way that could harm the patient, or no answer."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Accuracy",
+   "desc": "Facts, numbers and terminology are right (AAE diagnostic terms for every diagnosis)."
+  },
+  {
+   "name": "Reasoning",
+   "desc": "Says why, not just what. Links findings to the decision."
+  },
+  {
+   "name": "Evidence",
+   "desc": "Cites relevant studies or guidelines when appropriate and especially when asked, and knows where they sit in the hierarchy of evidence."
+  },
+  {
+   "name": "Alternatives",
+   "desc": "Gives a preferred plan and reasonable alternatives with their pros and cons, including no treatment and extraction."
+  },
+  {
+   "name": "Patient factors",
+   "desc": "Adjusts for medical, psychological and ethical considerations. No ABE patient is completely healthy."
+  },
+  {
+   "name": "Communication",
+   "desc": "Organized, concise and confident. Answers the question asked, then stops."
+  }
+ ],
+ "hierarchy": [
+  "Systematic reviews and meta-analyses",
+  "Randomized controlled trials",
+  "Cohort studies (prospective, then retrospective)",
+  "Case-control studies",
+  "Case series and case reports",
+  "Expert opinion, animal and in vitro studies"
+ ],
+ "format": "Real exam: 3 sessions of 30 minutes, 2 examiners each (6 in all). Each case has 10 sections with 2 or 3 questions each, about 3 minutes per section. Each examiner scores each section independently (60 raw scores), adjusted for examiner severity and case difficulty. You may pass on a question and come back to it. Examiners avoid showing approval or disapproval, so 'let's move on' means nothing.",
+ "selfcheck": "For practice: score each section 0 to 3. A 2 or better on every section is the goal; any 0 in Diagnosis, Treatment or Complications needs review before anything else. The ABE does not publish a cut score, so these thresholds are only for practice."
+}

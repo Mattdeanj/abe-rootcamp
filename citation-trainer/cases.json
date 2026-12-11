@@ -1,0 +1,379 @@
+[
+ {
+  "id": "c01",
+  "title": "Lingering cold pain, normal film",
+  "stem": "A 45-year-old reports sharp pain on the lower left first molar that lingers about 30 seconds after cold, and it woke him twice this week. The tooth has a deep MOD composite. Percussion is normal and the periapical film shows no radiolucency.",
+  "ask": "Which studies support your diagnosis and treatment options?",
+  "ans": [
+   "S04-001",
+   "S01-001",
+   "S06-022"
+  ],
+  "why": "Name the diagnosis in AAE terms (symptomatic irreversible pulpitis, normal apical tissues), explain why a normal film does not rule out bone change, and mention that vital pulp therapy is now an accepted option for irreversible pulpitis."
+ },
+ {
+  "id": "c02",
+  "title": "Necrotic molar on IV bisphosphonate",
+  "stem": "A 62-year-old receiving IV zoledronic acid for metastatic breast cancer has a necrotic lower second molar with a sinus tract on the buccal gingiva. The tooth is restorable.",
+  "ask": "Which studies would you cite while planning treatment?",
+  "ans": [
+   "S03-007",
+   "S03-008",
+   "S02-018"
+  ],
+  "why": "Her MRONJ risk is high with oncologic dosing, so non-surgical root canal treatment is preferred over extraction. The sinus tract is lined by granulation tissue and should close once the canal is disinfected."
+ },
+ {
+  "id": "c03",
+  "title": "Prosthetic valve before surgery",
+  "stem": "A patient with a mechanical mitral valve needs apical microsurgery on a maxillary premolar. The cardiologist asks whether antibiotics are needed and why.",
+  "ask": "Which studies support your answer?",
+  "ans": [
+   "S03-018",
+   "S03-016"
+  ],
+  "why": "A prosthetic valve is in the AHA highest-risk group, and surgery that manipulates gingiva or the periapex needs prophylaxis. Cite the 2021 AHA statement, plus the evidence that endodontic procedures can cause bacteremia."
+ },
+ {
+  "id": "c04",
+  "title": "Post-retained molar with a narrow pocket",
+  "stem": "A lower first molar treated 6 years ago with a cast post now has a 9 mm narrow, isolated buccal pocket on the mesial root and a J-shaped radiolucency.",
+  "ask": "Which studies support your differential and prognosis?",
+  "ans": [
+   "S02-016",
+   "S02-017",
+   "S01-011",
+   "S09-021"
+  ],
+  "why": "A narrow isolated pocket and J-shaped lesion in a post-retained tooth point to vertical root fracture. CBCT helps but filling material lowers its specificity, and the prognosis for a VRF root is hopeless."
+ },
+ {
+  "id": "c05",
+  "title": "Avulsed incisor, 50 minutes dry",
+  "stem": "An 8-year-old's upper central incisor was knocked out at soccer and carried dry in a tissue for 50 minutes. The apex is wide open.",
+  "ask": "Which guidelines and studies guide replantation and follow-up?",
+  "ans": [
+   "S06-038",
+   "S06-032",
+   "S09-018",
+   "S10-011"
+  ],
+  "why": "Follow the AAE 2026 / IADT 2020 avulsion protocol. After more than 60 minutes dry the PDL is likely non-viable, so ankylosis and replacement resorption are expected; schedule the IADT recalls."
+ },
+ {
+  "id": "c06",
+  "title": "Treated upper molar, still sore",
+  "stem": "An upper first molar had root canal treatment 2 years ago and still aches on biting. The periapical film looks normal, and only three canals were filled.",
+  "ask": "Which studies justify further imaging and what you expect to find?",
+  "ans": [
+   "S01-008",
+   "S01-007",
+   "S01-013",
+   "S07-005"
+  ],
+  "why": "Periapical films miss many maxillary posterior lesions, so a limited-FOV CBCT is justified under the 2025 AAE/AAOMR statement. A missed MB2 is the likely cause, and CBCT finds MB2 reliably."
+ },
+ {
+  "id": "c07",
+  "title": "Carious exposure in a young molar",
+  "stem": "While removing deep caries on a 25-year-old's lower molar you expose the pulp at one point. Before treatment it showed reversible pulpitis, and bleeding stops in 2 minutes with NaOCl.",
+  "ask": "Which studies support keeping the pulp vital?",
+  "ans": [
+   "S06-037",
+   "S06-019",
+   "S06-021"
+  ],
+  "why": "Current ESE guidance supports capping or partial pulpotomy of exposed vital pulps with a calcium silicate cement. MTA gives a more predictable dentin bridge than calcium hydroxide."
+ },
+ {
+  "id": "c08",
+  "title": "Pain that won't go away",
+  "stem": "Eight months after a well-done root canal treatment on a lower premolar, the patient still has a dull ache. Imaging shows nothing, and palpating the masseter reproduces the pain.",
+  "ask": "Which studies support a non-odontogenic differential?",
+  "ans": [
+   "S04-009",
+   "S04-010",
+   "S02-011"
+  ],
+  "why": "About 5% of treated teeth have persistent pain, roughly half of it non-odontogenic. Myofascial trigger points in the masseter often refer pain to the teeth."
+ },
+ {
+  "id": "c09",
+  "title": "Pink spot on a canine",
+  "stem": "A 30-year-old who finished orthodontics 5 years ago has a pink spot at the cervical margin of the upper canine. The radiolucency is irregular and the canal outline can be traced through it.",
+  "ask": "Which studies help you classify and treat it?",
+  "ans": [
+   "S04-012",
+   "S04-013",
+   "S04-018",
+   "S06-031",
+   "S09-027"
+  ],
+  "why": "This is external cervical resorption. Stage it with Heithersay's classes or the Patel 3D classification on CBCT, follow the ESE position statement, and use TCA, curettage and restoration for lower classes. For prognosis, a 2026 multi-centre study found about 86% survival at 5 years, worse with spread over 180 degrees (Patel 2026)."
+ },
+ {
+  "id": "c10",
+  "title": "Large lesion in a diabetic",
+  "stem": "A patient with poorly controlled type 2 diabetes (HbA1c 9%) has a necrotic lower molar with an 8 mm periapical lesion and asks about the prognosis.",
+  "ask": "Which studies inform your answer?",
+  "ans": [
+   "S03-003",
+   "S03-004",
+   "S09-001"
+  ],
+  "why": "Diabetics with preoperative lesions have lower odds of healing and lose more root-filled teeth. Ng's prospective study shows how a preoperative lesion affects outcome in general."
+ },
+ {
+  "id": "c11",
+  "title": "Separated file in a curved canal",
+  "stem": "A rotary file separates in the apical third of the mesiobuccal canal of a lower first molar, beyond the curve.",
+  "ask": "Which studies support your management and what you tell the patient?",
+  "ans": [
+   "S08-008",
+   "S08-006",
+   "S08-009"
+  ],
+  "why": "Management depends on where the fragment is and whether you can bypass it. Separation does not significantly lower the prognosis when the canal was largely cleaned, and removal beyond a curve is often not worth the risk."
+ },
+ {
+  "id": "c12",
+  "title": "Sudden pain during irrigation",
+  "stem": "While irrigating an upper canine the patient feels sudden severe pain, and within minutes the cheek swells and bruising appears.",
+  "ask": "Which citations explain what happened and how to irrigate safely?",
+  "ans": [
+   "S08-012",
+   "S06-010"
+  ],
+  "why": "This is a sodium hypochlorite accident from extrusion past the apex. Manage it with pain control, cold then warm compresses and reassurance, and use safe needle depth and passive delivery in future."
+ },
+ {
+  "id": "c13",
+  "title": "Failed treatment: what next",
+  "stem": "A lower molar was treated 4 years ago and has a good crown, but the periapical lesion has not shrunk. The patient asks about retreatment, surgery or an implant.",
+  "ask": "Which outcome studies support your recommendation?",
+  "ans": [
+   "S09-005",
+   "S09-008",
+   "S09-013",
+   "S09-012",
+   "S09-025"
+  ],
+  "why": "Retreatment healed about 82% of teeth (de Chevigny 2008) and modern microsurgery about 94% (Setzer 2010). Retained teeth survive as well as implants, with fewer interventions. A systematic review found restored root-filled teeth and single implants both survived about 97% at 6+ years (Torabinejad 2007)."
+ },
+ {
+  "id": "c14",
+  "title": "Lucencies on vital lower incisors",
+  "stem": "A 45-year-old woman has round radiolucencies at the apices of three lower incisors. All three respond normally to cold and have no restorations or caries.",
+  "ask": "Which citations support your diagnosis?",
+  "ans": [
+   "S04-006",
+   "S02-001"
+  ],
+  "why": "Lesions on teeth that test normally to reliable cold testing point to periapical cemento-osseous dysplasia, which needs monitoring, not root canal treatment."
+ },
+ {
+  "id": "c15",
+  "title": "Block won't work",
+  "stem": "A lower molar with symptomatic irreversible pulpitis still hurts after an inferior alveolar nerve block, despite lip numbness.",
+  "ask": "Which studies guide your anaesthetic plan?",
+  "ans": [
+   "S07-008",
+   "S07-009",
+   "S07-010"
+  ],
+  "why": "IANB success in irreversible pulpitis is low. Supplemental intraosseous or intraligamentary injections work best, and NSAID premedication can raise block success."
+ },
+ {
+  "id": "c16",
+  "title": "Warfarin before surgery",
+  "stem": "A patient on warfarin (INR 2.5) and low-dose aspirin needs apical surgery on a lower premolar.",
+  "ask": "Which studies support your decision about the medications?",
+  "ans": [
+   "S03-011",
+   "S03-010"
+  ],
+  "why": "Most procedures can proceed without stopping anticoagulants or antiplatelets, using local haemostatic measures; stopping them raises thrombotic risk."
+ },
+ {
+  "id": "c17",
+  "title": "Swelling and a request for antibiotics",
+  "stem": "A healthy adult has a localized fluctuant swelling over a necrotic premolar, no fever, and asks for antibiotics.",
+  "ask": "Which studies support your answer?",
+  "ans": [
+   "S07-016",
+   "S07-017",
+   "S07-018",
+   "S07-029"
+  ],
+  "why": "Without systemic signs or spreading infection, incision and drainage plus canal debridement are enough; antibiotics add nothing for localized abscesses or pulpitis pain. The AAE 2017 guidance agrees: amoxicillin 500 mg three times daily for 3-7 days only when there are systemic signs."
+ },
+ {
+  "id": "c18",
+  "title": "Luxated incisor tests negative",
+  "stem": "Two weeks after a lateral luxation, a 10-year-old's upper central incisor does not respond to cold or EPT. It is not discolored, and there is no tenderness or radiolucency.",
+  "ask": "Which citations support waiting rather than treating now?",
+  "ans": [
+   "S02-008",
+   "S09-017",
+   "S10-011"
+  ],
+  "why": "Nerve response often returns after trauma, so a negative test alone is not necrosis. The necrosis risk depends on the injury type and root development; follow the IADT recall schedule."
+ },
+ {
+  "id": "c19",
+  "title": "Immature necrotic incisor",
+  "stem": "A 9-year-old's upper central incisor became necrotic after trauma. The root is short with thin walls and a wide-open apex.",
+  "ask": "Which studies inform your choice between regeneration and an apical plug?",
+  "ans": [
+   "S06-025",
+   "S06-026",
+   "S06-024",
+   "S09-020"
+  ],
+  "why": "Regenerative treatment can add root length and wall thickness, and it uses dilute NaOCl to protect the stem cells. An MTA apical plug has good long-term outcomes but does not strengthen the root."
+ },
+ {
+  "id": "c20",
+  "title": "One-year recall, lesion smaller",
+  "stem": "One year after root canal treatment, the periapical lesion is clearly smaller but has not fully resolved. The patient has no symptoms.",
+  "ask": "Which citations guide how you classify and follow this tooth?",
+  "ans": [
+   "S10-001",
+   "S10-004",
+   "S10-003"
+  ],
+  "why": "Most healing shows within a year, but incomplete healing should be followed up to 4 years. Classify it as healing, and keep it under review rather than intervening."
+ },
+ {
+  "id": "c21",
+  "title": "Biting pain, cracked molar",
+  "stem": "A lower second molar with a small restoration hurts sharply on release after biting a hard object. Cold gives a short, sharp response and transillumination shows a mesiodistal crack.",
+  "ask": "Which studies support your diagnosis and treatment?",
+  "ans": [
+   "S02-014",
+   "S02-015",
+   "S09-015"
+  ],
+  "why": "This fits cracked tooth syndrome in the AAE fracture classification. With reversible pulpitis, a crown alone kept most cracked teeth vital over 6 years."
+ },
+ {
+  "id": "c22",
+  "title": "One-sided sinusitis",
+  "stem": "A patient referred by the ENT has chronic right maxillary sinusitis. The upper right first molar is necrotic and has a large old restoration.",
+  "ask": "Which studies support an odontogenic cause and your imaging?",
+  "ans": [
+   "S04-008",
+   "S01-008"
+  ],
+  "why": "CBCT often shows sinus mucosal thickening linked to apical periodontitis in maxillary posterior teeth, and periapical films miss many of these lesions."
+ },
+ {
+  "id": "c23",
+  "title": "Pacemaker patient",
+  "stem": "A patient with a pacemaker needs root canal treatment, and you plan to use an electronic apex locator and an electric pulp tester.",
+  "ask": "Which studies support using these devices?",
+  "ans": [
+   "S03-012",
+   "S06-007"
+  ],
+  "why": "Apex locators and pulp testers did not interfere with pacemakers or defibrillators in patients tested, and the apex locator is accurate for working length."
+ },
+ {
+  "id": "c24",
+  "title": "Calcified incisor after old trauma",
+  "stem": "A 30-year-old's upper incisor, hit 12 years ago, is slightly yellow and the canal is barely visible. There are no symptoms and no lesion.",
+  "ask": "Which citations support monitoring rather than treating?",
+  "ans": [
+   "S04-011",
+   "S09-017"
+  ],
+  "why": "Pulp canal obliteration is common after luxation and only a minority of teeth later become necrotic. Treat only if signs of disease appear."
+ },
+ {
+  "id": "c25",
+  "title": "Hot molar, mature roots",
+  "stem": "A 34-year-old has lingering cold pain and spontaneous pain in #30. Deep caries, normal periapex. Symptomatic irreversible pulpitis. He asks if there is anything less than a root canal.",
+  "ask": "Which citations support full pulpotomy here, and what success can you quote?",
+  "ans": [
+   "S06-022",
+   "S06-023",
+   "S06-040",
+   "S06-041",
+   "S06-045"
+  ],
+  "why": "The AAE 2021 VPT statement supports pulpotomy in irreversible pulpitis. Asgary's 5-year RCT matched RCT outcomes, and systematic reviews put success around 86 to 90%. A 2023 RCT found 93% success for both Biodentine pulpotomy and RCT at 1 year, with less pain after pulpotomy (Taha 2023)."
+ },
+ {
+  "id": "c26",
+  "title": "Post-op pain prescription",
+  "stem": "After pulpectomy on a necrotic molar, a healthy 22-year-old asks for 'something strong' for pain.",
+  "ask": "What do you prescribe and which guideline backs it?",
+  "ans": [
+   "S07-027",
+   "S07-013",
+   "S07-014",
+   "S08-019"
+  ],
+  "why": "The ADA 2024 guideline puts NSAIDs, with or without acetaminophen, first; opioids only if these fail or are contraindicated, with extra caution in young adults. Tell the patient pain usually falls a lot within a day and is minimal by a week (Pak & White 2011)."
+ },
+ {
+  "id": "c27",
+  "title": "Localized swelling, healthy patient",
+  "stem": "A healthy patient has a necrotic #19 with a small, localized vestibular swelling, no fever and no spreading.",
+  "ask": "Do you prescribe antibiotics? Cite US and European guidance.",
+  "ans": [
+   "S07-016",
+   "S07-028",
+   "S07-017",
+   "S07-029"
+  ],
+  "why": "Both the ADA 2019 guideline and the ESE 2018 position statement say no: drain and remove the cause. Antibiotics are for spreading or systemic infection. The AAE 2017 antibiotic guidance says the same."
+ },
+ {
+  "id": "c28",
+  "title": "Cracked molar needing RCT",
+  "stem": "A cracked #3 with a mesial crack line has symptomatic irreversible pulpitis. Probing is 3 mm or less all around.",
+  "ask": "What prognosis do you quote after RCT and crown?",
+  "ans": [
+   "S09-024",
+   "S09-014",
+   "S09-015"
+  ],
+  "why": "About 84% survive 5 years after RCT (Leong 2020). Deep probing and terminal abutments make it worse; a crack confined to the crown does better."
+ },
+ {
+  "id": "c29",
+  "title": "Immature necrotic incisor",
+  "stem": "A 9-year-old's #8 is necrotic with an open apex after trauma. No mobility, small lesion.",
+  "ask": "Describe the regenerative steps and which document sets them.",
+  "ans": [
+   "S06-044",
+   "S06-025",
+   "S06-026"
+  ],
+  "why": "AAE Clinical Considerations: minimal instrumentation, dilute NaOCl then EDTA, low-concentration antibiotic paste or Ca(OH)2, then a second visit with no vasoconstrictor, induce bleeding, matrix and a calcium silicate barrier."
+ },
+ {
+  "id": "c30",
+  "title": "Lesion still there after surgery",
+  "stem": "A year after apical surgery on #9, the patient has no symptoms. The periapical film shows a smaller radiolucency with an irregular outline, and a CBCT taken elsewhere reports \"non-healed\".",
+  "ask": "Which studies help you decide whether this is failure?",
+  "ans": [
+   "S10-014",
+   "S10-009"
+  ],
+  "why": "A persisting, asymptomatic radiolucency after surgery can be scar tissue: on re-operation 42% had no inflammation, yet CBCT called all of them non-healed (Kruse 2017). Classify it with Rud's criteria (incomplete healing or scar) and keep reviewing rather than re-operating."
+ },
+ {
+  "id": "c31",
+  "title": "Necrotic molar: one visit or two?",
+  "stem": "A necrotic lower molar with a 4 mm periapical lesion. Canals are shaped and irrigated with no exudate, and the patient is comfortable. A co-resident asks if you must place calcium hydroxide and finish next week.",
+  "ask": "Which studies answer the one-visit versus two-visit question?",
+  "ans": [
+   "S06-046",
+   "S09-026",
+   "S06-014"
+  ],
+  "why": "Pooled RCTs found no significant healing difference between one and two visits (Sathorn 2005). What matters is disinfection: 94% healed with a negative culture at filling vs 68% with bacteria left (Sjögren 1997). Calcium hydroxide is the option when you cannot finish disinfecting (Sjögren 1991)."
+ }
+]

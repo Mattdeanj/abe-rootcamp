@@ -1,0 +1,99 @@
+# Builds citation-trainer/xray.json: schematic periapical "films" for the radiograph drill (job 25)
+import json
+W,H=300,380
+BG='#20292d'; BONE='#5d6a6e'; DENT='#c9d1d3'; ENAM='#eef2f3'; CAN='#6e7a7e'; GPC='#f7f7f2'; DARK='#2b3539'; PDL='#3c474b'
+def film(body,label):
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">'
+            f'<rect width="{W}" height="{H}" rx="14" fill="{BG}"/>'
+            f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="10" fill="{BONE}" opacity=".55"/>'
+            f'<g opacity=".18" stroke="#fff" stroke-width="1">'+''.join(f'<path d="M{20+i*23} 30 q12 40 -4 80 q-10 40 6 90 q14 50 -6 120"/>' for i in range(12))+'</g>'
+            f'{body}</svg>')
+def incisor(cx=150,top=40,root_end=330,canal=True,fill=False,canal_w=5,extra=''):
+    # crown + root outline (single root)
+    crown=f'<path d="M{cx-36} {top+20} Q{cx} {top-14} {cx+36} {top+20} L{cx+30} {top+110} L{cx-30} {top+110} Z" fill="{ENAM}"/>'
+    root=f'<path d="M{cx-30} {top+105} L{cx-17} {root_end-12} Q{cx} {root_end+6} {cx+17} {root_end-12} L{cx+30} {top+105} Z" fill="{DENT}" stroke="{PDL}" stroke-width="4"/>'
+    pulp=f'<path d="M{cx-12} {top+40} Q{cx} {top+28} {cx+12} {top+40} L{cx+canal_w/2} {root_end-14} L{cx-canal_w/2} {root_end-14} Z" fill="{GPC if fill else CAN}"/>' if canal else ''
+    return root+crown+pulp+extra
+def blob(cx,cy,rx,ry,col=DARK,op=1):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{col}" opacity="{op}"/>'
+def molar(fill=True,extra=''):
+    t=f'<path d="M70 70 Q150 30 230 70 L226 170 L74 170 Z" fill="{ENAM}"/>'
+    t+=f'<path d="M80 165 Q70 260 92 330 L118 330 Q120 240 140 190 L160 190 Q180 240 182 330 L208 330 Q230 260 220 165 Z" fill="{DENT}" stroke="{PDL}" stroke-width="4"/>'
+    t+=f'<rect x="110" y="110" width="80" height="50" rx="10" fill="{GPC if fill else CAN}"/>'
+    t+=f'<path d="M110 150 Q96 240 104 322" stroke="{GPC if fill else CAN}" stroke-width="6" fill="none"/><path d="M190 150 Q204 240 196 322" stroke="{GPC if fill else CAN}" stroke-width="6" fill="none"/>'
+    return t+extra
+X=[]
+def add(id,title,svg,q,ans,cites):
+    X.append(dict(id=id,title=title,svg=svg,q=q,ans=ans,cites=cites))
+
+add('x01','Lower incisor, deep restoration',film(incisor(extra='')+blob(150,338,34,26)+f'<rect x="120" y="70" width="60" height="30" rx="6" fill="#fff"/>','Single-rooted tooth with a large restoration and a round periapical radiolucency'),
+    'What do you see, and what do you do next?',
+    ['Deep restoration close to the pulp','Well-defined periapical radiolucency at the apex, lamina dura lost','Likely pulp necrosis with apical periodontitis: confirm with cold and EPT before diagnosing','A lesion this visible has eroded the cortex; smaller cancellous lesions can be missed'],['S01-001','S04-001','S02-001'])
+add('x02','Lateral radiolucency',film(incisor()+blob(185,210,20,30),'Single root with a radiolucency on the side of the mid-root'),
+    'The pulp does not respond to testing. What explains the lateral lesion?',
+    ['Radiolucency beside the mid-root, not at the apex','Lateral (accessory) canal carrying infection from the necrotic pulp','Rule out a vertical root fracture or periodontal pocket by probing','Expect it to heal after RCT'],['S07-001','S02-016'])
+add('x03','Ballooned canal',film(incisor(extra=blob(150,200,22,28,CAN)),'Canal with a smooth, symmetric oval enlargement in the mid-root'),
+    'What is this, and how do you confirm it?',
+    ['Smooth, symmetric enlargement centred on the canal; canal outline lost through it','Internal resorption','A shifted film keeps it centred on the canal','RCT stops it (blood supply comes through the canal); warm/thermoplastic or bioceramic fill'],['S04-014'])
+add('x04','Mottled cervical area',film(incisor()+f'<path d="M122 150 q14 -12 32 -2 q14 16 -2 30 q-18 10 -30 -6 z" fill="{DARK}" opacity=".7"/>'+''.join(f'<circle cx="{128+i*6}" cy="{158+(i%3)*7}" r="2.5" fill="{DENT}" opacity=".7"/>' for i in range(5)),'Irregular mottled radiolucency at the neck of the tooth with the canal outline visible through it'),
+    'What do you see, and what would you order next?',
+    ['Irregular, mottled radiolucency at the cervical root','Canal outline runs intact through it: external, not internal','External cervical resorption','Limited CBCT to classify height, spread and pulp proximity (Heithersay, Patel)'],['S04-018','S04-012','S04-013','S01-007'])
+add('x05','Short root after replantation',film(incisor(root_end=275)+f'<path d="M132 262 q18 24 36 0 l6 16 q-24 26 -48 0 z" fill="{DARK}"/>'+blob(150,284,28,16),'Root shorter than expected with a ragged end and an adjacent radiolucency'),
+    'This incisor was replanted 3 months ago and RCT was not started. What happened?',
+    ['Root shortened with an irregular radiolucency in root and bone','Inflammatory (infection-related) external resorption','Bacteria in the necrotic pulp drive resorption through damaged cementum','Start RCT now with calcium hydroxide; the process can stop'],['S05-021','S06-033','S10-012'])
+add('x06','PDL space gone',film(incisor().replace(f'stroke="{PDL}" stroke-width="4"',f'stroke="{BONE}" stroke-width="2"')+f'<path d="M128 230 L133 318 Q150 336 167 318 L172 230 Q150 246 128 230 Z" fill="#7d8a8e"/>'+''.join(f'<path d="M{132+i*7} {236+(i%2)*30} q6 20 -2 40" stroke="#9aa6a9" stroke-width="2" fill="none"/>' for i in range(6)),'Root with no visible PDL space and bone-like texture invading the root'),
+    'Avulsed, stored dry for 2 hours, replanted 2 years ago. What do you see?',
+    ['No PDL space; bone pattern growing into the root','Replacement resorption (ankylosis)','Clinically: metallic percussion sound, no mobility, infraocclusion in a growing patient','Decoronation when infraocclusion progresses in a child'],['S09-018','S10-012','S06-032'])
+add('x07','Post and a halo',film(incisor(fill=True,canal_w=10,extra=f'<rect x="143" y="70" width="14" height="120" rx="4" fill="#fff"/>')+f'<path d="M118 160 Q110 280 150 348 Q190 280 182 160" stroke="{DARK}" stroke-width="12" fill="none" opacity=".85"/>','Root-filled tooth with a long post and a radiolucency running down both sides of the root to the apex'),
+    'There is a 9 mm narrow pocket on the buccal. What do you think?',
+    ['Long post; radiolucency hugging the root on both sides (halo / J shape)','With a narrow isolated pocket: vertical root fracture','CBCT may show bone loss pattern; artefacts limit it; flap to confirm','Prognosis hopeless for the root: extraction or root resection'],['S02-016','S01-011','S09-021'])
+add('x08','Furcation lesion after RCT',film(molar(extra=blob(150,215,24,22)+f'<circle cx="150" cy="185" r="6" fill="#fff"/>'),'Root-filled molar with a small radiopaque speck and radiolucency in the furcation'),
+    'The access was done last month. What is the speck in the furcation?',
+    ['Radiopaque material in the furcation with a furcal radiolucency','Furcal perforation with extruded material','Repair as soon as possible with MTA/calcium silicate','Prognosis worse when large, delayed, or near the crest'],['S08-010','S08-011'])
+add('x09','Bright line in a canal',film(molar(fill=False,extra=f'<path d="M106 270 Q103 295 104 318" stroke="#fff" stroke-width="5" fill="none"/>'),'Molar with a short bright line in the apical third of the mesial canal'),
+    'What is this, and what are the options?',
+    ['Separated instrument in the apical third of the mesial root','Options: remove (ultrasonics, if visible), bypass, or fill to it and monitor','Retained fragment did not lower healing much; a pre-op lesion matters more','Tell the patient and document'],['S08-008','S08-009','S08-006'])
+add('x10','Dense bone at the apex',film(incisor()+blob(150,345,38,26,'#e3e8e9',.75),'Single root with a diffuse radiopacity around the apex'),
+    'The tooth has irreversible pulpitis. What is the radiopacity?',
+    ['Diffuse radiopacity around the apex, PDL space visible','Condensing osteitis: bone reaction to low-grade inflammation','Differential: idiopathic osteosclerosis (normal pulp), cemento-osseous dysplasia','Usually regresses after RCT'],['S04-005','S04-006'])
+add('x11','Line across the root',film(incisor()+f'<path d="M118 220 L182 236" stroke="{DARK}" stroke-width="5"/>','Single root with a thin dark line crossing the middle third'),
+    'Trauma this morning; the crown is mobile. What do you see?',
+    ['Horizontal root fracture in the middle third','Take more angles or an occlusal film: visible only near-parallel to the beam','Reposition, flexible splint 4 weeks, monitor the pulp','Most mid-root fractures heal'],['S01-012','S09-019','S06-032'])
+add('x12','Root filling off centre',film(molar(fill=True,extra=f'<path d="M98 160 Q88 240 98 322" stroke="{CAN}" stroke-width="4" fill="none" stroke-dasharray="4 5"/>'+blob(98,336,22,16)),'Root-filled molar with an unfilled canal shadow in the mesial root and an apical radiolucency'),
+    'Root filled 3 years ago, now tender. What might have been missed?',
+    ['Root filling sits off-centre in the mesial root with an unfilled canal shadow beside it','Apical radiolucency on that root','Missed canal (MB2 in an upper molar, MM or ML in a lower molar)','Limited CBCT to find it; non-surgical retreatment'],['S07-005','S01-013','S09-005'])
+
+# ---- round 2 (job 33) ----
+def openapex(cx=150,top=40,root_end=285):
+    crown=f'<path d="M{cx-36} {top+20} Q{cx} {top-14} {cx+36} {top+20} L{cx+30} {top+110} L{cx-30} {top+110} Z" fill="{ENAM}"/>'
+    root=f'<path d="M{cx-30} {top+105} L{cx-26} {root_end} L{cx-14} {root_end} L{cx-15} {top+105} Z M{cx+30} {top+105} L{cx+26} {root_end} L{cx+14} {root_end} L{cx+15} {top+105} Z" fill="{DENT}" stroke="{PDL}" stroke-width="3"/>'
+    pulp=f'<path d="M{cx-15} {top+40} L{cx+15} {top+40} L{cx+14} {root_end} L{cx-14} {root_end} Z" fill="{CAN}"/>'
+    return root+crown+pulp
+add('x13','Wide-open apex',film(openapex()+blob(150,305,40,26),'Short root with thin walls, a wide canal open at the end, and a periapical radiolucency'),
+    'A 9-year-old with a necrotic incisor after trauma. What do you see, and what are the options?',
+    ['Immature root: thin dentin walls, wide canal, open (blunderbuss) apex','Periapical radiolucency: pulp necrosis with apical periodontitis','Pulp tests are unreliable in immature teeth','Options: regenerative endodontics (continued root development possible) or an MTA apical plug'],['S02-007','S06-025','S06-044','S06-024','S09-020'])
+add('x14','Filling past the apex',film(incisor(fill=True,root_end=320)+blob(150,340,30,22,DARK,.8)+f'<path d="M146 318 L148 350 L156 352 L154 318 Z" fill="{GPC}"/>'+f'<circle cx="168" cy="356" r="6" fill="{GPC}"/>','Root filling extending beyond the apex into a periapical radiolucency, with a small sealer puff'),
+    'The tooth had a lesion before treatment. How does the extent of fill affect outcome?',
+    ['Gutta-percha and sealer extruded beyond the apex into the lesion','In teeth with lesions, fills ending 0-2 mm short healed best; overfills healed less often','Review at 1 year; surgery only if disease persists'],['S09-011','S10-001'])
+add('x15','Short fill and a leaking crown',film(incisor(fill=False,extra=f'<path d="M139 80 L161 80 L155 250 L145 250 Z" fill="{GPC}"/>'+''.join(f'<circle cx="150" cy="{110+i*35}" r="3" fill="{CAN}"/>' for i in range(4))+f'<path d="M114 60 L186 60 L182 74 L118 74 Z" fill="#fff"/><path d="M178 66 l10 0 l-2 18 z" fill="{DARK}"/>')+blob(150,338,30,22),'Root filling ending well short with voids, a restoration with a gap at the margin, and an apical radiolucency'),
+    'Root filled 4 years ago, now a lesion. Why might it have failed?',
+    ['Root filling about 4-5 mm short with voids: canal not fully cleaned or sealed','Open margin on the coronal restoration: coronal leakage','Both a good root filling and a good restoration improve periapical health','Plan: new restoration and non-surgical retreatment'],['S09-011','S09-022','S06-016','S09-005'])
+add('x16','Healing after surgery?',film(incisor(fill=True,root_end=300)+f'<rect x="138" y="296" width="24" height="10" fill="#fff"/>'+f'<path d="M128 316 q22 -10 44 2 q10 16 -6 28 q-20 8 -36 -6 q-8 -12 -2 -24 z" fill="{DARK}" opacity=".55"/>'+f'<path d="M128 316 q22 -10 44 2" stroke="#c9d1d3" stroke-width="2" fill="none"/>','Root-end filled tooth with an irregular small radiolucency at the resected apex, partly bordered by bone'),
+    'One year after apical surgery, no symptoms. Is this a failure?',
+    ['Resected root with a root-end filling; small, irregular, asymmetric radiolucency not touching the root end','Fits incomplete healing (scar tissue) by Rud and Molven criteria','Scar often looks like disease: CBCT overcalls it','No symptoms: keep reviewing, do not re-operate'],['S10-009','S10-014'])
+add('x17','Canal that disappears',film(incisor(canal=True,canal_w=2,extra=f'<rect x="130" y="66" width="40" height="60" rx="6" fill="{DENT}"/>'),'Incisor with no visible pulp chamber and only a faint thin canal line in the apical half'),
+    'Hit 6 years ago; the crown is yellow and the tooth tests negative. No lesion. Do you treat it?',
+    ['Pulp canal obliteration: chamber and coronal canal calcified','Only a minority develop necrosis; no RCT without signs of disease','If a lesion or symptoms appear: CBCT and consider guided endodontics to find the canal','Yellow crown alone is not an indication'],['S04-011','S06-043','S01-007'])
+add('x18','Tooth within a tooth',film(incisor(canal=True,extra=f'<path d="M136 56 Q150 44 164 56 L158 170 Q150 182 142 170 Z" fill="{ENAM}" stroke="{DARK}" stroke-width="3"/>')+blob(150,338,26,20),'Lateral incisor with an enamel-lined invagination from the crown into the root, and an apical radiolucency'),
+    'A peg-shaped lateral with a deep palatal pit, swelling, no caries. What is it?',
+    ['Enamel-lined invagination extending into the root: dens invaginatus','Oehlers type by depth (type I to III)','Infection can enter through the invagination while the main pulp is still vital: test it','Treat the invagination alone if the pulp is vital; CBCT helps plan'],['S07-007','S01-007'])
+add('x19','Lucencies under vital lower incisors',film(incisor(cx=100)+incisor(cx=200)+blob(100,332,24,18,DARK,.8)+blob(200,334,22,18,DARK,.8)+f'<circle cx="200" cy="334" r="8" fill="#e3e8e9" opacity=".8"/>','Two lower incisors, each with an apical radiolucency, one with a radiopaque centre'),
+    'A 45-year-old woman, no symptoms, both incisors respond normally to cold. What is it?',
+    ['Apical radiolucencies, one with a radiopaque centre, on teeth with normal pulps','Periapical cemento-osseous dysplasia (early to mixed stage)','Pulp tests decide: vital teeth need no RCT','Monitor; avoid unnecessary treatment or biopsy'],['S04-006','S02-001','S04-007'])
+add('x20','Sinus floor and a molar',film(f'<path d="M14 14 L286 14 L286 40 Q150 20 14 40 Z" fill="{DARK}" opacity=".9"/>'+f'<path d="M60 40 Q104 0 150 40 Z" fill="#9aa6a9" opacity=".8"/>'+f'<path d="M14 40 Q150 20 286 40" stroke="#e3e8e9" stroke-width="3" fill="none"/>'+'<g transform="translate(0,380) scale(1,-1)">'+molar(fill=False)+'</g>'+blob(102,64,24,18,DARK,.85),'Upper molar with a radiolucency at the mesiobuccal root apex and a domed soft-tissue thickening in the sinus above'),
+    'Blocked nose on one side for weeks; ENT found nothing. What do you see?',
+    ['Periapical lesion on a molar root next to the sinus floor','Thickened sinus lining (mucositis) over the root','Odontogenic sinusitis from a necrotic pulp; test the tooth','CBCT shows more than periapicals; RCT resolves the sinus findings when it is the cause'],['S04-008','S01-008','S01-007'])
+
+json.dump(X,open('/mnt/project-files/citation-trainer/xray.json','w'),ensure_ascii=False)
+open('/tmp/work/svgview/index.html','w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:190px">'+x['svg']+'<div style="font:12px sans-serif">'+x['id']+'</div></div>' for x in X)+'</body></html>')
+print(len(X))

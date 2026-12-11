@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABE Rootcamp</title>
+<meta name="claude:search" content="ABE Rootcamp: an endodontic board prep course for the ABE oral exam. Visual lessons with diagrams for each exam section, flashcards and multiple choice on the key literature with spaced repetition, case drills that ask which citations to quote, and mock oral exam cases answered by voice or text and graded by Claude. Progress by exam section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact, for residents drilling before an oral board
+   IDEA a periapical film on a viewbox: each card is a dark film with the orientation dot, read against white light
+   PICTURE the current card, large, at the top: film-dark, prompt in bone white, answer slides out below
+   COLOUR white ground, film #1d2a30, bone #eef2ea, gutta-percha orange #e4572e accent, mastered blue #2747c4
+   TYPE Sora for titles and prompts, Source Sans 3 for text
+   LAYOUT title + today's numbers on one line, filters, tabs, then the card full width (max 820); phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1214);--ink:light-dark(#141a1c,#e8eef0);--soft:light-dark(#5b676b,#9fb0b5);--line:light-dark(#dde3e5,#2a3438);--panel:light-dark(#f3f6f7,#151c1f);--film:#1d2a30;--film2:#26363d;--bone:#eef2ea;--gp:#e4572e;--gp-soft:light-dark(#fbe3da,#3a211a);--ok:#2747c4;--ok-soft:light-dark(#e2e8fb,#18203f);--bad:#c42747}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.prompt,.big{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1040px;margin:0 auto;padding:20px max(4vw,16px) 48px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 0}
+.today{display:flex;gap:18px}
+.today div{text-align:right}
+.today b{display:block;font:700 26px/1 Sora,sans-serif}
+.today span{font-size:13px;color:var(--soft)}
+.today .due b{color:var(--gp)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;border-right:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:9px 12px;min-height:44px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 22px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+nav a{flex:none;padding:10px 14px;color:var(--soft);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a.on{color:var(--ink);border-color:var(--gp)}
+button{font:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
+.film{position:relative;background:linear-gradient(160deg,var(--film2),var(--film) 60%);color:var(--bone);border-radius:22px;padding:clamp(22px,4vw,40px);padding-top:46px;min-height:300px;max-width:820px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 30px -22px rgba(0,0,0,.6)}
+.film::before{content:"";position:absolute;left:20px;top:18px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5b6d74,#0e1518);box-shadow:0 1px 0 rgba(255,255,255,.2)}
+.tag{position:absolute;top:14px;right:20px;font-size:13px;color:#b9c6c4}
+.kind{font-size:14px;color:#f39b7d;font-weight:600;margin:0 0 6px}
+.prompt{font-size:clamp(20px,2.6vw,27px);line-height:1.3;margin:0;font-weight:600;text-wrap:pretty}
+.prompt.who{font-size:clamp(28px,4vw,40px);line-height:1.1}
+.mask{display:inline-block;background:#41555c;border-radius:4px;width:3.2em;height:.9em;vertical-align:-.05em}
+.ans{border-top:1px solid #3a4c53;margin-top:22px;padding-top:18px}
+.ans h3{font:700 22px/1.25 Sora,sans-serif;margin:0 0 6px}
+.ans p{margin:6px 0}
+.lbl{color:#b9c6c4;font-size:14px;font-weight:600}
+.ref{font-size:14px;color:#c9d3d0}
+.badge{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;margin-top:8px}
+.b-memory{background:var(--gp);color:#fff}
+.b-web,.b-blicher,.b-blicher_text{background:#33464d;color:#d8e2df}
+.film .badge a{color:inherit}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-width:820px}
+.btn{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer;font-weight:600}
+.btn small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.btn.main{background:var(--gp);border-color:var(--gp);color:#fff;min-width:200px}
+.grade{flex:1 1 120px}
+.g0{border-color:var(--bad)}.g3{border-color:var(--ok)}
+.opts{display:grid;gap:10px;margin-top:18px;max-width:820px}
+.opt{text-align:left;min-height:52px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;cursor:pointer;display:flex;gap:12px;line-height:1.4}
+.opt kbd{flex:none;font:600 13px/22px Sora,sans-serif;width:24px;height:24px;text-align:center;border-radius:6px;background:var(--panel);border:1px solid var(--line)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--gp-soft)}
+.opt:disabled{cursor:default}
+.note{color:var(--soft);font-size:14px;margin:14px 0 0;max-width:820px}
+.empty{padding:20px 0}
+.empty .big{font-size:24px;margin:0 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 8px 6px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+td .ref{color:var(--soft);font-size:13px;margin-top:4px}
+td.st{white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line)}
+.d-l{background:var(--gp)}.d-m{background:var(--ok)}
+.flag{color:var(--gp);font-weight:700;font-size:13px;white-space:nowrap}
+.secs{display:grid;gap:12px;max-width:820px}
+.srow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.track{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.track i{display:block;height:100%}
+.track .m{background:var(--ok)}.track .l{background:var(--gp)}
+.srow .n{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft);white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:0 0 14px}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;max-width:820px;margin:0 0 26px}
+.tot div{background:var(--panel);border-radius:12px;padding:14px}
+.tot b{display:block;font:700 28px/1.1 Sora,sans-serif}
+.tot span{font-size:14px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;max-width:820px;margin:8px 0 4px}
+.days i{height:34px;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+h2{font-size:22px;margin:30px 0 10px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;max-width:1040px}
+.lcard{display:block;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:16px;cursor:pointer;text-decoration:none}
+.lcard:hover{border-color:var(--gp)}
+.lcard .thumb{background:#fff;border-radius:10px;height:130px;overflow:hidden;margin-bottom:12px;display:flex;align-items:center;justify-content:center;padding:6px}
+.lcard .thumb svg{max-height:118px;width:100%}
+.lcard h3{font:700 19px/1.25 Sora,sans-serif;margin:0 0 4px}
+.lcard p{margin:0;color:var(--soft);font-size:14px}
+.lesson{max-width:820px}
+.lesson .kicker{color:var(--gp);font-weight:700;font-size:14px;margin:0}
+.lesson h2{font-size:clamp(26px,3.4vw,34px);margin:4px 0 10px}
+.lesson .lead{font-size:19px;line-height:1.5;margin:0 0 18px}
+.lfig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 6px}
+.lfig svg{display:block;width:100%;height:auto}
+.lesson figcaption{color:var(--soft);font-size:14px;margin:8px 0 0}
+.lesson ul.pts{padding-left:20px}.lesson ul.pts li{margin:8px 0}
+.cites{display:grid;gap:8px;margin-top:8px}
+.cite{border-left:4px solid var(--gp);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px}
+.cite b{font-family:Sora,sans-serif}.cite p{margin:2px 0 0;font-size:15px}
+.deckbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;margin:0 0 16px;max-width:820px}
+.xbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin:0 0 12px;max-width:820px}
+.soft{color:var(--soft)}
+.xdots{display:flex;gap:4px}.xdots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.xdots i.done{background:var(--ok)}.xdots i.on{background:var(--gp)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--bone);border-color:#3a4c53}
+.xcase{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;max-width:820px;background:var(--panel)}
+.xcase summary{cursor:pointer;font-weight:600}
+.xcase p{margin:8px 0}
+textarea{display:block;width:100%;max-width:820px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
+.xyours{max-width:820px;margin-top:16px;border-left:4px solid var(--line);padding-left:14px}.xyours p{margin:4px 0;white-space:pre-wrap}
+.xgrade{max-width:820px;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.xgrade ul{margin:4px 0 8px;padding-left:20px}.xgrade li{margin:3px 0}
+.xgrade ul.ok li::marker{color:var(--ok)}.xgrade ul.miss li::marker{color:var(--gp)}.xgrade ul.bad li::marker{color:var(--bad)}
+.xgrade ul.cl{list-style:none;padding:0}.xgrade ul.cl li{border-left:3px solid var(--gp);padding-left:10px;margin:6px 0}
+.lbl2{font-weight:700;font-size:14px;margin:10px 0 0}
+.xscore{font:700 20px/1.2 Sora,sans-serif;margin:2px 0 6px}
+.xscore.s3,.xs.s3{color:var(--ok)}.xscore.s2,.xs.s2{color:var(--ok)}.xscore.s1,.xs.s1{color:var(--gp)}.xscore.s0,.xs.s0{color:var(--bad)}
+.xs{float:right;margin-left:10px}
+[hidden]{display:none!important}
+.readmark{font:600 12px/1 "Source Sans 3",sans-serif;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:3px 8px;vertical-align:4px;margin-left:6px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:1040px}
+.todo{display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.todo:hover{border-color:var(--gp)}
+.todo .k{font-size:13px;font-weight:700;color:var(--gp);letter-spacing:.02em}
+.todo b{font:700 21px/1.25 Sora,sans-serif}
+.todo span{color:var(--soft);font-size:15px}
+.todo.first{background:linear-gradient(160deg,var(--film2),var(--film) 60%);color:var(--bone);border-color:var(--film)}
+.todo.first span{color:#b9c6c4}.todo.first .k{color:#f39b7d}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:1040px}
+.part{border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.part:hover{border-color:var(--gp)}
+.part h3{font:700 17px/1.2 Sora,sans-serif;margin:0 0 4px}.part p{margin:0;color:var(--soft);font-size:14px}
+.part .meter{height:6px;border-radius:3px;background:var(--line);margin:10px 0 6px;overflow:hidden}.part .meter i{display:block;height:100%;background:var(--ok)}
+.backl{display:inline-block;color:var(--soft);font-weight:600;text-decoration:none;margin-bottom:12px}
+.danger{color:var(--bad);border-color:var(--bad)}
+.hide{display:none!important}
+.keys{font-size:13px}
+.keys kbd{font:600 12px/1 Sora,sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel)}
+.case{max-width:820px}
+.case .stem{font-size:18px;line-height:1.5;margin:0}
+.case .ask{color:#f39b7d;font-weight:600;margin:14px 0 0}
+.chk{display:grid;gap:8px;margin-top:18px;max-width:820px}
+.chk label{display:flex;gap:12px;align-items:flex-start;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;line-height:1.4}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--gp)}
+.chk label.right{border-color:var(--ok);background:var(--ok-soft)}
+.chk label.wrong{border-color:var(--bad);background:var(--gp-soft)}
+.chk label.miss{border-color:var(--ok);border-style:dashed}
+.chk small{display:block;color:var(--soft);font-size:13px}
+.score{font:700 22px/1.2 Sora,sans-serif;margin:18px 0 6px}
+.why{background:var(--panel);border-radius:12px;padding:14px 16px;max-width:820px;margin-top:12px}
+.why p{margin:6px 0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.dots button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Sora,sans-serif;cursor:pointer}
+.dots button.done{background:var(--ok-soft);border-color:var(--ok)}
+.dots button.part{background:var(--gp-soft);border-color:var(--gp)}
+.dots button[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.testbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;max-width:820px}
+.testbar .meter{flex:1 1 160px;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.testbar .meter i{display:block;height:100%;background:var(--gp)}
+.sheet h3{font-size:16px;margin:16px 0 6px}.shnums{padding-left:18px;margin:0}.shnums li{margin:4px 0;font-size:15px}.shlist{columns:2 340px;column-gap:28px}.shlist p{break-inside:avoid;margin:0 0 8px;font-size:14px;line-height:1.4}.shlist i{color:var(--soft)}
+@media print{header,nav,#filters,.noprint,#keys,#store{display:none!important}body{background:#fff;color:#000}.wrap{padding:0;max-width:none}.sheet{font-size:11px}.sheet .shnums li,.shlist p{font-size:9.5px;line-height:1.3;margin:0 0 3px}.shlist{columns:2;column-gap:16px}.sheet h2{font-size:18px}.sheet h3{font-size:13px;margin:8px 0 3px}}
+.lq{max-width:820px;margin:0 0 14px}.lq p{margin:0 0 8px}.lqch{display:flex;flex-wrap:wrap;gap:8px}.lqch .btn{min-height:40px;font-weight:500}.lqch .btn.ok{background:#e3f4e6;border-color:#2e8b57;color:#14181a;font-weight:700}.lqch .btn.bad{background:var(--gps,#fbe3da);border-color:var(--gp);color:#14181a}
+.xfilm{max-width:300px}.xfilm svg{display:block;width:100%;height:auto}
+.coach{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:760px}.coach p{margin:0 0 6px}.coach ol{margin:0;padding-left:20px}.coach li{margin:4px 0}.coach a{color:var(--gp)}.linkb{background:none;border:0;padding:0;font:inherit;color:var(--gp);text-decoration:underline;cursor:pointer}
+nav .sh{display:none}
+@media(max-width:600px){.grade{flex:1 1 40%}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:560px}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
+@media(prefers-reduced-motion:no-preference){.ans{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>ABE Rootcamp</h1>
+    <p class="sub" id="sub">Loading citations…</p>
+  </div>
+  <div class="today">
+    <div class="due"><b id="nDue">–</b><span>due now</span></div>
+    <div><b id="nNew">–</b><span>new left today</span></div>
+    <div><b id="nStreak">–</b><span>day streak</span></div>
+  </div>
+</header>
+
+<div class="bar" id="filters">
+  <label class="hide" for="sec">Exam section</label>
+  <select id="sec" aria-label="Exam section"><option value="0">All 10 exam sections</option></select>
+  <div class="seg" id="dir" role="group" aria-label="Card direction">
+    <button data-v="f" aria-pressed="false">Finding → study</button>
+    <button data-v="s" aria-pressed="false">Study → finding</button>
+    <button data-v="w" aria-pressed="false">Situation → study</button>
+    <button data-v="b" aria-pressed="true">Mixed</button>
+  </div>
+</div>
+
+<nav id="tabs">
+  <a href="#home" data-v="home">Home</a>
+  <a href="#lessons" data-v="lessons">Lessons</a>
+  <a href="#cards" data-v="cards"><span class="lg">Flashcards</span><span class="sh">Cards</span></a>
+  <a href="#quiz" data-v="quiz"><span class="lg">Multiple choice</span><span class="sh">MCQ</span></a>
+  <a href="#cases" data-v="cases"><span class="lg">Case drill</span><span class="sh">Cases</span></a>
+  <a href="#exam" data-v="exam"><span class="lg">Mock exam</span><span class="sh">Exam</span></a>
+  <a href="#rapid" data-v="rapid"><span class="lg">Rapid fire</span><span class="sh">Rapid</span></a>
+  <a href="#sheets" data-v="sheets"><span class="lg">Summaries</span><span class="sh">Sheets</span></a>
+  <a href="#browse" data-v="browse"><span class="lg">All citations</span><span class="sh">Browse</span></a>
+  <a href="#progress" data-v="progress">Progress</a>
+</nav>
+
+<main id="view"></main>
+<p class="note keys" id="keys"></p>
+<p class="note" id="store">Checking where your progress is saved…</p>
+</div>
+
+<script>
+{
+const S={data:[],secs:{1:'Radiographic Examination',2:'Subjective and Objective Examination',3:'Medical History',4:'Diagnosis / Differential Diagnosis',5:'Etiology and Pathogenesis',6:'Treatment',7:'Application of Biologic Principles',8:'Complications of Treatment',9:'Prognosis',10:'Post-treatment Evaluation'},st:{},meta:{days:{},newDay:'',newN:0},sec:0,dir:'b',tab:'cards',cur:null,shown:false,quiz:null,q:'',onlyUnc:false,cases:[],ci:0,cpick:null,test:null,ahead:null,lessons:[],lesson:null,deck:null};
+const NEW_PER_DAY=20, DAY=864e5;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DIRS=['f','s','w'];
+const VER={memory:'Reference unconfirmed',web:'Verified online',blicher:'In Blicher bibliography',blicher_text:'In Blicher text'};
+
+/* ---------- storage: per-person db, localStorage fallback ---------- */
+const LS='endo-trainer-v1';
+let db=null,uid=null,mode='local';
+const lsLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.st=j.st||{};if(j.meta)S.meta=Object.assign(S.meta,j.meta)}catch(e){}};
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({st:S.st,meta:S.meta}))}catch(e){}};
+const pend={},busy={};
+function put(k,v){ lsSave(); if(mode!=='db')return; pend[k]=v; flush(k); }
+async function flush(k){ if(busy[k]||!(k in pend))return; busy[k]=true; const v=pend[k]; delete pend[k];
+  try{ await db.collection('data/users/'+uid).doc(k).set(JSON.parse(JSON.stringify(v))); }catch(e){ setStore('Could not save to your account just now; progress is kept in this browser.'); }
+  busy[k]=false; if(k in pend)flush(k); }
+const setStore=t=>$('store').textContent=t;
+async function initDb(){
+  lsLoad();
+  setStore('Progress is saved in this browser.');
+  try{
+    const c=window.claude; if(!c||!c.use)return;
+    const timer=new Promise(r=>setTimeout(()=>r(null),10000));
+    db=await Promise.race([c.use('db'),timer]); const u=await Promise.race([c.use('user'),timer]);
+    if(!db||!u)return; uid=await u.id(); if(!uid)return;
+    const snap=await Promise.race([db.collection('data/users/'+uid).get(),timer]);
+    if(!snap||snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    const remote={};let rmeta=null;
+    snap.docs.forEach(d=>{const v=d.data(); if(d.id==='meta')rmeta=v; else remote[d.id]=v;});
+    mode='db';
+    // merge: keep whichever review is newer, push local-only progress up
+    const ids=new Set([...Object.keys(remote),...Object.keys(S.st)]);
+    ids.forEach(id=>{const a=remote[id]||{},b=S.st[id]||{},m={};let up=false;
+      DIRS.forEach(k=>{const x=a[k],y=b[k]; if(x&&(!y||x.t>=y.t))m[k]=x; else if(y){m[k]=y; up=true;}});
+      S.st[id]=m; if(up)put(id,m);});
+    if(rmeta){const days=Object.assign({},S.meta.days,rmeta.days||{});S.meta=Object.assign({},S.meta,rmeta,{days});}
+    put('meta',S.meta);
+    setStore('Progress is saved to your Claude account, so it follows you across devices.');
+    render();
+  }catch(e){ setStore('Progress is saved in this browser.'); }
+}
+
+/* ---------- scheduling (SM-2 style) ---------- */
+const key=(id,d)=>id+'|'+d;
+const getS=(id,d)=>(S.st[id]||{})[d];
+const status=s=>!s?'new':s.i>=21?'mastered':'learning';
+function next(s,g){ s=s?Object.assign({},s):{r:0,i:0,e:2.5,l:0};
+  if(g===0){s.r=0;s.l++;s.i=0;s.e=Math.max(1.3,s.e-.2);s.d=Date.now()+10*60e3;}
+  else{ if(g===1){s.i=s.r===0?1:Math.max(s.i+1,Math.round(s.i*1.2));s.e=Math.max(1.3,s.e-.15);}
+    else if(g===2){s.i=s.r===0?1:s.r===1?3:Math.round(s.i*s.e);}
+    else{s.i=s.r===0?4:Math.round(s.i*s.e*1.3);s.e+=.15;}
+    s.r++; s.d=Date.now()+s.i*DAY; }
+  s.t=Date.now(); return s; }
+const ivl=s=>s.i===0?'10 min':s.i===1?'1 day':s.i<30?s.i+' days':Math.round(s.i/30)+' mo';
+function record(c,d,g,correct){
+  const id=c.id; S.st[id]=Object.assign({},S.st[id]); const wasNew=!S.st[id][d];
+  S.st[id][d]=next(S.st[id][d],g); put(id,S.st[id]);
+  const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(correct)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day});
+  if(wasNew){ if(S.meta.newDay!==t){S.meta.newDay=t;S.meta.newN=0;} S.meta.newN++; }
+  put('meta',S.meta);
+}
+const dirs=()=>S.dir==='b'?DIRS:[S.dir];
+const inSec=c=>S.deck?S.deck.ids.includes(c.id):(!S.sec||c.section===S.sec);
+function newLeft(){ return Math.max(0,NEW_PER_DAY-(S.meta.newDay===today()?S.meta.newN:0)); }
+function queue(){ const now=Date.now(),due=[],fresh=[];
+  S.data.filter(inSec).forEach(c=>dirs().forEach(d=>{const s=getS(c.id,d); if(!s)fresh.push({c,d}); else if(s.d<=now)due.push({c,d,s});}));
+  due.sort((a,b)=>a.s.d-b.s.d); fresh.forEach((x,i)=>x.o=i+(x.d==='s'?9:x.d==='w'?18:0)); fresh.sort((a,b)=>a.o-b.o); return {due,fresh}; }
+function pick(ahead){ const {due,fresh}=queue();
+  if(due.length)return due[0];
+  if(fresh.length&&(S.deck||newLeft()>0)){ // interleave directions, keep section order
+    return fresh[0]; }
+  if(ahead){ const all=[];S.data.filter(inSec).forEach(c=>dirs().forEach(d=>{const s=getS(c.id,d);if(s)all.push({c,d,s});})); all.sort((a,b)=>a.s.d-b.s.d); return all[0]||fresh[0]||null; }
+  return null; }
+
+/* ---------- prompts ---------- */
+function masked(c,txt){ // hide author names and year inside a finding
+  let t=esc(txt??c.finding); const words=(c.authors.match(/[A-ZÀ-Þ][A-Za-zÀ-ÿ'’-]{2,}/g)||[]).filter(w=>!/^(The|And|Joint|Position|Statement)$/.test(w));
+  [...new Set([...words,c.year])].forEach(w=>{t=t.split(esc(w)).join('<span class="mask" aria-label="hidden"></span>')}); return t; }
+const study=c=>esc(c.authors)+' ('+esc(c.year)+')';
+function badge(c){ const t=VER[c.verification]||''; const inner=c.verification==='web'&&/^https:\/\//.test(c.verification_url)?'<a href="'+esc(c.verification_url)+'" target="_blank" rel="noopener">'+t+'</a>':t; return '<span class="badge b-'+esc(c.verification)+'">'+inner+'</span>'; }
+function front(c,d){
+  const tag='<span class="tag">Section '+c.section+' · '+esc(S.secs[c.section])+'</span>';
+  if(d==='f')return tag+'<p class="kind">Which study? '+esc(c.topic)+'</p><p class="prompt">'+masked(c)+'</p>';
+  if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p><p class="prompt">'+masked(c,c.cite_when)+'</p>';
+  return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>';
+}
+function back(c,d){
+  return '<div class="ans">'+(d==='s'?'<h3>'+esc(c.topic)+'</h3><p>'+esc(c.finding)+'</p>':'<h3>'+study(c)+'</h3>'+(d==='w'?'<p><b>'+esc(c.topic)+'.</b> '+esc(c.finding)+'</p>':''))
+   +(d==='w'?'':'<p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p>')+'<p class="ref">'+esc(c.reference)+'</p>'+badge(c)+'</div>';
+}
+
+/* ---------- views ---------- */
+
+/* ---------- home ---------- */
+function vHome(){
+  const {due,fresh}=queue(), nl=Math.min(newLeft(),fresh.length);
+  const L=S.lessons, read=S.meta.lessons||{}, nRead=L.filter(l=>read[l.id]).length, nextL=L.find(l=>!read[l.id]);
+  const ex=S.meta.exams||{}, tried=XS.cases.filter(k=>ex[k.id]), nextC=XS.cases.find(k=>!ex[k.id])||XS.cases.slice().sort((a,b)=>ex[a.id].best-ex[b.id].best)[0];
+  const all=[];S.data.forEach(c=>DIRS.forEach(d=>all.push(getS(c.id,d))));
+  const mast=all.filter(s=>status(s)==='mastered').length, seen=all.filter(s=>s).length;
+  const cs=S.meta.cases||{}, cd=Object.keys(cs).length;
+  let h='<p class="note" style="margin:0 0 16px;font-size:16px;max-width:760px">A course for endodontic residents preparing for the ABE oral exam: learn the literature, work through visual lessons, and practise oral cases out loud.</p>';
+  h+='<h2 style="margin-top:0">Today</h2><div class="hero">';
+  h+='<a class="todo first" href="#cards"><span class="k">1 · REVIEW</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
+  h+=nextL?'<a class="todo" href="#lessons/'+esc(nextL.id)+'"><span class="k">2 · LEARN</span><b>'+esc(nextL.title)+'</b><span>Next unread lesson · '+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
+  h+=nextC?'<a class="todo" href="#exam"><span class="k">3 · PRACTISE</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes')+'</span></a>':'';
+  h+='</div>'+coach();
+  h+='<h2>Your course</h2><div class="parts">';
+  const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
+  h+=part('#lessons','Lessons',nRead+' of '+L.length+' read',L.length?nRead/L.length:0);
+  h+=part('#cards','Citations',mast+' of '+all.length+' cards mastered · '+seen+' seen',all.length?mast/all.length:0);
+  h+=part('#cases','Case drill',cd+' of '+S.cases.length+' scenarios tried',S.cases.length?cd/S.cases.length:0);
+  h+=part('#exam','Mock oral exam',tried.length+' of '+XS.cases.length+' cases'+(tried.length?' · average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3':''),XS.cases.length?tried.length/XS.cases.length:0);
+  h+='</div><h2>How to use it</h2><ol class="pts" style="max-width:760px"><li>Do your due cards every day. They take 10 to 15 minutes, and say each answer out loud before you flip.</li><li>Read a lesson, then press <b>Drill these citations</b> to lock in the studies behind it.</li><li>Once a week, run a mock case in Exam mode, then drill the citations it flags. In the last month, sit a full <b>exam day</b> (three cases, 90 minutes) from the Mock exam tab.</li><li>Check <a href="#progress">Progress</a> to see which exam sections need work.</li><li>Before a study session, do a <b>Rapid fire</b> round out loud, and print the <b>Summaries</b> page for a section to review on the go.</li></ol>';
+  h+='<p class="note">Built from the ABE oral exam guidelines (September 2025), the Oral Boards Study Guide and Blicher\'s Endodontics Review, updated with the 2025 AAE/AAOMR CBCT statement and the 2026 AAE trauma guidelines. Cases are original practice cases, not real exam content.</p>';
+  return h; }
+
+/* ---------- lessons ---------- */
+function deckBar(){ if(!S.deck)return ''; return '<div class="deckbar"><span>Drilling the <b>'+esc(S.deck.title)+'</b> lesson: '+S.deck.ids.length+' citations. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }
+const secName=k=>'Section '+k+' · '+esc(S.secs[k]);
+function vLessons(){
+  if(!S.lessons.length)return '<p>Loading lessons…</p>';
+  if(S.lesson==='xray')return vXray();
+  const L=S.lesson&&S.lessons.find(l=>l.id===S.lesson);
+  if(!L){ let h='<p class="note" style="margin:0 0 16px">Short visual lessons on high-yield topics. Each one ends with the citations to quote, and you can drill just those cards.</p><div class="lgrid">';
+    if(XR.items.length){ const xm=S.meta.xray||{}, got=XR.items.filter(x=>xm[x.id]===1).length; h+='<a class="lcard" href="#lessons/xray"><div class="thumb" style="background:#20292d;border-radius:10px">'+XR.items[6].svg+'</div><h3>Radiograph drill</h3><p>Section 1 · '+XR.items.length+' films · '+got+' read correctly</p></a>'; }
+    S.lessons.forEach(l=>{h+='<a class="lcard" href="#lessons/'+esc(l.id)+'"><div class="thumb">'+l.svg+'</div><h3>'+esc(l.title)+((S.meta.lessons||{})[l.id]?' <span class="readmark">Read</span>':'')+((S.meta.lchk||{})[l.id]!==undefined?' <span class="readmark">'+S.meta.lchk[l.id]+'/3</span>':'')+'</h3><p>'+secName(l.section)+' · '+l.minutes+' min · '+l.cites.length+' citations</p></a>';});
+    return h+'</div>'; }
+  const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
+  if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
+  h+='<figure class="lfig" style="margin:0">'+L.svg+'</figure><figcaption>'+esc(L.caption)+'</figcaption>';
+  h+='<h2 style="font-size:22px">Key points</h2><ul class="pts">'+L.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>';
+  if(L.table){ h+='<h2 style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i])+'">'+(i?'':'<b>')+esc(x)+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+    if(L.tablenote)h+='<p class="note">'+esc(L.tablenote)+'</p>'; }
+  h+=lChk(L,cs);
+  h+='<h2 style="font-size:22px">Citations to quote</h2><div class="cites">'+cs.map(c=>'<div class="cite"><b>'+study(c)+'</b> · '+esc(c.topic)+'<p>'+esc(c.finding)+'</p></div>').join('')+'</div>';
+  h+='<div class="act"><button class="btn main" data-drill="cards">Drill these '+cs.length+' citations <small>flashcards</small></button><button class="btn" data-drill="quiz">Quiz me on them <small>multiple choice</small></button></div></article>';
+  return h; }
+
+function coach(){ if(!S.data.length)return ''; const by={};
+  S.data.forEach(c=>{ const b=by[c.section]||(by[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
+  const ks=Object.keys(by).map(Number).sort((a,b)=>by[a].sc/by[a].n-by[b].sc/by[b].n||a-b); const k=ks[0], pct=Math.round(100*by[k].sc/by[k].n);
+  const read=S.meta.lessons||{}, ls=S.lessons.filter(l=>l.section===k), L=ls.find(l=>!read[l.id])||ls[0];
+  let h='<h2>Your weakest section</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+pct+'% of the way to mastered. A 20-minute plan:</p><ol>';
+  if(L)h+='<li><a href="#lessons/'+esc(L.id)+'">Read “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
+  if(k===1&&XR.items.length)h+='<li><a href="#lessons/xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
+  h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li></ol></div>';
+  return h; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-coach]'); if(!t)return; const k=+t.dataset.k;
+  if(t.dataset.coach==='rapid'){ RS.sec=k; RS.run=null; location.hash='rapid'; }
+  else { S.deck=null; S.sec=k; const sel=$('sec'); if(sel)sel.value=String(k); S.quiz=null; S.test=null; location.hash='quiz'; } });
+const LC={}, XR={items:[],i:0,shown:false};
+function vXray(){ if(!XR.items.length)return '<p>Loading films…</p>'; const x=XR.items[XR.i], xm=S.meta.xray||{};
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><p class="kicker">Section 1 · Radiograph drill · film '+(XR.i+1)+' of '+XR.items.length+'</p><h2>'+esc(x.title)+'</h2>';
+  h+='<div class="xfilm">'+x.svg+'</div><p class="note" style="margin:6px 0 14px">Schematic drawing, not a real radiograph. Describe it out loud as you would to an examiner, then check.</p><p class="lead">'+esc(x.q)+'</p>';
+  if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small>Space</small></button></div>';
+  else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
+    h+='<ul class="pts">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="note">Cite: '+cs.map(c=>'<b>'+study(c)+'</b> ('+esc(c.topic)+')').join('; ')+'</p>';
+    h+='<div class="act"><button class="btn'+(xm[x.id]===1?' main':'')+'" data-xr="got">I got it</button><button class="btn'+(xm[x.id]===0?' main':'')+'" data-xr="miss">I missed parts</button></div>'; }
+  h+='<div class="act"><button class="btn" data-xr="prev"'+(XR.i?'':' disabled')+'>Previous</button><button class="btn" data-xr="next"'+(XR.i<XR.items.length-1?'':' disabled')+'>Next film</button></div></article>';
+  return h; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-xr]'); if(!t)return; const v=t.dataset.xr;
+  if(v==='show')XR.shown=true; else if(v==='next'){XR.i++;XR.shown=false;window.scrollTo(0,0);} else if(v==='prev'){XR.i--;XR.shown=false;window.scrollTo(0,0);}
+  else if(v==='got'||v==='miss'){ const m=Object.assign({},S.meta.xray); m[XR.items[XR.i].id]=v==='got'?1:0; S.meta.xray=m; put('meta',S.meta); }
+  render(); });
+document.addEventListener('keydown',e=>{ if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
+function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(0,3);
+  return {id:L.id,qs:pool.map(c=>{ const same=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&x.section===c.section); const other=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors);
+    const ds=(same.length>=3?same:other).slice().sort(()=>Math.random()-.5).slice(0,3); const ch=[c,...ds].sort(()=>Math.random()-.5); return {c:c.id,ch:ch.map(x=>x.id),a:null}; })}; }
+function lChk(L,cs){ if(cs.length<3)return ''; if(!LC[L.id])LC[L.id]=lChkMake(L,cs); const K=LC[L.id];
+  let h='<h2 style="font-size:22px">Check yourself</h2><p class="note" style="margin:0 0 10px">Three questions before you look at the citation list. Which study showed this?</p>';
+  K.qs.forEach((q,qi)=>{ const c=S.data.find(x=>x.id===q.c); h+='<div class="lq"><p><b>'+(qi+1)+'.</b> '+esc(c.finding)+'</p><div class="lqch">'+q.ch.map((id,i)=>{const o=S.data.find(x=>x.id===id); const cls=q.a===null?'':(id===q.c?' ok':(i===q.a?' bad':'')); return '<button class="btn sm'+cls+'" data-lq="'+qi+'" data-li="'+i+'"'+(q.a!==null?' disabled':'')+'>'+esc(o.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(o.year)+'</button>';}).join('')+'</div></div>'; });
+  const done=K.qs.every(q=>q.a!==null), sc=K.qs.filter(q=>q.a!==null&&q.ch[q.a]===q.c).length;
+  if(done)h+='<p class="note"><b>'+sc+' of 3.</b> '+(sc===3?'Well done.':'Drill these citations below to fix the ones you missed.')+' <button class="btn sm" data-lq="again">New questions</button></p>';
+  return h; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-lq]'); if(!t||S.tab!=='lessons')return; const L=S.lessons.find(l=>l.id===S.lesson); if(!L)return;
+  if(t.dataset.lq==='again'){ delete LC[L.id]; render(); return; }
+  const K=LC[L.id], q=K.qs[+t.dataset.lq]; if(q.a!==null)return; q.a=+t.dataset.li; const c=S.data.find(x=>x.id===q.c), ok=q.ch[q.a]===q.c; record(c,'f',ok?2:0,ok);
+  if(K.qs.every(x=>x.a!==null)){ const sc=K.qs.filter(x=>x.ch[x.a]===x.c).length; const m=Object.assign({},S.meta.lchk); m[L.id]=Math.max(m[L.id]||0,sc); S.meta.lchk=m; put('meta',S.meta); }
+  render(); });
+function vCards(){ return deckBar()+vCards0(); }
+function vCards0(){
+  if(!S.cur)S.cur=pick(false);
+  if(!S.cur)return emptyState('cards');
+  const {c,d}=S.cur,s=getS(c.id,d);
+  let h='<div class="film" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act">';
+  if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small>Space</small></button>';
+  else ['Again','Hard','Good','Easy'].forEach((n,g)=>{h+='<button class="btn grade g'+g+'" data-g="'+g+'">'+n+' <small>'+(g+1)+' · next in '+ivl(next(s,g))+'</small></button>'});
+  return h+'</div><p class="note">Say the answer out loud before you flip, the way you would to an examiner.</p>';
+}
+function vQuiz(){ return deckBar()+vQuiz0(); }
+function vQuiz0(){
+  const T=S.test;
+  if(T&&T.n>=T.total&&!S.quiz)return testSummary();
+  if(!S.quiz){ const p=S.ahead||(T?randPick():pick(false)); S.ahead=null; if(!p)return testBar()+emptyState('quiz');
+    const {c,d}=p; let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors);
+    if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors);
+    pool=pool.slice().sort(()=>Math.random()-.5); const ch=[c]; for(const x of pool){ if(ch.length>=4)break; if(!ch.some(y=>(d!=='s'?y.authors+y.year===x.authors+x.year:y.finding===x.finding)))ch.push(x); }
+    S.quiz={c,d,ch:ch.sort(()=>Math.random()-.5),a:null}; }
+  const {c,d,ch,a}=S.quiz;
+  let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?back(c,d):'')+'</div><div class="opts">';
+  ch.forEach((x,i)=>{ let cl='opt'; if(a!==null){ if(x===c)cl+=' right'; else if(i===a)cl+=' wrong'; }
+    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='f'?study(x)+' · '+esc(x.topic):d==='w'?study(x):esc(x.finding))+'</span></button>'; });
+  h+='</div>'; if(a!==null)h+='<div class="act"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small>Enter</small></button></div>';
+  return h;
+}
+function randPick(){ const pool=[];S.data.filter(inSec).forEach(c=>dirs().forEach(d=>pool.push({c,d}))); return pool.length?pool[Math.floor(Math.random()*pool.length)]:null; }
+function testBar(){ const T=S.test; const where=S.sec?'section '+S.sec:'all sections';
+  if(!T)return '<div class="testbar"><button class="btn" id="tstart">Take a 10-question test on '+where+'</button><span class="note" style="margin:0">Questions come from your current section and direction, due or not.</span></div>';
+  return '<div class="testbar"><b>Test: question '+Math.min(T.n+(S.quiz&&S.quiz.a!==null?0:1),T.total)+' of '+T.total+'</b><span class="meter" aria-hidden="true"><i style="width:'+(100*T.n/T.total)+'%"></i></span><span>'+T.right+' right</span><button class="btn" id="tstop">End test</button></div>'; }
+function testSummary(){ const T=S.test,p=Math.round(100*T.right/T.total);
+  let h='<div class="empty"><p class="big">You scored '+T.right+' of '+T.total+' ('+p+'%).</p>';
+  if(T.miss.length){h+='<p>Review these:</p><ul>'+T.miss.map(c=>'<li><b>'+study(c)+'</b>: '+esc(c.topic)+'</li>').join('')+'</ul>';}
+  return h+'<div class="act"><button class="btn main" id="tstart">Take another test</button><button class="btn" id="tstop">Back to review</button></div></div>'; }
+function caseOpts(k){ // the right answers plus same-section distractors, stable per case
+  const K=S.cases[k]; const ans=K.ans.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
+  const secs=new Set(ans.map(c=>c.section)); let seed=[...K.id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%2147483647,7)||1;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const near=S.data.filter(c=>secs.has(c.section)&&!K.ans.includes(c.id)), far=S.data.filter(c=>!secs.has(c.section));
+  const shuf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const opts=[...ans]; for(const c of [...shuf(near),...shuf(far)]){ if(opts.length>=8)break; if(!opts.some(o=>o.authors+o.year===c.authors+c.year))opts.push(c); }
+  return shuf(opts); }
+function vCases(){
+  if(!S.cases.length)return '<p class="note">Loading cases…</p>';
+  const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
+  let h='<div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div>';
+  h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div><div class="chk">';
+  const sel=(S.cpick&&S.cpick.sel)||[];
+  opts.forEach(c=>{ const on=sel.includes(c.id), ok=K.ans.includes(c.id); let cl='';
+    if(done)cl=on&&ok?'right':on&&!ok?'wrong':ok?'miss':'';
+    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done&&ok?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
+  h+='</div>';
+  if(!done)h+='<div class="act"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
+  else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
+    h+='<p class="score">'+right+' of '+K.ans.length+' right'+(wrong?', '+wrong+' extra':'')+'</p><div class="why"><p><span class="lbl" style="color:var(--soft)">How to use them in your answer: </span>'+esc(K.why)+'</p></div>'
+     +'<div class="act"><button class="btn main" id="cnext">Next case <small>Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
+  return h; }
+function emptyState(t){ const {fresh}=queue(); const any=S.data.some(c=>inSec(c)&&dirs().some(d=>getS(c.id,d)));
+  return '<div class="empty"><p class="big">'+(fresh.length&&!newLeft()?'Done for today: no reviews due and today’s '+NEW_PER_DAY+' new cards are used.':'Nothing due in this selection right now.')+'</p><p>'+(any?'You can study ahead of schedule; cards seen early are rescheduled from today.':'')+'</p><div class="act">'
+   +(any?'<button class="btn main" data-ahead="'+t+'">Study ahead</button>':'')+(fresh.length&&!newLeft()?'<button class="btn" id="morenew">Add 10 more new cards</button>':'')+'</div></div>'; }
+function vBrowse(){
+  const q=S.q.toLowerCase(); const rows=S.data.filter(c=>inSec(c)&&(!S.onlyUnc||c.verification==='memory')&&(!q||(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference).toLowerCase().includes(q)));
+  const unc=S.data.filter(c=>inSec(c)&&c.verification==='memory').length;
+  let h='<div class="bar"><input type="search" id="q" placeholder="Search author, year or topic" aria-label="Search citations" value="'+esc(S.q)+'"><label><input type="checkbox" id="unc"'+(S.onlyUnc?' checked':'')+'> Only unconfirmed references ('+unc+')</label></div>';
+  h+='<p class="note" style="margin:0 0 10px">'+rows.length+' citations shown. Unconfirmed means the journal details came from memory and still need checking; the finding itself matches the study guide.</p>';
+  h+='<div class="scroll"><table class="stack"><thead><tr><th>Study</th><th>Finding</th><th>When to cite</th><th>Your progress</th></tr></thead><tbody>';
+  rows.forEach(c=>{ const ss=dirs().map(d=>status(getS(c.id,d))); const st=ss.includes('learning')?'learning':ss.every(x=>x==='mastered')?'mastered':ss.includes('mastered')?'learning':'new';
+    h+='<tr><td data-l="Study"><b>'+study(c)+'</b><br><span class="lbl" style="color:var(--soft)">'+esc(c.topic)+'</span>'+(c.verification==='memory'?'<br><span class="flag">Reference unconfirmed</span>':'')+'</td><td data-l="Finding">'+esc(c.finding)+'<div class="ref">'+esc(c.reference)+'</div></td><td data-l="When to cite">'+esc(c.cite_when)+'</td><td class="st" data-l="Progress"><span class="dot d-'+st[0]+'"></span>'+st[0].toUpperCase()+st.slice(1)+'</td></tr>'; });
+  return h+'</tbody></table></div>';
+}
+function vProgress(){
+  const all=[];S.data.forEach(c=>DIRS.forEach(d=>all.push({c,s:getS(c.id,d)})));
+  const cnt=a=>({m:a.filter(x=>status(x.s)==='mastered').length,l:a.filter(x=>status(x.s)==='learning').length,n:a.length});
+  const T=cnt(all); const days=S.meta.days; let n7=0,c7=0;
+  for(let i=0;i<7;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(days[k]){n7+=days[k].n;c7+=days[k].c;}}
+  let h='<div class="tot"><div><b>'+T.m+'</b><span>cards mastered (interval 3+ weeks)</span></div><div><b>'+T.l+'</b><span>cards in progress</span></div><div><b>'+(T.n-T.m-T.l)+'</b><span>cards not seen yet</span></div><div><b>'+(n7?Math.round(100*c7/n7)+'%':'–')+'</b><span>recalled correctly, last 7 days ('+n7+' reviews)</span></div></div>';
+  h+='<h2>By exam section</h2><div class="legend"><span><i class="dot d-m"></i>Mastered</span><span><i class="dot d-l"></i>In progress</span><span><i class="dot"></i>Not seen</span></div><div class="secs">';
+  for(let k=1;k<=10;k++){ const x=cnt(all.filter(a=>a.c.section===k));
+    h+='<div class="srow"><span>'+k+'. '+esc(S.secs[k])+'</span><div class="track" role="img" aria-label="'+x.m+' mastered, '+x.l+' in progress of '+x.n+'"><i class="m" style="width:'+(100*x.m/x.n)+'%"></i><i class="l" style="width:'+(100*x.l/x.n)+'%"></i></div><span class="n">'+(x.m+x.l)+' / '+x.n+'</span></div>'; }
+  h+='</div><h2>Last 14 days</h2><div class="days">';
+  const mx=Math.max(1,...Object.values(days).map(v=>v.n));
+  for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const v=days[k];h+='<i title="'+k+': '+(v?v.n:0)+' reviews" style="background:'+(v?'color-mix(in srgb,var(--gp) '+(25+75*v.n/mx)+'%,var(--panel))':'')+'"></i>';}
+  h+='</div><p class="note" style="margin-top:0">Each square is a day; darker means more reviews. Each citation is three cards: finding to study, study to finding, and situation to study.</p>';
+  const cs=S.meta.cases||{}, cd=Object.keys(cs).length, cf=Object.values(cs).filter(v=>v===1).length;
+  h+='<h2>Case drill</h2><p>'+(cd?cd+' of '+S.cases.length+' cases tried, '+cf+' answered perfectly.':'No cases tried yet. Open the Case drill tab to practise choosing citations for a scenario.')+'</p>';
+  h+='<h2>Reset</h2><div class="act" id="resetBox"><button class="btn danger" id="reset">Reset my progress</button></div>';
+  return h;
+}
+function streak(){ let n=0; for(let i=0;;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(S.meta.days[k])n++; else if(i>0)break; if(i>3650)break;} return n; }
+function render(){
+  const {due}=queue(); $('nDue').textContent=due.length; $('nNew').textContent=newLeft(); $('nStreak').textContent=streak();
+  document.querySelectorAll('#tabs a').forEach(a=>{const on=a.dataset.v===S.tab;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  $('filters').hidden=!['cards','quiz','cases','browse'].includes(S.tab);
+  document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
+  const keepQ=document.activeElement&&document.activeElement.id==='q';
+  $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets}[S.tab]();
+  $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.'}[S.tab]||'';
+  if(keepQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
+  const E=XS.ex; if(S.tab==='exam'&&E&&E.day&&!E.done&&XS.tts&&XS.voice&&!E.ans[E.qi]){ const k=E.cid+':'+E.qi; if(XS.spoke!==k){ XS.spoke=k; const K0=XS.cases.find(c=>c.id===E.cid); XS.tts.speak((E.qi===0&&K0?dayIntro(E,K0)+' ':'')+E.items[E.qi].q).catch(()=>{}); } }
+}
+
+/* ---------- mock oral exam ---------- */
+const XS={cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
+const SCORE=['Unsafe or not answered','Borderline','Competent','Excellent'];
+function citeLabel(id){const c=S.data.find(x=>x.id===id);return c?c.authors+' ('+c.year+')':id;}
+function exSave(){ const E=XS.ex; if(E){ try{localStorage.setItem(LS+'-exam',JSON.stringify(E));}catch(e){} } daySave(); }
+function daySave(){ try{ if(XS.day)localStorage.setItem(LS+'-day',JSON.stringify(XS.day)); else localStorage.removeItem(LS+'-day'); }catch(e){} }
+function dayStart(){ const pool=XS.cases.slice(); for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const pick=[]; pool.forEach(K=>{ if(pick.length<3&&!pick.some(P=>P.teeth===K.teeth))pick.push(K); }); pool.forEach(K=>{ if(pick.length<3&&!pick.includes(K))pick.push(K); });
+  XS.day={cids:pick.map(K=>K.id),i:0,exs:[],start:Date.now(),done:false}; dayOpen(); }
+function dayIntro(E,K){ return 'Session '+E.day+' of 3. Your patient is '+(/^(8|11|18|8\d)\b/.test(K.patient)?'an ':'a ')+K.patient+'. The chief complaint is: '+K.cc.replace(/^"|"$/g,'')+' Take a moment with the case details. We will start with the radiographic examination.'; }
+function dayOpen(){ const D=XS.day, K=XS.cases.find(k=>k.id===D.cids[D.i]); if(!K){XS.day=null;daySave();render();return;} XS.ex=exBuild(K,'exam'); XS.ex.day=D.i+1; XS.spoke=''; D.exs[D.i]=XS.ex; exSave(); render(); window.scrollTo(0,0); }
+function dayGrid(D){ const rows={}; let tot=0,n=0,two=0,miss=0; D.exs.forEach((E,ci)=>{ if(!E)return; const sc=exScores(E); for(let k=1;k<=10;k++){ let v=sc.secs[k]; const seen=E.items.some((it,i)=>it.sec===k&&it.kind!=='p'&&E.ans[i]); if(v==null&&seen)v='p'; (rows[k]=rows[k]||[])[ci]=v; if(v==='p'){} else if(v==null){miss++;} else { tot+=v; n++; if(v>=2)two++; } } }); return {rows,mean:(n+miss)?tot/(n+miss):0,two,miss,n}; }
+function dayReport(){ const D=XS.day, G=dayGrid(D);
+  const pend=D.exs.reduce((a,E)=>a+(E?E.items.filter((it,i)=>it.kind!=='p'&&E.ans[i]&&E.ans[i].pending).length:0),0);
+  const self=D.exs.reduce((a,E)=>a+(E?E.items.filter((it,i)=>it.kind!=='p'&&E.ans[i]&&!E.ans[i].grade&&!E.ans[i].pending).length:0),0);
+  const cell=v=>'<td style="text-align:center"><b class="xs s'+(v==='p'?'':v==null?'0':v>=2?'2':v>=1?'1':'0')+'" style="float:none;margin:0">'+(v==='p'?'…':v==null?'0':v.toFixed(1))+'</b>'+(v==null?'<br><small class="soft">not reached</small>':'')+'</td>';
+  let h='<article class="lesson"><p class="kicker">Exam day report · 3 sessions · '+mmss((D.end||Date.now())-D.start)+' total</p><h2>'+G.mean.toFixed(1)+' of 3 average</h2><p class="lead" style="margin-bottom:6px"><b>'+G.two+' of 30</b> section scores at 2 or higher.</p>';
+  h+='<p class="lead">The real exam gives 60 raw scores: two examiners score each of the 10 sections in each of 3 cases. Here one grader gives 30. Aim for 2 or higher on every one.'+(G.miss?' Sections you did not reach in time count as 0, as they would on the day.':'')+'</p>';
+  if(pend)h+='<p class="note">Claude is still grading '+pend+' answer'+(pend>1?'s':'')+'. This report updates as they finish.</p>';
+  if(self)h+='<p class="note">'+self+' answer'+(self>1?'s need':' needs')+' a self-grade. Open the session below to grade it.</p>';
+  h+='<div class="scroll"><table><thead><tr><th>Section</th>'+D.exs.map((E,i)=>'<th style="text-align:center">Case '+(i+1)+'</th>').join('')+'</tr></thead><tbody>';
+  for(let k=1;k<=10;k++)h+='<tr><td>'+k+'. '+esc(S.secs[k])+'</td>'+D.exs.map((E,i)=>cell((G.rows[k]||[])[i])).join('')+'</tr>';
+  h+='</tbody></table></div><h2 style="font-size:22px">The three cases</h2><div class="lgrid">';
+  D.exs.forEach((E,i)=>{ const K=XS.cases.find(k=>k.id===E.cid), sc=exScores(E); h+='<button class="lcard" data-x="dayview" data-i="'+i+'"><p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Session '+(i+1)+' · '+mmss((E.end||E.start)-E.start)+'</p><h3>'+esc(K?K.title:E.cid)+'</h3><p>'+(sc.n?sc.mean.toFixed(1)+' of 3 across '+sc.n+' sections':'Not graded yet')+'. Open for every answer and feedback.</p></button>'; });
+  h+='</div><div class="act noprint"><button class="btn" data-sh="print">Print or save as PDF</button><button class="btn main" data-x="dayend">Done, back to the cases</button></div></article>'; return h; }
+function dayStore(){ const D=XS.day; if(!D||!D.done)return; const G=dayGrid(D); const prev=S.meta.examday||{}; S.meta.examday={best:Math.max(prev.best||0,G.mean),last:Math.round(G.mean*10)/10,two:G.two,at:today()}; put('meta',S.meta); }
+function exBuild(K,mode){ const q=[];
+  K.sections.forEach(s=>{ s.questions.forEach((x,i)=>q.push({sec:s.n,kind:'q',n:i+1,of:s.questions.length,q:x.q,key:x.key,cites:x.cites}));
+    const sc=[...new Set(s.questions.flatMap(x=>x.cites))]; q.push({sec:s.n,kind:'f',q:s.followup,key:[],cites:sc}); });
+  return {cid:K.id,mode,qi:0,items:q,ans:[],start:Date.now(),done:false,caseOpen:true,draft:''}; }
+function exCase(){ return XS.cases.find(k=>k.id===XS.ex.cid); }
+function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function caseBlock(K,open){
+  const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
+  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'</summary>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</details>'; }
+function vExam(){
+  if(!XS.cases.length)return '<p>Loading cases…</p>';
+  if(XS.day&&XS.day.done&&XS.day.view==null)return dayReport();
+  const E=XS.ex;
+  if(!E){ const R=XS.rubric, best=(S.meta.exams||{});
+    let h='<p class="note" style="margin:0 0 14px">Practise the oral exam the way the ABE runs it: one case, all 10 sections, two or three questions each and an examiner follow-up, in about 30 minutes. Answer out loud with the microphone or type. '+(XS.sample?'Claude grades each answer against the key points and citations.':'Claude grading is not available here, so you will mark your own answers against the key points.')+'</p>';
+    const ed=S.meta.examday;
+    h+='<div class="deckbar" style="margin-bottom:16px;align-items:center"><span><b>Full exam day.</b> Three cases back to back in exam mode, 30 minutes each, with the clock running and the examiner reading each question aloud. One combined report at the end, section by section, like the real ABE.'+(ed?' Best so far '+ed.best.toFixed(1)+' of 3 ('+esc(ed.at)+').':'')+'</span><span style="display:flex;gap:8px;flex-wrap:wrap">'+(XS.tts?'<label class="soft" style="font-size:14px"><input type="checkbox" id="xvoice"'+(XS.voice?' checked':'')+'> Examiner voice</label>':'')+'<button class="btn main" data-x="daystart">Start exam day</button></span></div>';
+    h+='<div class="seg" id="xmode" role="group" aria-label="Exam mode" style="margin-bottom:14px"><button data-xm="practice" aria-pressed="'+(XS.mode!=='exam')+'">Practice: feedback after each answer</button><button data-xm="exam" aria-pressed="'+(XS.mode==='exam')+'">Exam: feedback at the end</button></div>';
+    h+='<div class="lgrid">'; XS.cases.forEach((K,i)=>{ const b=best[K.id];
+      h+='<button class="lcard" data-x="start" data-cid="'+esc(K.id)+'"><p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Case '+(i+1)+' · '+esc(K.teeth)+'</p><h3>'+esc(K.title)+'</h3><p>'+esc(K.patient)+'. '+esc(K.history.split(/\.\s/)[0])+'.</p><p style="margin-top:8px">'+(b?'Best '+b.best.toFixed(1)+' of 3 · last '+esc(b.at):'Not tried yet')+'</p></button>'; });
+    h+='</div>';
+    if(R){ h+='<details class="xcase" style="margin-top:22px"><summary>How answers are scored</summary><div class="scroll"><table class="stack"><thead><tr><th>Score</th><th>Level</th><th>What it looks like</th></tr></thead><tbody>'+R.scale.map(x=>'<tr><td data-l="Score"><b>'+x.score+'</b></td><td data-l="Level">'+esc(x.label)+'</td><td data-l="What it looks like">'+esc(x.desc)+'</td></tr>').join('')+'</tbody></table></div><ul class="pts">'+R.criteria.map(c=>'<li><b>'+esc(c.name)+':</b> '+esc(c.desc)+'</li>').join('')+'</ul><p class="note">'+esc(R.format)+' '+esc(R.selfcheck)+'</p></details>'; }
+    try{const od=JSON.parse(localStorage.getItem(LS+'-day')||'null'); if(od&&!od.done&&od.cids) return '<div class="deckbar"><span>You are in the middle of an exam day (session '+(od.i+1)+' of 3). Pick up where you left off?</span><button class="btn main" data-x="dayresume">Resume exam day</button><button class="btn" data-x="dayabandon">Abandon it</button></div>'+h;}catch(e){}
+    try{const old=JSON.parse(localStorage.getItem(LS+'-exam')||'null'); if(old&&!old.done&&old.items) h='<div class="deckbar"><span>You have an unfinished case. Pick up where you left off?</span><button class="btn" data-x="resume">Resume</button></div>'+h;}catch(e){}
+    return h; }
+  const K=exCase(); if(E.done)return exReport(E,K);
+  const it=E.items[E.qi], A=E.ans[E.qi];
+  const secs=[...new Set(E.items.map(x=>x.sec))];
+  let h='<div class="xbar"><div><b>'+esc(K.title)+'</b><span class="soft"> · '+(E.day?'Exam day, session '+E.day+' of 3':E.mode==='exam'?'Exam mode':'Practice mode')+'</span></div><div class="xdots" aria-label="Section '+it.sec+' of 10">'+secs.map(n=>'<i class="'+(n<it.sec?'done':n===it.sec?'on':'')+'"></i>').join('')+'</div><div>'+(E.day?'<span class="soft">Left </span><b id="xclock">'+mmss(30*60000-(Date.now()-E.start))+'</b>':'<span class="soft">Time </span><b id="xclock">'+mmss(Date.now()-E.start)+'</b><span class="soft"> / 30:00</span>')+' <button class="btn sm" data-x="quit">'+(E.day?'End session':'Stop')+'</button></div></div>';
+  if(E.day&&E.qi===0&&!A)h+='<p class="note" style="margin:0 0 10px"><b>Examiner:</b> '+esc(dayIntro(E,K))+'</p>';
+  h+=caseBlock(K,E.caseOpen);
+  h+='<div class="film" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+(it.kind==='f'?'Examiner follow-up':it.kind==='p'?'Examiner probes further (not scored)':'Question '+it.n+' of '+it.of)+'</p><p class="prompt">'+esc(it.q)+'</p>'+(XS.tts?'<button class="btn sm ghost" data-x="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
+  if(!A){ h+='<label class="hide" for="xans">Your answer</label><textarea id="xans" rows="6" placeholder="Answer as you would to the examiner. Name the studies you would cite.">'+esc(E.draft)+'</textarea><p class="note" id="xpart" style="margin-top:4px">'+esc(XS.partial)+'</p>';
+    h+='<div class="act">'+(XS.dict?'<button class="btn" data-x="mic" id="xmic">'+(XS.listening?'Stop listening':'Speak my answer')+'</button>':'')+'<button class="btn main" data-x="submit">Submit answer <small>Ctrl + Enter</small></button><button class="btn" data-x="pass">Pass</button></div>';
+    if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type here instead.</p>';
+    return h; }
+  h+='<div class="xyours"><span class="lbl" style="color:var(--soft)">Your answer</span><p>'+(A.text?esc(A.text):'<i>Passed</i>')+'</p></div>';
+  if(E.mode==='practice'||it.kind==='p') h+=gradeBox(it,A,E.qi);
+  else h+='<p class="note">Answer saved. Feedback comes at the end.</p>';
+  h+='<div class="act"><button class="btn main" data-x="next">'+(E.qi+1<E.items.length?'Next question <small>Enter</small>':'See my results <small>Enter</small>')+'</button></div>';
+  return h; }
+function gradeBox(it,A,qi){
+  const G=A.grade;
+  if(A.self===true&&!G){ // self-grading
+    if(!it.key.length) return '<div class="xgrade"><p><b>Score yourself:</b></p><div class="act" style="margin-top:6px">'+SCORE.map((n,s)=>'<button class="btn sm" data-x="selfscore" data-s="'+s+'">'+s+' · '+n+'</button>').join('')+'</div>'+citeList(it.cites,'Citations to consider')+'</div>';
+    return '<div class="xgrade"><p><b>Tick the points you made:</b></p><div class="chk">'+it.key.map((k,i)=>'<label><input type="checkbox" data-kp="'+i+'"> <span>'+esc(k)+'</span></label>').join('')+'</div>'+citeList(it.cites,'Citations to quote')+'<div class="act"><button class="btn" data-x="selfdone">Score it</button></div></div>'; }
+  if(A.pending) return '<div class="xgrade"><p class="soft">Claude is grading your answer…</p></div>';
+  if(A.err) return '<div class="xgrade"><p>'+esc(A.err)+'</p><div class="act"><button class="btn sm" data-x="regrade" data-q="'+qi+'">Try grading again</button><button class="btn sm" data-x="selfgrade" data-q="'+qi+'">Grade it myself</button></div></div>';
+  if(!G) return '';
+  const li=(a,cls)=>a&&a.length?'<ul class="'+cls+'">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+  let h='<div class="xgrade"><p class="xscore s'+G.score+'">'+(it.kind==='p'?'':G.score+' of 3 · ')+esc(it.kind==='p'?'Examiner probe':SCORE[G.score])+'</p>';
+  if(G.feedback)h+='<p>'+esc(G.feedback)+'</p>';
+  if(G.hit&&G.hit.length)h+='<p class="lbl2">You covered</p>'+li(G.hit,'ok');
+  if(G.missed&&G.missed.length)h+='<p class="lbl2">You missed</p>'+li(G.missed,'miss');
+  if(G.wrong&&G.wrong.length)h+='<p class="lbl2">Incorrect or unsafe</p>'+li(G.wrong,'bad');
+  if(G.cites_credited&&G.cites_credited.length)h+='<p class="lbl2">Citations credited</p>'+li(G.cites_credited,'ok');
+  const cm=(G.cites_missed||[]).filter(id=>it.cites.includes(id));
+  if(cm.length)h+=citeList(cm,'Worth citing');
+  if(G.probe&&it.kind!=='p'&&E_probeAllowed(qi))h+='<div class="act"><button class="btn sm" data-x="probe" data-q="'+qi+'">Answer the examiner\'s probe: '+esc(G.probe)+'</button></div>';
+  return h+'</div>'; }
+function E_probeAllowed(qi){const E=XS.ex;return !E.done&&E.mode==='practice'&&!(E.items[qi+1]&&E.items[qi+1].kind==='p');}
+function citeList(ids,title){ if(!ids.length)return ''; return '<p class="lbl2">'+esc(title)+'</p><ul class="cl">'+ids.map(id=>{const c=S.data.find(x=>x.id===id);return c?'<li><b>'+study(c)+'</b>: '+esc(c.finding)+'</li>':'';}).join('')+'</ul>'; }
+async function exGrade(qi){
+  const E=XS.ex, it=E.items[qi], A=E.ans[qi], K=exCase();
+  if(!A.text){ A.grade={score:0,hit:[],missed:it.key.slice(),wrong:[],cites_credited:[],cites_missed:it.cites.slice(),feedback:'Passed. On the real exam you can come back to a question if time allows.',probe:''}; return; }
+  if(!XS.sample){ A.self=true; return; }
+  A.pending=true; A.err=null; exSave();
+  const cl=it.cites.map(id=>{const c=S.data.find(x=>x.id===id);return c?'['+id+'] '+c.authors+' ('+c.year+'): '+c.finding:'';}).filter(Boolean).join('\n');
+  const prompt='You are an examiner for the American Board of Endodontics oral exam, grading one answer from a practice session.\n\nCASE: '+K.patient+'. Chief complaint: '+K.cc+' Medical history: '+K.history+' Exam: '+K.exam+' Tests: '+K.tests+' Images: '+K.images+
+   '\n\nSECTION '+it.sec+': '+S.secs[it.sec]+'\nQUESTION: '+it.q+
+   (it.key.length?'\nEXPECTED KEY POINTS:\n- '+it.key.join('\n- '):'\nNo key points are given: judge the answer against current endodontic literature and guidelines.')+
+   (cl?'\nCITATIONS THAT SUPPORT THE ANSWER (id, authors, year, finding):\n'+cl:'')+
+   '\n\nCANDIDATE ANSWER (may be transcribed speech; ignore filler words and transcription errors):\n"""'+A.text.slice(0,4000)+'"""'+
+   '\n\nScore 0 to 3. 3 = excellent: correct, complete, reasoned, with alternatives where relevant and the right literature. 2 = competent: correct and safe, key points covered, a reason given; citations may be thin. 1 = borderline: partly correct, key points missing or unreasoned. 0 = wrong in a way that could harm the patient, or no real answer. Credit correct points phrased differently and other correct, relevant citations not on the list. Do not credit a citation whose finding the candidate states wrongly.'+
+   '\n\nReturn only JSON with these keys: "score" (integer 0-3), "hit" (key points covered, short phrases), "missed" (key points missed, short phrases), "wrong" (incorrect or unsafe statements, may be empty), "cites_credited" (studies the candidate cited correctly, as "Author year"), "cites_missed" (ids from the citation list worth adding, e.g. "S03-018"), "feedback" (at most 50 words, second person, direct), "probe" (one short follow-up question an examiner would ask to test the weakest part of this answer, or "").';
+  try{ const v=await XS.sample.json(prompt,{modelTier:'default'});
+    const arr=x=>Array.isArray(x)?x.filter(y=>typeof y==='string').slice(0,10):[];
+    let s=parseInt(v&&v.score,10); if(!(s>=0&&s<=3))s=1;
+    A.grade={score:s,hit:arr(v.hit),missed:arr(v.missed),wrong:arr(v.wrong),cites_credited:arr(v.cites_credited),cites_missed:arr(v.cites_missed),feedback:typeof v.feedback==='string'?v.feedback.slice(0,600):'',probe:typeof v.probe==='string'?v.probe.slice(0,300):''};
+  }catch(e){ if(e&&e.code==='not_granted'){XS.sample=null; A.self=true;} else A.err=e&&e.code==='rate_limited'?'Grading is busy right now. Wait a moment and try again.':'Grading did not work this time.'; }
+  A.pending=false; exSave(); if(XS.day&&XS.day.done)dayStore(); if(S.tab==='exam')render(); }
+function exSubmit(pass){
+  const E=XS.ex; if(!E||E.ans[E.qi])return; stopMic();
+  const box=$('xans'); const text=pass?'':(box?box.value.trim():E.draft.trim());
+  E.ans[E.qi]={text}; E.draft=''; XS.partial='';
+  if(!pass&&!text){E.ans[E.qi]=null; if(box)box.focus(); return;}
+  exGrade(E.qi); exSave();
+  if(E.mode==='exam'&&E.items[E.qi].kind!=='p'){ exNext(); return; }
+  render(); }
+function exNext(){ const E=XS.ex; if(!E.ans[E.qi])return; if(E.qi+1<E.items.length){E.qi++; if(E.items[E.qi].sec>1)E.caseOpen=false;} else exFinish(); exSave(); render(); window.scrollTo(0,0); }
+function exFinish(){ const E=XS.ex; E.done=true; E.end=Date.now(); exStore(); if(XS.day)dayStore(); }
+function exScores(E){ const by={}; E.items.forEach((it,i)=>{ if(it.kind==='p')return; const A=E.ans[i]; if(!A||!A.grade)return; (by[it.sec]=by[it.sec]||[]).push(A.grade.score); });
+  const secs={}; Object.keys(by).forEach(k=>secs[k]=by[k].reduce((a,b)=>a+b,0)/by[k].length);
+  const vals=Object.values(secs); return {secs,mean:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0,n:vals.length}; }
+function exStore(){ const E=XS.ex; if(!E||!E.done)return; const p=E.items.reduce((n,it,i)=>n+(it.kind!=='p'&&E.ans[i]&&E.ans[i].pending?1:0),0); if(p)return;
+  const sc=exScores(E); if(!sc.n)return; const prev=(S.meta.exams||{})[E.cid];
+  S.meta.exams=Object.assign({},S.meta.exams,{[E.cid]:{best:Math.max(prev?prev.best:0,sc.mean),last:Math.round(sc.mean*10)/10,at:today()}}); put('meta',S.meta); }
+function exReport(E,K){
+  const pend=E.items.filter((it,i)=>it.kind!=='p'&&E.ans[i]&&E.ans[i].pending).length;
+  const selfLeft=E.items.filter((it,i)=>it.kind!=='p'&&E.ans[i]&&!E.ans[i].grade&&!E.ans[i].pending).length;
+  const sc=exScores(E);
+  let h='<article class="lesson"><p class="kicker">Results · '+esc(K.title)+' · '+mmss((E.end||Date.now())-E.start)+' used</p><h2>'+(sc.n?sc.mean.toFixed(1)+' of 3 across '+sc.n+(sc.n===1?' section':' sections'):pend||selfLeft?'Grading…':'No answers given')+'</h2>';
+  if(pend)h+='<p class="lead">Claude is still grading '+pend+' answer'+(pend>1?'s':'')+'. This page updates as each one finishes.</p>';
+  if(selfLeft)h+='<p class="lead">'+selfLeft+' answer'+(selfLeft>1?'s need':' needs')+' a grade. Open each one below to grade it.</p>';
+  h+='<div class="srows">'; for(let n=1;n<=10;n++){const v=sc.secs[n]; h+='<div class="srow"><span>'+n+'. '+esc(S.secs[n])+'</span><span class="track"><i style="width:'+(v!=null?v/3*100:0)+'%;background:'+(v==null?'transparent':v>=2?'var(--ok)':v>=1?'var(--gp)':'var(--bad)')+'"></i></span><b>'+(v!=null?v.toFixed(1):'–')+'</b></div>';} h+='</div>';
+  const weak=[...new Set(E.items.flatMap((it,i)=>{const A=E.ans[i];return it.kind!=='p'&&A&&A.grade&&A.grade.score<=1?it.cites:(A&&A.grade?(A.grade.cites_missed||[]).filter(id=>it.cites.includes(id)):[]);}))].filter(id=>S.data.some(c=>c.id===id));
+  if(weak.length)h+='<div class="deckbar" style="margin-top:18px"><span>'+weak.length+' citations came up in answers that scored low or missed them.</span><button class="btn main" data-x="drillweak">Drill these citations</button></div>';
+  h+='<h2 style="font-size:22px">Answer by answer</h2>';
+  E.items.forEach((it,i)=>{ const A=E.ans[i]; if(!A)return; const G=A.grade;
+    h+='<details class="xcase"'+(A.self&&!G?' open':'')+'><summary>'+it.sec+'. '+(it.kind==='f'?'Follow-up':it.kind==='p'?'Probe':'Q'+it.n)+': '+esc(it.q)+' <b class="xs s'+(G?G.score:'')+'">'+(it.kind==='p'?'':G?G.score+'/3':A.pending?'…':'?')+'</b></summary><div class="xyours"><p>'+(A.text?esc(A.text):'<i>Passed</i>')+'</p></div>'+gradeBox(it,A,i)+'</details>'; });
+  if(E.day&&XS.day){ const D=XS.day; if(D.done)h+='<div class="act"><button class="btn main" data-x="dayback">Back to the exam day report</button></div></article>';
+    else h+='<div class="deckbar" style="margin-top:18px"><span>'+(E.day<3?'Session '+E.day+' is over. On the day you get a short break between sessions. Start session '+(E.day+1)+' when you are ready.':'That was the last session.')+'</span><button class="btn main" data-x="daynext">'+(E.day<3?'Start session '+(E.day+1):'See the exam day report')+'</button></div></article>';
+    return h; }
+  h+='<div class="act"><button class="btn main" data-x="again">Try another case</button></div></article>';
+  return h; }
+function stopMic(){ if(XS.dict&&XS.listening){ XS.dict.stop().catch(()=>{}); } }
+function exUpdateDraft(t){ const E=XS.ex; if(!E)return; E.draft=t; const b=$('xans'); if(b&&b.value!==t)b.value=t; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data-xm]'); if(!t)return;
+  if(t.dataset.xm){XS.mode=t.dataset.xm;render();return;}
+  const x=t.dataset.x, E=XS.ex;
+  if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); }
+  else if(x==='resume'){ try{XS.ex=JSON.parse(localStorage.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
+  else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render();} else {XS.ex=null; try{localStorage.removeItem(LS+'-exam')}catch(e){} render();} }
+  else if(x==='again'){ XS.ex=null; try{localStorage.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
+  else if(x==='daystart')dayStart();
+  else if(x==='dayresume'){ try{ XS.day=JSON.parse(localStorage.getItem(LS+'-day')); const D=XS.day; XS.ex=D.exs[D.i]; if(!XS.ex){dayOpen();return;} D.exs.forEach(E=>E&&E.items.forEach((it,i)=>{const A=E.ans[i]; if(A&&A.pending){A.pending=false; const keep=XS.ex; XS.ex=E; exGrade(i); XS.ex=keep;}})); }catch(e){XS.day=null;} render(); }
+  else if(x==='dayabandon'){ XS.day=null; XS.ex=null; try{localStorage.removeItem(LS+'-day');localStorage.removeItem(LS+'-exam');}catch(e){} render(); }
+  else if(x==='daynext'){ const D=XS.day; if(D.i<2){D.i++; dayOpen();} else { D.done=true; D.end=Date.now(); D.view=null; XS.ex=null; try{localStorage.removeItem(LS+'-exam')}catch(e){} dayStore(); daySave(); render(); window.scrollTo(0,0);} }
+  else if(x==='dayview'){ const D=XS.day; D.view=+t.dataset.i; XS.ex=D.exs[D.view]; render(); window.scrollTo(0,0); }
+  else if(x==='dayback'){ XS.day.view=null; XS.ex=null; render(); window.scrollTo(0,0); }
+  else if(x==='dayend'){ XS.day=null; XS.ex=null; daySave(); try{localStorage.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
+  else if(x==='submit')exSubmit(false);
+  else if(x==='pass')exSubmit(true);
+  else if(x==='next')exNext();
+  else if(x==='regrade'||x==='selfgrade'){ const q=+t.dataset.q; const A=E.ans[q]; if(x==='selfgrade'){A.self=true;A.err=null;render();} else exGrade(q); }
+  else if(x==='selfscore'||x==='selfdone'){ const box=t.closest('.xgrade'); const det=t.closest('details'); let qi=E.qi;
+    if(E.done){ const all=[...document.querySelectorAll('#view details.xcase')].filter(d=>d.querySelector('.xyours')); const idx=all.indexOf(det); const ansIdx=E.items.map((it,i)=>i).filter(i=>E.ans[i]); qi=ansIdx[idx]; }
+    const it=E.items[qi], A=E.ans[qi]; let s;
+    if(x==='selfscore')s=+t.dataset.s; else { const ticks=[...box.querySelectorAll('input[data-kp]')]; const n=ticks.filter(c=>c.checked).length; s=Math.round(3*n/Math.max(1,ticks.length)); }
+    A.grade={score:s,hit:[],missed:[],wrong:[],cites_credited:[],cites_missed:[],feedback:'Self-graded.',probe:''}; exSave(); exStore(); if(XS.day&&XS.day.done)dayStore(); render(); }
+  else if(x==='probe'){ const q=+t.dataset.q; const G=E.ans[q].grade; E.items.splice(q+1,0,{sec:E.items[q].sec,kind:'p',q:G.probe,key:[],cites:E.items[q].cites}); E.ans.splice(q+1,0,null); exNext(); }
+  else if(x==='drillweak'){ const K=exCase();
+    const weak=[...new Set(E.items.flatMap((it,i)=>{const A=E.ans[i];return it.kind!=='p'&&A&&A.grade&&A.grade.score<=1?it.cites:(A&&A.grade?(A.grade.cites_missed||[]).filter(id=>it.cites.includes(id)):[]);}))].filter(id=>S.data.some(c=>c.id===id));
+    S.deck={title:K.title+' (mock exam)',ids:weak}; S.cur=null;S.quiz=null;S.shown=false;S.test=null; location.hash='cards'; }
+  else if(x==='speak'){ const it=E.items[E.qi]; if(XS.tts)XS.tts.speak(it.q).catch(()=>{}); }
+  else if(x==='mic'){ const d=XS.dict; if(!d)return;
+    if(XS.listening){ d.stop().catch(()=>{}); return; }
+    d.start().catch(err=>{ if(err&&err.code==='not_granted'){XS.dict=null;} XS.listening=false; render(); }); }
+});
+$('view').addEventListener('input',e=>{ if(e.target.id==='xans'&&XS.ex)XS.ex.draft=e.target.value; });
+$('view').addEventListener('change',e=>{ if(e.target.id==='xvoice')XS.voice=e.target.checked; });
+$('view').addEventListener('toggle',e=>{ if(e.target.id==='xcase'&&XS.ex)XS.ex.caseOpen=e.target.open; },true);
+document.addEventListener('keydown',e=>{ if(S.tab!=='exam'||!XS.ex||XS.ex.done)return;
+  if(e.target.id==='xans'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();exSubmit(false);}
+  else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key==='Enter'&&XS.ex.ans[XS.ex.qi]){e.preventDefault();exNext();} });
+setInterval(()=>{const c=$('xclock'), E=XS.ex; if(!E||E.done)return; const el=Date.now()-E.start;
+  if(E.day){ if(c){c.textContent=mmss(30*60000-el); if(el>25*60000)c.style.color='var(--gp)';} if(el>=30*60000&&S.tab==='exam'){ stopMic(); const b=$('xans'); if(b&&b.value.trim()&&!E.ans[E.qi]){ E.ans[E.qi]={text:b.value.trim()}; E.draft=''; exGrade(E.qi); } exFinish(); exSave(); render(); window.scrollTo(0,0); } return; }
+  if(c){c.textContent=mmss(el); if(el>30*60000)c.style.color='var(--gp)';}},1000);
+async function initExamCaps(){ try{ const c=window.claude; if(!c||!c.use)return;
+  c.use('sample').then(s=>{XS.sample=s||null; if(S.tab==='exam')render();}).catch(()=>{XS.sample=null;});
+  c.use('tts').then(t=>{XS.tts=t||null;}).catch(()=>{});
+  c.use('dictation').then(d=>{ XS.dict=d||null; if(!d)return;
+    d.onPartial(({text})=>{XS.partial=text||''; const p=$('xpart')||$('rpart'); if(p)p.textContent=XS.partial;});
+    d.onFinal(({text})=>{ if(S.tab==='rapid'&&RS.run&&text){ const cur=($('rans')||{}).value??RS.run.draft; RS.run.draft=(cur?cur.replace(/\s*$/,' '):'')+text.trim(); const r=$('rans'); if(r)r.value=RS.run.draft; const p=$('rpart'); if(p)p.textContent=''; return; } if(!XS.ex||!text)return; const cur=($('xans')||{}).value??XS.ex.draft; exUpdateDraft((cur?cur.replace(/\s*$/,' '):'')+text.trim()); XS.partial=''; const p=$('xpart'); if(p)p.textContent=''; });
+    d.onState(({state})=>{ XS.listening=state==='listening'; const m=$('xmic'); if(m)m.textContent=XS.listening?'Stop listening':'Speak my answer'; const rm=$('rmic'); if(rm)rm.textContent=XS.listening?'Stop listening':'Speak'; });
+    if(S.tab==='exam')render(); }).catch(()=>{});
+ }catch(e){} }
+
+/* ---------- rapid fire ---------- */
+const RS={sec:0,n:10,run:null,timer:null};
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss');
+function lev(a,b){ if(Math.abs(a.length-b.length)>2)return 9; const d=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}} return d[b.length]; }
+function rfNames(c){ const a=c.authors.replace(/\(.*?\)/g,' ').split(/;|\bet al\b|&|,|\band\b|\balso\b/)[0]; const w=a.split(/\s+/).filter(Boolean);
+  const caps=c.authors.match(/\b[A-Z]{3,}\b/g)||[]; const names=w.filter(x=>/^[A-ZÀ-Ý]/.test(x)&&x.length>=2&&!/^(AAE|ESE|ADA|AHA)$/.test(x)).map(fold).flatMap(x=>x.split('-')).slice(0,3);
+  return {names:[...new Set(names.concat(caps.map(fold)))],caps:caps.map(fold)}; }
+function rfScore(c,ans){ const t=fold(ans).replace(/[^a-z0-9 ]/g,' '), words=t.split(/\s+/).filter(Boolean); const {names}=rfNames(c);
+  const hitName=names.some(n=>words.includes(n)||(n.length>=6&&words.some(w=>lev(w,n)<=(n.length>=9?2:1))));
+  const hitYear=words.includes(String(c.year).slice(0,4))||(t.includes(String(c.year).slice(2,4))&&/\b(19|20)?\d\d\b/.test(t)&&words.includes(String(c.year).slice(2,4)));
+  return hitName?(hitYear?2:1):0; }
+function rfStart(){ const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n);
+  RS.run={items:pick.map(c=>({id:c.id,w:Math.random()<.35&&c.cite_when?'w':'f'})),i:0,ans:pick.map(()=>null),draft:'',t0:Date.now(),done:false}; rfSpeak(); render(); rfTick(); }
+function rfCur(){ const R=RS.run; return R&&S.data.find(c=>c.id===R.items[R.i].id); }
+function rfPrompt(c,w){ return w==='w'?'Which study would you cite here? '+c.cite_when:'Which study showed this? '+c.finding; }
+function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.speak(rfPrompt(c,R.items[R.i].w)).catch(()=>{}); }
+function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} if(left<=0)rfCheck(); },250); }
+function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
+  const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); }
+function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();rfTick();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); } }
+function vRapid(){ const R=RS.run;
+  if(!R||R.done){ let h='<p class="note" style="margin:0 0 14px;font-size:16px;max-width:760px">Examiners expect you to name the study fast. You hear or read a finding, then have 20 seconds to say the author and year. Two points for author and year, one for the author alone.</p>';
+    h+='<div class="bar" style="margin-top:0"><select id="rsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===RS.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select>'+(XS.tts?'<label><input type="checkbox" id="rvoice"'+(RS.voice?' checked':'')+'> Read questions aloud</label>':'')+'</div>';
+    h+='<div class="act"><button class="btn main" data-r="start">Start 10 questions</button></div>';
+    const m=S.meta.rapid; if(m)h+='<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>';
+    if(R&&R.done){ const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); h+='<h2>Round result: '+pts+' of '+R.items.length*2+'</h2><table class="stack"><thead><tr><th>Answer</th><th>You said</th><th>Points</th></tr></thead><tbody>';
+      R.items.forEach((it,i)=>{const c=S.data.find(x=>x.id===it.id),A=R.ans[i]; h+='<tr><td data-l="Answer"><b>'+esc(c.authors)+' ('+esc(c.year)+')</b><br><span class="note" style="margin:0">'+esc(c.topic)+'</span></td><td data-l="You said">'+esc(A&&A.a||'(nothing)')+'</td><td data-l="Points">'+(A?A.s:0)+'</td></tr>';});
+      h+='</tbody></table>'; const miss=R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>it.id); if(miss.length)h+='<div class="act"><button class="btn" data-r="drill">Drill the '+miss.length+' I missed</button></div>'; }
+    if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type instead.</p>';
+    return h; }
+  const c=rfCur(), it=R.items[R.i], A=R.ans[R.i];
+  let h='<p class="note" style="margin:0 0 10px">Question '+(R.i+1)+' of '+R.items.length+' · <b id="rclock">'+(A?'':'20s')+'</b></p>';
+  h+='<div class="film" style="min-height:0"><span class="tag">'+secName(c.section)+'</span><p class="kind">'+(it.w==='w'?'Which study would you cite here?':'Which study showed this?')+'</p><p class="prompt">'+esc(it.w==='w'?c.cite_when:c.finding)+'</p>'+(XS.tts?'<button class="btn sm ghost" data-r="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
+  if(!A){ h+='<label class="hide" for="rans">Your answer</label><textarea id="rans" rows="2" placeholder="Author and year, e.g. Sjögren 1990" style="width:100%;max-width:820px;margin-top:14px;font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line)">'+esc(R.draft)+'</textarea><p class="note" id="rpart" style="margin:4px 0 0"></p>';
+    h+='<div class="act">'+(XS.dict?'<button class="btn" data-r="mic" id="rmic">'+(XS.listening?'Stop listening':'Speak')+'</button>':'')+'<button class="btn main" data-r="check">Check <small>Enter</small></button></div>'; }
+  else { h+='<div class="ans" style="margin-top:14px;max-width:820px"><p style="font-size:20px;margin:0"><b>'+esc(c.authors)+' ('+esc(c.year)+')</b> · '+['<span style="color:var(--gp)">0 points</span>','1 point: add the year','2 points'][A.s]+'</p><p class="note" style="margin:6px 0 0">You said: '+esc(A.a||'(nothing)')+'</p><p class="note" style="margin:6px 0 0">Cite it when: '+esc(c.cite_when)+'</p></div><div class="act"><button class="btn main" data-r="next">'+(R.i<R.items.length-1?'Next':'See results')+' <small>Enter</small></button>'+(A.s===0?'<button class="btn" data-r="give">I said it right</button>':'')+'</div>'; }
+  return h; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-r]'); if(!t)return; const x=t.dataset.r, R=RS.run;
+  if(x==='start')rfStart(); else if(x==='check')rfCheck(); else if(x==='next')rfNext();
+  else if(x==='give'){ const A=R.ans[R.i]; A.s=1; render(); }
+  else if(x==='speak')rfSpeak();
+  else if(x==='drill'){ S.deck={title:'Rapid fire misses',ids:R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>it.id)}; S.cur=null;S.quiz=null;S.shown=false;S.test=null; location.hash='cards'; }
+  else if(x==='mic'){ const d=XS.dict; if(!d)return; if(XS.listening){d.stop().catch(()=>{});return;} d.start().catch(err=>{ if(err&&err.code==='not_granted')XS.dict=null; XS.listening=false; render(); }); } });
+$('view').addEventListener('change',e=>{ if(e.target.id==='rsec')RS.sec=+e.target.value; if(e.target.id==='rvoice')RS.voice=e.target.checked; if(e.target.id==='shsec'){SH.sec=+e.target.value;render();} });
+$('view').addEventListener('input',e=>{ if(e.target.id==='rans'&&RS.run)RS.run.draft=e.target.value; });
+document.addEventListener('keydown',e=>{ if(S.tab!=='rapid'||!RS.run||RS.run.done||e.key!=='Enter'||e.shiftKey)return; const R=RS.run;
+  if(!R.ans[R.i]&&e.target.id==='rans'){e.preventDefault();rfCheck();} else if(R.ans[R.i]&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();rfNext();} });
+
+/* ---------- one-page section summaries ---------- */
+const SH={sec:1};
+function vSheets(){ const k=SH.sec, rows=S.data.filter(c=>c.section===k);
+  const nums=rows.filter(c=>/\d+(\.\d+)?\s?%|\d+ (years|months|weeks|minutes|mm)/.test(c.finding));
+  let h='<div class="bar noprint" style="margin-top:0"><select id="shsec" aria-label="Section">'+Object.entries(S.secs).map(([n,v])=>'<option value="'+n+'"'+(+n===k?' selected':'')+'>'+n+'. '+esc(v)+'</option>').join('')+'</select><button class="btn" data-sh="print">Print this page</button></div>';
+  h+='<article class="sheet"><h2 style="margin:0">'+k+'. '+esc(S.secs[k])+'</h2><p class="note" style="margin:4px 0 12px">ABE Rootcamp section summary · '+rows.length+' citations</p>';
+  if(nums.length){ h+='<h3>Numbers to quote</h3><ul class="shnums">'+nums.map(c=>'<li><b>'+esc(c.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(c.year)+':</b> '+esc(c.finding)+'</li>').join('')+'</ul>'; }
+  h+='<h3>Every citation, and when to use it</h3><div class="shlist">'+rows.filter(c=>!nums.includes(c)).map(c=>'<p><b>'+esc(c.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(c.year)+'</b> · '+esc(c.topic)+'. '+esc(c.finding)+' <i>Use: '+esc(c.cite_when)+'</i></p>').join('')+'</div></article>';
+  return h; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sh]'); if(t&&t.dataset.sh==='print'){ try{window.print();}catch(err){} } });
+
+/* ---------- events ---------- */
+function grade(g){ if(!S.cur||!S.shown)return; record(S.cur.c,S.cur.d,g,g>0); S.cur=null;S.shown=false; render(); }
+function answer(i){ const z=S.quiz; if(!z||z.a!==null)return; z.a=i; const ok=z.ch[i]===z.c; record(z.c,z.d,ok?2:0,ok);
+  if(S.test){S.test.n++; if(ok)S.test.right++; else S.test.miss.push(z.c);} render(); }
+function caseSubmit(){ const K=S.cases[S.ci]; const sel=[...document.querySelectorAll('.chk input:checked')].map(x=>x.dataset.cid);
+  const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right; const sc=Math.max(0,(right-wrong)/K.ans.length);
+  S.cpick={sel,done:true}; const prev=(S.meta.cases||{})[K.id]; S.meta.cases=Object.assign({},S.meta.cases,{[K.id]:Math.max(prev??0,Math.round(sc*100)/100)});
+  const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(sc===1)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); render(); }
+function caseGo(i){ S.ci=(i+S.cases.length)%S.cases.length; S.cpick=null; render(); }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)return;
+  if(t.id==='reveal'){S.shown=true;render();}
+  else if(t.dataset.g)grade(+t.dataset.g);
+  else if(t.dataset.i!==undefined)answer(+t.dataset.i);
+  else if(t.id==='nextq'){S.quiz=null;render();}
+  else if(t.id==='tstart'){S.test={n:0,right:0,total:10,miss:[]};S.quiz=null;render();}
+  else if(t.id==='tstop'){S.test=null;S.quiz=null;render();}
+  else if(t.dataset.case!==undefined)caseGo(+t.dataset.case);
+  else if(t.id==='csub')caseSubmit();
+  else if(t.id==='cnext'||t.id==='cskip')caseGo(S.ci+1);
+  else if(t.id==='cagain'){S.cpick=null;render();}
+  else if(t.dataset.ahead){ const p=pick(true); if(t.dataset.ahead==='cards'){S.cur=p;S.shown=false;} else {S.quiz=null;S.ahead=p;} render(); }
+  else if(t.dataset.drill){ const L=S.lessons.find(l=>l.id===S.lesson); if(L){S.deck={title:L.title,ids:L.cites.slice()};S.cur=null;S.quiz=null;S.shown=false;S.test=null;location.hash=t.dataset.drill;} }
+  else if(t.id==='deckoff'){S.deck=null;S.cur=null;S.quiz=null;S.shown=false;render();}
+  else if(t.id==='morenew'){S.meta.newN=Math.max(0,S.meta.newN-10);put('meta',S.meta);S.cur=null;S.quiz=null;render();}
+  else if(t.id==='reset'){$('resetBox').innerHTML='<span>This clears every card and your history. </span><button class="btn danger" id="reset2">Yes, reset</button><button class="btn" id="reset0">Cancel</button>';}
+  else if(t.id==='reset0')render();
+  else if(t.id==='reset2'){ const ids=Object.keys(S.st); S.st={}; S.meta={days:{},newDay:'',newN:0}; lsSave();
+    if(mode==='db')ids.forEach(id=>db.collection('data/users/'+uid).doc(id).delete().catch(()=>{})); put('meta',S.meta); S.cur=null;S.quiz=null; render(); }
+});
+$('view').addEventListener('input',e=>{ if(e.target.id==='q'){S.q=e.target.value;render();} else if(e.target.id==='unc'){S.onlyUnc=e.target.checked;render();} });
+$('sec').addEventListener('change',e=>{S.sec=+e.target.value;S.cur=null;S.quiz=null;S.shown=false;render();});
+$('dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dir=b.dataset.v;S.cur=null;S.quiz=null;S.shown=false;try{localStorage.setItem(LS+'-dir',S.dir)}catch(x){}render();});
+document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(S.tab==='cards'){ if(e.key===' '&&!S.shown&&S.cur){e.preventDefault();S.shown=true;render();} else if(S.shown&&/^[1-4]$/.test(e.key))grade(+e.key-1); }
+  else if(S.tab==='cases'&&S.cpick&&S.cpick.done&&e.key==='Enter'){e.preventDefault();caseGo(S.ci+1);}
+  else if(S.tab==='quiz'&&S.quiz){ if(S.quiz.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=S.quiz.ch.length)answer(+e.key-1); else if(S.quiz.a!==null&&e.key==='Enter'){e.preventDefault();S.quiz=null;render();} } });
+const route=()=>{const [h,sub]=location.hash.slice(1).split('/');const prev=S.tab+'/'+S.lesson;S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets'].includes(h)?h:'home';S.lesson=S.tab==='lessons'?(sub||null):S.lesson;render();if(S.tab==='lessons'&&prev!==S.tab+'/'+S.lesson)window.scrollTo(0,0);};
+window.addEventListener('hashchange',route);
+
+/* ---------- boot ---------- */
+for(let k=1;k<=10;k++){const o=document.createElement('option');o.value=k;o.textContent=k+'. '+S.secs[k];$('sec').appendChild(o);}
+try{const d=localStorage.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
+lsLoad();
+fetch('citations.json').then(r=>r.json()).then(d=>{ S.data=d;
+  const unc=d.filter(c=>c.verification==='memory').length;
+  $('sub').textContent='Endodontic board prep: '+d.length+' citations across the 10 oral exam sections, visual lessons and mock oral cases. '+unc+' references are still unconfirmed and are marked where they appear.';
+  route(); initDb();
+  fetch('exam_cases.json').then(r=>r.json()).then(k=>{XS.cases=k;if(S.tab==='exam'||S.tab==='home')render();}).catch(()=>{});
+  fetch('rubric.json').then(r=>r.json()).then(k=>{XS.rubric=k;}).catch(()=>{});
+  initExamCaps();
+  fetch('xray.json').then(r=>r.json()).then(k=>{XR.items=k;if(S.tab==='lessons')render();}).catch(()=>{});
+  fetch('lessons.json').then(r=>r.json()).then(k=>{S.lessons=k;if(S.tab==='lessons'||S.tab==='home')render();}).catch(()=>{});
+  fetch('cases.json').then(r=>r.json()).then(k=>{S.cases=k;if(S.tab==='cases'||S.tab==='progress'||S.tab==='home')render();}).catch(()=>{}); })
+ .catch(()=>{ $('sub').textContent='The citation list could not load. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>
