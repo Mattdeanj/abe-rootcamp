@@ -422,5 +422,84 @@
    "S09-015"
   ],
   "why": "Vital cracked teeth restored directly without cuspal coverage had more pulpal complications (RR 3.2) than crowned ones, and root-filled cracked teeth without a full crown had an 11.3-fold higher risk of extraction (Zhang 2024). Even with a crown, about 21% with reversible pulpitis needed RCT within 6 months (Krell & Rivera 2007)."
+ },
+ {
+  "id": "c36",
+  "title": "Second molar that surgery cannot reach",
+  "stem": "A root-filled #18 has a persistent lesion after a well-done retreatment. CBCT shows a thick buccal plate and the inferior alveolar canal 2 mm below the apices. The roots are not fused or curved. The patient wants to keep the tooth.",
+  "ask": "Which studies support intentional replantation, and what must you control during it?",
+  "ans": [
+   "S06-034",
+   "S09-018"
+  ],
+  "why": "A systematic review found about 88% survival for intentional replantation, a viable option when surgery is not feasible (Torabinejad 2015). PDL healing depends on extra-alveolar dry time and storage medium; dry time over 60 minutes predicts replacement resorption (Andreasen 1995), so keep the root moist and the procedure short."
+ },
+ {
+  "id": "c37",
+  "title": "Teenager: transplant or wait for an implant?",
+  "stem": "A 14-year-old has an unrestorable #30. The orthodontist suggests moving #32, which has about three-quarters of its root formed, into the #30 site. The parents ask how well that works and what can go wrong.",
+  "ask": "Which studies do you quote?",
+  "ans": [
+   "S09-034",
+   "S07-033"
+  ],
+  "why": "For teeth transplanted with incomplete root formation, survival was 97.8% at 5 years and 96.3% at 10 years, with about 2% ankylosis, 3% resorption and 3% pulp necrosis per year (Rohof 2018). In 370 transplanted premolars, root resorption was mostly found within 6 months and was traced to PDL injury, related to root development stage (Andreasen 1990)."
+ },
+ {
+  "id": "c38",
+  "title": "Localized swelling: does he need antibiotics?",
+  "stem": "A healthy patient has a fluctuant swelling over a necrotic #29, no fever, no trismus. You drain it through the tooth and incise. He asks for a course of antibiotics 'to be safe'.",
+  "ask": "Which evidence supports saying no?",
+  "ans": [
+   "S07-017",
+   "S07-016"
+  ],
+  "why": "Penicillin added nothing to debridement and drainage for a localized acute apical abscess (Fouad 1996). The ADA 2019 guideline advises against antibiotics for pulpitis, apical periodontitis or a localized abscess, reserving them for spreading or systemic infection (Lockhart 2019)."
+ },
+ {
+  "id": "c39",
+  "title": "Will it flare up? One visit or two?",
+  "stem": "A 45-year-old woman with a necrotic #19, a large lesion and pain before treatment asks whether she is likely to have a flare-up and whether two visits would be safer than one.",
+  "ask": "Which studies do you use to answer both questions?",
+  "ans": [
+   "S08-001",
+   "S08-003",
+   "S08-005"
+  ],
+  "why": "Flare-ups occurred in about 3% of cases, more often with pre-operative pain or swelling and in necrotic teeth with lesions (Walton & Fouad 1992). Interappointment emergencies were associated with female sex, pre-operative pain, allergies and retreatment (Torabinejad 1988). Single- and multiple-visit treatment did not differ meaningfully in post-operative pain or flare-up (Sathorn 2008)."
+ },
+ {
+  "id": "c40",
+  "title": "Bioceramic sealer and a single cone: is it as good?",
+  "stem": "An examiner asks why you used a calcium silicate sealer with a single cone in a retreatment of #14, instead of warm vertical compaction.",
+  "ask": "Which recent studies support your choice?",
+  "ans": [
+   "S09-035",
+   "S09-036"
+  ],
+  "why": "A meta-analysis of 3 RCTs found no significant difference in success between bioceramic single-cone obturation and traditional techniques at 6-18 months (Elmsmari 2025). In single-visit retreatments, an RCT found comparable 1-year outcomes with BioRoot RCS and AH Plus (Pažin 2025)."
+ },
+ {
+  "id": "c41",
+  "title": "Patient dreads pain after the visit",
+  "stem": "A patient with symptomatic apical periodontitis on #3 is anxious about pain after today's cleaning and shaping. She has no contraindications to NSAIDs.",
+  "ask": "What can you do in the chair and after, and which studies support it?",
+  "ans": [
+   "S08-020",
+   "S07-014",
+   "S08-004"
+  ],
+  "why": "A final cold saline irrigation lowered pain at 6 and 24 hours, though with low-certainty evidence (Almohaimede & Al-Madi 2021). Ibuprofen 600 mg with acetaminophen 1000 mg relieved pain better than ibuprofen alone (Menhinick 2004). About 40% report some pain after treatment, rarely severe, more with pre-operative pain (Ng 2004)."
+ },
+ {
+  "id": "c42",
+  "title": "Is a CBCT worth the radiation?",
+  "stem": "A parent asks why you want a CBCT for her 16-year-old's traumatized incisor, and how much radiation it gives compared with ordinary films.",
+  "ask": "Which sources do you use to justify the scan and explain the dose?",
+  "ans": [
+   "S01-007",
+   "S01-018"
+  ],
+  "why": "The AAE/AAOMR 2025 statement supports limited field of view CBCT selectively, when 2D imaging is not enough (Sousa Melo 2025). Dose depends on field of view and settings: adult effective doses ranged about 5-652 µSv for small fields and 46-1073 µSv for large (Ludlow 2015), so choose the smallest field that answers the question."
  }
 ]

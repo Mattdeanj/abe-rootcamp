@@ -95,6 +95,26 @@ add('x20','Sinus floor and a molar',film(f'<path d="M14 14 L286 14 L286 40 Q150 
     'Blocked nose on one side for weeks; ENT found nothing. What do you see?',
     ['Periapical lesion on a molar root next to the sinus floor','Thickened sinus lining (mucositis) over the root','Odontogenic sinusitis from a necrotic pulp; test the tooth','CBCT shows more than periapicals; RCT resolves the sinus findings when it is the cause'],['S04-008','S01-008','S01-007'])
 
+# ---- round 3 (job 50) ----
+def fused(extra=''):
+    t=f'<path d="M70 70 Q150 30 230 70 L226 170 L74 170 Z" fill="{ENAM}"/>'
+    t+=f'<path d="M84 165 Q96 270 132 330 L168 330 Q204 270 216 165 Z" fill="{DENT}" stroke="{PDL}" stroke-width="4"/>'
+    t+=f'<rect x="110" y="110" width="80" height="50" rx="10" fill="{CAN}"/>'
+    t+=f'<path d="M128 160 Q138 250 147 320 L153 320 Q162 250 172 160 Z" fill="{CAN}"/>'
+    return t+extra
+add('x21','One wide root on a lower second molar',film(fused()+blob(150,342,30,18,DARK,.7),'Lower molar with fused, conical roots, one wide canal shadow and a small apical radiolucency'),
+    'A 38-year-old of East Asian descent with irreversible pulpitis. What anatomy do you expect?',
+    ['Roots fused into one conical mass with a single wide canal shadow','Suspect a C-shaped canal system: most common in East Asian populations','Limited CBCT is justified when anatomy is this unclear','Clean the fins with activated irrigation; avoid strip perforation on the thin lingual groove'],['S07-006','S01-007','S06-013'])
+add('x22','Shorter crown after a fall',film(incisor(cx=95,top=40)+incisor(cx=205,top=78,root_end=344).replace(f'stroke="{PDL}" stroke-width="4"',f'stroke="{BONE}" stroke-width="2"'),'Two incisors: the right one sits higher in the bone with its crown shorter and no visible PDL space'),
+    'A 16-year-old fell 2 hours ago. The right incisor looks shorter and has a metallic percussion sound. What do you see?',
+    ['Right incisor displaced apically: crown edge higher than its neighbour','PDL space lost around the root: the tooth is driven into bone','Intrusive luxation of a mature tooth: pulp necrosis is almost certain','Reposition by guideline, splint, and start RCT with calcium hydroxide within about 2 weeks'],['S09-017','S06-038','S06-033'])
+add('x23','Transplanted tooth one year on',film(molar(fill=False).replace(f'<rect x="110" y="110" width="80" height="50" rx="10" fill="{CAN}"/>',f'<rect x="126" y="124" width="48" height="26" rx="8" fill="{CAN}"/>').replace('stroke-width="6"','stroke-width="3"'),'Molar with a normal PDL space, a small pulp chamber and narrow canals'),
+    'A third molar was transplanted into the first molar site of a 14-year-old a year ago. It tests negative to cold but is symptom-free. Is the pulp dead?',
+    ['Continuous PDL space and lamina dura: periodontal healing, no resorption','Chamber and canals narrowing: pulp canal obliteration from revascularization','A negative cold test alone is not necrosis here; no RCT without signs of disease','Survival of transplanted immature teeth is about 96% at 10 years'],['S07-033','S04-011','S09-034'])
+add('x24','File past the end of the root',film(incisor(root_end=320)+f'<path d="M148 60 L148 340" stroke="#fff" stroke-width="3"/><rect x="138" y="52" width="20" height="10" fill="#e4572e"/>'+blob(150,338,26,20),'Working length film with the file tip extending beyond the root apex into a radiolucency'),
+    'Working length film during treatment of a necrotic tooth. What is wrong, and what risk does it carry?',
+    ['File tip about 2 mm beyond the radiographic apex','Working length too long: confirm with an apex locator and shorten','Over-instrumentation of necrotic canals pushes bacteria and debris out (bacteremia, flare-up)','With an overlong length, irrigant can be extruded: sodium hypochlorite accident'],['S06-007','S03-016','S08-012'])
+
 json.dump(X,open(os.path.join(ROOT,'citation-trainer','xray.json'),'w'),ensure_ascii=False)
 if os.environ.get('XRAY_PREVIEW'):  # optional contact sheet of every film, e.g. XRAY_PREVIEW=/tmp/films.html
     open(os.environ['XRAY_PREVIEW'],'w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:190px">'+x['svg']+'<div style="font:12px sans-serif">'+x['id']+'</div></div>' for x in X)+'</body></html>')
