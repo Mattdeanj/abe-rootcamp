@@ -780,5 +780,77 @@ lessons+=[
  "tablenote":"For the root filling itself, see Obturation and restoration. This lesson is about whether the tooth is worth filling and what goes on top.",
  "cites":["S06-018","S02-016","S09-021","S06-016","S09-022","S09-001","S09-003","S06-017","S09-010","S09-024","S09-025","S09-029","S09-030"]}]
 
+
+# 24 Intentional replantation: five steps on a timeline + autotransplantation box
+b=''
+b+=f'<text x="20" y="28" font-size="15" font-weight="700" fill="{OK}">Intentional replantation: keep the root alive outside the mouth</text>'
+steps=[('Extract','forceps on the crown|no elevator on the root'),('Keep moist','saline gauze or HBSS|hold by the crown'),('Resect 3 mm','ultrasonic prep|root-end filling'),('Replant','press home|check the occlusion'),('Splint if mobile','flexible, short|review at 2 weeks')]
+for i,(a,sub) in enumerate(steps):
+    x=20+i*156
+    b+=box(x,48,140,84,OKS if i!=2 else GPS,OK if i!=2 else GP,a,sub,tc='#14181a',fs=15)
+    if i<4: b+=arrow(x+140,90,x+154,90)
+b+=f'<rect x="20" y="150" width="764" height="12" rx="6" fill="{GR}" stroke="{LN}"/><rect x="176" y="150" width="312" height="12" rx="6" fill="{GP}" opacity=".85"/>'
+b+=f'<text x="332" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="{GP}">Extraoral time: as short as you can make it</text>'
+b+=f'<text x="332" y="202" text-anchor="middle" font-size="13" fill="#3d4a4e">dry time over 60 minutes predicts replacement resorption (Andreasen 1995)</text>'
+b+=box(20,226,370,108,GR,LN,'Intentional replantation','same tooth, back in its own socket|when surgery is not feasible|about 88% survival (Torabinejad 2015)')
+b+=box(414,226,370,108,BONE,'#8a9a9e','Autotransplantation','a donor tooth (often a premolar) moved|to a new site, best before the root is complete|about 96% survival at 10 years (Rohof 2018)')
+L24=svg(800,350,b,'Five steps of intentional replantation on a timeline, with the extraoral period marked, and two boxes comparing intentional replantation with autotransplantation')
+
+# 25 Emergencies: diagnosis-led triage
+b=''
+b+=box(250,10,300,50,GR,LN,'Emergency visit','diagnose before you treat',fs=16)
+cols=[('Irreversible pulpitis','lingering cold pain',OKS,OK,'Pulpotomy or pulpectomy','no antibiotic (Nagle 2000)'),
+      ('Symptomatic apical|periodontitis','pain on biting',OKS,OK,'Clean and shape|the canals','analgesics, no antibiotic'),
+      ('Localized abscess','fluctuant, no fever',GPS,GP,'Drain: through the tooth|or incise','no antibiotic (Fouad 1996)'),
+      ('Spreading infection','fever, trismus, cellulitis',GPS,GP,'Drain plus antibiotics','amoxicillin first line;|refer if airway at risk')]
+for i,(a,s1,f,st,t,s2) in enumerate(cols):
+    x=12+i*196
+    b+=arrow(400,60,x+90,98)
+    b+=box(x,100,180,70,f,st,a,s1,fs=14)
+    b+=arrow(x+90,170,x+90,194)
+    b+=box(x,196,180,78,'#fff',st,t,s2,fs=14)
+b+=box(12,296,768,52,BONE,'#8a9a9e','Afterwards for everyone: ibuprofen 600 mg + acetaminophen 1000 mg; most pain is minimal by day 7','flare-ups about 3–8%: more with pre-operative pain or swelling, necrosis with a lesion, retreatment',fs=14)
+L25=svg(792,360,b,'Emergency triage: four diagnoses across the top, each with its treatment below; a bar at the bottom gives analgesia and flare-up rates for all')
+
+lessons+=[
+{"id":"replant","title":"Intentional replantation and autotransplantation","section":6,"minutes":6,
+ "lead":"When surgery cannot reach the problem, the tooth can come to you. Both procedures depend on one thing: keeping the periodontal ligament on the root alive while the tooth is out of the mouth.",
+ "svg":L24,"caption":"The red stretch is the time the PDL spends outside the socket. Everything you do there should be quick and wet.",
+ "points":["Intentional replantation is extracting a root-filled tooth, treating the root end outside the mouth and putting it back. Offer it when the apex cannot be reached surgically (lower second molars, roots near the inferior alveolar canal or the sinus), when retreatment has already failed, or when the patient cannot tolerate surgery. A systematic review found about 88% survival (Torabinejad 2015).",
+  "Protect the PDL. Use forceps on the crown only, never an elevator on the root surface, and keep the root wet. PDL healing after replantation depends on extra-alveolar dry time and the storage medium, and dry time over 60 minutes predicts replacement resorption (Andreasen 1995).",
+  "Outside the mouth, treat the root end as you would in microsurgery: remove 3 mm, which takes away about 98% of apical ramifications and 93% of lateral canals (Kim & Kratchman 2006), prepare the root end and fill it with a calcium silicate cement, then replant. Splint only if the tooth is mobile.",
+  "Autotransplantation moves a donor tooth to a new site, often a premolar to replace a lost tooth in a growing patient. For teeth transplanted before root formation is complete, a meta-analysis of 32 studies found 97.8% survival at 5 years and 96.3% at 10 years (Rohof 2018).",
+  "Resorption is the main risk. In 370 autotransplanted premolars, 52 developed root resorption, mostly found within 6 months; it was related to the stage of root development and eruption at transplantation, and the authors traced it to PDL injury (Andreasen 1990). Yearly complication rates in the meta-analysis were about 2% ankylosis, 3% resorption and 3% pulp necrosis (Rohof 2018).",
+  "Know how each kind of resorption shows itself. Inflammatory resorption appears within weeks to months; replacement resorption is often found clinically, by a high metallic percussion tone, before it shows on a film (Andreasen 1995). In replanted teeth with a closed apex, removing the pulp and placing calcium hydroxide within 1–2 weeks prevented inflammatory resorption in dogs (Trope 1992); the IADT avulsion guideline also says to start root canal treatment in mature replanted teeth within 2 weeks (IADT 2020)."],
+ "table":{"head":["Question","Answer to give","Cite"],"rows":[
+  ["When intentional replantation?","Surgery not feasible or too risky, and the alternative is extraction","Torabinejad 2015"],
+  ["What decides PDL healing?","Extra-alveolar dry time and storage medium; over 60 minutes dry predicts replacement resorption","Andreasen 1995"],
+  ["How much root to resect?","3 mm removes about 98% of apical ramifications","Kim & Kratchman 2006"],
+  ["Prognosis of intentional replantation?","About 88% survival","Torabinejad 2015"],
+  ["Prognosis of autotransplantation (incomplete root)?","97.8% at 5 years, 96.3% at 10 years","Rohof 2018"],
+  ["Why do transplants resorb?","PDL injury; related to root development and eruption stage","Andreasen 1990"],
+  ["How do you spot ankylosis early?","High metallic percussion tone, no mobility","Andreasen 1995"]]},
+ "tablenote":"Survival is not the same as success. Say which one your number measures.",
+ "cites":["S06-034","S09-018","S06-028","S09-034","S07-033","S10-012","S06-033","S06-032"]},
+{"id":"emergencies","title":"Emergencies: swelling, flare-ups and antibiotics","section":8,"minutes":6,
+ "lead":"An emergency visit is still a diagnosis. Name the pulp and apical diagnosis, remove or drain the source, and keep antibiotics for spreading or systemic infection.",
+ "svg":L25,"caption":"Antibiotics appear only in the last column. In the others, the treatment is the procedure.",
+ "points":["Make the AAE pulp and apical diagnosis first (AAE 2009). The emergency treatment follows from it, and the examiner will ask you to justify it with the diagnosis, not with the patient's pain level.",
+  "Irreversible pulpitis is treated by removing inflamed pulp. Penicillin did not reduce pain in untreated irreversible pulpitis (Nagle 2000). A full pulpotomy matched root canal treatment at 1 year and gave less pain on day 1 (Taha 2023).",
+  "A localized abscess needs drainage, through the tooth or by incision. Penicillin added nothing to drainage and debridement (Fouad 1996), and the ADA 2019 guideline advises against antibiotics for pulpitis, apical periodontitis or a localized abscess (Lockhart 2019; ESE: Segura-Egea 2018).",
+  "Spreading infection with fever, malaise, trismus or rapidly increasing swelling needs drainage plus antibiotics. The AAE 2017 guidance puts amoxicillin first, adding clavulanate if there is no improvement, with clindamycin or azithromycin for penicillin allergy; amoxicillin-clavulanate and clindamycin covered nearly all abscess isolates (Baumgartner & Xia 2003). Difficulty breathing or swallowing, or swelling near the eye or floor of the mouth, means same-day hospital referral.",
+  "Flare-ups are uncommon: about 3% in one study (Walton & Fouad 1992) and about 8% pooled across studies (Tsesis 2008). Risk is higher with pre-operative pain or swelling, necrotic teeth with lesions, female patients, allergies and retreatment (Walton & Fouad 1992; Torabinejad 1988). Single and multiple visits gave no meaningful difference in flare-ups or pain (Sathorn 2008).",
+  "Prepare the patient for pain after treatment: about 40% report some, rarely severe (Ng 2004), and it falls to minimal levels by 7 days (Pak & White 2011). Use ibuprofen 600 mg with acetaminophen 1000 mg (Menhinick 2004), with opioids only when non-opioids fail or are contraindicated (ADA 2024).",
+  "If sudden severe pain and swelling start during irrigation, think of a sodium hypochlorite accident: supportive care, analgesics, cold then warm compresses, and antibiotics only if infection is likely (Hülsmann & Hahn 2000)."],
+ "table":{"head":["Presentation","Emergency treatment","Antibiotic?","Cite"],"rows":[
+  ["Symptomatic irreversible pulpitis","Pulpotomy or pulpectomy","No","Nagle 2000; Taha 2023"],
+  ["Symptomatic apical periodontitis","Clean the canals, analgesics","No","Lockhart 2019"],
+  ["Localized acute apical abscess","Drain through the tooth or incise","No","Fouad 1996"],
+  ["Spreading infection or systemic signs","Drain plus antibiotics; refer if airway at risk","Yes: amoxicillin first","AAE 2017"],
+  ["Flare-up between visits","Reassess, drain if swollen, analgesics","Only if spreading","Walton & Fouad 1992"],
+  ["Swelling during irrigation","Supportive care, compresses, analgesics","Only if infection risk","Hülsmann & Hahn 2000"]]},
+ "tablenote":"Antibiotic prophylaxis for heart conditions is a different question: see Medical history.",
+ "cites":["S04-001","S07-018","S06-045","S07-017","S07-016","S07-028","S07-029","S07-019","S08-001","S08-002","S08-003","S08-005","S08-004","S08-019","S07-014","S07-027","S08-012"]}]
+
 json.dump(lessons,open(os.path.join(ROOT,'citation-trainer','lessons.json'),'w'),ensure_ascii=False)
 print(len(json.dumps(lessons)))

@@ -2908,6 +2908,22 @@
    "verification_label": "Confirmed on PubMed"
   },
   {
+   "id": "S07-033",
+   "section": 7,
+   "topic": "Autotransplantation: PDL healing and resorption",
+   "authors": "Andreasen et al",
+   "year": "1990",
+   "finding": "In 370 autotransplanted premolars followed 1-13 years, periodontal healing was usually complete radiographically by 8 weeks; 52 teeth developed root resorption, mostly found within 6 months and related to the stage of root development and eruption at transplantation, which the authors traced to PDL injury.",
+   "cite_when": "When asked why autotransplanted or replanted teeth resorb, or why careful handling of the donor root matters.",
+   "source": "LIT",
+   "reference": "Andreasen JO, Paulsen HU, Yu Z, Bayer T, Schwartz O. A long-term study of 370 autotransplanted premolars. Part III. Periodontal healing subsequent to transplantation. Eur J Orthod 1990;12:25-37.",
+   "verification": "web",
+   "verification_url": "https://doi.org/10.1093/ejo/12.1.25",
+   "section_name": "Application of Biologic Principles",
+   "source_label": "Added from published literature",
+   "verification_label": "Title/authors confirmed by web search"
+  },
+  {
    "id": "S08-001",
    "section": 8,
    "topic": "Flare-up incidence",
@@ -3738,6 +3754,22 @@
    "section_name": "Prognosis",
    "source_label": "Added from published literature",
    "verification_label": "Confirmed on PubMed"
+  },
+  {
+   "id": "S09-034",
+   "section": 9,
+   "topic": "Autotransplantation outcomes",
+   "authors": "Rohof et al",
+   "year": "2018",
+   "finding": "Meta-analysis of 32 studies of teeth autotransplanted with incomplete root formation: survival 97.4% at 1 year, 97.8% at 5 years and 96.3% at 10 years; yearly complication rates were about 2% ankylosis, 3% root resorption and 3% pulp necrosis.",
+   "cite_when": "When asked about the prognosis of autotransplanting an immature tooth (often a premolar to replace a lost tooth in a teenager).",
+   "source": "LIT",
+   "reference": "Rohof ECM, Kerdijk W, Jansma J, Livas C, Ren Y. Autotransplantation of teeth with incomplete root formation: a systematic review and meta-analysis. Clin Oral Investig 2018;22:1613-1624.",
+   "verification": "web",
+   "verification_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5906482",
+   "section_name": "Prognosis",
+   "source_label": "Added from published literature",
+   "verification_label": "Title/authors confirmed by web search"
   },
   {
    "id": "S10-001",
