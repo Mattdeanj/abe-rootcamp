@@ -272,6 +272,8 @@ from cases4 import more4
 cases+=more4(Q,S)
 from cases5 import more5
 cases+=more5(Q,S)
+from cases6 import more6
+cases+=more6(Q,S)
 json.dump(cases,open(os.path.join(D,'cases.json'),'w'),ensure_ascii=False,indent=1)
 json.dump(rubric,open(os.path.join(D,'rubric.json'),'w'),ensure_ascii=False,indent=1)
 print(len(cases),sum(len(s['questions']) for c in cases for s in c['sections']))
