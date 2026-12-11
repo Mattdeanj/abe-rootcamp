@@ -852,6 +852,72 @@ lessons+=[
  "tablenote":"Antibiotic prophylaxis for heart conditions is a different question: see Medical history.",
  "cites":["S04-001","S07-018","S06-045","S07-017","S07-016","S07-028","S07-029","S07-019","S08-001","S08-002","S08-003","S08-005","S08-004","S08-019","S07-014","S07-027","S08-012"]}]
 
+# 26 Pulp biology: depth ruler from enamel to pulp, with the 0.5 mm zone
+DEN2='#f4e6c8';PULP='#f6c9c4'
+b=f'<text x="20" y="26" font-size="14" font-weight="700" fill="#14181a">How deep is the insult? The last half millimetre matters most</text>'
+b+=f'<rect x="20" y="44" width="120" height="70" fill="#fbfbf7" stroke="#8a9a9e"/><text x="80" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">Enamel</text>'
+b+=f'<rect x="140" y="44" width="460" height="70" fill="{DEN2}" stroke="#8a9a9e"/><text x="340" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">Dentin (tubules carry fluid)</text>'
+b+=f'<rect x="520" y="44" width="80" height="70" fill="{GPS}" stroke="{GP}" stroke-dasharray="4 3"/><text x="560" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="{GP}">last</text><text x="560" y="93" text-anchor="middle" font-size="13" font-weight="700" fill="{GP}">0.5 mm</text>'
+b+=f'<rect x="600" y="44" width="180" height="70" fill="{PULP}" stroke="#8a9a9e"/><text x="690" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">Pulp</text>'
+b+=arrow(560,118,560,146,GP)
+b+=box(20,150,240,108,OKS,OK,'Fluid moves','cold or air moves tubule fluid|and fires A-delta fibres|(Brännström 1986)',fs=14)
+b+=box(280,150,240,108,GPS,GP,'Bacteria near the pulp','within about 0.5 mm: severe,|irreversible inflammation|(Reeves &amp; Stanley 1966)',fs=14)
+b+=box(540,150,240,108,GPS,GP,'Thin remaining dentin','under 0.5 mm after a cavity|prep: odontoblast injury rises|(Murray 2003)',fs=14)
+b+=box(20,276,760,70,BONE,'#8a9a9e','Inflammation stays local','raised pressure is confined to the inflamed area by shunts and collateral flow (Van Hassel 1971; Kim 1985),|which is why removing only the inflamed part can work',fs=14)
+L26=svg(800,360,b,'A bar from enamel through dentin to pulp with the last half millimetre of dentin marked; three boxes give the hydrodynamic theory, bacteria within 0.5 mm and remaining dentin thickness; a bottom box says inflammation stays local')
+
+# 27 Look-alikes: two decision flows
+b=''
+b+=box(20,10,360,56,GR,LN,'Apical radiolucency','on a mandibular anterior tooth',fs=15)
+b+=arrow(200,66,200,92,lab='test the pulp',lx=208,ly=84)
+b+=box(20,94,170,110,OKS,OK,'Responds','think cemento-osseous|dysplasia: monitor,|no RCT',fs=14)
+b+=box(210,94,170,110,GPS,GP,'No response','apical periodontitis|of endodontic origin:|treat the canal',fs=14)
+b+=box(420,10,360,56,GR,LN,'Calcified canal','years after a luxation injury',fs=15)
+b+=arrow(600,66,600,92,lab='signs of disease?',lx=608,ly=84)
+b+=box(420,94,170,110,OKS,OK,'None','monitor: only about 1 in|10–20 become necrotic|(Robertson 1996)',fs=14)
+b+=box(610,94,170,110,GPS,GP,'Lesion or symptoms','treat the canal',fs=14)
+b+=box(20,224,760,64,BONE,'#8a9a9e','The radiograph shows a shadow, not a diagnosis','pulp tests, probing and the history decide what the shadow is',fs=14)
+L27=svg(800,302,b,'Two decision flows: an apical radiolucency on a lower anterior tooth leads to a pulp test, with responding teeth pointing to cemento-osseous dysplasia; a calcified canal after trauma is monitored unless there are signs of disease')
+
+lessons+=[
+{"id":"pulpbio","title":"How the pulp responds to injury","section":5,"minutes":6,
+ "lead":"Examiners ask why, not just what. Explain pain, irreversibility and why a partial pulp treatment can work from a few classic studies on how the pulp reacts.",
+ "svg":L26,"caption":"Depth is drawn to suggest scale only. The half-millimetre figures come from Reeves & Stanley 1966 and Murray 2003.",
+ "points":["Bacteria are the cause. Exposed pulps in germ-free rats healed with dentin bridges, while the same exposures in conventional rats became necrotic with periapical lesions (Kakehashi 1965).",
+  "Dentin pain is hydrodynamic: cold, air or probing moves fluid in the tubules, which fires A-delta fibres (Brännström 1986). That is why a sharp, short response to cold reflects dentin and A-delta fibres rather than the state of the whole pulp.",
+  "Distance to the pulp drives irreversibility. Inflammation became severe and irreversible once bacteria were within about 0.5 mm of the pulp or had penetrated reparative dentin (Reeves & Stanley 1966).",
+  "The operator can injure the pulp too. Remaining dentin thickness is the key factor for pulp survival after cavity preparation, and odontoblast injury rises below 0.5 mm (Murray 2003).",
+  "The pulp does not strangle itself. Raised tissue pressure stays localized (Van Hassel 1971), because arteriovenous shunts and collateral circulation limit pressure to the inflamed area (Kim 1985). This is the biological basis for removing only the inflamed tissue in a partial or full pulpotomy.",
+  "An intact tooth can still become infected. Bacteria can enter cracked enamel and dentin of traumatized teeth without caries (Love 1996), which explains a necrotic, lesion-bearing incisor with no restoration.",
+  "Know how your materials work. Calcium hydroxide kills bacteria through hydroxyl ions that damage membranes, proteins and DNA (Siqueira & Lopes 1999). MTA is a calcium silicate cement that forms calcium hydroxide as it sets, is biocompatible and induces hard tissue (Parirokh & Torabinejad 2010)."],
+ "table":{"head":["Examiner asks","Answer to give","Cite"],"rows":[
+  ["Why does cold hurt?","Fluid movement in tubules fires A-delta fibres","Brännström 1986"],
+  ["When does pulpitis become irreversible?","Bacteria within about 0.5 mm of the pulp","Reeves & Stanley 1966"],
+  ["How much dentin should you leave?","As much as possible; injury rises under 0.5 mm","Murray 2003"],
+  ["Does inflammation spread through the whole pulp?","No, pressure stays local","Van Hassel 1971; Kim 1985"],
+  ["Why is an intact traumatized tooth necrotic and infected?","Bacteria enter through cracks","Love 1996"],
+  ["How does calcium hydroxide work?","Hydroxyl ions damage bacterial membranes, proteins and DNA","Siqueira & Lopes 1999"],
+  ["Why does MTA induce hard tissue?","Calcium silicate that releases calcium hydroxide","Parirokh & Torabinejad 2010"]]},
+ "tablenote":"Pair Kakehashi with Sundqvist 1976 and Möller 1981 when asked what causes apical periodontitis: see the Microbiology lesson.",
+ "cites":["S05-001","S05-014","S05-011","S05-018","S05-012","S05-013","S05-020","S07-020","S07-023"]},
+{"id":"lookalikes","title":"Look-alikes and the limits of imaging","section":4,"minutes":5,
+ "lead":"Not every shadow at the apex is endodontic, and not every crack shows on a scan. Test the pulp before you name a lesion, and say what the image cannot tell you.",
+ "svg":L27,"caption":"Both flows turn on a clinical test, not on the image.",
+ "points":["Periapical cemento-osseous dysplasia mimics apical periodontitis on lower anterior teeth, but the teeth test vital and need only monitoring (Blicher 2022). Root canal treatment of a vital tooth here is a classic examiner trap.",
+  "A calcified canal after a luxation injury is not a reason to treat. Pulp canal obliteration is common after luxation, and only about 1 in 10–20 of these teeth later become necrotic, so treat only with signs of disease (Robertson 1996).",
+  "Sinus symptoms over a maxillary posterior tooth may be odontogenic. CBCT often shows mucosal thickening and sinusitis with apical periodontitis of these teeth (Maillet 2011), so test the teeth before referring for sinus treatment.",
+  "A sinus tract is usually lined by granulation tissue, not epithelium, and closes once the source is treated (Harrison & Larson 1976). It does not need surgical excision.",
+  "CBCT has limits for cracks: detection improved only when the fracture separation exceeded about 50 micrometres (Brady 2014). A negative scan does not rule out a crack; the narrow pocket and the history still count.",
+  "If the sinus is opened during apical surgery, the openings healed without lasting complications in dogs (Tataryn 1997). Tell the patient and keep debris and materials out of the sinus."],
+ "table":{"head":["Finding","Think of","Decisive test","Cite"],"rows":[
+  ["Apical radiolucency, lower incisors, teeth respond","Cemento-osseous dysplasia","Pulp tests; monitor","Blicher 2022"],
+  ["Calcified canal after trauma, no symptoms","Pulp canal obliteration","Signs of disease; monitor","Robertson 1996"],
+  ["Sinus congestion, upper molar","Odontogenic sinusitis","Pulp tests, limited CBCT","Maillet 2011"],
+  ["Sinus tract","Drainage from a necrotic tooth","Trace it to its source","Harrison & Larson 1976"],
+  ["Suspected crack, CBCT clear","Crack below CBCT resolution","Probing, bite test, history","Brady 2014"]]},
+ "tablenote":"For pain that does not come from a tooth, such as cardiac pain, see Medical history that changes treatment.",
+ "cites":["S04-006","S04-011","S04-008","S02-018","S04-016","S08-014"]}]
+
 
 # Literature top-up round 4 (job 46): extra points and cites added to existing lessons
 EXTRA={

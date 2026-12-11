@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 });
 const fails = [];
 const check = (ok, msg) => { if (!ok) { fails.push(msg); console.log('FAIL', msg); } };
-const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lesson-replant', 'lesson-emergencies', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'casesheet/m02', 'casesheet/m02/examiner', 'progress'];
+const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lesson-replant', 'lesson-emergencies', 'lesson-pulpbio', 'lesson-lookalikes', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'casesheet/m02', 'casesheet/m02/examiner', 'progress'];
 // A stand-in for the artifact runtime: no database (so progress stays in localStorage), instant voice, canned grading.
 const MOCK = () => {
   window.__saved = []; window.__spoken = [];

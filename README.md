@@ -5,7 +5,7 @@ ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral 
 ## What's in the course
 - **Literature map:** 255 citations. Each one has its finding, when to cite it, the full reference, and how the reference was verified.
 - **Flashcards:** spaced repetition in three directions (finding → study, study → finding, situation → study), with undo, starring, and multiple-choice tests.
-- **Lessons:** 25 visual lessons in exam-section order, each with a figure, a table, "Check yourself" questions, a citation deck and links to the drills and mock cases on the same topic.
+- **Lessons:** 27 visual lessons in exam-section order, each with a figure, a table, "Check yourself" questions, a citation deck and links to the drills and mock cases on the same topic.
 - **Radiograph drill:** 24 schematic films.
 - **Case drills:** 42 short scenarios where you pick the citations that support the answer.
 - **Mock oral exam:** 48 full cases in the ABE format, with 10 sections and 2–3 questions each plus an examiner follow-up (961 questions in total). A **Section sprint** (#sprint) pulls about 8 questions from different cases on your two weakest exam sections, with self-scoring and a deck of the missed citations. Every case also opens as a printable **answer sheet** or in **examiner mode** (#casesheet/<id>[/examiner]) so a co-resident can ask the questions and score each section.
