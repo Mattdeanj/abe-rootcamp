@@ -43,6 +43,13 @@ const MOCK = () => {
       check(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), name + ' #' + v + ' scrolls sideways');
       await shot(v);
     }
+    // first run: Start here panel and the Progress empty state, then dismiss the panel
+    await p.goto(base + '#progress'); await p.waitForTimeout(300);
+    check(await p.locator('.emptyst').count() === 1, name + ' progress empty state missing on first run');
+    await p.goto(base + '#home'); await p.waitForTimeout(300);
+    check(await p.locator('.starthere').count() === 1, name + ' Start here panel missing on first run'); await shot('home_start');
+    await p.click('#introdone'); await p.waitForTimeout(150);
+    check(await p.locator('.starthere').count() === 0, name + ' Start here panel did not hide');
     // flashcards: reveal, grade, undo, star
     await p.goto(base + '#cards'); await p.waitForTimeout(300);
     await p.click('#reveal'); await p.click('[data-g="2"]');
