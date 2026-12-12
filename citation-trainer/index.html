@@ -175,7 +175,10 @@ textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .chk label.right{border-color:var(--ok);background:var(--ok-soft)}
 .chk label.wrong{border-color:var(--bad);background:var(--gp-soft)}
 .cnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;max-width:820px}.cnav>span{text-align:center;font-size:15px}.cnav .btn{display:inline-flex;flex-direction:row;white-space:nowrap;min-width:0;flex:0 0 auto}.cdots{margin:0 0 14px}.cdots summary{cursor:pointer;color:var(--soft);font-weight:600;font-size:14px;margin-bottom:8px}.chk .cv{display:block;font-style:normal;font-weight:700;font-size:13px;margin-top:4px}.chk label.right .cv,.chk label.miss .cv{color:var(--okt)}.chk label.wrong .cv{color:var(--bad)}.chk label.miss{border-color:var(--ok);border-style:dashed}
-.chk small{display:block;color:var(--soft);font-size:13px}
+.chk small{display:block;color:var(--soft);font-size:14.5px;line-height:1.45;margin-top:2px}
+.cres{margin:18px 0 0;padding:10px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);max-width:820px;font-size:16px}.cres.all{border-color:var(--ok)}.cres:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
+h2.score{font-size:20px}.film.case{min-height:0}
+@media(max-width:600px){#keys{display:none}}
 .score{font:700 22px/1.2 Sora,sans-serif;margin:18px 0 6px}
 .why{background:var(--panel);border-radius:12px;padding:14px 16px;max-width:820px;margin-top:12px}
 .why p{margin:6px 0}
@@ -571,9 +574,9 @@ document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.lz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xr==='zoom'){e.preventDefault();XR.zoom=!XR.zoom;render();const f=document.querySelector('.xfilm');if(f)f.focus();return;} if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
 function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(0,3);
   // wrong options: up to two other studies from this lesson (the ones you just read and could mix up), then plausible look-alikes
-  return {id:L.id,qs:pool.map(c=>{ const key=x=>x.authors+x.year; const ds=[];
-    cs.filter(x=>x.id!==c.id&&key(x)!==key(c)).sort(()=>Math.random()-.5).forEach(x=>{ if(ds.length<2&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
-    quizOpts(c,'f').forEach(x=>{ if(x!==c&&ds.length<3&&key(x)!==key(c)&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
+  return {id:L.id,qs:pool.map(c=>{ const key=x=>x.authors+x.year; const ds=[], tw=twinOf(c.id);
+    cs.filter(x=>x.id!==c.id&&key(x)!==key(c)&&!tw.includes(x.id)).sort(()=>Math.random()-.5).forEach(x=>{ if(ds.length<2&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
+    quizOpts(c,'f').forEach(x=>{ if(x!==c&&ds.length<3&&!tw.includes(x.id)&&key(x)!==key(c)&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
     const ch=[c,...ds].sort(()=>Math.random()-.5); return {c:c.id,ch:ch.map(x=>x.id),a:null}; })}; }
 function lChk(L,cs){ if(cs.length<3)return ''; if(!LC[L.id])LC[L.id]=lChkMake(L,cs); const K=LC[L.id];
   let h='<h2 style="font-size:22px">Check yourself</h2><p class="note" style="margin:0 0 10px">Three questions before you look at the citation list. Which study showed this? Names and years in the finding are hidden.</p>';
@@ -613,13 +616,18 @@ function vQuiz0(){
   if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+esc(w.finding))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small>Enter</small></button></div>';
   return h;
 }
+/* Twins: citations whose findings say the same thing (course-build/audit_twins.py, job 91). Asked which study showed
+   one of them, the other is just as right, so neither is ever offered as the wrong option for the other. */
+const TWINS=[['S01-001','S01-017'],['S07-016','S07-028','S07-029'],['S02-004','S02-005'],['S10-001','S10-007'],['S09-012','S09-025'],['S08-002','S08-005'],['S03-001','S03-018'],['S10-011','S10-013']];
+const twinOf=id=>{ const g=TWINS.find(t=>t.includes(id)); return g?g.filter(x=>x!==id):[]; };
 const QSTOP=new Set('with that this from were have more than after when which their there into also only about over less after before being both other between these those would could should without within study studies teeth tooth patients cases rate rates found showed'.split(' '));
 const qWords=t=>new Set((t||'').toLowerCase().match(/[a-z][a-z-]{3,}/g)?.filter(w=>!QSTOP.has(w))||[]);
 const qJac=(a,b)=>{ if(!a.size||!b.size)return 0; let n=0; a.forEach(w=>{if(b.has(w))n++;}); return n/(a.size+b.size-n); };
 function quizOpts(c,d){ // three plausible wrong answers: same section, similar topic, close in year; never duplicates
   const ct=qWords(c.topic), cf=qWords(c.finding);
-  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors);
-  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors);
+  const tw=d==='s'?[]:twinOf(c.id);
+  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id));
+  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id));
   const sc=pool.map(x=>{ const tj=qJac(ct,qWords(x.topic)), fj=qJac(cf,qWords(x.finding));
     // 'w' asks which study to cite: a near-identical topic could be just as right, so do not use one
     if(d==='w'&&tj>0.5)return null;
@@ -639,7 +647,7 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   const K=S.cases[k]; const ans=K.ans.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   const secs=new Set(ans.map(c=>c.section)); let seed=[...K.id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%2147483647,7)||1;
   const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const alt=K.alt||[]; // citations that also fit this case are never offered as wrong answers (job 82)
+  const alt=(K.alt||[]).concat(...K.ans.map(twinOf)); // citations that also fit this case (and twins of the answers) are never offered as wrong answers (jobs 82, 91)
   const near=S.data.filter(c=>secs.has(c.section)&&!K.ans.includes(c.id)&&!alt.includes(c.id)), far=S.data.filter(c=>!secs.has(c.section)&&!alt.includes(c.id));
   const shuf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const opts=[...ans]; for(const c of [...shuf(near),...shuf(far)]){ if(opts.length>=8)break; if(!opts.some(o=>o.authors+o.year===c.authors+c.year))opts.push(c); }
@@ -652,15 +660,18 @@ function vCases(){
   const nDone=S.cases.filter(x=>best[x.id]!=null).length, nFull=S.cases.filter(x=>best[x.id]===1).length;
   let h='<div class="cnav"><button class="btn sm" data-case="'+((k-1+S.cases.length)%S.cases.length)+'" aria-label="Previous case">← Prev</button><span><b>Case '+(k+1)+' of '+S.cases.length+'</b><span class="soft"> · '+nDone+' tried, '+nFull+' all right</span></span><button class="btn sm" data-case="'+((k+1)%S.cases.length)+'" aria-label="Next case">Next →</button></div>';
   h+='<details class="cdots"'+(CDO.open??window.innerWidth>600?' open':'')+'><summary>All '+S.cases.length+' cases</summary><div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div></details>';
-  h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div><div class="chk">';
+  h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div>';
   const sel=(S.cpick&&S.cpick.sel)||[];
+  if(done){ const r=sel.filter(id=>K.ans.includes(id)).length, x=sel.length-r, m=K.ans.length-r;
+    h+='<p class="cres'+(r===K.ans.length&&!x?' all':'')+'" id="cres" tabindex="-1" data-af role="status"><b>'+r+' of '+K.ans.length+' right</b>'+(m?' · '+m+' missed':'')+(x?' · '+x+' not for this case':'')+(r===K.ans.length&&!x?' · every one':'')+'. <a href="#cwhyh" data-cwhy>How to use them</a></p>'; }
+  h+='<div class="chk">';
   opts.forEach(c=>{ const on=sel.includes(c.id), ok=K.ans.includes(c.id); let cl='';
     if(done)cl=on&&ok?'right':on&&!ok?'wrong':ok?'miss':'';
-    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&ok?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
+    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&(ok||on)?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
   h+='</div>';
   if(!done)h+='<div class="act"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
-    h+='<p class="score">'+right+' of '+K.ans.length+' right'+(wrong?', '+wrong+' extra':'')+'</p><div class="why"><p><span class="lbl" style="color:var(--soft)">How to use them in your answer: </span>'+esc(K.why)+'</p></div>'
+    h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+esc(K.why)+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
      +'<div class="act"><button class="btn main" id="cnext">Next case <small>Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
   return h; }
 /* end of a flashcard session: what went well, what to look at again, one next step (job 79) */
@@ -672,6 +683,7 @@ function sessSummary(){ const X=S.sess; if(!X||!X.log.length||X.day!==today())re
   h+='<div class="act">'+(again.length?'<button class="btn main" data-sess="drill">Drill the '+again.length+' you missed</button>':'<a class="btn main" href="#rapid">Next: a rapid-fire round <small>name the study in 20 seconds</small></a>')+'<button class="btn" data-sess="close">Close summary</button></div>';
   h+='<p class="note" style="margin:8px 0 0">About '+tom+' card'+(tom===1?'':'s')+' will be due by this time tomorrow.</p></section>';
   return h; }
+$('view').addEventListener('click',e=>{ const w=e.target.closest('[data-cwhy]'); if(w){ e.preventDefault(); const h=$('cwhyh'); if(h){ h.scrollIntoView({behavior:'smooth',block:'start'}); h.focus({preventScroll:true}); } } });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sess]'); if(!t)return; const X=S.sess;
   if(t.dataset.sess==='drill'&&X){ const ids=[...new Set(X.log.filter(x=>x.g===0).map(x=>x.id))]; S.sess=null; goDeck('Missed this session',ids); }
   else { S.sess=null; render(); } });
@@ -1420,7 +1432,7 @@ function answer(i){ const z=S.quiz; if(!z||z.a!==null)return; z.a=i; const ok=z.
 function caseSubmit(){ const K=S.cases[S.ci]; const sel=[...document.querySelectorAll('.chk input:checked')].map(x=>x.dataset.cid);
   const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right; const sc=Math.max(0,(right-wrong)/K.ans.length);
   S.cpick={sel,done:true}; const prev=(S.meta.cases||{})[K.id]; S.meta.cases=Object.assign({},S.meta.cases,{[K.id]:Math.max(prev??0,Math.round(sc*100)/100)});
-  const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(sc===1)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); render(); }
+  const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(sc===1)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); render(); const rb=$('cres'); if(rb){ rb.focus({preventScroll:true}); rb.scrollIntoView({block:'start',behavior:'smooth'}); } }
 function caseGo(i){ S.ci=(i+S.cases.length)%S.cases.length; S.cpick=null; render(); }
 function cardReveal(){ S.shown=true; render(); if(window.innerWidth<=600){ const g=document.querySelector('#view .grade'); if(g)g.closest('.act').scrollIntoView({block:'nearest',behavior:'smooth'}); } }
 $('view').addEventListener('click',e=>{ const f=e.target.closest('.film.flip'); if(f&&S.tab==='cards'&&!S.shown&&!e.target.closest('a,button')){cardReveal();} });

@@ -89,6 +89,12 @@ pics = load('citation-trainer', 'pics.json')
 for i in pics:
     if i not in ids: err(f'pics.json: unknown citation {i}')
     if not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
+html = open(os.path.join(A, 'index.html'), encoding='utf-8').read()
+for const in ('TWINS', 'PQ_HOLD'):  # citation ids written into the app code (jobs 88, 91)
+    m = re.search(r'const ' + const + r'=(\[.*?\]);', html)
+    if not m: err(f'index.html: {const} not found'); continue
+    for i in re.findall(r"'(S\d\d-\d{3})'", m.group(1)):
+        if i not in ids: err(f'index.html {const}: unknown citation {i}')
 if '--unused' in sys.argv:
     for c in cit:
         if c['id'] not in used: print('  unused:', c['id'], c['authors'], c['year'], '|', c['topic'])

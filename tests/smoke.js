@@ -79,7 +79,12 @@ const MOCK = () => {
     await p.click('.cnav [aria-label="Next case"]'); await p.waitForTimeout(100); check(/Case 2 of/.test(await p.locator('.cnav').innerText()), name + ' case drill next did not move');
     await p.click('.cnav [aria-label="Previous case"]'); await p.waitForTimeout(100);
     await p.click('.chk label >> nth=0'); await p.click('#csub'); await p.waitForTimeout(150);
-    check(await p.locator('.chk .cv').filter({ hasText: /Right|Missed|Not for this case/ }).count() >= 1, name + ' case drill options have no verdicts'); await p.click('#cagain');
+    check(await p.locator('.chk .cv').filter({ hasText: /Right|Missed|Not for this case/ }).count() >= 1, name + ' case drill options have no verdicts');
+    check(/of \d+ right/.test(await p.locator('#cres').innerText()), name + ' case drill result line missing above the options');
+    check(await p.evaluate(() => document.activeElement.id) === 'cres', name + ' focus did not move to the case drill result'); await p.click('#cagain');
+    // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
+    check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);
+      for (let i = 0; i < 40; i++) { if (quizOpts(c, 'f').some(x => x.id === 'S01-017')) return false; if (lChkMake(L, cs).qs.some(q => q.c === 'S01-001' && q.ch.includes('S01-017'))) return false; } return true; }), name + ' a twin citation was offered as a wrong option');
     // lesson check-yourself: answering shows which study it was and when to cite it
     await p.goto(base + '#lesson-retreat'); await p.waitForTimeout(300);
     await p.evaluate(() => document.querySelector('[data-lq="0"][data-li="0"]').click()); await p.waitForTimeout(150);
