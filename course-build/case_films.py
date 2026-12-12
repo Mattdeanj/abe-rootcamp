@@ -50,6 +50,44 @@ add('m48',incisor(fill=True,root_end=296)+f'<rect x="139" y="274" width="22" hei
     +''.join(f'<path d="M{150+i*6} {302+(i%2)*4} q3 8 -2 14" stroke="{BONE}" stroke-width="2" fill="none"/>' for i in range(4)),
     'Upper incisor with a resected root, a bright root-end filling and a small, irregular radiolucency beside the apex with bone trabeculae growing into it')
 
+# ---- round 2 (job 78) ----
+def wpdl(x,y): return f'<path d="M{x-15} {y-26} Q{x-17} {y+13} {x} {y+13} Q{x+17} {y+13} {x+15} {y-26}" stroke="{DARK}" stroke-width="5" fill="none" opacity=".9"/>'
+def caries(d,op=.92): return f'<path d="{d}" fill="{DARK}" opacity="{op}"/>'
+def resto(d): return f'<path d="{d}" fill="{WHITE}"/>'
+def upper(body): return f'<g transform="translate(30,385) scale(.8,-.8)">{body}</g>'  # crown down, apices at y about 121
+SINUS=f'<path d="M10 10 L290 10 L290 100 Q150 56 10 100 Z" fill="{DARK}" opacity=".85"/><path d="M10 100 Q150 56 290 100" stroke="#e3e8e9" stroke-width="3" fill="none"/>'
+PAL=f'<path d="M136 200 Q142 290 150 330 Q158 290 164 200" fill="{DENT}" stroke="{PDL}" stroke-width="3" opacity=".75"/>'
+
+add('m01',molar(fill=False,extra=resto('M160 66 Q196 56 224 76 L222 100 L164 100 Z')+caries('M170 100 Q192 104 208 98 Q206 116 192 120 Q176 116 170 100 Z'))+wpdl(104,318),
+    'Lower molar with a restoration and deep caries beneath it on the distal, close to the distal pulp horn, and a widened PDL space at the mesial apex; no clear periapical radiolucency')
+add('m06',SINUS+upper(molar(fill=False,extra=PAL+resto('M76 72 Q108 52 140 56 L138 100 L80 100 Z')))+blob(113,120,22,18),
+    'Upper molar below the sinus floor, with a deep mesial restoration near the pulp and a radiolucency at the mesiobuccal root apex')
+add('m09',incisor(canal=False)+blob(150,338,26,20),
+    'Upper incisor with no visible pulp chamber or canal and a 4 mm periapical radiolucency')
+add('m17',molar(fill=False,extra=caries('M176 76 Q206 70 218 92 Q206 116 186 124 L178 112 Q170 96 176 76 Z'))+blob(196,336,18,14),
+    'Lower molar with deep distal caries reaching the pulp and a small radiolucency at the distal root apex; the surrounding bone looks normal')
+add('m18',molar(fill=False)+f'<path d="M102 286 Q101 302 103 318" stroke="{WHITE}" stroke-width="5" fill="none"/>',
+    'Lower molar with the canals shaped and a short bright file fragment in the apical third of the mesial canal; no periapical radiolucency')
+add('m26',molar(fill=False).replace(f'<rect x="110" y="110" width="80" height="50" rx="10" fill="{CAN}"/>',f'<rect x="110" y="110" width="80" height="50" rx="10" fill="{DENT}"/>')
+    +f'<path d="M128 70 L172 70 L164 176 L150 196 L136 176 Z" fill="{DARK}" opacity=".85"/><circle cx="150" cy="206" r="5" fill="{WHITE}"/>'+blob(104,336,18,14),
+    'Lower molar with a calcified pulp chamber, an access cavity that runs down into the furcation with a small radiopaque speck just below the pulp floor, and a small radiolucency at the mesial apex')
+add('m30',molar(fill=False,extra=caries('M150 60 Q196 54 214 84 Q206 118 176 120 Q156 104 150 60 Z'))+blob(104,336,18,14)+blob(196,336,18,14),
+    'Lower molar with caries reaching the pulp and small radiolucencies at both root apices; crestal bone normal and roots of average length')
+add('m33',SINUS+upper(molar(fill=False,extra=PAL))+blob(150,118,22,16)+f'<path d="M150 366 L150 96" stroke="{WHITE}" stroke-width="3"/><rect x="141" y="358" width="18" height="9" fill="#e4572e"/>',
+    'Upper molar with the palatal root apex close to the sinus floor and a radiolucency around it, and a file in the palatal canal running about 2 mm past the root end')
+add('m35',molar(fill=False,extra=caries('M174 64 Q204 62 218 84 Q212 106 194 112 Q178 100 174 64 Z'))+wpdl(104,318)+wpdl(196,318),
+    'Lower molar with deep caries close to the pulp and widened PDL spaces at the apices; no clear periapical radiolucency')
+add('m39',incisor(cx=150)+blob(150,338,28,22)+cone(262,250,184,322),
+    'Upper premolar with a periapical radiolucency and a gutta-percha cone pointing to its apex; crestal bone normal')
+add('m40',incisor(cx=150,extra=caries('M150 44 Q176 40 186 64 Q180 92 160 96 Q150 70 150 44 Z'))+blob(150,338,26,20),
+    'Upper premolar with deep caries reaching the pulp and a periapical radiolucency')
+add('m45',openapex(cx=150,root_end=300)+f'<rect x="136" y="150" width="28" height="30" rx="3" fill="{WHITE}"/>'+blob(150,320,44,28),
+    'Upper incisor with a short root, thin walls and an open apex, a bright MTA barrier in the cervical third of the canal, and a periapical radiolucency')
+add('m46',incisor(cx=150)+blob(150,338,42,30),
+    'Upper premolar with one straight canal and a 7 mm periapical radiolucency')
+add('m47',incisor(cx=150,extra=resto('M116 52 Q150 34 184 52 L180 80 L120 80 Z')+caries('M146 78 Q166 80 170 92 Q162 108 152 112 Q140 98 146 78 Z'))+wpdl(150,318)+blob(150,336,18,12,DARK,.8),
+    'Lower premolar with recurrent caries under a restoration reaching the pulp, a widened apical PDL space and a small periapical radiolucency')
+
 json.dump(F,open(os.path.join(ROOT,'citation-trainer','case_films.json'),'w'),ensure_ascii=False)
 if os.environ.get('XRAY_PREVIEW'):
     open(os.environ['XRAY_PREVIEW'],'w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:230px">'+v['svg']+'<div style="font:12px sans-serif">'+k+'</div></div>' for k,v in F.items())+'</body></html>')

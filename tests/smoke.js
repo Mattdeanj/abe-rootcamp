@@ -148,6 +148,12 @@ const MOCK = () => {
     await shot('sprint_done'); check(/Sprint results/.test(await p.locator('#view').innerText()), name + ' sprint did not finish');
     check(await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.sprint; return !!(m && m.hist.length === 1 && Object.keys(m.secs).length === 2); }), name + ' sprint result not stored');
     await p.click('[data-sp="drill"]'); await p.waitForTimeout(200); check(/Section sprint misses/.test(await p.locator('#view').innerText()), name + ' sprint drill deck not opened');
+    // flashcard session summary (job 79): grade the last 3 new cards of the day, one Again
+    await p.evaluate(() => { const d = new Date(); const t = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); const j = JSON.parse(localStorage.getItem('endo-trainer-v1') || '{}'); localStorage.setItem('endo-trainer-v1', JSON.stringify({ st: {}, meta: Object.assign({}, j.meta || {}, { days: {}, newDay: t, newN: ((j.meta && j.meta.set && j.meta.set.npd) || 20) - 3 }) })); });
+    await p.goto(base + '#cards'); await p.reload(); await p.waitForTimeout(600);
+    for (const g of [0, 2, 3]) { await p.evaluate(() => document.getElementById('reveal').click()); await p.waitForTimeout(80); await p.evaluate(g => document.querySelector('[data-g="' + g + '"]').click(), g); await p.waitForTimeout(80); }
+    check(/Session done/.test(await p.locator('#view').innerText()) && (await p.locator('.sess .clink').count()) === 1, name + ' flashcard session summary missing');
+    await p.evaluate(() => document.querySelector('[data-sess="drill"]').click()); await p.waitForTimeout(150); check(/Missed this session.*1 citation\./.test(await p.locator('.deckbar').innerText()), name + ' missed-cards deck not opened');
     // search (job 76): word-start matching, kind filter, arrow keys, no-result help, recent searches
     await p.goto(base + '#home'); await p.waitForTimeout(300); await p.keyboard.press('/'); await p.waitForTimeout(200);
     await p.fill('#sq', 'resorption'); await p.waitForTimeout(150);

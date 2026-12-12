@@ -163,7 +163,7 @@ textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .part .meter{height:6px;border-radius:3px;background:var(--line);margin:10px 0 6px;overflow:hidden}.part .meter i{display:block;height:100%;background:var(--ok)}
 .backl{display:inline-block;color:var(--soft);font-weight:600;text-decoration:none;margin-bottom:12px}
 .danger{color:var(--bad);border-color:var(--bad)}
-.hide{display:none!important}label.btn{display:inline-flex;align-items:center;justify-content:center}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.btn:has(+.vh:focus-visible){outline:3px solid var(--gp);outline-offset:2px}
+.hide{display:none!important}.sess{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;max-width:760px;margin:0 0 18px}.sess h2{margin:0 0 10px}.sessn{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sessn div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sessn b{display:block;font:700 24px/1.1 Sora,sans-serif}.sessn span{color:var(--soft);font-size:14px}@media(max-width:600px){.sessn{grid-template-columns:repeat(2,1fr)}}label.btn{display:inline-flex;align-items:center;justify-content:center}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.btn:has(+.vh:focus-visible){outline:3px solid var(--gp);outline-offset:2px}
 .keys{font-size:13px}
 .keys kbd{font:600 12px/1 Sora,sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel)}
 .case{max-width:820px}
@@ -452,7 +452,7 @@ function vHome(){
   return h; }
 
 /* ---------- lessons ---------- */
-function deckBar(){ if(!S.deck)return ''; return '<div class="deckbar"><span>Drilling the <b>'+esc(S.deck.title)+'</b> lesson: '+S.deck.ids.length+' citations. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }
+function deckBar(){ if(!S.deck)return ''; return '<div class="deckbar"><span>Drilling <b>'+esc(S.deck.title)+'</b>: '+S.deck.ids.length+' citation'+(S.deck.ids.length===1?'':'s')+'. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }
 const secName=k=>'Section '+k+' · '+esc(S.secs[k]);
 function vLessons(){
   if(S.lesson==='xray')return vXray();
@@ -546,7 +546,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-lq]'); i
 function vCards(){ return deckBar()+vCards0(); }
 function vCards0(){
   if(!S.cur)S.cur=pick(false);
-  if(!S.cur)return emptyState('cards');
+  if(!S.cur)return sessSummary()+emptyState('cards');
   const {c,d}=S.cur,s=getS(c.id,d);
   let h='<div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act">';
   if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small>Space</small></button>';
@@ -617,6 +617,18 @@ function vCases(){
     h+='<p class="score">'+right+' of '+K.ans.length+' right'+(wrong?', '+wrong+' extra':'')+'</p><div class="why"><p><span class="lbl" style="color:var(--soft)">How to use them in your answer: </span>'+esc(K.why)+'</p></div>'
      +'<div class="act"><button class="btn main" id="cnext">Next case <small>Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
   return h; }
+/* end of a flashcard session: what went well, what to look at again, one next step (job 79) */
+function sessSummary(){ const X=S.sess; if(!X||!X.log.length||X.day!==today())return '';
+  const n=X.log.length, again=[...new Set(X.log.filter(x=>x.g===0).map(x=>x.id))].map(id=>S.data.find(c=>c.id===id)).filter(Boolean), ok=X.log.filter(x=>x.g>0).length;
+  const mins=Math.max(1,Math.round((Date.now()-X.start)/60000)), st=streak(), tom=S.data.reduce((k,c)=>k+DIRS.filter(d=>{const v=getS(c.id,d);return v&&v.d<=Date.now()+DAY;}).length,0);
+  let h='<section class="sess" aria-labelledby="sessh"><h2 id="sessh">Session done</h2><div class="sessn"><div><b>'+n+'</b><span>card'+(n===1?'':'s')+' in about '+mins+' min</span></div><div><b>'+ok+'</b><span>remembered</span></div><div><b>'+(n-ok)+'</b><span>again</span></div><div><b>'+st+'</b><span>day'+(st===1?'':'s')+' in a row</span></div></div>';
+  if(again.length) h+='<p style="margin:12px 0 6px"><b>Look at these again</b> (you pressed Again):</p><ul class="pts">'+again.slice(0,8).map(c=>'<li>'+clink(c)+' · '+esc(c.topic)+'</li>').join('')+'</ul>'+(again.length>8?'<p class="note">and '+(again.length-8)+' more.</p>':'');
+  h+='<div class="act">'+(again.length?'<button class="btn main" data-sess="drill">Drill the '+again.length+' you missed</button>':'<a class="btn main" href="#rapid">Next: a rapid-fire round <small>name the study in 20 seconds</small></a>')+'<button class="btn" data-sess="close">Close summary</button></div>';
+  h+='<p class="note" style="margin:8px 0 0">About '+tom+' card'+(tom===1?'':'s')+' will be due by this time tomorrow.</p></section>';
+  return h; }
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sess]'); if(!t)return; const X=S.sess;
+  if(t.dataset.sess==='drill'&&X){ const ids=[...new Set(X.log.filter(x=>x.g===0).map(x=>x.id))]; S.sess=null; goDeck('Missed this session',ids); }
+  else { S.sess=null; render(); } });
 function emptyState(t){ const {fresh}=queue(); const any=S.data.some(c=>inSec(c)&&dirs().some(d=>getS(c.id,d)));
   return '<div class="empty"><p class="big">'+(fresh.length&&!newLeft()?'Done for today: no reviews due and today’s '+npd()+' new cards are used.':'Nothing due in this selection right now.')+'</p><p>'+(any?'You can study ahead of schedule; cards seen early are rescheduled from today.':'')+'</p><div class="act">'
    +(any?'<button class="btn main" data-ahead="'+t+'">Study ahead</button>':'')+(fresh.length&&!newLeft()?'<button class="btn" id="morenew">Add 10 more new cards</button>':'')+'</div></div>'; }
@@ -1314,9 +1326,9 @@ $('view').addEventListener('change',e=>{ if(e.target.id!=='pimp')return; const f
    .catch(()=>toast('That file is not an ABE Rootcamp progress copy.')); });
 
 /* ---------- events ---------- */
-function grade(g){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); S.undo={id:c.id,d,prev:getS(c.id,d)?Object.assign({},getS(c.id,d)):null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN}; record(c,d,g,g>0); S.cur=null;S.shown=false; render(); }
+function grade(g){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); S.undo={id:c.id,d,prev:getS(c.id,d)?Object.assign({},getS(c.id,d)):null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN}; record(c,d,g,g>0); if(S.tab==='cards'){ if(!S.sess||S.sess.day!==t)S.sess={day:t,start:Date.now(),log:[]}; S.sess.log.push({id:c.id,d,g}); } S.cur=null;S.shown=false; render(); }
 function undo(){ const u=S.undo; if(!u)return; const c=S.data.find(x=>x.id===u.id); if(!c)return; const m=Object.assign({},S.st[u.id]); if(u.prev)m[u.d]=u.prev; else delete m[u.d]; S.st[u.id]=m; put(u.id,m);
-  const days=Object.assign({},S.meta.days); if(u.day)days[u.t]=u.day; else delete days[u.t]; S.meta.days=days; S.meta.newDay=u.newDay; S.meta.newN=u.newN; put('meta',S.meta); S.undo=null; S.cur={c,d:u.d}; S.shown=true; render(); toast('Grade undone. Grade the card again.'); }
+  const days=Object.assign({},S.meta.days); if(u.day)days[u.t]=u.day; else delete days[u.t]; S.meta.days=days; S.meta.newDay=u.newDay; S.meta.newN=u.newN; put('meta',S.meta); S.undo=null; if(S.sess&&S.sess.log.length)S.sess.log.pop(); S.cur={c,d:u.d}; S.shown=true; render(); toast('Grade undone. Grade the card again.'); }
 function answer(i){ const z=S.quiz; if(!z||z.a!==null)return; z.a=i; const ok=z.ch[i]===z.c; record(z.c,z.d,ok?2:0,ok);
   if(S.test){S.test.n++; if(ok)S.test.right++; else S.test.miss.push(z.c);} render(); }
 function caseSubmit(){ const K=S.cases[S.ci]; const sel=[...document.querySelectorAll('.chk input:checked')].map(x=>x.dataset.cid);
