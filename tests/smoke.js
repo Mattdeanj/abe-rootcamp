@@ -69,6 +69,17 @@ const MOCK = () => {
       check(await p.locator('[data-retry]').count() === 1, name + ' no retry button after a failed load');
       fail = false; await p.click('[data-retry]'); await p.waitForTimeout(500);
       check(await p.locator('.lcard').count() >= 40, name + ' retry did not load the mock cases'); await p.unroute('**/exam_cases.json'); }
+    // citation of the day: reveal, mark known, counts for today
+    await p.goto(base + '#home'); await p.waitForTimeout(300);
+    check(await p.locator('.cotd').count() === 1, name + ' no citation of the day on Home');
+    await p.click('[data-ct="show"]'); await p.click('[data-ct="knew"]'); await p.waitForTimeout(150);
+    check(/in a row/.test(await p.locator('.cotd').innerText()), name + ' citation of the day did not record');
+    // case drill: prev/next bar, and each option says right, missed or not for this case after checking
+    await p.goto(base + '#cases'); await p.waitForTimeout(300);
+    await p.click('.cnav [aria-label="Next case"]'); await p.waitForTimeout(100); check(/Case 2 of/.test(await p.locator('.cnav').innerText()), name + ' case drill next did not move');
+    await p.click('.cnav [aria-label="Previous case"]'); await p.waitForTimeout(100);
+    await p.click('.chk label >> nth=0'); await p.click('#csub'); await p.waitForTimeout(150);
+    check(await p.locator('.chk .cv').filter({ hasText: /Right|Missed|Not for this case/ }).count() >= 1, name + ' case drill options have no verdicts'); await p.click('#cagain');
     // quiz: four distinct options; a wrong pick explains what that option was
     await p.goto(base + '#quiz'); await p.waitForTimeout(300);
     const qn = await p.locator('.opts .opt').count(); check(qn === 4, name + ' quiz shows ' + qn + ' options');

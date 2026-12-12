@@ -14,7 +14,7 @@
    COLOUR white ground, film #1d2a30, bone #eef2ea, gutta-percha orange #e4572e accent, mastered blue #2747c4
    TYPE Sora for titles and prompts, Source Sans 3 for text
    LAYOUT title + today's numbers on one line, filters, tabs, then the card full width (max 820); phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1214);--ink:light-dark(#141a1c,#e8eef0);--soft:light-dark(#5b676b,#9fb0b5);--line:light-dark(#dde3e5,#2a3438);--panel:light-dark(#f3f6f7,#151c1f);--film:#1d2a30;--film2:#26363d;--bone:#eef2ea;--gp:light-dark(#b83d18,#e4572e);--gpb:#b83d18;--gp-soft:light-dark(#fbe3da,#3a211a);--ok:#2747c4;--ok-soft:light-dark(#e2e8fb,#18203f);--bad:light-dark(#c42747,#f06a82)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1214);--ink:light-dark(#141a1c,#e8eef0);--soft:light-dark(#5b676b,#9fb0b5);--line:light-dark(#dde3e5,#2a3438);--panel:light-dark(#f3f6f7,#151c1f);--film:#1d2a30;--film2:#26363d;--bone:#eef2ea;--gp:light-dark(#b83d18,#e4572e);--gpb:#b83d18;--gp-soft:light-dark(#fbe3da,#3a211a);--ok:#2747c4;--okt:light-dark(#2747c4,#9fb1ff);--ok-soft:light-dark(#e2e8fb,#18203f);--bad:light-dark(#c42747,#f06a82)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -138,7 +138,7 @@ h2{font-size:22px;margin:30px 0 10px}
 textarea{display:block;width:100%;max-width:820px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;resize:vertical}
 textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .xyours{max-width:820px;margin-top:16px;border-left:4px solid var(--line);padding-left:14px}.xyours p{margin:4px 0;white-space:pre-wrap}
-.qwhy{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:10px 14px;margin:12px 0 0}.qwhy p{margin:2px 0}.xnext{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0}.xnext p{margin:4px 0}.xnext a{color:inherit;font-weight:600;text-decoration-color:var(--gp);text-underline-offset:3px}.xgrade{max-width:820px;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.qwhy{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:10px 14px;margin:12px 0 0}.qwhy p{margin:2px 0}.cotd{max-width:1040px;margin:18px 0 0;border:1px solid var(--line);border-left:4px solid var(--gp);border-radius:16px;padding:16px 18px;background:var(--panel)}.cotdtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.cotd h2{margin:0;font-size:19px}.cotd .kind{color:var(--gp);font-weight:700;font-size:14px;margin:10px 0 4px}.cotd .cq{font-size:17px;margin:0;line-height:1.45}.cotd .ca{margin:10px 0 0}.xnext{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0}.xnext p{margin:4px 0}.xnext a{color:inherit;font-weight:600;text-decoration-color:var(--gp);text-underline-offset:3px}.xgrade{max-width:820px;margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .xgrade ul{margin:4px 0 8px;padding-left:20px}.xgrade li{margin:3px 0}
 .xgrade ul.ok li::marker{color:var(--ok)}.xgrade ul.miss li::marker{color:var(--gp)}.xgrade ul.bad li::marker{color:var(--bad)}
 .xgrade ul.cl{list-style:none;padding:0}.xgrade ul.cl li{border-left:3px solid var(--gp);padding-left:10px;margin:6px 0}
@@ -174,7 +174,7 @@ textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--gp)}
 .chk label.right{border-color:var(--ok);background:var(--ok-soft)}
 .chk label.wrong{border-color:var(--bad);background:var(--gp-soft)}
-.chk label.miss{border-color:var(--ok);border-style:dashed}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;max-width:820px}.cnav>span{text-align:center;font-size:15px}.cnav .btn{display:inline-flex;flex-direction:row;white-space:nowrap;min-width:0;flex:0 0 auto}.cdots{margin:0 0 14px}.cdots summary{cursor:pointer;color:var(--soft);font-weight:600;font-size:14px;margin-bottom:8px}.chk .cv{display:block;font-style:normal;font-weight:700;font-size:13px;margin-top:4px}.chk label.right .cv,.chk label.miss .cv{color:var(--okt)}.chk label.wrong .cv{color:var(--bad)}.chk label.miss{border-color:var(--ok);border-style:dashed}
 .chk small{display:block;color:var(--soft);font-size:13px}
 .score{font:700 22px/1.2 Sora,sans-serif;margin:18px 0 6px}
 .why{background:var(--panel);border-radius:12px;padding:14px 16px;max-width:820px;margin-top:12px}
@@ -437,7 +437,7 @@ function vHome(){
   h+='<a class="todo first" href="#cards"><span class="k">1 · REVIEW</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
   h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'"><span class="k">2 · LEARN</span><b>'+esc(nextL.title)+'</b><span>Next unread lesson · '+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam"><span class="k">3 · PRACTISE</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes')+'</span></a>':'';
-  h+='</div>'+coach();
+  h+='</div>'+cotd()+coach();
   h+='<h2>Your course</h2><div class="parts">';
   const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
   h+=part('#lessons','Lessons',nRead+' of '+L.length+' read',L.length?nRead/L.length:0);
@@ -469,6 +469,27 @@ function vLessons(){
   h+='<div class="act"><button class="btn main" data-drill="cards">Drill these '+cs.length+' citations <small>flashcards</small></button><button class="btn" data-drill="quiz">Quiz me on them <small>multiple choice</small></button></div>'+lessonFoot(L)+'</article>';
   return h; }
 
+/* ---------- citation of the day (job 57) ---------- */
+const CT={shown:false};
+function cotdPick(){ const t=today(); let st=null; try{st=JSON.parse(localStorage.getItem(LS+'-cotd')||'null');}catch(e){}
+  if(st&&st.d===t&&S.data.some(c=>c.id===st.id))return S.data.find(c=>c.id===st.id);
+  // prefer a study you have met but not mastered; otherwise any study
+  const met=S.data.filter(c=>DIRS.some(d=>getS(c.id,d))&&!DIRS.every(d=>status(getS(c.id,d))==='mastered'));
+  const pool=met.length>=5?met:S.data; let h=7; for(const ch of t)h=(h*31+ch.charCodeAt(0))%2147483647;
+  const c=pool[h%pool.length]; try{localStorage.setItem(LS+'-cotd',JSON.stringify({d:t,id:c.id}));}catch(e){} return c; }
+function cotdRun(){ const m=S.meta.cotd; if(!m||!m.d)return 0; const y=new Date(Date.now()-DAY), yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  return m.d===today()||m.d===yk?m.run||0:0; }
+function cotd(){ if(!S.data.length)return ''; const c=cotdPick(), m=S.meta.cotd||{}, done=m.d===today(), run=cotdRun();
+  let h='<section class="cotd" aria-labelledby="cotdh"><div class="cotdtop"><h2 id="cotdh">Citation of the day</h2><span class="soft">'+(run?run+(run===1?' day':' days')+' in a row':'Name the study, then check')+'</span></div>';
+  h+='<p class="kind">Section '+c.section+' · '+esc(c.topic)+'</p><p class="cq">'+masked(c)+'</p>';
+  if(!CT.shown&&!done)return h+'<div class="act" style="margin-top:10px"><button class="btn main" data-ct="show">Show the study</button></div></section>';
+  h+='<p class="ca"><b>'+study(c)+'</b> · <span class="soft">cite when</span> '+esc(c.cite_when)+'</p>';
+  if(done)return h+'<p class="soft" style="margin:8px 0 0">'+(m.k?'You knew it today.':'Marked to review today.')+' A new one comes tomorrow. <button class="linkb" data-cite="'+esc(c.id)+'">Details</button></p></section>';
+  return h+'<div class="act" style="margin-top:10px"><button class="btn" data-ct="knew">I knew it</button><button class="btn" data-ct="miss">I did not</button></div></section>'; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-ct]'); if(!b||S.tab!=='home')return; const v=b.dataset.ct;
+  if(v==='show'){CT.shown=true; render(); return;}
+  const t=today(), k=v==='knew'?1:0, run=cotdRun()+1; S.meta.cotd={d:t,k,run,id:cotdPick().id};
+  const day=Object.assign({n:0,c:0},S.meta.days[t]); day.n++; if(k)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); CT.shown=false; render(); });
 function coach(){ if(!S.data.length)return ''; const by={};
   S.data.forEach(c=>{ const b=by[c.section]||(by[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
   const ks=Object.keys(by).map(Number).sort((a,b)=>by[a].sc/by[a].n-by[b].sc/by[b].n||a-b); const k=ks[0], pct=Math.round(100*by[k].sc/by[k].n);
@@ -568,15 +589,19 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   const shuf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const opts=[...ans]; for(const c of [...shuf(near),...shuf(far)]){ if(opts.length>=8)break; if(!opts.some(o=>o.authors+o.year===c.authors+c.year))opts.push(c); }
   return shuf(opts); }
+const CDO={open:null};
+document.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('cdots'))CDO.open=e.target.open; },true);
 function vCases(){
   if(!S.cases.length)return loadMsg('cases');
   const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
-  let h='<div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div>';
+  const nDone=S.cases.filter(x=>best[x.id]!=null).length, nFull=S.cases.filter(x=>best[x.id]===1).length;
+  let h='<div class="cnav"><button class="btn sm" data-case="'+((k-1+S.cases.length)%S.cases.length)+'" aria-label="Previous case">← Prev</button><span><b>Case '+(k+1)+' of '+S.cases.length+'</b><span class="soft"> · '+nDone+' tried, '+nFull+' all right</span></span><button class="btn sm" data-case="'+((k+1)%S.cases.length)+'" aria-label="Next case">Next →</button></div>';
+  h+='<details class="cdots"'+(CDO.open??window.innerWidth>600?' open':'')+'><summary>All '+S.cases.length+' cases</summary><div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div></details>';
   h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div><div class="chk">';
   const sel=(S.cpick&&S.cpick.sel)||[];
   opts.forEach(c=>{ const on=sel.includes(c.id), ok=K.ans.includes(c.id); let cl='';
     if(done)cl=on&&ok?'right':on&&!ok?'wrong':ok?'miss':'';
-    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done&&ok?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
+    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&ok?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
   h+='</div>';
   if(!done)h+='<div class="act"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
