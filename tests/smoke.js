@@ -99,7 +99,9 @@ const MOCK = () => {
     check(await p.locator('.grade').count() === 4, name + ' tapping the card did not flip it');
     await p.click('[data-g="2"]'); await p.waitForTimeout(150);
     await p.goto(base + '#cards'); await p.waitForTimeout(300);
-    await p.click('#reveal'); await p.click('[data-g="2"]');
+    await p.focus('#reveal'); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
+    check(await p.evaluate(() => document.activeElement.classList.contains('grade')), name + ' focus lost after showing a flashcard answer with the keyboard');
+    await p.click('[data-g="2"]');
     check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');
     await p.click('#undo'); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
     await p.click('[data-g="0"]'); await p.click('.cardtools [data-star]');
@@ -124,9 +126,13 @@ const MOCK = () => {
     // picture quiz and memory pictures
     await p.goto(base + '#pics'); await p.click('[data-pq="start"]'); await p.waitForSelector('.pqimg img');
     check(await p.waitForFunction(() => { const i = document.querySelector('.pqimg img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).then(() => true, () => false), name + ' picture did not load');
+    await p.click('[data-pq="hint"]'); check(/Hint: /.test(await p.locator('.pqhint').innerText()), name + ' picture hint did not show');
     await p.click('[data-pq="show"]'); await p.click('[data-pq="miss"]'); await shot('picquiz');
-    for (let i = 1; i < 21; i++) { await p.click('[data-pq="show"]'); await p.click('[data-pq="got"]'); }
-    check(/20 of 21 named/.test(await p.locator('#view').innerText()), name + ' picture quiz did not finish with 20 of 21');
+    const npq = await p.evaluate(() => pqAll().length);
+    for (let i = 1; i < npq; i++) { await p.click('[data-pq="show"]'); await p.click('[data-pq="got"]'); }
+    check(new RegExp((npq - 1) + ' of ' + npq + ' named').test(await p.locator('#view').innerText()), name + ' picture quiz did not finish with one missed');
+    await p.click('[data-pq="redo"]'); check(/of 1\b/.test(await p.locator('.pq .xbar').innerText()), name + ' retry of the missed picture did not start');
+    await p.goto(base + '#pics'); await p.goto(base + '#home'); await p.goto(base + '#pics');
     await p.goto(base + '#lesson-lesions'); await p.click('.picrow button'); await p.waitForSelector('#dlg[open] .dpic'); await p.keyboard.press('Escape');
     await p.goto(base + '#listen'); await p.selectOption('#lnsrc', 'all'); await p.selectOption('#lngap', '3'); await p.click('[data-ln="start"]'); await p.waitForTimeout(400); await shot('listening');
     check(/1 of 20/.test(await p.locator('#view').innerText()), name + ' listen did not start');
