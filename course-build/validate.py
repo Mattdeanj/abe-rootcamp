@@ -62,6 +62,11 @@ for x in films:
 mock = load('citation-trainer', 'exam_cases.json'); unique('exam_cases.json', mock)
 if mock != load('mock-exam', 'cases.json'): err('citation-trainer/exam_cases.json differs from mock-exam/cases.json: copy it across after build_bank.py')
 if load('citation-trainer', 'rubric.json') != load('mock-exam', 'rubric.json'): err('citation-trainer/rubric.json differs from mock-exam/rubric.json')
+cf = load('citation-trainer', 'case_films.json')
+for cid, f in cf.items():
+    if cid not in {K['id'] for K in mock}: err(f'case_films.json: {cid} is not a mock case')
+    svg('case film ' + cid, f['svg'])
+    if not f.get('label'): err(f'case film {cid}: no label')
 nq = 0
 for K in mock:
     w = 'mock ' + K['id']

@@ -155,6 +155,12 @@ const MOCK = () => {
     check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner score tally wrong');
     check(/2\/10/.test(await p.locator('.cshbar').innerText()), name + ' examiner bar does not show the tally');
     await p.reload(); await p.waitForTimeout(400); check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner scores not kept after reload');
+    // case film (job 75): m05 has none, m07 has one that enlarges on tap
+    check(!(await p.locator('.cfilm').count()), name + ' film shown for a case without one');
+    await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300);
+    check((await p.locator('.cfilm svg').count()) === 1, name + ' case film missing on m07');
+    await p.evaluate(() => document.querySelector('.cfilm').click()); check(await p.evaluate(() => document.querySelector('.cfilm').classList.contains('zoom')), name + ' case film does not enlarge');
+    await p.goto(base + '#casesheet/m05/examiner'); await p.waitForTimeout(300);
     await p.selectOption('#cshcase', 'm07'); await p.waitForTimeout(200); check(/casesheet\/m07\/examiner$/.test(p.url()), name + ' case switch lost examiner mode');
     if (mock) { await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-furcation/.test(f)), name + ' answer sheet not saved: ' + (await p.evaluate(() => window.__saved)).join(',')); }
     if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).includes('abe-rootcamp-1-radiographic-examination.html'), name + ' printable copy not saved'); }

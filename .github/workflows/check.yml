@@ -16,6 +16,7 @@ jobs:
         run: |
           python3 course-build/lessons_build.py
           python3 course-build/xray_build.py
+          python3 course-build/case_films.py
           python3 mock-exam/build_bank.py
           git diff --exit-code -- citation-trainer mock-exam
       - uses: actions/setup-node@v4
