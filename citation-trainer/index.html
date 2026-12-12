@@ -861,6 +861,15 @@ $('view').addEventListener('click',e=>{ const m=e.target.closest('[data-cshm]');
 $('view').addEventListener('click',e=>{ const g=e.target.closest('[data-cshgo]'); if(!g||S.tab!=='casesheet')return; e.preventDefault(); const h3=$('csec'+g.dataset.cshgo); if(h3)h3.scrollIntoView({behavior:'smooth',block:'start'}); });
 $('view').addEventListener('change',e=>{ if(e.target.id==='cshcase'){ const m=location.hash.endsWith('/examiner'); location.hash='casesheet/'+e.target.value+(m?'/examiner':''); } });
 
+/* ---------- text for the voice (job 98): abbreviations, symbols and units the voice reads badly ---------- */
+const SAY_WORDS=[[/\bNaOCl\b/g,'sodium hypochlorite'],[/\bCa\(OH\)2\b/g,'calcium hydroxide'],[/\bCHX\b/g,'chlorhexidine'],[/\bHbA1c\b/g,'H b A one c'],
+  [/\bvs\.?(?=\s)/g,'versus'],[/\be\.g\.,?/g,'for example'],[/\bi\.e\.,?/g,'that is'],[/\s&\s/g,' and '],
+  [/(\d)\s?[-–]\s?(\d)/g,'$1 to $2'],[/#(\d+)/g,'number $1'],[/~\s?/g,'about '],[/≈\s?/g,'about '],[/≥\s?/g,'at least '],[/≤\s?/g,'at most '],[/>\s?(?=\d)/g,'more than '],[/<\s?(?=\d)/g,'less than '],[/±\s?/g,'plus or minus '],
+  [/(\d)\s?°C\b/g,'$1 degrees Celsius'],[/(\d)\s?mm\b/g,'$1 millimetres'],[/(\d)\s?mg\b/g,'$1 milligrams'],[/(\d)\s?mL\b/g,'$1 millilitres'],[/(\d)\s?[µμ]Sv\b/g,'$1 microsieverts'],[/(\d)\s?[µμ]m\b/g,'$1 micrometres'],
+  [/(\d)\s?yr\b/g,'$1 years'],[/\btid\b/g,'three times a day'],[/\bRCTs\b/g,'R C Ts'],
+  [/\b(AAE|ESE|AHA|ADA|REP|IADT|MRONJ|IANB|VPT|VRF|ECR|ICR|EPT|PDL|RCT|CBCT|MTA|SR|RR)\b/g,m=>m.split('').join(' ')]];
+function spoken(t){ t=String(t||''); for(const [re,to] of SAY_WORDS)t=t.replace(re,to); return t.replace(/\s{2,}/g,' ').trim(); }
+function spokenTts(t){ return new Proxy(t,{get(o,k){ const v=o[k]; if(k==='speak')return (text,opt)=>o.speak(spoken(text),opt); return typeof v==='function'?v.bind(o):v; }}); }
 /* ---------- mock oral exam ---------- */
 const XS={dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
 const SCORE=['Unsafe or not answered','Borderline','Competent','Excellent'];
@@ -1096,7 +1105,7 @@ setInterval(()=>{const c=$('xclock'), E=XS.ex; if(!E||E.done)return; const el=Da
   if(c){c.textContent=mmss(el); if(el>30*60000)c.style.color='var(--gp)';}},1000);
 async function initExamCaps(){ try{ const c=window.claude; if(!c||!c.use)return;
   c.use('sample').then(s=>{XS.sample=s||null; if(S.tab==='exam')render();}).catch(()=>{XS.sample=null;});
-  c.use('tts').then(t=>{XS.tts=t||null; if(S.tab==='listen'&&!LN.run)render();}).catch(()=>{});
+  c.use('tts').then(t=>{XS.tts=t?spokenTts(t):null; if(S.tab==='listen'&&!LN.run)render();}).catch(()=>{});
   c.use('downloads').then(d=>{XS.dl=d||null; if(S.tab==='sheets'||S.tab==='exam')render();}).catch(()=>{});
   c.use('dictation').then(d=>{ XS.dict=d||null; if(!d)return;
     d.onPartial(({text})=>{XS.partial=text||''; const p=$('xpart')||$('rpart'); if(p)p.textContent=XS.partial;});
@@ -1248,7 +1257,17 @@ function hl(raw,q){ raw=String(raw||''); if(!q.length)return esc(raw); let f='',
 function snip(raw,q,n){ raw=String(raw||''); n=n||110; const f=fold(raw); let k=-1; q.forEach(w=>{const i=wpos(f,w); if(i>=0&&(k<0||i<k))k=i;});
   if(k<0||raw.length<=n) return hl(raw.length>n?raw.slice(0,n)+'…':raw,q);
   let st=Math.max(0,Math.min(k-30,raw.length-n)); if(st>0){ const sp=raw.lastIndexOf(' ',st); st=sp>=0&&st-sp<20?sp+1:st; } const t=(st>0?'…':'')+raw.slice(st,st+n)+(st+n<raw.length?'…':''); return hl(t,q); }
-function searchHits(q){ const hit=t=>{ const f=fold(t); return q.every(w=>wpos(f,w)>=0); };
+/* search aliases (job 99): a text that names any member of a group also matches the others */
+const SALIAS=[['naocl','sodium hypochlorite','hypochlorite'],['chx','chlorhexidine'],['cbct','cone beam','cone-beam'],['mta','mineral trioxide'],['vrf','vertical root fracture'],
+  ['ecr','external cervical resorption','invasive cervical resorption','icr'],['ianb','inferior alveolar nerve block','inferior alveolar block'],['ept','electric pulp test'],['pdl','periodontal ligament'],
+  ['mronj','osteonecrosis of the jaw','bisphosphonate'],['ca(oh)2','calcium hydroxide'],['apicoectomy','root-end resection','root-end surgery','apical surgery','endodontic surgery','microsurgery'],
+  ['retreatment','re-treatment','retreat'],['regenerative','revascularization','revitalization','regeneration'],['anesthesia','anaesthesia','anesthetic','anaesthetic','numb'],
+  ['flare-up','flare up','flareup','interappointment'],['vpt','vital pulp therapy','vital pulp treatment'],['rct','root canal treatment','root canal therapy'],['ortho','orthodontic'],
+  ['iadt','dental trauma guideline'],['ibuprofen','nsaid'],['avulsion','avulsed','knocked out'],['crack','cracked tooth','infraction'],['abscess','swelling']].map(g=>g.map(fold));
+function salias(f){ let x=''; SALIAS.forEach(g=>{ if(g.some(a=>wpos(f,a)>=0))x+=' '+g.join(' '); }); return f+x; }
+/* each query word also matches its plain stem: fractured -> fractur, avulsed -> avuls */
+const sforms=w=>{ const v=[w]; if(w.length>=6){ const m=w.match(/^(.{4,}?)(ed|ing|es|s)$/); if(m)v.push(m[1].replace(/e$/,'')); } return v; };
+function searchHits(q){ const qf=q.map(sforms); const hit=t=>{ const f=salias(fold(t)); return qf.every(v=>v.some(w=>wpos(f,w)>=0)); };
   const cs=S.data.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>hit(c.authors+' '+c.year+' '+c.topic)?1:0, yr=c=>q.includes(String(c.year))?1:0;
   cs.sort((a,b)=>head(b)-head(a)||yr(b)-yr(a));
   return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),

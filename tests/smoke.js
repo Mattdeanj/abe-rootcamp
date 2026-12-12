@@ -84,6 +84,13 @@ const MOCK = () => {
     check(await p.evaluate(() => document.activeElement.id) === 'cres', name + ' focus did not move to the case drill result'); await p.click('#cagain');
     // self-grading follows the rubric (job 92)
     check(await p.evaluate(() => selfScore(3, 3, true, true, false) === 3 && selfScore(3, 3, false, true, false) === 2 && selfScore(3, 3, true, false, false) === 1 && selfScore(1, 3, true, true, false) === 1 && selfScore(3, 3, true, true, true) === 0 && selfScore(0, 3, false, false, false) === 0), name + ' self-grade scoring does not follow the rubric');
+    check(await p.evaluate(() => spoken('Tooth #19: NaOCl vs CHX, 3-4 mm, ~86%, >2 mm short, 5.5 °C, CBCT & AAE, e.g. MTA') === 'Tooth number 19: sodium hypochlorite versus chlorhexidine, 3 to 4 millimetres, about 86%, more than 2 millimetres short, 5.5 degrees Celsius, C B C T and A A E, for example M T A'), name + ' speech text cleaner wrong: ' + await p.evaluate(() => spoken('Tooth #19: NaOCl vs CHX, 3-4 mm, ~86%, >2 mm short, 5.5 °C, CBCT & AAE, e.g. MTA')));
+    {
+      // search quality (job 99): abbreviations, spellings and word forms find the same citations
+      const SQ = [['apicoectomy', 'Setzer'], ['re-treatment', 'Ng'], ['anaesthesia', ''], ['cone beam', ''], ['NaOCl', ''], ['chlorhexidine', 'Basrani'], ['VRF', ''], ['ECR', 'Patel'], ['avulsed', ''], ['fractured', ''], ['Kakehashi', 'Kakehashi'], ['Ng 2011', 'Ng'], ['MRONJ', 'Ruggiero'], ['electric pulp test', '']];
+      const bad = await p.evaluate(SQ => SQ.filter(([q, who]) => { const R = searchHits(q.toLowerCase().split(/\s+/)); return !R.cite.length || (who && !R.cite.slice(0, 3).some(r => r[2].includes(who))); }).map(x => x[0]), SQ);
+      check(!bad.length, name + ' search misses: ' + bad.join(', '));
+    }
     check(await p.evaluate(() => dayWeak({exs: []}, {rows: {1: [1, 1], 2: [0, null], 3: [3, 3], 4: [2, "p"], 5: [1.5, 2]}}).map(w => w.k).join() === "2,1,5"), name + " exam day weakest sections wrong");
     // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
     check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);
