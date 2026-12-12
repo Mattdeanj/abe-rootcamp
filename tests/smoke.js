@@ -91,6 +91,7 @@ const MOCK = () => {
       const bad = await p.evaluate(SQ => SQ.filter(([q, who]) => { const R = searchHits(q.toLowerCase().split(/\s+/)); return !R.cite.length || (who && !R.cite.slice(0, 3).some(r => r[2].includes(who))); }).map(x => x[0]), SQ);
       check(!bad.length, name + ' search misses: ' + bad.join(', '));
     }
+    check(await p.evaluate(async () => (await fetch('citations.json').then(r => r.json())).filter(c => /\b(1[89]|20)\d\d\b/.test(wText(c))).map(c => c.id).join()) === '', name + ' a cite-when prompt names a year');
     check(await p.evaluate(() => dayWeak({exs: []}, {rows: {1: [1, 1], 2: [0, null], 3: [3, 3], 4: [2, "p"], 5: [1.5, 2]}}).map(w => w.k).join() === "2,1,5"), name + " exam day weakest sections wrong");
     // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
     check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);

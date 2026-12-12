@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ABE Rootcamp</title>
 <meta name="claude:search" content="ABE Rootcamp: an endodontic board prep course for the ABE oral exam. Visual lessons with diagrams for each exam section, flashcards and multiple choice on the key literature with spaced repetition, a hands-free listen mode, case drills that ask which citations to quote, and mock oral exam cases answered by voice or text and graded by Claude. Search across the course, an exam date countdown with a daily pace check, and readiness by exam section.">
+<link rel="preload" href="citations.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -197,7 +198,7 @@ h2.score{font-size:20px}.film.case{min-height:0}
 .cfwrap{margin:8px 0 2px}.cfwrap .note{margin:6px 0 0}.xfilm.cfilm{max-width:220px}.xfilm.cfilm.zoom{max-width:min(100%,520px)}.xfilm{max-width:340px;cursor:zoom-in;border-radius:14px;transition:max-width .2s}.xfilm.zoom{max-width:min(100%,640px);cursor:zoom-out}.xfilm svg{display:block;width:100%;height:auto}.lfig:focus-visible,summary:focus-visible,[role=button]:focus-visible,.xfilm:focus-visible{outline:3px solid var(--gp);outline-offset:3px}
 .coach{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:760px}.coach p{margin:0 0 6px}.coach ol{margin:0;padding-left:20px}.coach li{margin:4px 0}.coach a{color:var(--gp)}.linkb{background:none;border:0;padding:0;font:inherit;color:var(--gp);text-decoration:underline;cursor:pointer}
 nav .sh{display:none}
-@media(max-width:600px){.grade{flex:1 1 40%}.ready td[data-l="Cards"]{grid-column:1/-1}.ready tr{grid-template-columns:auto 1fr auto!important}.ready td[data-l="Lessons"]{grid-column:1;grid-row:4}.ready td[data-l="Mock score"]{grid-column:2;grid-row:4}.ready td:last-child{grid-column:3;grid-row:4}.stack td{font-size:15px}.cite .ctop{display:block;font-size:14.5px;color:var(--soft)}.cite .cdot{display:none}.act [data-drill]{flex:1 1 0}.lqch .btn{font-size:15px;min-height:44px}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:calc(var(--vb,720px)*.9)}.lfig.zoom svg{min-width:calc(var(--vb,720px)*1.25)}.lfhint{display:block}.cshsc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cshsc .btn{min-width:0}.ready tr{grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}.ready td:first-child,.ready td:nth-child(2){grid-column:1/-1}.ready td.num[data-l]::before{font-size:12px}.ready td:last-child{justify-self:end}.ready td.num{white-space:normal}.act .btn.main{flex:1 1 100%}.bar select{flex:1 1 100%;max-width:none}.lfig{cursor:zoom-in}.lfig.zoom{cursor:zoom-out}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
+#fsum{display:none}@media(max-width:600px){.film:has(+.opts){min-height:0}#fsum{display:inline-flex;flex-direction:row;gap:6px;max-width:100%;text-align:left}#filters:not(.open) #sec,#filters:not(.open) #dir{display:none!important}#filters{margin:12px 0 8px}.testbar .note{display:none}.testbar #tstart{min-height:40px;font-size:15px}.grade{flex:1 1 40%}.ready td[data-l="Cards"]{grid-column:1/-1}.ready tr{grid-template-columns:auto 1fr auto!important}.ready td[data-l="Lessons"]{grid-column:1;grid-row:4}.ready td[data-l="Mock score"]{grid-column:2;grid-row:4}.ready td:last-child{grid-column:3;grid-row:4}.stack td{font-size:15px}.cite .ctop{display:block;font-size:14.5px;color:var(--soft)}.cite .cdot{display:none}.act [data-drill]{flex:1 1 0}.lqch .btn{font-size:15px;min-height:44px}.seg{display:flex;width:100%}.seg button{flex:1 1 45%}#sec{width:100%}header{display:block}.today{margin-top:12px;justify-content:space-between}.today div{text-align:left}.srow{grid-template-columns:minmax(0,1fr) auto}.srow .track{grid-column:1/-1;order:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-size:13px}.sub{display:none}.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.today b{font-size:21px}.today span{font-size:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;margin:8px 0 18px}nav a{padding:9px 1px;text-align:center;font-size:13.5px}nav .lg{display:none}nav .sh{display:inline}.lfig{overflow-x:auto;padding:10px}.lfig svg{min-width:calc(var(--vb,720px)*.9)}.lfig.zoom svg{min-width:calc(var(--vb,720px)*1.25)}.lfhint{display:block}.cshsc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cshsc .btn{min-width:0}.ready tr{grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}.ready td:first-child,.ready td:nth-child(2){grid-column:1/-1}.ready td.num[data-l]::before{font-size:12px}.ready td:last-child{justify-self:end}.ready td.num{white-space:normal}.act .btn.main{flex:1 1 100%}.bar select{flex:1 1 100%;max-width:none}.lfig{cursor:zoom-in}.lfig.zoom{cursor:zoom-out}.bar input[type=search]{flex:1 1 100%}.wrap{padding-top:14px}}
 @media(prefers-reduced-motion:no-preference){.ans{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:8px;z-index:20}
 .skip:focus{left:8px}
@@ -313,7 +314,8 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 </nav>
 <div class="subnav" id="subnav"></div>
 
-<div class="bar" id="filters">
+<div class="bar" id="filters" hidden>
+  <button class="btn sm" id="fsum" aria-expanded="false" aria-controls="sec dir"></button>
   <label class="hide" for="sec">Exam section</label>
   <select id="sec" aria-label="Exam section"><option value="0">All 10 exam sections</option></select>
   <div class="seg" id="dir" role="group" aria-label="Card direction">
@@ -324,7 +326,7 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
   </div>
 </div>
 
-<main id="view" tabindex="-1" style="outline:0"></main>
+<main id="view" tabindex="-1" style="outline:0"><p class="note" role="status" id="boot">Loading the course…</p></main>
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dhead"><h2 id="dtitle"></h2><button class="icon" data-d="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dbody" id="dbody"></div></dialog>
 <p class="note keys" id="keys"></p>
 <p class="note" id="store">Checking where your progress is saved…</p>
@@ -421,7 +423,7 @@ function badge(c){ const t=VER[c.verification]||''; const inner=c.verification==
 function front(c,d){
   const tag='<span class="tag">Section '+c.section+' · '+esc(S.secs[c.section])+'</span>';
   if(d==='f')return tag+'<p class="kind">Which study? '+esc(c.topic)+'</p><p class="prompt">'+masked(c)+'</p>';
-  if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p><p class="prompt">'+masked(c,c.cite_when)+'</p>';
+  if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p><p class="prompt">'+masked(c,wText(c))+'</p>';
   return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>';
 }
 function back(c,d){
@@ -620,6 +622,11 @@ function vCards0(){
   h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy'][S.undo.g]+', '+(S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)?'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(S.pics[c.id])+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>':'')+'<div class="cardtools">'+starBtn(c.id)+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">Details</button>':'')+'</div>';
   return h+'<p class="note">Say the answer out loud before you flip, the way you would to an examiner. Tap the card to flip it.</p>';
 }
+// phones: the section and direction controls fold into one summary button (job 104)
+document.addEventListener('focusin',e=>{ if(e.target.id==='rans'&&innerWidth<=600){ const f=document.querySelector('#view .film'); if(f)setTimeout(()=>f.scrollIntoView({block:'start',behavior:'smooth'}),250); } });
+function fsumSet(){ const b=$('fsum'); if(!b)return; const d={f:'Finding → study',s:'Study → finding',w:'Situation → study',b:'Mixed'}[S.dir]||'Mixed', o=$('filters').classList.contains('open');
+  b.innerHTML=(S.sec?'Section '+S.sec+': '+esc(S.secs[S.sec]||''):'All sections')+(S.tab==='browse'?'':' · '+d)+' <span aria-hidden="true">'+(o?'▴':'▾')+'</span>'; b.setAttribute('aria-expanded',o); }
+document.addEventListener('click',e=>{ if(e.target.closest('#fsum')){ $('filters').classList.toggle('open'); fsumSet(); } });
 function vQuiz(){ return deckBar()+vQuiz0(); }
 function vQuiz0(){
   const T=S.test;
@@ -777,7 +784,7 @@ let KBD=false; addEventListener('keydown',()=>{KBD=true;},true); addEventListene
 function render(){
   const {due}=queue(); $('nDue').textContent=due.length; $('nNew').textContent=newLeft(); $('nStreak').textContent=streak();
   shell(); if(S.data.length)tabNeed().forEach(k=>{ if(!FILES[k].st)need(k); });
-  $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse';
+  $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse'; fsumSet();
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
   const keepQ=document.activeElement&&document.activeElement.id==='q', fsig=focusSig();
   $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics,sprint:vSprint,casesheet:vCaseSheet}[S.tab]();
@@ -1162,7 +1169,12 @@ function rfScore(c,ans){ const t=fold(ans).replace(/[^a-z0-9 ]/g,' '), words=t.s
 function rfStart(){ const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n);
   RS.run={items:pick.map(c=>({id:c.id,w:Math.random()<.35&&c.cite_when?'w':'f'})),i:0,ans:pick.map(()=>null),draft:'',t0:Date.now(),done:false}; rfSpeak(); render(); rfTick(); }
 function rfCur(){ const R=RS.run; return R&&S.data.find(c=>c.id===R.items[R.i].id); }
-function rfPrompt(c,w){ return w==='w'?'Which study would you cite here? '+plainMask(c,c.cite_when,'blank'):'Which study showed this? '+plainMask(c,c.finding,'blank'); }
+/* 'which study would you cite here?' prompts: a few cite-when notes name another study or the answer's own year, which gives it away (job 104) */
+const WQ={'S01-007':'Whenever you order or defend a CBCT.','S01-017':'When a film looks normal despite symptoms, or when a lesion looks different on an angled view.','S02-004':'When asked about the limitations of pulp testing.',
+  'S03-018':'When the case has a cardiac history and the question is antibiotic prophylaxis.','S04-001':'When stating any diagnosis; always use these terms.','S04-019':'When asked how often a periapical radiolucency is a cyst.',
+  'S06-038':'Name this as the current US guideline in any trauma answer.','S07-028':'Whenever antibiotics come up, to show what the European guidance says.'};
+function wText(c){ return WQ[c.id]||c.cite_when; }
+function rfPrompt(c,w){ return w==='w'?'Which study would you cite here? '+plainMask(c,wText(c),'blank'):'Which study showed this? '+plainMask(c,c.finding,'blank'); }
 function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.speak(rfPrompt(c,R.items[R.i].w)).catch(()=>{}); }
 function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} if(left<=0)rfCheck(); },250); }
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
@@ -1179,8 +1191,8 @@ function vRapid(){ const R=RS.run;
     if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type instead.</p>';
     return h; }
   const c=rfCur(), it=R.items[R.i], A=R.ans[R.i];
-  let h='<p class="note" style="margin:0 0 10px">Question '+(R.i+1)+' of '+R.items.length+' · <b id="rclock">'+(A?'':'20s')+'</b></p>';
-  h+='<div class="film" style="min-height:0"><span class="tag">'+secName(c.section)+'</span><p class="kind">'+(it.w==='w'?'Which study would you cite here?':'Which study showed this?')+'</p><p class="prompt">'+(A?esc(it.w==='w'?c.cite_when:c.finding):masked(c,it.w==='w'?c.cite_when:c.finding))+'</p>'+(XS.tts?'<button class="btn sm ghost" data-r="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
+  let h='<p class="note" style="margin:0 0 10px">Question '+(R.i+1)+' of '+R.items.length+(A?'':' · <b id="rclock">20s</b>')+'</p>';
+  h+='<div class="film" style="min-height:0"><span class="tag">'+secName(c.section)+'</span><p class="kind">'+(it.w==='w'?'Which study would you cite here?':'Which study showed this?')+'</p><p class="prompt">'+(A?esc(it.w==='w'?c.cite_when:c.finding):masked(c,it.w==='w'?wText(c):c.finding))+'</p>'+(XS.tts?'<button class="btn sm ghost" data-r="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
   if(!A){ h+='<label class="hide" for="rans">Your answer</label><textarea id="rans" rows="2" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Author and year, e.g. Sjögren 1990" style="width:100%;max-width:820px;margin-top:14px;font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line)">'+esc(R.draft)+'</textarea><p class="note" id="rpart" style="margin:4px 0 0"></p>';
     h+='<div class="act">'+(XS.dict?'<button class="btn" data-r="mic" id="rmic">'+(XS.listening?'Stop listening':'Speak')+'</button>':'')+'<button class="btn main" data-r="check">Check <small>Enter</small></button></div>'; }
   else { h+='<div class="ans" style="margin-top:14px;max-width:820px"><p style="font-size:20px;margin:0"><b>'+esc(c.authors)+' ('+esc(c.year)+')</b> · '+['<span style="color:var(--gp)">0 points</span>','1 point: add the year','2 points'][A.s]+'</p><p class="note" style="margin:6px 0 0">You said: '+esc(A.a||'(nothing)')+'</p><p class="note" style="margin:6px 0 0">Cite it when: '+esc(c.cite_when)+'</p></div><div class="act"><button class="btn main" data-r="next">'+(R.i<R.items.length-1?'Next':'See results')+' <small>Enter</small></button>'+(A.s===0?'<button class="btn" data-r="give">I said it right</button>':'')+'</div>'; }
@@ -1563,8 +1575,8 @@ for(let k=1;k<=10;k++){const o=document.createElement('option');o.value=k;o.text
 try{const d=localStorage.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
 applyTheme(true);
 lsLoad();
-tabNeed().forEach(need);
-fetch('citations.json').then(r=>r.json()).then(d=>{ S.data=d;
+const bootT=setTimeout(()=>{ const b=$('boot'); if(b)b.textContent='Still loading the course. On a slow connection the first visit takes a little while; after that it opens faster.'; },6000);
+fetch('citations.json').then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(d=>{ S.data=d; clearTimeout(bootT); tabNeed().forEach(need);
   const unc=d.filter(c=>c.verification==='memory').length;
   $('sub').textContent=d.length+' citations across the 10 oral exam sections, with visual lessons and mock oral cases.'+(unc?' '+unc+' references are still unconfirmed and are marked where they appear.':'');
   route(); initDb();
