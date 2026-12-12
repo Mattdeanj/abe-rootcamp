@@ -632,7 +632,8 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   const K=S.cases[k]; const ans=K.ans.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   const secs=new Set(ans.map(c=>c.section)); let seed=[...K.id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%2147483647,7)||1;
   const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const near=S.data.filter(c=>secs.has(c.section)&&!K.ans.includes(c.id)), far=S.data.filter(c=>!secs.has(c.section));
+  const alt=K.alt||[]; // citations that also fit this case are never offered as wrong answers (job 82)
+  const near=S.data.filter(c=>secs.has(c.section)&&!K.ans.includes(c.id)&&!alt.includes(c.id)), far=S.data.filter(c=>!secs.has(c.section)&&!alt.includes(c.id));
   const shuf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const opts=[...ans]; for(const c of [...shuf(near),...shuf(far)]){ if(opts.length>=8)break; if(!opts.some(o=>o.authors+o.year===c.authors+c.year))opts.push(c); }
   return shuf(opts); }

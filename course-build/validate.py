@@ -53,6 +53,8 @@ drills = load('citation-trainer', 'cases.json'); unique('cases.json', drills)
 for k in drills:
     if not k['ans']: err(f"drill {k['id']}: no answers")
     cites('drill ' + k['id'], k['ans'])
+    cites('drill ' + k['id'] + ' alt', k.get('alt', []))
+    if set(k.get('alt', [])) & set(k['ans']): err(f"drill {k['id']}: a citation is both an answer and an also-fits")
 
 films = load('citation-trainer', 'xray.json'); unique('xray.json', films)
 for x in films:
