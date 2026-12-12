@@ -29,3 +29,5 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           node tests/smoke.js
+      - name: Lesson figure contrast, light and dark
+        run: node tests/figure_contrast.js
