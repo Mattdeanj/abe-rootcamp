@@ -142,7 +142,7 @@ def more5(Q,S):
       Q("Which patients are at higher risk?",["Pre-operative pain or swelling, necrosis with a lesion, retreatment; women more often"],["S08-001","S08-003"])],
    "How common are flare-ups?"),
  S(6,[Q("How do you treat her today?",["Anaesthetise, find and clean the lingual canal, drain through the canal","Incise and drain the fluctuant swelling","Calcium hydroxide and a good temporary seal"],["S07-017","S06-014"]),
-      Q("What pain relief do you give?",["Ibuprofen 400-600 mg with acetaminophen 1000 mg","No opioids unless these fail"],["S07-014","S07-027"])],
+      Q("What pain relief do you give?",["Ibuprofen 600 mg with acetaminophen 1000 mg","No opioids unless these fail"],["S07-014","S07-027"])],
    "Would you leave the tooth open to drain? Why not?"),
  S(7,[Q("How do you find the second canal?",["Magnification, a precurved small file directed lingually","Know the expected anatomy for this tooth"],["S07-001"]),
       Q("Why does draining help more than antibiotics?",["Removes the source and the pressure; antibiotics do not reach the necrotic canal"],["S07-017"])],

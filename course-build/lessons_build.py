@@ -73,7 +73,7 @@ for n,p,v,c in segs:
     b+=f'<rect x="{x}" y="40" width="{w}" height="46" fill="{c}"/>'
     if v>=30: b+=f'<text x="{x+w/2}" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">{n} {p}</text>'
     x+=w
-b+=f'<text x="20" y="28" font-size="14" font-weight="700" fill="#14181a">256 periapical lesions removed with extracted teeth (Nair 1996)</text>'
+b+=f'<text x="20" y="28" font-size="14" font-weight="700" fill="#14181a">Periapical lesions removed with extracted teeth (Nair 1996)</text>'
 b+=f'<text x="700" y="104" text-anchor="end" font-size="13" fill="#3d4a4e">Cysts 15%: pocket 6% and true 9%</text>'
 # pocket cyst drawing
 def root(cx,top):
@@ -297,7 +297,7 @@ lessons+=[
   ["Bacteria left at root filling","94% vs 68% healing","Sjögren 1997"],
   ["Diabetes","Lower healing of lesions","Fouad & Burleson 2003"],
   ["Second retreatment","Much lower success (about 47%)","Allen 1989"]]},
- "cites":["S09-026","S09-025","S06-046","S09-004","S09-005","S09-001","S09-003","S09-010","S09-011","S09-022","S09-012","S10-003","S09-030","S09-033"]},
+ "cites":["S09-026","S09-025","S06-046","S09-004","S09-005","S09-001","S09-003","S09-010","S09-011","S09-022","S09-012","S10-003","S09-030","S09-033","S09-008","S09-006"]},
 {"id":"microsurgery","title":"Endodontic microsurgery","section":6,"minutes":6,
  "lead":"Modern microsurgery heals about 94% of cases, compared with 59% for traditional root-end surgery. The difference comes from magnification, ultrasonic preparation and calcium silicate fills.",
  "svg":L8,"caption":"Each part of the technique has its own citation. Name it when you describe the step.",
@@ -370,7 +370,7 @@ L11=svg(720,384,b,'Perforation zones by prognosis, and a decision path for a sep
 
 # 12 Irrigation sequence
 b=f'<text x="20" y="24" font-size="14" font-weight="700" fill="#14181a">One common irrigation sequence</text>'
-st=[('During shaping','NaOCl','dissolves tissue,|kills and removes biofilm',GP,190),('After shaping','17% EDTA','about 1 minute;|removes smear layer',OK,150),('Final rinse','NaOCl','or saline; activate|with ultrasonics (PUI)',GP,150),('Optional','CHX','only after drying or|a saline flush',"#8a6bd1",150)]
+st=[('During shaping','NaOCl','dissolves tissue,|kills and removes biofilm',GP,190),('After shaping','17% EDTA','removes the|smear layer',OK,150),('Final rinse','NaOCl','or saline; activate|with ultrasonics (PUI)',GP,150),('Optional','CHX','only after drying or|a saline flush',"#8a6bd1",150)]
 x=20
 for when,name,sub,c,w in st:
     b+=f'<text x="{x}" y="52" font-size="13" fill="#5b676b">{when}</text>'
@@ -382,7 +382,7 @@ L12=svg(720,302,b,'Irrigation sequence: sodium hypochlorite during shaping, EDTA
 
 # 13 Pain and antibiotics
 b=f'<text x="20" y="24" font-size="14" font-weight="700" fill="#14181a">Analgesic ladder (Hargreaves &amp; Keiser)</text>'
-ld=[('Ibuprofen 400–600 mg','start here',OKS,OK),('+ Acetaminophen 1000 mg','better than ibuprofen alone',OKS,OK),('+ Opioid','only for severe pain',GPS,GP)]
+ld=[('Ibuprofen 600 mg','start here',OKS,OK),('+ Acetaminophen 1000 mg','better than ibuprofen alone',OKS,OK),('+ Opioid','only for severe pain',GPS,GP)]
 for i,(t,s2,f,c) in enumerate(ld):
     y=220-i*78; x=20+i*40
     b+=box(x,y,260,64,f,c,t,s2,fs=14)
