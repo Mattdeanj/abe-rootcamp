@@ -82,6 +82,8 @@ const MOCK = () => {
     check(await p.locator('.chk .cv').filter({ hasText: /Right|Missed|Not for this case/ }).count() >= 1, name + ' case drill options have no verdicts');
     check(/of \d+ right/.test(await p.locator('#cres').innerText()), name + ' case drill result line missing above the options');
     check(await p.evaluate(() => document.activeElement.id) === 'cres', name + ' focus did not move to the case drill result'); await p.click('#cagain');
+    // self-grading follows the rubric (job 92)
+    check(await p.evaluate(() => selfScore(3, 3, true, true, false) === 3 && selfScore(3, 3, false, true, false) === 2 && selfScore(3, 3, true, false, false) === 1 && selfScore(1, 3, true, true, false) === 1 && selfScore(3, 3, true, true, true) === 0 && selfScore(0, 3, false, false, false) === 0), name + ' self-grade scoring does not follow the rubric');
     // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
     check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);
       for (let i = 0; i < 40; i++) { if (quizOpts(c, 'f').some(x => x.id === 'S01-017')) return false; if (lChkMake(L, cs).qs.some(q => q.c === 'S01-001' && q.ch.includes('S01-017'))) return false; } return true; }), name + ' a twin citation was offered as a wrong option');

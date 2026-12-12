@@ -266,6 +266,7 @@ header{flex-wrap:wrap}
 .model{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.model summary{cursor:pointer;font-weight:700;font-size:14px}
 #dbody .seg{flex-wrap:nowrap}#dbody .seg button{flex:1 1 auto;padding:9px 10px}
 .seteff{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--gp);background:var(--gp-soft);border-radius:0 8px 8px 0;color:var(--ink)}
+.rubs{list-style:none;padding:0;margin:8px 0 0;font-size:14px;color:var(--soft)}.rubs li{margin:2px 0}.rubs b{color:var(--ink);margin-right:4px}.nstep{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--gp);background:var(--gp-soft);border-radius:0 8px 8px 0}.xgrade label.kw span{color:var(--bad)}
 .lnow{font-size:14px;color:#f39b7d;font-weight:600;margin:0 0 6px}
 .lnsteps{display:flex;gap:6px;list-style:none;margin:0 0 12px;padding:0;font-size:13px}.lnsteps li{flex:1;padding:6px 8px;border-radius:8px;border:1px solid var(--line,#ccc);opacity:.65;text-align:center}.lnsteps li.on{opacity:1;border-color:currentColor;font-weight:700}.lnsteps b{font-variant-numeric:tabular-nums}
 .lnctl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.lnctl .main{grid-column:1/-1}.lnctl .btn{margin:0;justify-content:center}.lnctl .btn[aria-pressed=true]{outline:2px solid currentColor}
@@ -932,14 +933,14 @@ function vExam(){
 function gradeBox(it,A,qi){
   const G=A.grade;
   if(A.self===true&&!G){ // self-grading
-    if(!it.key.length) return '<div class="xgrade"><p><b>Score yourself:</b></p><div class="act" style="margin-top:6px">'+SCORE.map((n,s)=>'<button class="btn sm" data-x="selfscore" data-q="'+qi+'" data-s="'+s+'">'+s+' · '+n+'</button>').join('')+'</div>'+citeList(it.cites,'Citations to consider')+'</div>';
-    return '<div class="xgrade"><p><b>Tick the points you made:</b></p><div class="chk">'+it.key.map((k,i)=>'<label><input type="checkbox" data-kp="'+i+'"> <span>'+esc(k)+'</span></label>').join('')+'</div>'+citeList(it.cites,'Citations to quote')+'<div class="act"><button class="btn main" data-x="selfdone" data-q="'+qi+'">Score it</button></div></div>'; }
+    if(!it.key.length) return '<div class="xgrade"><p><b>Score yourself:</b></p><div class="act" style="margin-top:6px">'+SCORE.map((n,s)=>'<button class="btn sm" data-x="selfscore" data-q="'+qi+'" data-s="'+s+'">'+s+' · '+n+'</button>').join('')+'</div><ul class="rubs">'+[3,2,1,0].map(s=>'<li><b>'+s+'</b> '+esc(rubDesc(s))+'</li>').join('')+'</ul>'+citeList(it.cites,'Citations to consider')+'</div>';
+    return '<div class="xgrade"><p><b>Tick the points you made:</b></p><div class="chk">'+it.key.map((k,i)=>'<label><input type="checkbox" data-kp="'+i+'"> <span>'+esc(k)+'</span></label>').join('')+'</div>'+citeList(it.cites,'Citations to quote')+'<p style="margin:12px 0 4px"><b>And be honest about these:</b></p><div class="chk"><label><input type="checkbox" data-kc> <span>I named one of these studies with its author, year and finding right</span></label><label><input type="checkbox" data-kr> <span>I gave my reasons (why, not just what)</span></label><label class="kw"><input type="checkbox" data-kw> <span>I said something wrong that could harm the patient</span></label></div><div class="act"><button class="btn main" data-x="selfdone" data-q="'+qi+'">Score it</button></div></div>'; }
   if(A.pending) return '<div class="xgrade" role="status"><p class="soft">Claude is grading your answer…</p></div>';
   if(A.err) return '<div class="xgrade"><p>'+esc(A.err)+'</p><div class="act"><button class="btn sm" data-x="regrade" data-q="'+qi+'">Try grading again</button><button class="btn sm" data-x="selfgrade" data-q="'+qi+'">Grade it myself</button></div></div>';
   if(!G) return '';
   const li=(a,cls)=>a&&a.length?'<ul class="'+cls+'">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
   let h='<div class="xgrade" role="status"><p class="xscore s'+G.score+'">'+(it.kind==='p'?'':G.score+' of 3 · ')+esc(it.kind==='p'?'Examiner probe':SCORE[G.score])+'</p>';
-  if(G.feedback)h+='<p>'+esc(G.feedback)+'</p>';
+  if(G.feedback)h+='<p>'+esc(G.feedback)+'</p>'; h+=nextStep(G,it);
   if(G.hit&&G.hit.length)h+='<p class="lbl2">You covered</p>'+li(G.hit,'ok');
   if(G.missed&&G.missed.length)h+='<p class="lbl2">You missed</p>'+li(G.missed,'miss');
   if(G.wrong&&G.wrong.length)h+='<p class="lbl2">Incorrect or unsafe</p>'+li(G.wrong,'bad');
@@ -949,6 +950,18 @@ function gradeBox(it,A,qi){
   if(G.probe&&it.kind!=='p'&&E_probeAllowed(qi))h+='<div class="act"><button class="btn sm" data-x="probe" data-q="'+qi+'">Answer the examiner\'s probe: '+esc(G.probe)+'</button></div>';
   if(it.key.length)h+='<details class="model"><summary>Model answer</summary><ul class="ok">'+it.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>'+citeList(it.cites,'Citations to quote')+'</details>';
   return h+'</div>'; }
+/* Self-grading follows the rubric (job 92): 0 = unsafe or no real answer, 1 = partly correct or no reasons,
+   2 = key points covered with reasons, 3 = complete, reasoned and backed by the right literature. */
+function rubDesc(s){ const r=XS.rubric&&XS.rubric.scale&&XS.rubric.scale.find(x=>x.score===s); return r?r.desc:SCORE[s]; }
+function selfScore(n,of,cited,why,harm){ if(harm||!n)return 0; const f=n/Math.max(1,of); if(f<0.6||!why)return 1; return f===1&&cited?3:2; }
+function selfWhy(s,n,of,cited,why,harm){ const base='Self-graded: '+n+' of '+of+' key points'+(cited?', a study named':'')+(why?', reasons given':'')+'. ';
+  if(harm)return base+'A harmful statement scores 0 on the real exam however much else is right.';
+  if(!n)return base+'Read the model answer and the studies below, then try this section again.';
+  if(s===1)return base+(n/of<0.6?'Cover more of the key points to reach 2.':'Say why, not just what, to reach 2.');
+  if(s===2)return base+(n<of?'':'Name a study with its author, year and finding to reach 3.');
+  return base+'That is an excellent answer.'; }
+function nextStep(G,it){ if(G.score>=3||it.kind==='p')return ''; const m=(G.missed||[])[0], c=(G.cites_missed||[]).filter(id=>it.cites.includes(id)).map(id=>S.data.find(x=>x.id===id)).filter(Boolean)[0];
+  if(!m&&!c)return ''; return '<p class="nstep"><b>To reach '+(G.score+1)+':</b> '+(m?'cover “'+esc(m)+'”':'')+(m&&c?' and ':'')+(c?'cite '+study(c):'')+'.</p>'; }
 function E_probeAllowed(qi){const E=XS.ex;return !E.done&&E.mode==='practice'&&!(E.items[qi+1]&&E.items[qi+1].kind==='p');}
 function citeList(ids,title){ if(!ids.length)return ''; return '<p class="lbl2">'+esc(title)+'</p><ul class="cl">'+ids.map(id=>{const c=S.data.find(x=>x.id===id);return c?'<li>'+clink(c)+': '+esc(c.finding)+'</li>':'';}).join('')+'</ul>'; }
 async function exGrade(qi){
@@ -962,11 +975,11 @@ async function exGrade(qi){
    (it.key.length?'\nEXPECTED KEY POINTS:\n- '+it.key.join('\n- '):'\nNo key points are given: judge the answer against current endodontic literature and guidelines.')+
    (cl?'\nCITATIONS THAT SUPPORT THE ANSWER (id, authors, year, finding):\n'+cl:'')+
    '\n\nCANDIDATE ANSWER (may be transcribed speech; ignore filler words and transcription errors):\n"""'+A.text.slice(0,4000)+'"""'+
-   '\n\nScore 0 to 3. 3 = excellent: correct, complete, reasoned, with alternatives where relevant and the right literature. 2 = competent: correct and safe, key points covered, a reason given; citations may be thin. 1 = borderline: partly correct, key points missing or unreasoned. 0 = wrong in a way that could harm the patient, or no real answer. Credit correct points phrased differently and other correct, relevant citations not on the list. Do not credit a citation whose finding the candidate states wrongly.'+
-   '\n\nReturn only JSON with these keys: "score" (integer 0-3), "hit" (key points covered, short phrases), "missed" (key points missed, short phrases), "wrong" (incorrect or unsafe statements, may be empty), "cites_credited" (studies the candidate cited correctly, as "Author year"), "cites_missed" (ids from the citation list worth adding, e.g. "S03-018"), "feedback" (at most 50 words, second person, direct), "probe" (one short follow-up question an examiner would ask to test the weakest part of this answer, or "").';
+   '\n\nScore 0 to 3 on this rubric. '+[3,2,1,0].map(s=>s+' = '+rubDesc(s)).join(' ')+' A statement that could harm the patient means 0 however much else is right. Credit correct points phrased differently and other correct, relevant citations not on the list. Do not credit a citation whose finding the candidate states wrongly.'+
+   '\n\nReturn only JSON with these keys: "score" (integer 0-3), "hit" (key points covered, short phrases), "missed" (expected key points not covered, copied from the list above, most important first), "wrong" (incorrect or unsafe statements, may be empty), "cites_credited" (studies the candidate cited correctly, as "Author year"), "cites_missed" (ids from the citation list worth adding, e.g. "S03-018"), "feedback" (at most 50 words, second person, direct: first what earned this score, then the one change that would raise it by a point), "probe" (one short follow-up question an examiner would ask to test the weakest part of this answer, or "").';
   try{ const v=await XS.sample.json(prompt,{modelTier:'default'});
     const arr=x=>Array.isArray(x)?x.filter(y=>typeof y==='string').slice(0,10):[];
-    let s=parseInt(v&&v.score,10); if(!(s>=0&&s<=3))s=1;
+    let s=parseInt(v&&v.score,10); if(!(s>=0&&s<=3))s=1; if(s===3&&arr(v.wrong).length)s=2; // an incorrect statement rules out 'excellent'
     A.grade={score:s,hit:arr(v.hit),missed:arr(v.missed),wrong:arr(v.wrong),cites_credited:arr(v.cites_credited),cites_missed:arr(v.cites_missed),feedback:typeof v.feedback==='string'?v.feedback.slice(0,600):'',probe:typeof v.probe==='string'?v.probe.slice(0,300):''};
   }catch(e){ if(e&&e.code==='not_granted'){XS.sample=null; A.self=true;} else A.err=e&&e.code==='rate_limited'?'Grading is busy right now. Wait a moment and try again.':'Grading did not work this time.'; }
   A.pending=false; exSave(); if(XS.day&&XS.day.done)dayStore(); if(S.tab==='exam')render(); }
@@ -1035,8 +1048,11 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
     if(t.dataset.q!==undefined)qi=+t.dataset.q;
     const it=E.items[qi], A=E.ans[qi]; let s;
     let hit=[],missed=[];
-    if(x==='selfscore')s=+t.dataset.s; else { const ticks=[...box.querySelectorAll('input[data-kp]')]; ticks.forEach(c=>(c.checked?hit:missed).push(it.key[+c.dataset.kp])); s=Math.round(3*hit.length/Math.max(1,ticks.length)); }
-    A.grade={score:s,hit,missed,wrong:[],cites_credited:[],cites_missed:s<=1?it.cites.slice():[],feedback:x==='selfscore'?'Self-graded.':'Self-graded: you ticked '+hit.length+' of '+(hit.length+missed.length)+' key points.',probe:''}; exSave(); exStore(); if(XS.day&&XS.day.done)dayStore(); render(); }
+    let fb='Self-graded.', cited=false, harm=false;
+    if(x==='selfscore')s=+t.dataset.s; else { const ticks=[...box.querySelectorAll('input[data-kp]')]; ticks.forEach(c=>(c.checked?hit:missed).push(it.key[+c.dataset.kp]));
+      cited=!!(box.querySelector('[data-kc]')||{}).checked; harm=!!(box.querySelector('[data-kw]')||{}).checked; const why=!!(box.querySelector('[data-kr]')||{}).checked;
+      s=selfScore(hit.length,ticks.length,cited,why,harm); fb=selfWhy(s,hit.length,ticks.length,cited,why,harm); }
+    A.grade={score:s,hit,missed,wrong:harm?['You marked a statement that could harm the patient: check the model answer.']:[],cites_credited:[],cites_missed:cited?[]:it.cites.slice(),feedback:fb,probe:''}; exSave(); exStore(); if(XS.day&&XS.day.done)dayStore(); render(); }
   else if(x==='probe'){ const q=+t.dataset.q; const G=E.ans[q].grade; E.items.splice(q+1,0,{sec:E.items[q].sec,kind:'p',q:G.probe,key:[],cites:E.items[q].cites}); E.ans.splice(q+1,0,null); exNext(); }
   else if(x==='drillweak'){ const K=exCase();
     const weak=[...new Set(E.items.flatMap((it,i)=>{const A=E.ans[i];return it.kind!=='p'&&A&&A.grade&&A.grade.score<=1?it.cites:(A&&A.grade?(A.grade.cites_missed||[]).filter(id=>it.cites.includes(id)):[]);}))].filter(id=>S.data.some(c=>c.id===id));
