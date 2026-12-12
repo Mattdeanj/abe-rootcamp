@@ -107,9 +107,11 @@ const MOCK = () => {
     await p.click('[data-g="2"]'); await p.waitForTimeout(150);
     await p.goto(base + '#cards'); await p.waitForTimeout(300);
     await p.focus('#reveal'); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
+    check((await p.locator('.grade').allInnerTexts()).some(t => /back (tomorrow|in \d+ days)/.test(t)), name + ' grade buttons do not say when the card comes back');
     check(await p.evaluate(() => document.activeElement.classList.contains('grade')), name + ' focus lost after showing a flashcard answer with the keyboard');
     await p.click('[data-g="2"]');
     check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');
+    check(/Good/.test(await p.locator('#undo').innerText()) && /^Last card: .+, Good, back /.test(await p.locator('.lastg').innerText()), name + ' last-grade line or undo label wrong');
     await p.click('#undo'); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
     await p.click('[data-g="0"]'); await p.click('.cardtools [data-star]');
     check(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.star || {}).length) === 1, name + ' star not saved');
