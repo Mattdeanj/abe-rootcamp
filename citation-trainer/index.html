@@ -163,7 +163,7 @@ textarea:focus-visible{outline:3px solid var(--gp);outline-offset:2px}
 .part .meter{height:6px;border-radius:3px;background:var(--line);margin:10px 0 6px;overflow:hidden}.part .meter i{display:block;height:100%;background:var(--ok)}
 .backl{display:inline-block;color:var(--soft);font-weight:600;text-decoration:none;margin-bottom:12px}
 .danger{color:var(--bad);border-color:var(--bad)}
-.hide{display:none!important}
+.hide{display:none!important}label.btn{display:inline-flex;align-items:center;justify-content:center}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label.btn:has(+.vh:focus-visible){outline:3px solid var(--gp);outline-offset:2px}
 .keys{font-size:13px}
 .keys kbd{font:600 12px/1 Sora,sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel)}
 .case{max-width:820px}
@@ -229,7 +229,10 @@ header{flex-wrap:wrap}
 .clink{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .clink:hover{text-decoration-color:var(--gp)}
 .cite .clink{font-family:Sora,sans-serif}
-#sq{width:100%;margin-bottom:6px}
+#sq{width:100%;margin-bottom:8px}.sqbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:2px 0 4px}.sqbar #scount{margin:4px 0 0;min-height:1em}.skinds{flex-wrap:wrap;margin:0 0 2px}.skinds:empty{display:none}.skinds button{font-size:14px}
+.schips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}.chip:hover{border-color:var(--gp)}
+.sres mark{background:light-dark(#ffe08a,#4a3a0a);color:var(--ink);border-radius:3px;padding:0 1px}.smore{display:block;margin:8px 0 4px;font-size:14px}.sempty{padding:8px 0}.sres:focus-visible{outline:3px solid var(--gp);outline-offset:-3px}
+@media(max-width:600px){.skinds button{flex:1 1 auto}dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0;border:0}.dhead{padding:14px 16px 6px}.dbody{padding:0 16px 20px}}
 .sres{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 4px;cursor:pointer;font:inherit}
 .sres:hover,.sres:focus-visible{background:var(--panel)}
 .sres b{font-family:Sora,sans-serif;font-size:15px}
@@ -666,7 +669,10 @@ function vProgress(){
   h+='</div>';
   const runs=tried.filter(K=>ex[K.id].hist&&ex[K.id].hist.length>1);
   if(runs.length){ h+='<h2>Mock cases you have repeated</h2><ul class="pts">'+runs.map(K=>'<li><b>'+esc(K.title)+':</b> '+ex[K.id].hist.map(x=>x.m.toFixed(1)).join(' → ')+'</li>').join('')+'</ul>'; }
-  h+='<h2>Reset</h2><div class="act" id="resetBox"><button class="btn danger" id="reset">Reset my progress</button></div>';
+  const ncards=Object.values(S.st).reduce((n,v)=>n+Object.keys(v||{}).length,0);
+  h+='<h2>Keep your progress safe</h2><p class="note" style="margin:0 0 4px">'+(mode==='db'?'Your progress is saved to your Claude account, so it follows you across devices.':'Your progress is saved in this browser only. Clearing your browser data would erase it, so save a copy now and then.')+' You have '+ncards+' card review'+(ncards===1?'':'s')+' on record.</p>';
+  h+='<p class="note" style="margin:0 0 8px">A saved copy is a small file you can load on another device or after a reset. Loading one adds to what is here: for each card the newer review wins, and best mock scores are kept.</p>';
+  h+='<div class="act" id="resetBox"><button class="btn" id="pexp">Save a copy of my progress</button><label class="btn" for="pimp">Load a saved copy</label><input type="file" id="pimp" accept=".json,application/json" class="vh"><button class="btn danger" id="reset">Reset my progress</button></div>';
   return h;
 }
 function streak(){ let n=0; for(let i=0;;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(S.meta.days[k])n++; else if(i>0)break; if(i>3650)break;} return n; }
@@ -1100,20 +1106,48 @@ function openCite(id){ const c=S.data.find(x=>x.id===id); if(!c)return; DL.kind=
   h+='<div class="act"><button class="btn main" data-d="drill1">Drill this citation <small>3 flashcards</small></button>'+starBtn(id)+'</div>';
   openDlg(study(c),h); }
 function goDeck(title,ids,tab){ S.deck={title,ids}; S.cur=null;S.quiz=null;S.shown=false;S.test=null;S.undo=null; closeDlg(); if(location.hash==='#'+(tab||'cards'))render(); else location.hash=tab||'cards'; }
-const SR={q:''};
-function openSearch(){ DL.kind='search'; openDlg('Search the course','<input type="search" id="sq" placeholder="Author, year, topic, tooth or keyword" aria-label="Search the course" autocomplete="off"><div id="sres" aria-live="polite"></div>'); const i=$('sq'); i.value=SR.q; i.focus(); i.select(); searchRun(); }
-function searchRun(){ const box=$('sres'); if(!box)return; const q=fold(SR.q).split(/\s+/).filter(Boolean);
-  if(!q.length){ box.innerHTML='<p class="note">Search '+S.data.length+' citations, '+S.lessons.length+' lessons, '+S.cases.length+' case drills, '+XS.cases.length+' mock cases and '+XR.items.length+' films. Press <kbd>Enter</kbd> to open the first result.</p>'; return; }
-  const hit=t=>{ const f=fold(t); return q.every(w=>f.includes(w)); };
-  const row=(kind,id,b,sp)=>'<button class="sres" data-d="res" data-k="'+kind+'" data-id="'+esc(id)+'"><b>'+b+'</b><span>'+sp+'</span></button>';
-  const grp=(title,rows,max)=>rows.length?'<h3>'+title+' ('+rows.length+')</h3>'+rows.slice(0,max).join('')+(rows.length>max?'<p class="note" style="margin:6px 0 0">'+(rows.length-max)+' more. Add a word to narrow it down.</p>':''):'';
-  const cs=S.data.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)); cs.sort((a,b)=>(hit(b.authors+' '+b.year+' '+b.topic)?1:0)-(hit(a.authors+' '+a.year+' '+a.topic)?1:0));
-  let h=grp('Citations',cs.map(c=>row('cite',c.id,study(c),esc(c.topic)+' · '+esc(c.finding.slice(0,110))+(c.finding.length>110?'…':''))),10);
-  h+=grp('Lessons',S.lessons.filter(l=>hit(l.title+' '+l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):''))).map(l=>row('lesson',l.id,esc(l.title),secName(l.section)+' · '+l.minutes+' min')),5);
-  h+=grp('Mock cases',XS.cases.filter(K=>hit(K.title+' '+K.teeth+' '+K.patient+' '+K.cc+' '+K.history+' '+K.exam+' '+K.images)).map(K=>row('mock',K.id,esc(K.title),esc(K.teeth)+' · '+esc(K.patient))),5);
-  h+=grp('Case drills',S.cases.map((k,i)=>({k,i})).filter(o=>hit(o.k.title+' '+o.k.stem)).map(o=>row('drill',o.i,esc(o.k.title),esc(o.k.stem.slice(0,110))+'…')),5);
-  h+=grp('Films',XR.items.map((x,i)=>({x,i})).filter(o=>hit(o.x.title+' '+o.x.q+' '+o.x.ans.join(' '))).map(o=>row('film',o.i,esc(o.x.title),esc(o.x.q))),5);
-  box.innerHTML=h||'<p class="note">Nothing matches “'+esc(SR.q)+'”. Try an author name, a year or a single keyword.</p>'; }
+const SR={q:'',k:'all'};
+const SKINDS=[['all','All'],['cite','Citations'],['lesson','Lessons'],['mock','Mock cases'],['drill','Case drills'],['film','Films']];
+function srRecent(){ try{ return JSON.parse(localStorage.getItem(LS+'-recent')||'[]'); }catch(e){ return []; } }
+function srRemember(q){ q=q.trim(); if(q.length<2)return; const r=[q,...srRecent().filter(x=>fold(x)!==fold(q))].slice(0,6); try{ localStorage.setItem(LS+'-recent',JSON.stringify(r)); }catch(e){} }
+function openSearch(){ DL.kind='search'; openDlg('Search the course','<div class="sqbar"><input type="search" id="sq" placeholder="Author, year, topic, tooth or keyword" aria-label="Search the course" aria-describedby="scount" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div class="seg skinds" id="skinds" role="group" aria-label="Show"></div><p class="note" id="scount" role="status"></p></div><div id="sres"></div>'); const i=$('sq'); i.value=SR.q; i.focus(); i.select(); searchRun(); }
+/* search words match at the start of a word: 'ng' finds Ng, not during */
+function wpos(f,w,from){ let k=f.indexOf(w,from||0); while(k>0&&/[a-z0-9]/.test(f[k-1])&&/[a-z0-9]/.test(w[0]))k=f.indexOf(w,k+1); return k; }
+/* highlight every search word in plain text, then escape it */
+function hl(raw,q){ raw=String(raw||''); if(!q.length)return esc(raw); let f='',map=[]; for(let i=0;i<raw.length;i++){ const c=fold(raw[i]); for(let j=0;j<c.length;j++){f+=c[j];map.push(i);} }
+  const on=new Array(raw.length).fill(false); q.forEach(w=>{ let k=wpos(f,w); while(k>=0){ for(let j=k;j<k+w.length;j++)on[map[j]]=true; k=wpos(f,w,k+w.length); } });
+  let h='',open=false; for(let i=0;i<raw.length;i++){ if(on[i]!==open){h+=on[i]?'<mark>':'</mark>';open=on[i];} h+=esc(raw[i]); } return h+(open?'</mark>':''); }
+/* a short piece of text around the first match, so you can see why it came up */
+function snip(raw,q,n){ raw=String(raw||''); n=n||110; const f=fold(raw); let k=-1; q.forEach(w=>{const i=wpos(f,w); if(i>=0&&(k<0||i<k))k=i;});
+  if(k<0||raw.length<=n) return hl(raw.length>n?raw.slice(0,n)+'…':raw,q);
+  let st=Math.max(0,Math.min(k-30,raw.length-n)); if(st>0){ const sp=raw.lastIndexOf(' ',st); st=sp>=0&&st-sp<20?sp+1:st; } const t=(st>0?'…':'')+raw.slice(st,st+n)+(st+n<raw.length?'…':''); return hl(t,q); }
+function searchHits(q){ const hit=t=>{ const f=fold(t); return q.every(w=>wpos(f,w)>=0); };
+  const cs=S.data.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>hit(c.authors+' '+c.year+' '+c.topic)?1:0, yr=c=>q.includes(String(c.year))?1:0;
+  cs.sort((a,b)=>head(b)-head(a)||yr(b)-yr(a));
+  return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),
+    lesson:S.lessons.filter(l=>hit(l.title+' '+l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):''))).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),
+    mock:XS.cases.map((K,i)=>({K,i})).filter(o=>hit(o.K.title+' '+o.K.teeth+' '+o.K.patient+' '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images)).map(o=>['mock',o.K.id,hl(o.K.title,q),'Case '+(o.i+1)+' · '+hl(o.K.teeth,q)+' · '+snip(o.K.patient+'. '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images,q,90)]),
+    drill:S.cases.map((k,i)=>({k,i})).filter(o=>hit(o.k.title+' '+o.k.stem)).map(o=>['drill',o.i,hl(o.k.title,q),snip(o.k.stem,q)]),
+    film:XR.items.map((x,i)=>({x,i})).filter(o=>hit(o.x.title+' '+o.x.q+' '+o.x.ans.join(' '))).map(o=>['film',o.i,hl(o.x.title,q),snip(o.x.q+' · '+o.x.ans.join(' · '),q)]) }; }
+function searchRun(){ const box=$('sres'), kb=$('skinds'), ct=$('scount'); if(!box)return; const q=fold(SR.q).split(/\s+/).filter(Boolean);
+  if(!q.length){ kb.innerHTML=''; ct.textContent='';
+    const rec=srRecent(); let h='';
+    if(rec.length) h+='<h3>Recent searches</h3><div class="schips">'+rec.map(r=>'<button class="chip" data-d="sq" data-q="'+esc(r)+'">'+esc(r)+'</button>').join('')+'<button class="linkb" data-d="sqclear" style="font-size:14px">Clear</button></div>';
+    h+='<h3>Try</h3><div class="schips">'+['Kakehashi','Ng 2011','MTA','avulsion','CBCT','cracked','antibiotics','#30'].map(r=>'<button class="chip" data-d="sq" data-q="'+esc(r)+'">'+esc(r)+'</button>').join('')+'</div>';
+    h+='<p class="note" style="margin-top:14px">Search '+S.data.length+' citations, '+S.lessons.length+' lessons, '+XS.cases.length+' mock cases, '+S.cases.length+' case drills and '+XR.items.length+' films. Every word must match the start of a word. Use <kbd>↓</kbd> <kbd>↑</kbd> to move through results and <kbd>Enter</kbd> to open one.</p>';
+    box.innerHTML=h; return; }
+  const R=searchHits(q), tot=Object.values(R).reduce((n,a)=>n+a.length,0);
+  if(SR.k!=='all'&&!R[SR.k].length)SR.k='all';
+  kb.innerHTML=tot?SKINDS.filter(([k])=>k==='all'||R[k].length).map(([k,t])=>'<button data-d="sk" data-k="'+k+'" aria-pressed="'+(SR.k===k)+'">'+t+' '+(k==='all'?tot:R[k].length)+'</button>').join(''):'';
+  ct.textContent=tot?tot+' result'+(tot===1?'':'s')+(SR.k==='all'?'':', showing '+SKINDS.find(x=>x[0]===SR.k)[1].toLowerCase()):'No results';
+  const row=r=>'<button class="sres" data-d="res" data-k="'+r[0]+'" data-id="'+esc(r[1])+'"><b>'+r[2]+'</b><span>'+r[3]+'</span></button>';
+  const max={cite:8,lesson:4,mock:4,drill:4,film:4};
+  let h='';
+  SKINDS.slice(1).forEach(([k,t])=>{ const rows=R[k]; if(!rows.length||(SR.k!=='all'&&SR.k!==k))return; const m=SR.k==='all'?max[k]:rows.length;
+    h+='<h3>'+t+' ('+rows.length+')</h3>'+rows.slice(0,m).map(row).join('')+(rows.length>m?'<button class="linkb smore" data-d="sk" data-k="'+k+'">Show all '+rows.length+' '+t.toLowerCase()+'</button>':''); });
+  if(!tot){ const alone=q.map(w=>{const r=searchHits([w]);return [w,Object.values(r).reduce((n,a)=>n+a.length,0)];}).filter(x=>x[1]);
+    h='<div class="sempty"><p><b>Nothing matches every word of “'+esc(SR.q)+'”.</b></p>'+(q.length>1&&alone.length?'<p>Search one word instead:</p><div class="schips">'+alone.map(([w,n])=>'<button class="chip" data-d="sq" data-q="'+esc(w)+'">'+esc(w)+' · '+n+'</button>').join('')+'</div>':'<p>Try an author’s surname, a year, a tooth number such as #30, or one keyword such as resorption.</p>')+'</div>'; }
+  box.innerHTML=h; }
 function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
   if(kind==='lesson')location.hash='lesson-'+v;
   else if(kind==='drill'){ S.ci=+v; S.cpick=null; if(location.hash==='#cases')render(); else location.hash='cases'; }
@@ -1127,22 +1161,28 @@ function openSettings(){ DL.kind='set'; const s=sett(), th=themePref(), n=npd();
   h+='<h3>New cards a day</h3><div class="seg" role="group" aria-label="New cards a day">'+[10,20,30,40].map(k=>'<button data-d="npd" data-n="'+k+'" aria-pressed="'+(n===k)+'">'+k+'</button>').join('')+'</div><p class="note" style="margin-top:6px">'+([10,20,30,40].includes(n)?'':'Currently '+n+' a day. ')+'This only limits cards you have never seen. Reviews that are due always show.</p>';
   h+='<h3>Appearance</h3><div class="seg" role="group" aria-label="Appearance">'+[['auto','Match my device'],['light','Light'],['dark','Dark']].map(([k,t])=>'<button data-d="theme" data-t="'+k+'" aria-pressed="'+(th===k)+'">'+t+'</button>').join('')+'</div>';
   h+='<h3>Keyboard</h3><table class="kt"><tbody>'+[['/','Search the course'],['Space','Show the answer (flashcards, films)'],['1 – 4','Grade a flashcard, or pick a multiple-choice answer'],['Z','Undo the last flashcard grade'],['S','Star the current flashcard'],['Enter','Next question or case'],['Ctrl + Enter','Submit a mock exam answer'],['Esc','Close this window']].map(r=>'<tr><td><kbd>'+r[0]+'</kbd></td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
-  h+='<h3>Your progress</h3><p class="note" style="margin:0">'+esc($('store').textContent)+' To start over, use Reset on the <a href="#progress">Progress</a> page.</p>';
+  h+='<h3>Your progress</h3><p class="note" style="margin:0">'+esc($('store').textContent)+' To save a copy of your progress, load one, or start over, go to the <a href="#progress">Progress</a> page.</p>';
   openDlg('Settings',h); }
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-cite]'); if(c){ e.preventDefault(); openCite(c.dataset.cite); return; }
   const st=e.target.closest('[data-star]'); if(st){ toggleStar(st.dataset.star); render(); if(DL.kind==='cite')openCite(DL.id); return; }
   const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else openSearch(); return; } });
 dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e.target.classList&&e.target.classList.contains('dpic')){ e.target.classList.toggle('zoom'); return; } const t=e.target.closest('[data-d]'); if(!t){ if(e.target.closest('a[href^="#"]'))closeDlg(); return; } const x=t.dataset.d;
   if(x==='close')closeDlg();
-  else if(x==='res')goto(t.dataset.k,t.dataset.id);
+  else if(x==='res'){ srRemember(SR.q); goto(t.dataset.k,t.dataset.id); }
+  else if(x==='sq'){ SR.q=t.dataset.q; SR.k='all'; $('sq').value=SR.q; searchRun(); $('sq').focus(); }
+  else if(x==='sqclear'){ try{localStorage.removeItem(LS+'-recent');}catch(e){} searchRun(); $('sq').focus(); }
+  else if(x==='sk'){ SR.k=t.dataset.k; searchRun(); const b=dlg.querySelector('#skinds [aria-pressed=true]'); if(b)b.focus(); $('dbody').scrollTop=0; }
   else if(x==='goc')goto('drill',t.dataset.i); else if(x==='gom')goto('mock',t.dataset.cid); else if(x==='gof')goto('film',t.dataset.i);
   else if(x==='drill1'){ const c=S.data.find(k=>k.id===DL.id); if(c)goDeck(c.authors+' '+c.year,[c.id]); }
   else if(x==='npd'){ setSet('npd',+t.dataset.n); render(); openSettings(); }
   else if(x==='theme'){ try{localStorage.setItem(LS+'-theme',t.dataset.t)}catch(err){} applyTheme(false); openSettings(); }
   else if(x==='nodate'){ setSet('exam',''); render(); openSettings(); } });
-dlg.addEventListener('input',e=>{ if(e.target.id==='sq'){ SR.q=e.target.value; searchRun(); } });
+dlg.addEventListener('input',e=>{ if(e.target.id==='sq'){ SR.q=e.target.value; SR.k='all'; searchRun(); } });
 dlg.addEventListener('change',e=>{ if(e.target.id==='sdate'){ setSet('exam',/^\d{4}-\d\d-\d\d$/.test(e.target.value)?e.target.value:''); render(); } });
-dlg.addEventListener('keydown',e=>{ if(e.target.id==='sq'&&e.key==='Enter'){ const b=dlg.querySelector('.sres'); if(b){e.preventDefault();b.click();} } });
+dlg.addEventListener('keydown',e=>{ if(DL.kind!=='search')return;
+  if(e.target.id==='sq'&&e.key==='Enter'){ const b=dlg.querySelector('.sres'); if(b){e.preventDefault();b.click();} return; }
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return; const L=[$('sq'),...dlg.querySelectorAll('.sres')]; const i=L.indexOf(document.activeElement); if(i<0||L.length<2)return;
+  e.preventDefault(); const n=e.key==='ArrowDown'?Math.min(i+1,L.length-1):Math.max(i-1,0); L[n].focus(); if(n===0)L[0].select(); else L[n].scrollIntoView({block:'nearest'}); });
 document.addEventListener('keydown',e=>{ if(dlg.open||e.metaKey||e.altKey)return; const typing=/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
   if((e.key==='/'&&!typing&&!e.ctrlKey)||(e.key==='k'&&e.ctrlKey)){ e.preventDefault(); openSearch(); } });
 
@@ -1247,6 +1287,32 @@ async function saveCopy(){ const art=document.querySelector('#view article'); if
   try{ await XS.dl.save({filename:'abe-rootcamp-'+fold(title).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)+'.html',data:html}); toast('Saved. Open the file and print it from your browser.'); }
   catch(e){ const code=e&&e.code; if(code==='declined')return; if(code==='rate_limited'){toast('Wait a moment, then try again.');return;} XS.dl=null; toast('Saving files is not available here.'); render(); } }
 
+/* ---------- progress copy: export to a file and merge one back in (job 77) ---------- */
+function progData(){ const local={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(LS+'-csh-'))local[k.slice(LS.length)]=localStorage.getItem(k); } }catch(e){}
+  return JSON.stringify({app:'abe-rootcamp',v:1,saved:new Date().toISOString(),st:S.st,meta:S.meta,local}); }
+async function progExport(){ const data=progData(), filename='abe-rootcamp-progress-'+today()+'.json';
+  if(XS.dl){ try{ await XS.dl.save({filename,data}); toast('Saved '+filename+'. Keep it somewhere safe.'); return; }
+    catch(e){ const code=e&&e.code; if(code==='declined')return; if(code==='rate_limited'){toast('Wait a moment, then try again.');return;} } }
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000); toast('Saved '+filename+'.'); }
+  catch(e){ toast('Saving files is not available here.'); } }
+function progMerge(j){ if(!j||j.app!=='abe-rootcamp'||typeof j.st!=='object'||!j.st)throw new Error('not a progress file');
+  let n=0; Object.keys(j.st).forEach(id=>{ if(!S.data.some(c=>c.id===id))return; const a=j.st[id]||{},b=S.st[id]||{},m=Object.assign({},b); let ch=false;
+    DIRS.forEach(k=>{ const x=a[k]; if(x&&typeof x.t==='number'&&(!b[k]||x.t>b[k].t)){m[k]=x;ch=true;} }); if(ch){ S.st[id]=m; put(id,m); n++; } });
+  const M=j.meta||{}, me=S.meta;
+  me.days=Object.assign({},M.days||{},me.days||{}); Object.keys(M.days||{}).forEach(d=>{ const x=M.days[d],y=(S.meta.days||{})[d]; if(y&&x&&x.n>y.n)me.days[d]=x; });
+  const ex=Object.assign({},me.exams||{}); Object.keys(M.exams||{}).forEach(id=>{ const x=M.exams[id],y=ex[id]; if(!x)return; const H={}; ((y&&y.hist)||[]).concat(x.hist||[]).forEach(r=>{ if(r&&r.t)H[r.t]=r; }); const hist=Object.values(H).sort((p,q)=>p.t-q.t).slice(-20);
+    ex[id]=Object.assign({},(!y||x.best>y.best)?x:y,{hist}); }); me.exams=ex;
+  if(M.examday&&(!me.examday||M.examday.best>me.examday.best))me.examday=M.examday;
+  me.star=Object.assign({},M.star||{},me.star||{});
+  ['lessons','cases','lchk','xray','picq','rapid','sprint','cotd'].forEach(k=>{ if(M[k]!=null&&me[k]==null)me[k]=M[k]; });
+  put('meta',me);
+  try{ Object.keys(j.local||{}).forEach(k=>{ if(/^-csh-[a-z0-9]+$/.test(k)&&!localStorage.getItem(LS+k))localStorage.setItem(LS+k,String(j.local[k])); }); }catch(e){}
+  return n; }
+$('view').addEventListener('change',e=>{ if(e.target.id!=='pimp')return; const f=e.target.files&&e.target.files[0]; if(!f)return;
+  if(f.size>5e6){ toast('That file is too large to be a progress copy.'); return; }
+  f.text().then(t=>{ const n=progMerge(JSON.parse(t)); S.cur=null; S.quiz=null; render(); toast('Loaded. '+n+' citation'+(n===1?'':'s')+' updated with newer reviews.'); })
+   .catch(()=>toast('That file is not an ABE Rootcamp progress copy.')); });
+
 /* ---------- events ---------- */
 function grade(g){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); S.undo={id:c.id,d,prev:getS(c.id,d)?Object.assign({},getS(c.id,d)):null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN}; record(c,d,g,g>0); S.cur=null;S.shown=false; render(); }
 function undo(){ const u=S.undo; if(!u)return; const c=S.data.find(x=>x.id===u.id); if(!c)return; const m=Object.assign({},S.st[u.id]); if(u.prev)m[u.d]=u.prev; else delete m[u.d]; S.st[u.id]=m; put(u.id,m);
@@ -1278,7 +1344,8 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!
   else if(t.id==='drillstar')goDeck('Starred citations',S.data.filter(c=>starred(c.id)).map(c=>c.id));
   else if(t.id==='deckoff'){S.deck=null;S.cur=null;S.quiz=null;S.shown=false;render();}
   else if(t.id==='morenew'){S.meta.newN=Math.max(0,S.meta.newN-10);put('meta',S.meta);S.cur=null;S.quiz=null;render();}
-  else if(t.id==='reset'){$('resetBox').innerHTML='<span>This clears every card and your history. </span><button class="btn danger" id="reset2">Yes, reset</button><button class="btn" id="reset0">Cancel</button>';}
+  else if(t.id==='pexp')progExport();
+  else if(t.id==='reset'){$('resetBox').innerHTML='<span role="alert">This clears every card, your mock exam scores and your history'+(mode==='db'?' on every device':'')+'. It cannot be undone. Save a copy first if you might want it back.</span><button class="btn" id="pexp">Save a copy first</button><button class="btn danger" id="reset2">Yes, reset</button><button class="btn" id="reset0">Cancel</button>'; $('reset0').focus();}
   else if(t.id==='reset0')render();
   else if(t.id==='reset2'){ const ids=Object.keys(S.st); S.st={}; S.meta={days:{},newDay:'',newN:0,set:S.meta.set}; S.undo=null; lsSave();
     if(mode==='db')ids.forEach(id=>db.collection('data/users/'+uid).doc(id).delete().catch(()=>{})); put('meta',S.meta); S.cur=null;S.quiz=null; render(); }
@@ -1304,8 +1371,8 @@ const FILES={
   rubric:{f:'rubric.json',set:k=>{XS.rubric=k;},tabs:['exam'],label:'scoring rubric'},
   pics:{f:'pics.json',set:k=>{S.pics=k;},tabs:['pics','cards','home','progress'],label:'memory pictures'},
   cfilm:{f:'case_films.json',set:k=>{XS.films=k;},tabs:['exam','casesheet','sprint'],label:'case films'},
-  xray:{f:'xray.json',set:k=>{XR.items=k;},tabs:['lessons'],label:'radiograph films'}};
-const TABNEED={home:['lessons','cases'],lessons:['lessons'],xray:['xray'],progress:['lessons','cases','pics','exam'],cases:['cases'],exam:['exam','rubric','cfilm'],sprint:['exam'],casesheet:['exam','cfilm'],pics:['pics'],cards:['pics']};
+  xray:{f:'xray.json',set:k=>{XR.items=k;},tabs:['lessons','progress'],label:'radiograph films'}};
+const TABNEED={home:['lessons','cases'],lessons:['lessons'],xray:['xray'],progress:['lessons','cases','pics','exam','xray'],cases:['cases'],exam:['exam','rubric','cfilm'],sprint:['exam'],casesheet:['exam','cfilm'],pics:['pics'],cards:['pics']};
 function need(key){ const F=FILES[key]; if(!F)return Promise.resolve(); if(F.p&&F.st!=='err')return F.p; F.st='busy';
   return F.p=fetch(F.f).then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(k=>{ F.set(k); F.st='ok'; if(S.data.length&&F.tabs.includes(S.tab))render(); })
    .catch(()=>{ F.st='err'; if(S.data.length&&F.tabs.includes(S.tab))render(); }); }

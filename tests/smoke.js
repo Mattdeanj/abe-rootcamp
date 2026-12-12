@@ -148,6 +148,23 @@ const MOCK = () => {
     await shot('sprint_done'); check(/Sprint results/.test(await p.locator('#view').innerText()), name + ' sprint did not finish');
     check(await p.evaluate(() => { const m = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.sprint; return !!(m && m.hist.length === 1 && Object.keys(m.secs).length === 2); }), name + ' sprint result not stored');
     await p.click('[data-sp="drill"]'); await p.waitForTimeout(200); check(/Section sprint misses/.test(await p.locator('#view').innerText()), name + ' sprint drill deck not opened');
+    // search (job 76): word-start matching, kind filter, arrow keys, no-result help, recent searches
+    await p.goto(base + '#home'); await p.waitForTimeout(300); await p.keyboard.press('/'); await p.waitForTimeout(200);
+    await p.fill('#sq', 'resorption'); await p.waitForTimeout(150);
+    check(/\d+ results/.test(await p.locator('#scount').innerText()), name + ' search count missing');
+    check((await p.locator('.sres mark').count()) > 3, name + ' search matches not highlighted');
+    await p.keyboard.press('ArrowDown'); check(await p.evaluate(() => document.activeElement.classList.contains('sres')), name + ' arrow key does not reach results');
+    await p.evaluate(() => document.querySelector('[data-d="sk"][data-k="film"]').click()); await p.waitForTimeout(100);
+    check(await p.evaluate(() => [...document.querySelectorAll('.sres')].every(b => b.dataset.k === 'film')), name + ' search kind filter not applied');
+    await p.fill('#sq', 'ng zebra'); await p.waitForTimeout(150); check((await p.locator('.sempty .chip').count()) === 1, name + ' no-result state lacks one-word suggestion');
+    await p.fill('#sq', 'kakehashi'); await p.waitForTimeout(150); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    await p.keyboard.press('Escape'); await p.keyboard.press('/'); await p.waitForTimeout(200); await p.fill('#sq', ''); await p.waitForTimeout(150);
+    check(/kakehashi/i.test(await p.locator('#sres').innerText()), name + ' recent search not kept'); await p.keyboard.press('Escape');
+    // progress copy (job 77): save goes through downloads, a bad file is refused
+    if (mock) { await p.goto(base + '#progress'); await p.waitForTimeout(400); await p.evaluate(() => document.getElementById('pexp').click()); await p.waitForTimeout(150);
+      check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-progress-/.test(f)), name + ' progress copy not saved');
+      await p.setInputFiles('#pimp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await p.waitForTimeout(200);
+      check(/not an ABE Rootcamp progress copy/.test(await p.locator('#toast').innerText()), name + ' bad progress file not refused'); }
     // case sheets: examiner scoring and the printable answer sheet
     await p.goto(base + '#casesheet/m05/examiner'); await p.waitForTimeout(300);
     check((await p.locator('.sheet details').count()) >= 20, name + ' examiner mode shows too few questions');
