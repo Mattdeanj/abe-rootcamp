@@ -63,6 +63,12 @@ const MOCK = () => {
       check(await p.locator('.lfig.zoom').count() === 1, name + ' lesson figure did not enlarge'); await shot('lfig_zoom');
       await p.evaluate(() => document.querySelector('.lfig').click());
     }
+    // a data file that fails to load shows a retry button, and retry recovers
+    { let fail = true; await p.route('**/exam_cases.json', r => fail ? r.abort() : r.continue());
+      await p.goto(base + '#exam'); await p.reload(); await p.waitForTimeout(800);
+      check(await p.locator('[data-retry]').count() === 1, name + ' no retry button after a failed load');
+      fail = false; await p.click('[data-retry]'); await p.waitForTimeout(500);
+      check(await p.locator('.lcard').count() >= 40, name + ' retry did not load the mock cases'); await p.unroute('**/exam_cases.json'); }
     // quiz: four distinct options; a wrong pick explains what that option was
     await p.goto(base + '#quiz'); await p.waitForTimeout(300);
     const qn = await p.locator('.opts .opt').count(); check(qn === 4, name + ' quiz shows ' + qn + ' options');

@@ -452,8 +452,8 @@ function vHome(){
 function deckBar(){ if(!S.deck)return ''; return '<div class="deckbar"><span>Drilling the <b>'+esc(S.deck.title)+'</b> lesson: '+S.deck.ids.length+' citations. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }
 const secName=k=>'Section '+k+' · '+esc(S.secs[k]);
 function vLessons(){
-  if(!S.lessons.length)return '<p>Loading lessons…</p>';
   if(S.lesson==='xray')return vXray();
+  if(!S.lessons.length)return loadMsg('lessons');
   const L=S.lesson&&S.lessons.find(l=>l.id===S.lesson);
   if(!L)return lessonIndex();
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
@@ -483,7 +483,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-coach]')
   if(t.dataset.coach==='rapid'){ RS.sec=k; RS.run=null; location.hash='rapid'; }
   else { S.deck=null; S.sec=k; const sel=$('sec'); if(sel)sel.value=String(k); S.quiz=null; S.test=null; location.hash='quiz'; } });
 const LC={}, XR={items:[],i:0,shown:false};
-function vXray(){ if(!XR.items.length)return '<p>Loading films…</p>'; const x=XR.items[XR.i], xm=S.meta.xray||{};
+function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[XR.i], xm=S.meta.xray||{};
   let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><p class="kicker">Section 1 · Radiograph drill · film '+(XR.i+1)+' of '+XR.items.length+'</p><h2>'+esc(x.title)+'</h2>';
   h+='<div class="xfilm'+(XR.zoom?' zoom':'')+'" data-xr="zoom" role="button" tabindex="0" aria-pressed="'+!!XR.zoom+'" aria-label="'+(XR.zoom?'Shrink':'Enlarge')+' the film">'+x.svg+'</div><p class="note" style="margin:6px 0 14px">Schematic drawing, not a real radiograph. Tap the film to '+(XR.zoom?'shrink':'enlarge')+' it. Describe it out loud as you would to an examiner, then check.</p><p class="lead">'+esc(x.q)+'</p>';
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small>Space</small></button></div>';
@@ -569,7 +569,7 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   const opts=[...ans]; for(const c of [...shuf(near),...shuf(far)]){ if(opts.length>=8)break; if(!opts.some(o=>o.authors+o.year===c.authors+c.year))opts.push(c); }
   return shuf(opts); }
 function vCases(){
-  if(!S.cases.length)return '<p class="note">Loading cases…</p>';
+  if(!S.cases.length)return loadMsg('cases');
   const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
   let h='<div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div>';
   h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div><div class="chk">';
@@ -637,7 +637,7 @@ function vProgress(){
 function streak(){ let n=0; for(let i=0;;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(S.meta.days[k])n++; else if(i>0)break; if(i>3650)break;} return n; }
 function render(){
   const {due}=queue(); $('nDue').textContent=due.length; $('nNew').textContent=newLeft(); $('nStreak').textContent=streak();
-  shell();
+  shell(); if(S.data.length)tabNeed().forEach(k=>{ if(!FILES[k].st)need(k); });
   $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse';
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
   const keepQ=document.activeElement&&document.activeElement.id==='q';
@@ -668,7 +668,7 @@ function spFinish(){ const R=SP.run; R.done=true; R.end=Date.now(); const by={};
   const secs={}; Object.keys(by).forEach(k=>secs[k]=Math.round(10*by[k].reduce((a,b)=>a+b,0)/by[k].length)/10); const all=[].concat(...Object.values(by)), mean=all.length?Math.round(10*all.reduce((a,b)=>a+b,0)/all.length)/10:0;
   const prev=S.meta.sprint||{}, hist=(prev.hist||[]).concat([{at:today(),secs,mean}]).slice(-10); S.meta.sprint={at:today(),secs,mean,hist}; put('meta',S.meta); spSave(); }
 function vSprint(){
-  if(!XS.cases.length)return '<p>Loading cases…</p>';
+  if(!XS.cases.length)return loadMsg('exam');
   spLoad(); const R=SP.run;
   if(!R){ const rank=spRank(), pick=SP.pick||rank.slice(0,2).map(x=>x.k), last=S.meta.sprint;
     let h='<a class="backl" href="#exam">← Mock exam</a><p class="note" style="margin:0 0 14px">A 15-minute sprint on your weakest exam sections: about 8 questions from different mock cases. Answer out loud or type, then check the model answer and score yourself.</p>';
@@ -706,7 +706,7 @@ document.addEventListener('keydown',e=>{ if(S.tab==='sprint'&&e.key==='Enter'&&(
 /* ---------- case sheets: printable answer sheet and examiner mode (job 52) ---------- */
 const CSH={sc:{},cid:null};
 function vCaseSheet(){
-  if(!XS.cases.length)return '<p>Loading cases…</p>';
+  if(!XS.cases.length)return loadMsg('exam');
   const parts=location.hash.slice(1).split('/'), cid=parts[1]||XS.cases[0].id, mode=parts[2]==='examiner'?'examiner':'sheet';
   const K=XS.cases.find(c=>c.id===cid)||XS.cases[0], n=XS.cases.indexOf(K)+1;
   if(CSH.cid!==K.id){CSH.cid=K.id;CSH.sc={};}
@@ -764,7 +764,7 @@ function caseBlock(K,open){
   const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
   return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'</summary>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</details>'; }
 function vExam(){
-  if(!XS.cases.length)return '<p>Loading cases…</p>';
+  if(!XS.cases.length)return loadMsg('exam');
   if(XS.day&&XS.day.done&&XS.day.view==null)return dayReport();
   const E=XS.ex;
   if(!E){ const R=XS.rubric, best=(S.meta.exams||{});
@@ -1252,23 +1252,35 @@ const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson
   if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ if(S.tab==='lessons'||S.tab==='listen')window.scrollTo(0,0); } };
 window.addEventListener('hashchange',route);
 
+/* ---------- data files: load what the open tab needs first, the rest shortly after; retry on failure ---------- */
+const FILES={
+  lessons:{f:'lessons.json',set:k=>{S.lessons=k.slice().sort((a,b)=>a.section-b.section);},tabs:['lessons','home','progress'],label:'lessons'},
+  cases:{f:'cases.json',set:k=>{S.cases=k;},tabs:['cases','progress','home'],label:'case drills'},
+  exam:{f:'exam_cases.json',set:k=>{XS.cases=k;},tabs:['exam','sprint','casesheet','home'],label:'mock cases'},
+  rubric:{f:'rubric.json',set:k=>{XS.rubric=k;},tabs:['exam'],label:'scoring rubric'},
+  pics:{f:'pics.json',set:k=>{S.pics=k;},tabs:['pics','cards','home','progress'],label:'memory pictures'},
+  xray:{f:'xray.json',set:k=>{XR.items=k;},tabs:['lessons'],label:'radiograph films'}};
+const TABNEED={home:['lessons','cases'],lessons:['lessons'],xray:['xray'],progress:['lessons','cases','pics'],cases:['cases'],exam:['exam','rubric'],sprint:['exam'],casesheet:['exam'],pics:['pics'],cards:['pics']};
+function need(key){ const F=FILES[key]; if(!F)return Promise.resolve(); if(F.p&&F.st!=='err')return F.p; F.st='busy';
+  return F.p=fetch(F.f).then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(k=>{ F.set(k); F.st='ok'; if(S.data.length&&F.tabs.includes(S.tab))render(); })
+   .catch(()=>{ F.st='err'; if(S.data.length&&F.tabs.includes(S.tab))render(); }); }
+function tabNeed(){ const h=location.hash.slice(1).split('/')[0]; return TABNEED[h.startsWith('lesson')?'lessons':h]||TABNEED[S.tab]||[]; }
+function loadAll(){ Promise.allSettled(tabNeed().map(need)).then(()=>setTimeout(()=>Object.keys(FILES).forEach(need),300)); }
+function loadMsg(key){ const F=FILES[key]; if(F&&F.st==='err')return '<div class="empty" role="alert"><p class="big">The '+F.label+' did not load.</p><p>Check your connection, then try again.</p><div class="act"><button class="btn main" data-retry="'+key+'">Try again</button></div></div>';
+  if(F&&!F.st&&S.data.length)need(key); return '<p class="note" role="status">Loading the '+(F?F.label:'content')+'…</p>'; }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-retry]'); if(!t)return; const F=FILES[t.dataset.retry]; if(F){F.st=null; F.p=null; need(t.dataset.retry); render();} });
 /* ---------- boot ---------- */
 for(let k=1;k<=10;k++){const o=document.createElement('option');o.value=k;o.textContent=k+'. '+S.secs[k];$('sec').appendChild(o);}
 try{const d=localStorage.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
 applyTheme(true);
 lsLoad();
+tabNeed().forEach(need);
 fetch('citations.json').then(r=>r.json()).then(d=>{ S.data=d;
   const unc=d.filter(c=>c.verification==='memory').length;
   $('sub').textContent=d.length+' citations across the 10 oral exam sections, with visual lessons and mock oral cases.'+(unc?' '+unc+' references are still unconfirmed and are marked where they appear.':'');
   route(); initDb();
-  fetch('exam_cases.json').then(r=>r.json()).then(k=>{XS.cases=k;if(S.tab==='exam'||S.tab==='home')render();}).catch(()=>{});
-  fetch('pics.json').then(r=>r.json()).then(k=>{S.pics=k;render();}).catch(()=>{});
-  fetch('rubric.json').then(r=>r.json()).then(k=>{XS.rubric=k;}).catch(()=>{});
-  initExamCaps();
-  fetch('xray.json').then(r=>r.json()).then(k=>{XR.items=k;if(S.tab==='lessons')render();}).catch(()=>{});
-  fetch('lessons.json').then(r=>r.json()).then(k=>{S.lessons=k.slice().sort((a,b)=>a.section-b.section);if(S.tab==='lessons'||S.tab==='home')render();}).catch(()=>{});
-  fetch('cases.json').then(r=>r.json()).then(k=>{S.cases=k;if(S.tab==='cases'||S.tab==='progress'||S.tab==='home')render();}).catch(()=>{}); })
- .catch(()=>{ $('sub').textContent='The citation list could not load. Reload the page to try again.'; });
+  initExamCaps(); loadAll(); })
+ .catch(()=>{ $('sub').textContent='The citation list did not load. Check your connection and reload the page.'; $('view').innerHTML='<div class="empty" role="alert"><p class="big">The course did not load.</p><p>Check your connection, then reload the page.</p></div>'; });
 }
 </script>
 </body>
