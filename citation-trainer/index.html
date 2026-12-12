@@ -251,6 +251,7 @@ header{flex-wrap:wrap}
 .picrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:10px 0 22px}.picrow button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer;text-align:center}.picrow img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.picrow span{display:block;padding:5px 4px}
 .lastg{margin:10px 0 0;font-size:14px;color:var(--soft)}.grade .aex{font-weight:600;color:var(--gp)}@media (hover:none),(max-width:600px){.kn{display:none}}
 .act+h2{margin-top:28px}
+.part.cours{display:block;margin-top:22px}.part.cours p{margin:4px 0 6px}
 .cardtools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:820px}
 .star svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:1.8}
 .star.on svg{fill:var(--gp);stroke:var(--gp)}
@@ -441,10 +442,17 @@ function contBar(){ // one-tap way back into unfinished work
   return ''; }
 function vHome(){
   const {due,fresh}=queue(), nl=Math.min(newLeft(),fresh.length);
-  const L=S.lessons, read=S.meta.lessons||{}, nRead=L.filter(l=>read[l.id]).length, nextL=L.find(l=>!read[l.id]);
-  const ex=S.meta.exams||{}, tried=XS.cases.filter(k=>ex[k.id]), nextC=XS.cases.find(k=>!ex[k.id])||XS.cases.slice().sort((a,b)=>ex[a.id].best-ex[b.id].best)[0];
+  const L=S.lessons, read=S.meta.lessons||{}, nRead=L.filter(l=>read[l.id]).length;
+  const ex=S.meta.exams||{}, tried=XS.cases.filter(k=>ex[k.id]);
   const all=[];S.data.forEach(c=>DIRS.forEach(d=>all.push(getS(c.id,d))));
   const mast=all.filter(s=>status(s)==='mastered').length, seen=all.filter(s=>s).length;
+  // returning users: Today's lesson and mock case aim at the weakest section (job 101)
+  const back=seen>0||nRead>0||tried.length>0, wk=back&&S.data.length?spRank()[0].k:0, wkIds=wk?S.data.filter(c=>c.section===wk).map(c=>c.id):[];
+  const wkL=wk?L.find(l=>l.section===wk&&!read[l.id]):null, nextL=wkL||L.find(l=>!read[l.id]);
+  const hits=K=>K.sections.reduce((a,sc)=>a+sc.questions.reduce((b,q)=>b+q.cites.filter(id=>wkIds.includes(id)).length,0),0);
+  const fresh1=XS.cases.filter(k=>!ex[k.id]), wkC=wk&&fresh1.length?fresh1.slice().sort((a,b)=>hits(b)-hits(a))[0]:null;
+  const nextC=(wkC&&hits(wkC)>0?wkC:null)||fresh1[0]||XS.cases.slice().sort((a,b)=>ex[a.id].best-ex[b.id].best)[0];
+  const forWk=wk?'For your weakest section, '+wk+'. '+esc(S.secs[wk])+' · ':'';
   const cs=S.meta.cases||{}, cd=Object.keys(cs).length;
   const fresh0=!(nRead&&seen&&cd)&&!tried.length&&localStorage.getItem(LS+'-intro')!=='done', okm=d=>d?' <span class="readmark">Done</span>':'';
   let h=fresh0?'<section class="starthere" aria-labelledby="shh"><h2 id="shh">Start here</h2><p>New to ABE Rootcamp? These three steps take about 25 minutes and show you how every part works.</p><div class="shsteps">'
@@ -456,16 +464,18 @@ function vHome(){
   // returning users see today's work first; the exam plan and the rest follow (job 84)
   h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">';
   h+='<a class="todo first" href="#cards"><span class="k">1 · REVIEW</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
-  h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'"><span class="k">2 · LEARN</span><b>'+esc(nextL.title)+'</b><span>Next unread lesson · '+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
-  h+=nextC?'<a class="todo" href="#exam"><span class="k">3 · PRACTISE</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes')+'</span></a>':'';
-  h+='</div>'+examPlan()+cotd()+coach();
-  h+='<h2>Your course</h2><div class="parts">';
+  h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'"><span class="k">2 · LEARN</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
+  h+=nextC?'<a class="todo" href="#exam"><span class="k">3 · PRACTISE</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':(nextC===wkC&&hits(wkC)>0?forWk:'')+'Mock oral case, about 30 minutes')+'</span></a>':'';
+  h+='</div>'+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
+  if(back){ h+='<a class="part cours" href="#progress"><h3>Your course so far</h3><p>'+nRead+' of '+L.length+' lessons read · '+mast+' of '+all.length+' cards mastered · '+cd+' of '+S.cases.length+' case drills · '+tried.length+' of '+XS.cases.length+' mock cases'+(tried.length?' (average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3)':'')+'</p><span class="soft">Section by section on Progress →</span></a>'; }
+  else { h+='<h2>Your course</h2><div class="parts">';
   const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
   h+=part('#lessons','Lessons',nRead+' of '+L.length+' read',L.length?nRead/L.length:0);
   h+=part('#cards','Citations',mast+' of '+all.length+' cards mastered · '+seen+' seen',all.length?mast/all.length:0);
   h+=part('#cases','Case drill',cd+' of '+S.cases.length+' scenarios tried',S.cases.length?cd/S.cases.length:0);
   h+=part('#exam','Mock oral exam',tried.length+' of '+XS.cases.length+' cases'+(tried.length?' · average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3':''),XS.cases.length?tried.length/XS.cases.length:0);
-  h+='</div><details class="howto"'+(fresh0?' open':'')+'><summary><h2>How to use it</h2></summary><ol class="pts" style="max-width:760px"><li>Do your due cards every day. They take 10 to 15 minutes, and say each answer out loud before you flip.</li><li>Read a lesson, then press <b>Drill these citations</b> to lock in the studies behind it.</li><li>Once a week, run a mock case in Exam mode, then drill the citations it flags. In the last month, sit a full <b>exam day</b> (three cases, 90 minutes) from the Mock exam tab.</li><li>Check <a href="#progress">Progress</a> to see which exam sections need work.</li><li>Press <kbd>/</kbd> or the search button to find any study, lesson or case. Tap a study name anywhere to see its details and where it comes up.</li><li>Before a study session, do a <b>Rapid fire</b> round out loud, and print the <b>Summaries</b> page for a section to review on the go.</li></ol></details>';
+  h+='</div>'; }
+  h+='<details class="howto"'+(fresh0?' open':'')+'><summary><h2>How to use it</h2></summary><ol class="pts" style="max-width:760px"><li>Do your due cards every day. They take 10 to 15 minutes, and say each answer out loud before you flip.</li><li>Read a lesson, then press <b>Drill these citations</b> to lock in the studies behind it.</li><li>Once a week, run a mock case in Exam mode, then drill the citations it flags. In the last month, sit a full <b>exam day</b> (three cases, 90 minutes) from the Mock exam tab.</li><li>Check <a href="#progress">Progress</a> to see which exam sections need work.</li><li>Press <kbd>/</kbd> or the search button to find any study, lesson or case. Tap a study name anywhere to see its details and where it comes up.</li><li>Before a study session, do a <b>Rapid fire</b> round out loud, and print the <b>Summaries</b> page for a section to review on the go.</li></ol></details>';
   h+='<p class="note">A course for endodontic residents preparing for the ABE oral exam. Built from the ABE oral exam guidelines (September 2025), the Oral Boards Study Guide and Blicher\'s Endodontics Review, updated with the 2025 AAE/AAOMR CBCT statement and the 2026 AAE trauma guidelines. Cases are original practice cases, not real exam content.</p>';
   return h; }
 
@@ -549,12 +559,12 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ct]'); if
   if(v==='show'){CT.shown=true; render(); return;}
   const t=today(), k=v==='knew'?1:0, run=cotdRun()+1; S.meta.cotd={d:t,k,run,id:cotdPick().id};
   const day=Object.assign({n:0,c:0},S.meta.days[t]); day.n++; if(k)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); CT.shown=false; render(); });
-function coach(){ if(!S.data.length)return ''; const by={};
+function coach(skipL){ if(!S.data.length)return ''; const by={};
   S.data.forEach(c=>{ const b=by[c.section]||(by[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
   const rk=spRank()[0], k=rk.k, pct=Math.round(100*by[k].sc/by[k].n);
   const read=S.meta.lessons||{}, ls=S.lessons.filter(l=>l.section===k), L=ls.find(l=>!read[l.id])||ls[0];
-  let h='<h2>Your weakest section</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+(rk.mock!=null?'mock average '+rk.mock.toFixed(1)+' of 3, cards '+pct+'% of the way to mastered':pct+'% of the way to mastered')+'. A 20-minute plan:</p><ol>';
-  if(L)h+='<li><a href="#lesson-'+esc(L.id)+'">Read “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
+  let h='<h2>Your weakest section</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+(rk.mock!=null?'mock average '+rk.mock.toFixed(1)+' of 3, cards '+pct+'% of the way to mastered':pct+'% of the way to mastered')+'. '+(L&&L.id===skipL?'After the lesson in Today:':'A 20-minute plan:')+'</p><ol>';
+  if(L&&L.id!==skipL)h+='<li><a href="#lesson-'+esc(L.id)+'">Read “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
   if(k===1&&XR.items.length)h+='<li><a href="#xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
   h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li>'+(rk.mock!=null?'<li><a href="#sprint">A section sprint on your weakest sections</a> (15 min)</li>':'')+'</ol></div>';
   return h; }

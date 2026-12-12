@@ -45,7 +45,7 @@ b+=box(508,30,192,70,OKS,OK,'Question answered?','',tc=OK)
 b+=arrow(604,100,604,150,OK,'Yes',612,130)
 b+=box(508,152,192,56,OKS,OK,'Stop: no CBCT','',tc=OK)
 b+=arrow(508,90,400,188,GP)
-b+=f'<text x="438" y="130" text-anchor="end" font-size="13" fill="{GP}" font-weight="600">No, and the answer would</text><text x="446" y="146" text-anchor="end" font-size="13" fill="{GP}" font-weight="600">change the treatment</text>'
+b+=f'<text x="424" y="128" text-anchor="end" font-size="13" fill="{GP}" font-weight="600">No, and the answer would</text><text x="424" y="144" text-anchor="end" font-size="13" fill="{GP}" font-weight="600">change the treatment</text>'
 b+=box(150,190,320,74,FILM,FILM,'Limited-FOV CBCT','smallest field, lowest dose that answers it',tc=BONE)
 b+=f'<rect x="150" y="282" width="550" height="54" rx="10" fill="{GPS}" stroke="{GP}"/><text x="425" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">ALADAIP: as low as diagnostically acceptable,</text><text x="425" y="323" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">indication-oriented and patient-specific</text>'
 L2=svg(720,350,b,'Exam and 2D films first; CBCT only when the question is unanswered and the answer would change treatment')
@@ -355,9 +355,9 @@ lessons+=[
 b=''
 b+=f'<path d="M60 40 Q130 20 200 40 L205 120 L188 330 Q130 360 72 330 L55 120 Z" fill="{BONE}" stroke="#8a9a9e" stroke-width="2"/>'
 b+=f'<clipPath id="tc"><path d="M60 40 Q130 20 200 40 L205 120 L188 330 Q130 360 72 330 L55 120 Z"/></clipPath><g clip-path="url(#tc)"><rect x="40" y="20" width="180" height="90" fill="{OKS}"/><rect x="40" y="110" width="180" height="44" fill="{GPS}"/><rect x="40" y="154" width="180" height="200" fill="{OKS}"/></g><path d="M60 40 Q130 20 200 40 L205 120 L188 330 Q130 360 72 330 L55 120 Z" fill="none" stroke="#8a9a9e" stroke-width="2"/><path d="M124 60 L127 330 L133 330 L136 60 Z" fill="#c9a07a"/><circle cx="160" cy="138" r="7" fill="{GP}"/>'
-b+=f'<line x1="30" y1="132" x2="230" y2="132" stroke="#8a9a9e" stroke-dasharray="4 4"/><text x="30" y="126" font-size="13" fill="#5b676b">bone crest</text>'
+b+=f'<line x1="40" y1="132" x2="206" y2="132" stroke="#8a9a9e" stroke-dasharray="4 4"/>'
 b+=f'<text x="212" y="80" font-size="14" font-weight="700" fill="{OK}">Coronal</text><text x="212" y="96" font-size="13" fill="#3d4a4e">good: seal and restore</text>'
-b+=f'<text x="212" y="136" font-size="14" font-weight="700" fill="{GP}">Crestal</text><text x="212" y="152" font-size="13" fill="#3d4a4e">worst: pocket can form</text>'
+b+=f'<text x="212" y="136" font-size="14" font-weight="700" fill="{GP}">Crestal</text><text x="212" y="152" font-size="13" fill="#3d4a4e">at the bone crest (dashed line):</text><text x="212" y="168" font-size="13" fill="#3d4a4e">worst, a pocket can form</text>'
 b+=f'<text x="212" y="240" font-size="14" font-weight="700" fill="{OK}">Mid-root and apical</text><text x="212" y="256" font-size="13" fill="#3d4a4e">good if repaired soon</text>'
 b+=f'<text x="30" y="372" font-size="13" fill="#3d4a4e">Perforation prognosis (Fuss &amp; Trope 1996): small, fresh, away from the crest is best.</text>'
 b+=f'<text x="420" y="34" font-size="14" font-weight="700" fill="#14181a">Separated instrument</text>'
