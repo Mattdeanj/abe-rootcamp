@@ -153,6 +153,8 @@ const MOCK = () => {
     check((await p.locator('.sheet details').count()) >= 20, name + ' examiner mode shows too few questions');
     await p.click('[data-csh="1"][data-s="3"]'); await p.click('[data-csh="2"][data-s="1"]');
     check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner score tally wrong');
+    check(/2\/10/.test(await p.locator('.cshbar').innerText()), name + ' examiner bar does not show the tally');
+    await p.reload(); await p.waitForTimeout(400); check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner scores not kept after reload');
     await p.selectOption('#cshcase', 'm07'); await p.waitForTimeout(200); check(/casesheet\/m07\/examiner$/.test(p.url()), name + ' case switch lost examiner mode');
     if (mock) { await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-furcation/.test(f)), name + ' answer sheet not saved: ' + (await p.evaluate(() => window.__saved)).join(',')); }
     if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).includes('abe-rootcamp-1-radiographic-examination.html'), name + ' printable copy not saved'); }
