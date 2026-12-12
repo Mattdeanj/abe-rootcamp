@@ -114,7 +114,11 @@ const MOCK = () => {
     // settings: exam date and pace on Home
     await p.goto(base + '#home'); await p.click('[data-open="set"]');
     const d = new Date(Date.now() + 40 * 864e5), ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    await p.fill('#sdate', ds); await p.dispatchEvent('#sdate', 'change'); await shot('settings'); await p.keyboard.press('Escape');
+    await p.fill('#sdate', ds); await p.dispatchEvent('#sdate', 'change'); await shot('settings');
+    check(/That is 40 days away/.test(await p.locator('#sdateeff').innerText()), name + ' settings did not explain the exam date');
+    await p.click('[data-d="npd"][data-n="40"]'); check(/At 40 a day, the last new card/.test(await p.locator('#snpdeff').innerText()), name + ' settings did not explain the pace');
+    check(await p.evaluate(() => document.activeElement.dataset.n) === '40', name + ' focus lost after choosing new cards a day');
+    await p.click('[data-d="npd"][data-n="20"]'); await p.keyboard.press('Escape');
     check(/40 days to your exam/.test(await p.locator('.plan').innerText()), name + ' countdown wrong: ' + (await p.locator('.plan').innerText()).slice(0, 60));
     await p.click('[data-pace]'); check(await p.evaluate(() => JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.set.npd) > 20, name + ' pace button did not raise new cards'); await shot('home_plan');
     // picture quiz and memory pictures
@@ -128,7 +132,14 @@ const MOCK = () => {
     check(/1 of 20/.test(await p.locator('#view').innerText()), name + ' listen did not start');
     await p.click('[data-ln="skip"]'); await p.waitForTimeout(400); check(/2 of 20/.test(await p.locator('#view').innerText()), name + ' listen skip did not advance');
     if (mock) check(await p.evaluate(() => window.__spoken.length) >= 1, name + ' listen did not speak');
+    await p.click('[data-ln="reveal"]'); await p.waitForSelector('.lnsteps li.on >> text=Answer', { timeout: 4000 });
+    await p.keyboard.press('m'); check(await p.getAttribute('[data-ln="miss"]', 'aria-pressed') === 'true', name + ' listen missed-it mark did not stick');
     await p.click('[data-ln="stop"]');
+    // a 10-citation session run to the end: the summary offers the missed ones as a deck
+    await p.selectOption('#lnn', '10'); await p.click('[data-ln="start"]');
+    for (let i = 0; i < 10; i++) { await p.evaluate(() => { const r = document.querySelector('[data-ln="reveal"]'); if (r) r.click(); }); await p.waitForSelector('[data-ln="miss"]', { timeout: 4000 }); if (i < 2) await p.click('[data-ln="miss"]'); await p.click('[data-ln="skip"]'); await p.waitForTimeout(150); }
+    await p.waitForSelector('#lndone', { timeout: 4000 }); check(/Drill the 2 I missed/.test(await p.locator('#view').innerText()), name + ' listen summary did not offer the 2 missed');
+    await p.click('[data-ln="drillmiss"]'); await p.waitForTimeout(300); check(/Missed in Listen/.test(await p.locator('#view').innerText()), name + ' listen missed deck did not open');
     // mock exam: answer one question, see grading and the model answer
     await p.goto(base + '#exam'); await p.waitForTimeout(300); await p.click('[data-x="start"]');
     await p.fill('#xans', 'Deep distal caries near the pulp horn, widened PDL, no lesion (Bender and Seltzer 1961).'); await p.click('[data-x="submit"]'); await p.waitForTimeout(300);

@@ -261,7 +261,13 @@ header{flex-wrap:wrap}
 .pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;border:1px solid var(--line)}
 .pill.p2{border-color:var(--ok);color:var(--okt);background:var(--ok-soft)}.pill.p1{border-color:var(--gp);color:light-dark(#b83d18,#ff9a7a);background:var(--gp-soft)}.pill.p0{border-color:var(--bad);color:var(--bad)}
 .model{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.model summary{cursor:pointer;font-weight:700;font-size:14px}
+#dbody .seg{flex-wrap:nowrap}#dbody .seg button{flex:1 1 auto;padding:9px 10px}
+.seteff{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--gp);background:var(--gp-soft);border-radius:0 8px 8px 0;color:var(--ink)}
 .lnow{font-size:14px;color:#f39b7d;font-weight:600;margin:0 0 6px}
+.lnsteps{display:flex;gap:6px;list-style:none;margin:0 0 12px;padding:0;font-size:13px}.lnsteps li{flex:1;padding:6px 8px;border-radius:8px;border:1px solid var(--line,#ccc);opacity:.65;text-align:center}.lnsteps li.on{opacity:1;border-color:currentColor;font-weight:700}.lnsteps b{font-variant-numeric:tabular-nums}
+.lnctl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.lnctl .main{grid-column:1/-1}.lnctl .btn{margin:0;justify-content:center}.lnctl .btn[aria-pressed=true]{outline:2px solid currentColor}
+.lnlist{list-style:none;padding:0;margin:8px 0 0}.lnlist li{padding:6px 0;border-bottom:1px solid var(--line,#ddd);font-size:15px}.lnlist .miss{font-weight:700}.lnlist .clink{font-weight:600}
+@media(max-width:600px){.lnkeys{display:none}.lnfilm .prompt{font-size:19px;line-height:1.4}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:30;max-width:calc(100vw - 32px)}
 .lqch .btn.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}.lqch .btn.bad{background:var(--gp-soft);border-color:var(--gp);color:var(--ink)}
 input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
@@ -541,7 +547,7 @@ function coach(){ if(!S.data.length)return ''; const by={};
   if(k===1&&XR.items.length)h+='<li><a href="#xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
   h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li>'+(rk.mock!=null?'<li><a href="#sprint">A section sprint on your weakest sections</a> (15 min)</li>':'')+'</ol></div>';
   return h; }
-$('view').addEventListener('click',e=>{ if(e.target.id!=='introdone')return; localStorage.setItem(LS+'-intro','done'); render(); });
+$('view').addEventListener('click',e=>{ if(e.target.id!=='introdone')return; localStorage.setItem(LS+'-intro','done'); render(); const f=document.querySelector('#view .hero a, #view .hero button'); if(f)f.focus(); toast('Hidden. “How to use it” stays at the bottom of Home.'); });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-coach]'); if(!t)return; const k=+t.dataset.k;
   if(t.dataset.coach==='rapid'){ RS.sec=k; RS.run=null; location.hash='rapid'; }
   else { S.deck=null; S.sec=k; const sel=$('sec'); if(sel)sel.value=String(k); S.quiz=null; S.test=null; location.hash='quiz'; } });
@@ -1212,13 +1218,20 @@ function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
 const root=document.documentElement, hostTheme=root.dataset.theme||'';
 function themePref(){ try{ return localStorage.getItem(LS+'-theme')||'auto'; }catch(e){ return 'auto'; } }
 function applyTheme(first){ const t=themePref(); if(t==='auto'){ if(!first){ if(hostTheme)root.dataset.theme=hostTheme; else delete root.dataset.theme; } } else root.dataset.theme=t; }
-function openSettings(){ DL.kind='set'; const s=sett(), th=themePref(), n=npd();
-  let h='<h3 style="margin-top:4px">Exam date</h3><p class="note" style="margin:0 0 8px">Home counts down to it and checks that your daily pace gets you through every card in time.</p><div class="act" style="margin-top:0"><input type="date" id="sdate" value="'+esc(s.exam||'')+'" aria-label="Exam date">'+(s.exam?'<button class="btn" data-d="nodate">Clear date</button>':'')+'</div>';
-  h+='<h3>New cards a day</h3><div class="seg" role="group" aria-label="New cards a day">'+[10,20,30,40].map(k=>'<button data-d="npd" data-n="'+k+'" aria-pressed="'+(n===k)+'">'+k+'</button>').join('')+'</div><p class="note" style="margin-top:6px">'+([10,20,30,40].includes(n)?'':'Currently '+n+' a day. ')+'This only limits cards you have never seen. Reviews that are due always show.</p>';
-  h+='<h3>Appearance</h3><div class="seg" role="group" aria-label="Appearance">'+[['auto','Match my device'],['light','Light'],['dark','Dark']].map(([k,t])=>'<button data-d="theme" data-t="'+k+'" aria-pressed="'+(th===k)+'">'+t+'</button>').join('')+'</div>';
-  h+='<h3>Keyboard</h3><table class="kt"><tbody>'+[['/','Search the course'],['Space','Show the answer (flashcards, films)'],['1 – 4','Grade a flashcard, or pick a multiple-choice answer'],['Z','Undo the last flashcard grade'],['S','Star the current flashcard'],['Enter','Next question or case'],['Ctrl + Enter','Submit a mock exam answer'],['Esc','Close this window']].map(r=>'<tr><td><kbd>'+r[0]+'</kbd></td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
+function setEffect(){ const s=sett(), n=npd(); let unseen=0; S.data.forEach(c=>DIRS.forEach(d=>{ if(!getS(c.id,d))unseen++; }));
+  const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}), days=unseen?Math.ceil(unseen/n):0, end=new Date(Date.now()+Math.max(0,days-1)*DAY);
+  let pace=!unseen?'You have seen every card, so this only matters if cards are added.':'You have '+unseen+' cards left to see. At '+n+' a day, the last new card comes on '+fmt(end)+' ('+days+' day'+(days===1?'':'s')+').';
+  let date='';
+  if(s.exam){ const D=daysTo(s.exam); if(D<0)date='That date has passed. Set your next sitting or clear it.'; else { const room=Math.max(1,D-14), need=unseen?Math.ceil(unseen/room):0;
+    date='That is '+D+' day'+(D===1?'':'s')+' away. '+(!unseen?'You have already seen every card.':need<=n?'Your pace finishes new cards with two weeks or more to spare for review.':'To see every card two weeks before the exam you need about '+need+' new cards a day.'); pace+=need>n&&unseen?' That is behind your exam date.':''; } }
+  return {pace,date}; }
+function openSettings(focusSel){ DL.kind='set'; const s=sett(), th=themePref(), n=npd(), E=setEffect();
+  let h='<h3 style="margin-top:4px"><label for="sdate">Exam date</label></h3><p class="note" style="margin:0 0 8px">Home counts down to it, says what to focus on this week, and checks that your daily pace gets you through every card in time.</p><div class="act" style="margin-top:0"><input type="date" id="sdate" value="'+esc(s.exam||'')+'" aria-describedby="sdateeff">'+(s.exam?'<button class="btn" data-d="nodate">Clear date</button>':'')+'</div>'+(E.date?'<p class="note seteff" id="sdateeff" role="status">'+esc(E.date)+'</p>':'<p id="sdateeff" class="vh" role="status"></p>');
+  h+='<h3 id="snpdh">New cards a day</h3><div class="seg" role="group" aria-labelledby="snpdh" aria-describedby="snpdeff">'+[10,20,30,40].map(k=>'<button data-d="npd" data-n="'+k+'" aria-pressed="'+(n===k)+'">'+k+'</button>').join('')+'</div><p class="note" style="margin-top:6px">'+([10,20,30,40].includes(n)?'':'Currently '+n+' a day. ')+'Each study has three cards (finding to study, study to finding, situation to study). This only limits cards you have never seen; reviews that are due always show.</p><p class="note seteff" id="snpdeff" role="status">'+esc(E.pace)+'</p>';
+  h+='<h3 id="sthh">Appearance</h3><div class="seg" role="group" aria-labelledby="sthh">'+[['auto','Match my device'],['light','Light'],['dark','Dark']].map(([k,t])=>'<button data-d="theme" data-t="'+k+'" aria-pressed="'+(th===k)+'">'+t+'</button>').join('')+'</div><p class="note" style="margin-top:6px">Dark is easier on the eyes for late-night reviews. Lesson figures and films follow it too.</p>';
+  h+='<h3>Keyboard</h3><table class="kt"><tbody>'+[['/','Search the course'],['Space','Show the answer (flashcards, films); pause or resume Listen'],['1 – 4','Grade a flashcard, or pick a multiple-choice answer'],['Z','Undo the last flashcard grade'],['S','Star the current flashcard'],['Enter','Next question or case'],['Ctrl + Enter','Submit a mock exam answer'],['A / M','Listen: show the answer now / mark “I missed it”'],['← →','Listen: previous and next citation'],['Esc','Close this window']].map(r=>'<tr><td><kbd>'+r[0]+'</kbd></td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table>';
   h+='<h3>Your progress</h3><p class="note" style="margin:0">'+esc($('store').textContent)+' To save a copy of your progress, load one, or start over, go to the <a href="#progress">Progress</a> page.</p>';
-  openDlg('Settings',h); }
+  openDlg('Settings',h); if(focusSel){ const f=dlg.querySelector(focusSel); if(f)f.focus(); } }
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-cite]'); if(c){ e.preventDefault(); openCite(c.dataset.cite); return; }
   const st=e.target.closest('[data-star]'); if(st){ toggleStar(st.dataset.star); render(); if(DL.kind==='cite')openCite(DL.id); return; }
   const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else openSearch(); return; } });
@@ -1230,11 +1243,11 @@ dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e
   else if(x==='sk'){ SR.k=t.dataset.k; searchRun(); const b=dlg.querySelector('#skinds [aria-pressed=true]'); if(b)b.focus(); $('dbody').scrollTop=0; }
   else if(x==='goc')goto('drill',t.dataset.i); else if(x==='gom')goto('mock',t.dataset.cid); else if(x==='gof')goto('film',t.dataset.i);
   else if(x==='drill1'){ const c=S.data.find(k=>k.id===DL.id); if(c)goDeck(c.authors+' '+c.year,[c.id]); }
-  else if(x==='npd'){ setSet('npd',+t.dataset.n); render(); openSettings(); }
-  else if(x==='theme'){ try{localStorage.setItem(LS+'-theme',t.dataset.t)}catch(err){} applyTheme(false); openSettings(); }
-  else if(x==='nodate'){ setSet('exam',''); render(); openSettings(); } });
+  else if(x==='npd'){ setSet('npd',+t.dataset.n); render(); const y=$('dbody').scrollTop; openSettings('[data-d="npd"][data-n="'+t.dataset.n+'"]'); $('dbody').scrollTop=y; }
+  else if(x==='theme'){ try{localStorage.setItem(LS+'-theme',t.dataset.t)}catch(err){} applyTheme(false); const y=$('dbody').scrollTop; openSettings('[data-d="theme"][data-t="'+t.dataset.t+'"]'); $('dbody').scrollTop=y; }
+  else if(x==='nodate'){ setSet('exam',''); render(); openSettings('#sdate'); } });
 dlg.addEventListener('input',e=>{ if(e.target.id==='sq'){ SR.q=e.target.value; SR.k='all'; searchRun(); } });
-dlg.addEventListener('change',e=>{ if(e.target.id==='sdate'){ setSet('exam',/^\d{4}-\d\d-\d\d$/.test(e.target.value)?e.target.value:''); render(); } });
+dlg.addEventListener('change',e=>{ if(e.target.id==='sdate'){ setSet('exam',/^\d{4}-\d\d-\d\d$/.test(e.target.value)?e.target.value:''); render(); const E=setEffect(), el=$('sdateeff'), pe=$('snpdeff'); if(el){ el.textContent=E.date; el.className=E.date?'note seteff':'vh'; } if(pe)pe.textContent=E.pace; if(!$('dbody').querySelector('[data-d="nodate"]')&&sett().exam)openSettings('#sdate'); } });
 dlg.addEventListener('keydown',e=>{ if(DL.kind!=='search')return;
   if(e.target.id==='sq'&&e.key==='Enter'){ const b=dlg.querySelector('.sres'); if(b){e.preventDefault();b.click();} return; }
   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return; const L=[$('sq'),...dlg.querySelectorAll('.sres')]; const i=L.indexOf(document.activeElement); if(i<0||L.length<2)return;
@@ -1285,53 +1298,67 @@ function lessonIndex(){ const read=S.meta.lessons||{}, chk=S.meta.lchk||{}, nRea
   return h; }
 
 /* ---------- listen mode ---------- */
-const LN={sec:0,src:'',gap:5,run:null};
+const LN={sec:0,src:'',gap:5,n:20,run:null};
 function lnPool(){ let a=S.data.filter(c=>!LN.sec||c.section===LN.sec);
   if(LN.src==='star')a=a.filter(c=>starred(c.id));
   else if(LN.src==='learn')a=a.filter(c=>DIRS.some(d=>{ const s=getS(c.id,d); return s&&status(s)!=='mastered'; }));
   return a; }
 const sayName=c=>c.authors.replace(/\(.*?\)/g,' ').replace(/&/g,' and ').replace(/;/g,',').replace(/\bet al\b\.?/g,'and colleagues').replace(/\s+/g,' ').trim()+', '+c.year;
-function lnWait(ms,R){ return new Promise(r=>{ let left=ms; const iv=setInterval(()=>{ if(R.stop||R.skip){clearInterval(iv);r();return;} if(!R.paused){ left-=100; if(left<=0){clearInterval(iv);r();} } },100); }); }
+function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms; const iv=setInterval(()=>{ if(R.stop||R.skip){clearInterval(iv);r();return;} if(!R.paused){ left-=100; if(count){ const n=Math.ceil(left/1000), el=$('lncount'); if(n!==R.left){ R.left=n; if(el)el.textContent=Math.max(0,n)+' s'; } } if(left<=0){clearInterval(iv);r();} } },100); }); }
 async function lnSay(text,R){ if(R.stop||R.skip)return;
   if(XS.tts&&!R.mute){ try{ await XS.tts.speak(text,{rate:1}); return; }catch(e){ if(R.stop||R.skip)return; if(e&&e.code==='not_granted'){ XS.tts=null; R.mute=true; } else if(e&&e.code==='rate_limited'){ await lnWait(4000,R); } } }
   await lnWait(Math.min(12000,1500+text.length*60),R); }
-async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.phase='q'; lnDraw();
+async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.jump=false; R.phase='q'; lnDraw();
     await lnSay((R.i?'Next. ':'')+'Which study? '+plainMask(c,c.finding,'blank'),R);
-    if(!R.stop&&!R.skip){ R.phase='t'; lnDraw(); await lnWait(LN.gap*1000,R); }
+    if(!R.stop&&!R.skip){ R.phase='t'; R.left=LN.gap; lnDraw(); await lnWait(LN.gap*1000,R,true); }
+    if(R.jump&&!R.stop){ R.skip=false; R.jump=false; }
     if(!R.stop&&!R.skip){ R.phase='a'; lnDraw(); await lnSay(sayName(c)+'.',R); }
     if(!R.stop&&!R.skip)await lnWait(1800,R);
     if(!R.stop)R.i+=R.back?-1:1; R.back=false; if(R.i<0)R.i=0; }
   if(!R.stop)R.done=true; if(LN.run===R&&S.tab==='listen')render(); }
 function lnStart(){ const pool=lnPool().map(c=>c.id); if(!pool.length)return; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-  lnStop(); const R={ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,mute:!XS.tts}; LN.run=R; render(); lnLoop(R); }
+  lnStop(); const R={ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); lnLoop(R); }
 function lnStop(){ const R=LN.run; if(R&&!R.done){ R.stop=true; if(XS.tts)try{XS.tts.stop();}catch(e){} } LN.run=null; }
 function lnDraw(){ if(S.tab==='listen')render(); }
 function vListen(){ const R=LN.run;
   if(!LN.src){ LN.src='learn'; if(!lnPool().length)LN.src='all'; }
   if(!R||R.done){ const pool=lnPool(), nst=S.data.filter(c=>starred(c.id)).length;
     let h='<p class="note" style="margin:0 0 14px;font-size:16px;max-width:760px">Hands-free review for the commute or the gym. You hear a finding, get a few seconds to name the study out loud, then hear the answer. Nothing is graded.</p>';
-    if(R&&R.done)h+='<div class="deckbar"><span>Finished: '+R.ids.length+' citations heard.</span><button class="btn" data-ln="drill">Drill those as flashcards</button></div>';
+    if(R&&R.done){ const mi=R.ids.filter(id=>R.miss[id]);
+      h+='<section class="sess" aria-labelledby="lndone"><h2 id="lndone" style="margin:0 0 4px;font-size:20px">Session done: '+R.ids.length+' citations heard</h2><p class="note" style="margin:0">'+(mi.length?mi.length+' marked “I missed it”. Drill those first while they are fresh.':'Tap “I missed it” on an answer next time and the study shows up here to drill.')+'</p>';
+      h+='<div class="act">'+(mi.length?'<button class="btn main" data-ln="drillmiss">Drill the '+mi.length+' I missed</button>':'')+'<button class="btn'+(mi.length?'':' main')+'" data-ln="drill">Drill all '+R.ids.length+' as flashcards</button></div>';
+      h+='<details style="margin-top:12px"'+(mi.length?' open':'')+'><summary>What you heard</summary><ol class="lnlist">'+R.ids.map(id=>{ const c=S.data.find(x=>x.id===id); return c?'<li'+(R.miss[id]?' class="miss"':'')+'>'+(R.miss[id]?'Missed: ':'')+'<button class="clink" data-cite="'+id+'">'+esc(c.authors)+' '+c.year+'</button> <span class="soft">· '+esc(c.topic)+'</span></li>':''; }).join('')+'</ol></details></section>'; }
     h+='<div class="bar" style="margin-top:0"><select id="lnsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===LN.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select>';
     h+='<select id="lnsrc" aria-label="Which citations">'+[['learn','Citations I am still learning'],['all','Every citation'],['star','Starred citations ('+nst+')']].map(([k,t])=>'<option value="'+k+'"'+(k===LN.src?' selected':'')+'>'+t+'</option>').join('')+'</select>';
-    h+='<select id="lngap" aria-label="Thinking time">'+[3,5,8,12].map(k=>'<option value="'+k+'"'+(k===LN.gap?' selected':'')+'>'+k+' seconds to answer</option>').join('')+'</select></div>';
-    if(pool.length)h+='<div class="act"><button class="btn main" data-ln="start">Start listening <small>'+Math.min(20,pool.length)+' of '+pool.length+' citations, shuffled</small></button></div>';
+    h+='<select id="lngap" aria-label="Thinking time">'+[3,5,8,12].map(k=>'<option value="'+k+'"'+(k===LN.gap?' selected':'')+'>'+k+' seconds to answer</option>').join('')+'</select>';
+    h+='<select id="lnn" aria-label="Session length">'+[10,20,40].map(k=>'<option value="'+k+'"'+(k===LN.n?' selected':'')+'>'+k+' citations (about '+Math.max(1,Math.round(k*(LN.gap+14)/60))+' min)</option>').join('')+'</select></div>';
+    if(pool.length)h+='<div class="act"><button class="btn main" data-ln="start">Start listening <small>'+Math.min(LN.n,pool.length)+' of '+pool.length+' citations, shuffled</small></button></div>';
     else h+='<div class="empty"><p class="big">Nothing in this selection yet.</p><p>'+(LN.src==='learn'?'Cards you have started but not mastered show up here. Do some flashcards first, or choose “Every citation”.':LN.src==='star'?'Star a citation from any flashcard or from All citations and it shows up here.':'Choose another section.')+'</p></div>';
     if(!XS.tts)h+='<p class="note">The voice is available when you open the course in Claude. Without it, this page still steps through the cards on a timer so you can answer out loud.</p>';
     return h; }
   const c=S.data.find(x=>x.id===R.ids[R.i])||S.data.find(x=>x.id===R.ids[R.ids.length-1]);
   let h='<div class="xbar"><div><b>Listening</b><span class="soft"> · '+(R.i+1)+' of '+R.ids.length+'</span></div><div class="testbar" style="margin:0;flex:1 1 200px"><span class="meter" aria-hidden="true"><i style="width:'+(100*R.i/R.ids.length)+'%"></i></span></div></div>';
-  h+='<div class="film" style="min-height:260px"><span class="tag">'+secName(c.section)+'</span><p class="lnow">'+(R.paused?'Paused':R.phase==='q'?'Which study showed this?':R.phase==='t'?'Say the study out loud…':'The answer')+'</p><p class="prompt">'+masked(c)+'</p>'+(R.phase==='a'?'<div class="ans"><h3>'+study(c)+'</h3><p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p></div>':'')+'</div>';
-  h+='<div class="act"><button class="btn main" data-ln="pause">'+(R.paused?'Resume':'Pause')+'</button><button class="btn" data-ln="back"'+(R.i?'':' disabled')+'>Previous</button><button class="btn" data-ln="skip">Skip</button>'+starBtn(c.id)+'<button class="btn" data-ln="stop">Stop</button></div>';
+  const ph=R.phase, st=[['q','Hear it'],['t','Your turn'],['a','Answer']];
+  h+='<ol class="lnsteps" aria-label="Steps for this citation">'+st.map(([k,t])=>'<li'+(k===ph?' class="on" aria-current="step"':'')+'>'+t+(k==='t'&&ph==='t'?' <b id="lncount">'+Math.max(0,R.left==null?LN.gap:R.left)+' s</b>':'')+'</li>').join('')+'</ol>';
+  h+='<div class="film lnfilm" style="min-height:240px"><span class="tag">'+secName(c.section)+'</span><p class="lnow" role="status">'+(R.paused?'Paused':ph==='q'?'Which study showed this?':ph==='t'?'Say the study out loud…':'The answer')+'</p><p class="prompt">'+masked(c)+'</p>'+(ph==='a'?'<div class="ans"><h3>'+study(c)+'</h3><p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p></div>':'')+'<div class="act" style="margin:12px 0 0">'+starBtn(c.id)+'</div></div>';
+  h+='<div class="lnctl">'+(ph==='a'?'<button class="btn main" data-ln="miss" aria-pressed="'+(!!R.miss[c.id])+'">'+(R.miss[c.id]?'Marked to drill: tap to undo':'I missed it')+'</button>':'<button class="btn main" data-ln="reveal">Show the answer now</button>')+'<button class="btn" data-ln="pause">'+(R.paused?'Resume':'Pause')+'</button><button class="btn" data-ln="back"'+(R.i?'':' disabled')+'>Previous</button><button class="btn" data-ln="skip">Next</button><button class="btn" data-ln="stop">Stop</button></div>';
+  h+='<p class="note lnkeys">Keys: Space pause, A show the answer, M missed it, arrow keys previous and next, Esc stop.</p>';
   if(R.mute)h+='<p class="note">Running on a timer without the voice.</p>';
   return h; }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-ln]'); if(!t)return; const x=t.dataset.ln, R=LN.run;
   if(x==='start')lnStart();
   else if(x==='drill'){ if(R)goDeck('Listen session',R.ids.slice()); }
+  else if(x==='drillmiss'){ if(R)goDeck('Missed in Listen',R.ids.filter(id=>R.miss[id])); }
   else if(!R)return;
   else if(x==='stop'){ lnStop(); render(); }
   else if(x==='pause'){ R.paused=!R.paused; if(XS.tts&&!R.mute)try{ R.paused?XS.tts.pause():XS.tts.resume(); }catch(err){} render(); }
+  else if(x==='reveal'){ if(R.phase==='a')return; R.jump=true; R.skip=true; R.paused=false; if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} }
+  else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; render(); }
   else if(x==='skip'||x==='back'){ if(x==='back')R.back=true; R.skip=true; if(R.paused){ R.paused=false; } if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} } });
-$('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else return; render(); });
+$('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else return; render(); });
+document.addEventListener('keydown',e=>{ const R=LN.run; if(S.tab!=='listen'||!R||R.done||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const m={' ':'pause',a:'reveal',A:'reveal',m:'miss',M:'miss',ArrowRight:'skip',ArrowLeft:'back',Escape:'stop'}[e.key]; if(!m)return;
+  if(m===' '&&e.target.tagName==='BUTTON')return; if(m==='miss'&&R.phase!=='a')return; if(m==='back'&&!R.i)return; e.preventDefault(); const b=document.querySelector('[data-ln="'+m+'"]'); if(b)b.click(); });
 
 /* ---------- saving a printable copy ---------- */
 const inRuntime=()=>!!(window.claude&&window.claude.use);
