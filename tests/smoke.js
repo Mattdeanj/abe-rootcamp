@@ -154,6 +154,10 @@ const MOCK = () => {
     for (const g of [0, 2, 3]) { await p.evaluate(() => document.getElementById('reveal').click()); await p.waitForTimeout(80); await p.evaluate(g => document.querySelector('[data-g="' + g + '"]').click(), g); await p.waitForTimeout(80); }
     check(/Session done/.test(await p.locator('#view').innerText()) && (await p.locator('.sess .clink').count()) === 1, name + ' flashcard session summary missing');
     await p.evaluate(() => document.querySelector('[data-sess="drill"]').click()); await p.waitForTimeout(150); check(/Missed this session.*1 citation\./.test(await p.locator('.deckbar').innerText()), name + ' missed-cards deck not opened');
+    // lesson figure as text (job 80)
+    await p.goto(base + '#lesson-diagnosis'); await p.waitForTimeout(300);
+    check((await p.locator('.ftext li').count()) >= 10 && /Pulp necrosis/.test(await p.locator('.ftext').textContent()), name + ' figure text list missing');
+    check(/Pulp diagnoses/.test(await p.locator('#lfdesc').textContent()), name + ' figure description not linked');
     // search (job 76): word-start matching, kind filter, arrow keys, no-result help, recent searches
     await p.goto(base + '#home'); await p.waitForTimeout(300); await p.keyboard.press('/'); await p.waitForTimeout(200);
     await p.fill('#sq', 'resorption'); await p.waitForTimeout(150);
