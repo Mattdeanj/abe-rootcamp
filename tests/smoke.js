@@ -84,6 +84,10 @@ const MOCK = () => {
     await p.goto(base + '#lesson-retreat'); await p.waitForTimeout(300);
     await p.evaluate(() => document.querySelector('[data-lq="0"][data-li="0"]').click()); await p.waitForTimeout(150);
     check(/When to cite/.test(await p.locator('.lqfb').first().innerText()), name + ' lesson check gave no feedback');
+    // rapid fire: a full round ends in a compact result list
+    await p.goto(base + '#rapid'); await p.waitForTimeout(300); await p.click('[data-r="start"]'); await p.waitForTimeout(150);
+    for (let i = 0; i < 20; i++) { await p.evaluate(() => { const n = document.querySelector('[data-r="next"]') || document.querySelector('[data-r="check"]'); if (n) n.click(); }); await p.waitForTimeout(60); }
+    check(await p.locator('.rres li').count() === 10, name + ' rapid fire results missing');
     // quiz: four distinct options; a wrong pick explains what that option was
     await p.goto(base + '#quiz'); await p.waitForTimeout(300);
     const qn = await p.locator('.opts .opt').count(); check(qn === 4, name + ' quiz shows ' + qn + ' options');
