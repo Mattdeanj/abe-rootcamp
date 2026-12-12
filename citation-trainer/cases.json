@@ -49,8 +49,8 @@
  },
  {
   "id": "c05",
-  "title": "Avulsed incisor, 50 minutes dry",
-  "stem": "An 8-year-old's upper central incisor was knocked out at soccer and carried dry in a tissue for 50 minutes. The apex is wide open.",
+  "title": "Avulsed incisor, 90 minutes dry",
+  "stem": "An 8-year-old's upper central incisor was knocked out at soccer and carried dry in a tissue for 90 minutes. The apex is wide open.",
   "ask": "Which guidelines and studies guide replantation and follow-up?",
   "ans": [
    "S06-038",
@@ -238,7 +238,7 @@
  },
  {
   "id": "c19",
-  "title": "Immature necrotic incisor",
+  "title": "Immature necrotic incisor: regenerate or plug?",
   "stem": "A 9-year-old's upper central incisor became necrotic after trauma. The root is short with thin walls and a wide-open apex.",
   "ask": "Which studies inform your choice between regeneration and an apical plug?",
   "ans": [
@@ -338,16 +338,16 @@
  },
  {
   "id": "c27",
-  "title": "Localized swelling, healthy patient",
-  "stem": "A healthy patient has a necrotic #19 with a small, localized vestibular swelling, no fever and no spreading.",
-  "ask": "Do you prescribe antibiotics? Cite US and European guidance.",
+  "title": "Spreading swelling with fever",
+  "stem": "A previously healthy adult has a necrotic #19 with swelling spreading below the border of the mandible, a temperature of 38.6 °C, malaise and mild trismus. Breathing and swallowing are normal.",
+  "ask": "Are antibiotics indicated now, and which one first? Cite US and European guidance.",
   "ans": [
    "S07-016",
    "S07-028",
-   "S07-017",
-   "S07-029"
+   "S07-029",
+   "S07-019"
   ],
-  "why": "Drain and remove the cause. Penicillin added nothing to drainage for a localized abscess (Fouad, Rivera & Walton 1996), and the ADA guideline (Lockhart 2019), the ESE position statement (Segura-Egea 2018) and the AAE 2017 guidance all reserve antibiotics for spreading or systemic infection."
+  "why": "Spreading infection with systemic signs is the situation where antibiotics are indicated, as an adjunct to drainage and removing the source: the ADA guideline (Lockhart 2019) and the ESE position statement (Segura-Egea 2018) both reserve them for this. The AAE 2017 guidance puts amoxicillin first, adding clavulanate or metronidazole if there is no improvement, and amoxicillin-clavulanate and clindamycin covered nearly all abscess isolates (Baumgartner & Xia 2003). Difficulty breathing or swallowing would mean same-day hospital referral."
  },
  {
   "id": "c28",
@@ -363,7 +363,7 @@
  },
  {
   "id": "c29",
-  "title": "Immature necrotic incisor",
+  "title": "Regenerative protocol, step by step",
   "stem": "A 9-year-old's #8 is necrotic with an open apex after trauma. No mobility, small lesion.",
   "ask": "Describe the regenerative steps and which document sets them.",
   "ans": [

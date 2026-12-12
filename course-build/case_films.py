@@ -88,6 +88,25 @@ add('m46',incisor(cx=150)+blob(150,338,42,30),
 add('m47',incisor(cx=150,extra=resto('M116 52 Q150 34 184 52 L180 80 L120 80 Z')+caries('M146 78 Q166 80 170 92 Q162 108 152 112 Q140 98 146 78 Z'))+wpdl(150,318)+blob(150,336,18,12,DARK,.8),
     'Lower premolar with recurrent caries under a restoration reaching the pulp, a widened apical PDL space and a small periapical radiolucency')
 
+# ---- round 3 (job 103) ----
+def nopdl(t): return t.replace(f'stroke="{PDL}" stroke-width="4"',f'stroke="{DENT}" stroke-width="4"').replace('class="ld"','class="ld" visibility="hidden"')
+add('m05',incisor()+f'<path d="M122 150 q14 -12 32 -2 q14 16 -2 30 q-18 10 -30 -6 z" fill="{DARK}" opacity=".7" filter="url(#xrles)"/>'
+    +''.join(f'<circle cx="{128+i*6}" cy="{158+(i%3)*7}" r="2.5" fill="{DENT}" opacity=".7"/>' for i in range(5))
+    +f'<path d="M145 140 L147 196 M155 140 L153 196" stroke="{DENT}" stroke-width="1.8" fill="none" opacity=".9"/>',
+    'Upper incisor with an irregular, mottled radiolucency at the cervical third of the root; the canal outline runs intact through it')
+add('m23',incisor(fill=True,extra=f'<rect x="141" y="66" width="18" height="170" rx="6" fill="{WHITE}"/>')+jlesion('M118 176 Q106 270 140 340')+cone(272,214,182,236),
+    'Upper premolar with a long, wide post and a root filling, a J-shaped radiolucency running down the mesial root surface to the apex, and a gutta-percha cone pointing to mid-root')
+add('m24',openapex(cx=88,root_end=300)+openapex(cx=212,root_end=300),
+    'Two upper central incisors with short roots, thin root walls and wide-open apices; no fracture line and no displacement')
+add('m28',incisor(canal=False,extra=f'<path d="M138 80 Q150 66 162 80 L157 188 L143 188 Z" fill="{CAN}"/>'
+    f'<path d="M147 186 Q140 250 142 316" stroke="{CAN}" stroke-width="5" fill="none"/><path d="M147 186 Q140 250 142 314" stroke="{WHITE}" stroke-width="1.6" fill="none"/>'
+    f'<path d="M153 188 Q166 250 157 316" stroke="{CAN}" stroke-width="2.4" fill="none"/>')+blob(150,338,28,20),
+    'Lower premolar whose canal narrows abruptly in the middle third and divides into two; a file sits in the buccal canal only, and there is a periapical radiolucency')
+add('m32',fused()+f'<path d="M108 280 Q116 318 131 337 Q150 350 169 337 Q184 318 192 280" stroke="{DARK}" stroke-width="7" fill="none" opacity=".9"/>',
+    'Lower second molar with fused, conical roots, a single wide canal shadow and a widened PDL space at the apex')
+add('m42',nopdl(incisor(cx=92,top=70,root_end=340))+incisor(cx=208,top=30,root_end=300),
+    'Two upper central incisors: the left one sits higher in the bone than its neighbour, with no PDL space or lamina dura around its root; closed apex, no fracture')
+
 json.dump(F,open(os.path.join(ROOT,'citation-trainer','case_films.json'),'w'),ensure_ascii=False)
 if os.environ.get('XRAY_PREVIEW'):
     open(os.environ['XRAY_PREVIEW'],'w').write('<!DOCTYPE html><html><body style="margin:0;display:flex;flex-wrap:wrap;gap:6px;background:#fff">'+''.join('<div style="width:230px">'+v['svg']+'<div style="font:12px sans-serif">'+k+'</div></div>' for k,v in F.items())+'</body></html>')

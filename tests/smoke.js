@@ -219,7 +219,8 @@ const MOCK = () => {
     check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner score tally wrong');
     check(/2\/10/.test(await p.locator('.cshbar').innerText()), name + ' examiner bar does not show the tally');
     await p.reload(); await p.waitForTimeout(400); check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner scores not kept after reload');
-    // case film (job 75): m05 has none, m07 has one that enlarges on tap
+    // case film (job 75): m11 has none, m07 has one that enlarges on tap
+    await p.goto(base + '#casesheet/m11'); await p.waitForTimeout(300);
     check(!(await p.locator('.cfilm').count()), name + ' film shown for a case without one');
     await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300);
     check((await p.locator('.cfilm svg').count()) === 1, name + ' case film missing on m07');
