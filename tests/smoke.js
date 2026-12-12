@@ -80,6 +80,10 @@ const MOCK = () => {
     await p.click('.cnav [aria-label="Previous case"]'); await p.waitForTimeout(100);
     await p.click('.chk label >> nth=0'); await p.click('#csub'); await p.waitForTimeout(150);
     check(await p.locator('.chk .cv').filter({ hasText: /Right|Missed|Not for this case/ }).count() >= 1, name + ' case drill options have no verdicts'); await p.click('#cagain');
+    // lesson check-yourself: answering shows which study it was and when to cite it
+    await p.goto(base + '#lesson-retreat'); await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('[data-lq="0"][data-li="0"]').click()); await p.waitForTimeout(150);
+    check(/When to cite/.test(await p.locator('.lqfb').first().innerText()), name + ' lesson check gave no feedback');
     // quiz: four distinct options; a wrong pick explains what that option was
     await p.goto(base + '#quiz'); await p.waitForTimeout(300);
     const qn = await p.locator('.opts .opt').count(); check(qn === 4, name + ' quiz shows ' + qn + ' options');
