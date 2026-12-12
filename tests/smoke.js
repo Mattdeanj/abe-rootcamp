@@ -137,6 +137,9 @@ const MOCK = () => {
     check(await p.locator('.xgrade .model').count() === 1, name + ' model answer missing'); await shot('exam_graded');
     await p.click('[data-x="quit"]'); await p.waitForTimeout(200);
     if (!mock) check(await p.locator('.xnext a[href="#sprint"]').count() === 1, name + ' results lack the work-on-next panel');
+    check(/1\. Radiographic Examination/.test(await p.locator('.xrevsec').first().innerText()), name + ' results not grouped by section');
+    await p.click('[data-x="revall"]'); check(await p.evaluate(() => [...document.querySelectorAll('#view details.xcase')].every(d => d.open)), name + ' open every answer did not work');
+    if (mock) { await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-mock-case-results/.test(f)), name + ' results copy not saved'); }
     check(await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.exams; return !!(e && e.m01 && e.m01.secs && e.m01.hist.length === 1); }), name + ' exam result not stored with section scores');
     await p.goto(base + '#progress'); await p.waitForTimeout(300); check(await p.locator('.ready .pill').count() === 1, name + ' progress shows no mock score'); await shot('progress2');
     check(/Study next/.test(await p.locator('#view').innerText()), name + ' progress has no study-next plan');
