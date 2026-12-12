@@ -3451,35 +3451,34 @@
  },
  {
   "id": "m13",
-  "title": "Pink spot on an upper incisor",
-  "teeth": "#8",
-  "patient": "27-year-old man",
-  "cc": "\"My dentist saw a pink spot near the gum on my front tooth.\"",
-  "history": "Healthy. No medications. Orthodontic treatment as a teenager; #8 was bleached internally 6 years ago after it darkened following a sports injury at 16. No allergies.",
-  "exam": "#8 has a pink discolouration at the cervical third of the labial surface. Probing 3 mm all round; bleeding and a hard, irregular cavity edge felt at the cervical labial gingival margin. No mobility. No caries.",
-  "tests": "#8: normal response to cold and EPT. Percussion and palpation: normal. #7 and #9: normal.",
-  "images": "Periapical radiograph: an irregular, mottled radiolucency over the cervical third of the root; the canal outline can be traced through it. CBCT: labial portal of entry at the CEJ; the lesion extends one-third into the root and wraps around about 120 degrees of the circumference but has not reached the pulp.",
+  "title": "Resorption from the palate that reaches the pulp",
+  "teeth": "#7",
+  "patient": "34-year-old woman",
+  "cc": "\"My upper front tooth has been aching on and off, and cold makes it linger.\"",
+  "history": "Healthy. No medications. Fixed orthodontic treatment for 2 years, finished 3 years ago; #7 was moved to close a space. No trauma, no bleaching. No allergies.",
+  "exam": "#7 looks normal from the labial; no pink spot. At the palatal gingival margin there is a small cavity with a hard, irregular edge; probing into it causes heavy bleeding. Probing 2-3 mm elsewhere. Not mobile. No caries.",
+  "tests": "#7: cold gives a sharp pain that lingers about 10 seconds; she had two episodes of spontaneous aching last week. Percussion and palpation: normal. #6 and #8: normal.",
+  "images": "Periapical radiographs at two angles: an irregular, mottled radiolucency over the cervical third of the root that shifts with the tube angle; the canal outline is faint where they overlap. Limited-field CBCT: palatal portal of entry just below the CEJ; the lesion reaches the coronal third of the root, wraps around about 200 degrees of the circumference and has broken into the canal at one point. Apical tissues normal.",
   "sections": [
    {
     "n": 1,
     "questions": [
      {
-      "q": "What do you see, and how do you tell external from internal resorption on a radiograph?",
+      "q": "How do you know this is external and not internal resorption?",
       "key": [
-       "Irregular mottled radiolucency at the cervical root",
-       "Canal outline stays intact through the lesion, so it is external",
-       "A shift (parallax) film moves an external lesion with the tube; internal stays centred"
+       "External resorption shifts with the tube angle (parallax); internal stays centred on the canal",
+       "Irregular, mottled outline; the canal outline can still be traced through it"
       ],
       "cites": [
        "S04-014"
       ]
      },
      {
-      "q": "Why order a CBCT here?",
+      "q": "Why take a CBCT, and what do you need from it?",
       "key": [
-       "To see the portal of entry, height, circumferential spread and pulp proximity",
-       "Sets the classification and whether the tooth can be treated",
-       "Supported by the AAE/AAOMR and ESE position statements for resorption"
+       "2D films cannot show the portal, height, circumferential spread or pulp involvement",
+       "Those set the classification and whether external or internal repair is possible",
+       "Limited field of view, justified because the films leave the question unanswered"
       ],
       "cites": [
        "S01-007",
@@ -3488,59 +3487,60 @@
       ]
      }
     ],
-    "followup": "Which CBCT field of view and voxel size would you choose?"
+    "followup": "What on the CBCT tells you that external repair alone would be hard?"
    },
    {
     "n": 2,
     "questions": [
      {
-      "q": "Why is the pulp still responsive?",
+      "q": "ECR usually tests normal. Why is this pulp symptomatic?",
       "key": [
-       "The pericanalar resorption-resistant sheet (predentin and dentin around the canal) protects the pulp until late",
-       "Pulp tests are usually normal in external cervical resorption"
+       "The pericanalar resorption-resistant sheet normally protects the pulp",
+       "Here the lesion has broken into the canal, so bacteria from the portal reach the pulp"
       ],
       "cites": [
        "S04-018"
       ]
      },
      {
-      "q": "What does the hard edge and bleeding on probing tell you?",
+      "q": "Why is there no pink spot?",
       "key": [
-       "Probing into the resorptive cavity, often with profuse bleeding from granulation tissue",
-       "Helps separate it from caries or a periodontal pocket"
+       "The pink colour is vascular resorptive tissue showing through thin labial tooth structure",
+       "A palatal lesion is hidden from the labial and is found by probing the palatal margin"
       ],
       "cites": [
-       "S04-014"
+       "S04-018"
       ]
      }
     ],
-    "followup": "What does the pink spot represent?"
+    "followup": "How would you examine the palatal margin to find the portal?"
    },
    {
     "n": 3,
     "questions": [
      {
-      "q": "Does his history change the plan?",
+      "q": "Does her history change the plan?",
       "key": [
-       "Healthy, so no changes",
-       "Previous trauma, orthodontics and internal bleaching are risk factors to record"
+       "Healthy: no medical changes",
+       "Orthodontic treatment is a recognised predisposing factor: record it"
       ],
       "cites": [
-       "S06-031"
+       "S04-012"
       ]
      },
      {
-      "q": "Do you need antibiotic prophylaxis for surgical repair?",
+      "q": "Should she have antibiotics?",
       "key": [
-       "No: healthy patient",
-       "Prophylaxis only for high-risk cardiac conditions"
+       "No: irreversible pulpitis with no spreading infection",
+       "Antibiotics do not relieve pulpitis pain"
       ],
       "cites": [
-       "S03-018"
+       "S07-029",
+       "S07-018"
       ]
      }
     ],
-    "followup": "Which other systemic conditions are linked to multiple resorptions?"
+    "followup": "Which other predisposing factors would you ask about?"
    },
    {
     "n": 4,
@@ -3548,19 +3548,19 @@
      {
       "q": "What is your diagnosis?",
       "key": [
-       "Normal pulp, normal apical tissues",
-       "External cervical (invasive) resorption"
+       "Symptomatic irreversible pulpitis, normal apical tissues",
+       "External cervical resorption of #7 with pulp involvement"
       ],
       "cites": [
        "S04-001",
-       "S04-012"
+       "S04-018"
       ]
      },
      {
       "q": "How would you classify it?",
       "key": [
        "Heithersay class 3: into the coronal third of the root",
-       "Patel 3D: height 2 (to the coronal third), circumference B (90-180 degrees), no pulp involvement (d)"
+       "Patel 3D: height 2, circumference C (180-270 degrees), pulp involvement p: 2Cp"
       ],
       "cites": [
        "S04-012",
@@ -3568,35 +3568,34 @@
       ]
      }
     ],
-    "followup": "How does the Patel classification improve on Heithersay's?"
+    "followup": "Why does the Patel classification help more than Heithersay's for this tooth?"
    },
    {
     "n": 5,
     "questions": [
      {
-      "q": "What causes external cervical resorption?",
+      "q": "What caused it?",
       "key": [
-       "Damage to the protective cementum/precementum below the epithelial attachment",
-       "Then a stimulus that keeps clastic cells active",
-       "Tronstad: both an injury and a stimulus are needed"
+       "Damage to the protective precementum below the epithelial attachment",
+       "Then a stimulus that keeps the clastic cells active",
+       "Orthodontic tooth movement is a predisposing factor"
       ],
       "cites": [
        "S05-021",
-       "S04-018"
+       "S04-012"
       ]
      },
      {
-      "q": "How could the internal bleaching have contributed?",
+      "q": "Why does the lesion spread around the root before it reaches the pulp?",
       "key": [
-       "30% hydrogen peroxide, especially with heat, can diffuse through dentin and cementum defects",
-       "This can denature dentin and trigger an inflammatory reaction in the PDL"
+       "The pericanalar resorption-resistant sheet resists resorption, so the lesion tunnels around the canal"
       ],
       "cites": [
-       "S08-016"
+       "S04-018"
       ]
      }
     ],
-    "followup": "How is ECR different from inflammatory resorption after an avulsion?"
+    "followup": "How is ECR different from internal inflammatory resorption?"
    },
    {
     "n": 6,
@@ -3604,82 +3603,90 @@
      {
       "q": "What is your treatment plan?",
       "key": [
-       "External repair: flap, remove the resorptive tissue, 90% trichloroacetic acid to the lesion, restore with glass ionomer or composite (Heithersay)",
-       "RCT only if the pulp is exposed or becomes involved",
-       "Monitor or extract if not treatable"
+       "Root canal treatment: the pulp is involved and irreversibly inflamed",
+       "Internal repair: remove the resorptive tissue from inside the tooth through the access and seal the defect",
+       "Chosen because a palatal portal with spread over 180 degrees is hard to reach from outside",
+       "ESE options: external repair, internal repair, intentional replantation, monitoring or extraction"
       ],
       "cites": [
-       "S06-031",
-       "S04-018"
+       "S04-018",
+       "S09-027"
       ]
      },
      {
-      "q": "What are the alternatives if it were Heithersay class 4?",
+      "q": "What are the alternatives?",
       "key": [
-       "Usually not treatable predictably: monitor until symptoms, or extract",
-       "Intentional replantation in selected cases"
+       "External repair through a palatal flap (Heithersay: trichloroacetic acid, curettage, glass ionomer), with the RCT",
+       "Intentional replantation when surgery is not feasible (about 88% survival)",
+       "Extraction and an implant: survival similar to a restored root-filled tooth"
       ],
       "cites": [
        "S06-031",
-       "S09-016",
-       "S06-034"
+       "S06-034",
+       "S09-012"
       ]
      }
     ],
-    "followup": "Why does Heithersay use trichloroacetic acid?"
+    "followup": "When would you add a palatal flap to the internal approach?"
    },
    {
     "n": 7,
     "questions": [
      {
-      "q": "How does trichloroacetic acid work here?",
+      "q": "Why must all the resorptive tissue be removed?",
       "key": [
-       "Coagulation necrosis of the resorptive tissue, including clastic cells in small channels",
-       "Lets you remove it with less bleeding"
+       "Clastic cells in the tissue and its channels keep resorbing while the stimulus remains",
+       "Trichloroacetic acid is used in external repair to reach tissue in small channels"
       ],
       "cites": [
+       "S05-021",
        "S06-031"
       ]
      },
      {
-      "q": "Why does the pulp resist the resorption?",
+      "q": "Why seal the defect with a calcium silicate cement?",
       "key": [
-       "The pericanalar resorption-resistant sheet and the lack of clastic precursors inside an intact pulp"
+       "Biocompatible, sets in moisture and forms calcium hydroxide that supports hard tissue",
+       "Works like a perforation repair, which heals in about 86%"
       ],
       "cites": [
-       "S04-018"
+       "S07-023",
+       "S08-011"
       ]
      }
     ],
-    "followup": "Which restorative material would you choose for a subgingival defect and why?"
+    "followup": "How does sodium hypochlorite help inside the lesion?"
    },
    {
     "n": 8,
     "questions": [
      {
-      "q": "What complications could occur during repair?",
+      "q": "What could go wrong?",
       "key": [
-       "Pulp exposure needing VPT or RCT",
-       "Gingival recession and an aesthetic defect",
-       "Incomplete removal and recurrence"
+       "Cement pushed through the portal into the PDL or gingiva",
+       "Recurrence from tissue left in channels",
+       "Weak cervical root that later fractures",
+       "Persistent palatal pocket"
       ],
       "cites": [
-       "S06-031"
+       "S09-027",
+       "S04-018"
       ]
      },
      {
-      "q": "You expose the pulp. What do you do?",
+      "q": "Six months later the palatal margin bleeds again. What do you do?",
       "key": [
-       "Partial pulpotomy or pulp cap with a calcium silicate if the pulp is healthy",
-       "Otherwise RCT"
+       "Suspect recurrence or a failed seal",
+       "Limited CBCT to see the extent",
+       "Flap to clean and seal from outside, or extract if it cannot be restored"
       ],
       "cites": [
-       "S06-019",
-       "S06-036"
+       "S04-018",
+       "S01-007"
       ]
      }
     ],
-    "followup": "How would you manage recession after the repair?"
+    "followup": "How would you protect the weakened cervical root when you restore it?"
    },
    {
     "n": 9,
@@ -3687,59 +3694,59 @@
      {
       "q": "What is the prognosis?",
       "key": [
-       "Class 1-2 close to 100% with Heithersay's treatment",
-       "Class 3 about 78%",
-       "Class 4 about 12% (Heithersay 1999)",
-       "A 2026 multi-centre study found Heithersay class did not predict survival, while spread over 180 degrees and internal repair did worse (Patel 2026)"
+       "Guarded",
+       "Patel 2026 (296 teeth): survival 95% at 1 year and about 86% at 5 years; internal repair and spread over 180 degrees did worse",
+       "Heithersay class did not predict survival in that study"
       ],
       "cites": [
-       "S09-016",
        "S09-027"
       ]
      },
      {
-      "q": "What factors lower the prognosis?",
+      "q": "What would make you favour extraction and an implant?",
       "key": [
-       "Greater height and circumference",
-       "Pulp involvement",
-       "Inaccessible palatal or proximal portal"
+       "More height or spread on the CBCT (middle third, near-circumferential)",
+       "Too little sound cervical structure to restore",
+       "Implant and restored root-filled tooth survival are similar"
       ],
       "cites": [
        "S04-013",
-       "S09-016",
-       "S09-027"
+       "S09-012",
+       "S09-025"
       ]
      }
     ],
-    "followup": "When would you rather extract and place an implant?"
+    "followup": "How would you explain the guarded prognosis to her?"
    },
    {
     "n": 10,
     "questions": [
      {
-      "q": "How do you follow him up?",
+      "q": "How do you follow her up?",
       "key": [
        "Clinical and radiographic review at 6 and 12 months, then yearly",
-       "Repeat a limited CBCT if recurrence is suspected"
+       "At least 1 year, and up to 4 years if healing is incomplete",
+       "Limited CBCT if recurrence is suspected"
       ],
       "cites": [
+       "S10-004",
        "S04-018",
        "S01-007"
       ]
      },
      {
-      "q": "What signs would show recurrence?",
+      "q": "What signs would show failure?",
       "key": [
-       "New bleeding or a cavity at the margin",
-       "Radiographic enlargement of the defect",
-       "New pink discolouration"
+       "New bleeding or a cavity at the palatal margin",
+       "An enlarging radiolucency",
+       "A sinus tract or a new apical lesion"
       ],
       "cites": [
        "S04-018"
       ]
      }
     ],
-    "followup": "Would you screen his other incisors? How?"
+    "followup": "Would you screen her other teeth that were moved orthodontically? How?"
    }
   ]
  },
@@ -9346,263 +9353,62 @@
  },
  {
   "id": "m34",
-  "title": "Molar that hurts on biting, pulp still alive",
+  "title": "Lower molar split in two",
   "teeth": "#19",
-  "patient": "52-year-old man",
-  "cc": "\"Sharp pain on my lower left when I bite on something hard, then it lets go.\"",
-  "history": "Healthy. Grinds his teeth at night. No allergies.",
-  "exam": "#19 has a large MO amalgam. A mesiodistal crack line visible on the distal marginal ridge under magnification. Probing 3 mm all around except 6 mm narrow pocket on the lingual. Not mobile.",
-  "tests": "#19: normal cold response, no lingering. Pain on release when biting a cusp-test device on the distolingual cusp. Percussion: normal.",
-  "images": "Periapical radiograph: MO amalgam; no lesion; normal PDL. Bitewing: no caries. Limited-field CBCT: no bone loss pattern, no visible fracture line.",
+  "patient": "61-year-old woman",
+  "cc": "\"Part of my back tooth moves when I chew, and it hurts.\"",
+  "history": "Type 2 diabetes on metformin; HbA1c 7.1% last month. Chews ice. No allergies.",
+  "exam": "#19 has a large MOD amalgam. A crack runs mesiodistally across both marginal ridges and continues below the gingiva on the mesial and distal. When a wedge is placed between the cusps, the lingual cusps move separately from the buccal. Probing 3 mm except an 8 mm narrow pocket at the mid-lingual. Gingiva swollen at the lingual.",
+  "tests": "#19: cold gives a sharp pain that lingers about 15 seconds; it has kept her awake twice this week. Tender to percussion and to biting. Palpation normal. #18 has a large amalgam and a faint crack line on the distal marginal ridge; it tests normal.",
+  "images": "Periapical radiograph: MOD amalgam; slight widening of the PDL at the mesial root; no fracture line. Limited-field CBCT: a narrow vertical bone defect on the lingual between the roots, reaching the furcation; no fracture line visible.",
   "sections": [
    {
     "n": 1,
     "questions": [
      {
-      "q": "Why can't you see the crack on the films?",
+      "q": "Why don't the films show the split?",
       "key": [
-       "Cracks show only when the beam is parallel and the parts separate"
+       "A fracture shows only when the beam runs nearly parallel to its plane",
+       "A mesiodistal split runs across a buccolingual beam, so it stays hidden"
       ],
       "cites": [
-       "S01-012",
-       "S04-016"
+       "S01-012"
       ]
      },
      {
-      "q": "Does a normal CBCT rule out a crack?",
+      "q": "What does the CBCT add, and what are its limits?",
       "key": [
-       "No: CBCT detects fractures poorly unless the separation is wide"
+       "Shows the pattern of bone loss: a narrow defect that follows the fracture",
+       "Fracture lines show only when the parts separate by more than about 50 micrometres",
+       "Metal restorations add artefacts; limited field of view only when it changes the plan"
       ],
       "cites": [
        "S04-016",
-       "S01-011"
+       "S01-011",
+       "S01-007"
       ]
      }
     ],
-    "followup": "When is CBCT useful for a cracked tooth?"
+    "followup": "What would a J-shaped radiolucency suggest?"
    },
    {
     "n": 2,
     "questions": [
      {
-      "q": "What classic signs point to a cracked tooth?",
+      "q": "Which finding shows the tooth is split rather than cracked?",
       "key": [
-       "Pain on biting, especially on release, and to cold"
-      ],
-      "cites": [
-       "S02-014"
-      ]
-     },
-     {
-      "q": "How else do you find the crack?",
-      "key": [
-       "Transillumination, staining, removing the restoration under magnification",
-       "Probe around the tooth"
+       "The segments move separately when wedged",
+       "The crack crosses both marginal ridges and runs below the gingiva"
       ],
       "cites": [
        "S02-015"
       ]
-     }
-    ],
-    "followup": "What does pain on release tell you?"
-   },
-   {
-    "n": 3,
-    "questions": [
-     {
-      "q": "Does anything in the medical history change your treatment?",
-      "key": [
-       "Healthy; bruxism is a risk factor"
-      ],
-      "cites": [
-       "S04-015"
-      ]
      },
      {
-      "q": "What risk factors does he have?",
+      "q": "What does the narrow 8 mm lingual pocket tell you?",
       "key": [
-       "Age, a lower molar, large non-bonded restoration, grinding"
-      ],
-      "cites": [
-       "S04-015"
-      ]
-     }
-    ],
-    "followup": "What would you recommend for his bruxism?"
-   },
-   {
-    "n": 4,
-    "questions": [
-     {
-      "q": "What is your diagnosis?",
-      "key": [
-       "Cracked tooth, #19, with normal pulp or reversible pulpitis",
-       "Normal apical tissues"
-      ],
-      "cites": [
-       "S02-015",
-       "S04-001"
-      ]
-     },
-     {
-      "q": "What does the 6 mm narrow pocket suggest?",
-      "key": [
-       "The crack may extend down the root: worse prognosis"
-      ],
-      "cites": [
-       "S09-014",
-       "S09-024"
-      ]
-     }
-    ],
-    "followup": "How would you tell a cracked tooth from a split tooth?"
-   },
-   {
-    "n": 5,
-    "questions": [
-     {
-      "q": "Why do cracked teeth hurt?",
-      "key": [
-       "Movement of the segments moves fluid in the dentinal tubules"
-      ],
-      "cites": [
-       "S05-014"
-      ]
-     },
-     {
-      "q": "How do bacteria reach the pulp?",
-      "key": [
-       "Through the crack line, causing pulpitis and later necrosis"
-      ],
-      "cites": [
-       "S02-015"
-      ]
-     }
-    ],
-    "followup": "Which theory explains dentin sensitivity?"
-   },
-   {
-    "n": 6,
-    "questions": [
-     {
-      "q": "How do you treat it?",
-      "key": [
-       "Remove the restoration and confirm the crack's extent",
-       "Bond and protect with full cuspal coverage (crown or onlay)",
-       "RCT only if irreversible pulpitis or necrosis"
-      ],
-      "cites": [
-       "S09-015",
-       "S09-029"
-      ]
-     },
-     {
-      "q": "How often will he need RCT after the crown?",
-      "key": [
-       "About 21% of cracked teeth with reversible pulpitis needed RCT within 6 months"
-      ],
-      "cites": [
-       "S09-015"
-      ]
-     }
-    ],
-    "followup": "Would you place an orthodontic band first?"
-   },
-   {
-    "n": 7,
-    "questions": [
-     {
-      "q": "Why does cuspal coverage help?",
-      "key": [
-       "Stops the segments flexing and the crack spreading"
-      ],
-      "cites": [
-       "S06-017"
-      ]
-     },
-     {
-      "q": "Why keep the pulp vital if possible?",
-      "key": [
-       "Vital cracked teeth have high tooth survival"
-      ],
-      "cites": [
-       "S09-029"
-      ]
-     }
-    ],
-    "followup": "What material would you use for the crown and why?"
-   },
-   {
-    "n": 8,
-    "questions": [
-     {
-      "q": "What can go wrong?",
-      "key": [
-       "Crack progresses to a split tooth",
-       "Pulp necrosis later",
-       "Persistent pocket"
-      ],
-      "cites": [
-       "S09-014",
-       "S09-015"
-      ]
-     },
-     {
-      "q": "What lowers survival after RCT?",
-      "key": [
-       "Pocket over 3 mm, terminal tooth, multiple cracks"
-      ],
-      "cites": [
-       "S09-024",
-       "S09-014"
-      ]
-     }
-    ],
-    "followup": "When would you recommend extraction?"
-   },
-   {
-    "n": 9,
-    "questions": [
-     {
-      "q": "What is the prognosis?",
-      "key": [
-       "Vital cracked teeth: tooth survival about 93-98% at 1-6 years",
-       "If RCT is needed, survival about 84% at 5 years",
-       "The deep pocket lowers it"
-      ],
-      "cites": [
-       "S09-029",
-       "S09-024"
-      ]
-     },
-     {
-      "q": "How would you explain this to him?",
-      "key": [
-       "Good if the crack stays coronal and the tooth is crowned; guarded with the lingual pocket"
-      ],
-      "cites": [
-       "S09-024"
-      ]
-     }
-    ],
-    "followup": "What does the pocket depth do to survival?"
-   },
-   {
-    "n": 10,
-    "questions": [
-     {
-      "q": "How do you follow it up?",
-      "key": [
-       "Pulp tests and probing at 6 months, then yearly"
-      ],
-      "cites": [
-       "S10-004"
-      ]
-     },
-     {
-      "q": "What signs mean the crack is spreading?",
-      "key": [
-       "Deeper pocket, sinus tract, J-shaped lesion"
+       "An isolated narrow pocket follows a fracture down the root",
+       "It points to bone loss along the fracture"
       ],
       "cites": [
        "S02-016",
@@ -9610,7 +9416,240 @@
       ]
      }
     ],
-    "followup": "What would you do if the pocket deepened to 9 mm?"
+    "followup": "How would you confirm the extent before you decide?"
+   },
+   {
+    "n": 3,
+    "questions": [
+     {
+      "q": "How does her diabetes affect your plan?",
+      "key": [
+       "Fair control (HbA1c 7.1%): treat normally, eat and take medication as usual on the day",
+       "Diabetes is linked to more loss of root-filled teeth and poorer healing of lesions: relevant if she wants to keep the tooth"
+      ],
+      "cites": [
+       "S03-004",
+       "S03-003",
+       "S03-005"
+      ]
+     },
+     {
+      "q": "Does she need antibiotics after the extraction?",
+      "key": [
+       "No routine antibiotics",
+       "Only for spreading infection with systemic signs"
+      ],
+      "cites": [
+       "S07-029"
+      ]
+     }
+    ],
+    "followup": "Which diabetic patient would you discuss with the physician before surgery?"
+   },
+   {
+    "n": 4,
+    "questions": [
+     {
+      "q": "What is your diagnosis?",
+      "key": [
+       "Symptomatic irreversible pulpitis",
+       "Symptomatic apical periodontitis",
+       "Split tooth, #19"
+      ],
+      "cites": [
+       "S04-001",
+       "S02-015"
+      ]
+     },
+     {
+      "q": "Where does a split tooth sit among the AAE fracture types?",
+      "key": [
+       "Craze line, fractured cusp, cracked tooth, split tooth, vertical root fracture",
+       "A split tooth is a cracked tooth that has run its course: complete, with separable segments",
+       "A cracked tooth is incomplete: pain on biting and to cold"
+      ],
+      "cites": [
+       "S02-015",
+       "S02-014"
+      ]
+     }
+    ],
+    "followup": "How would a vertical root fracture present differently?"
+   },
+   {
+    "n": 5,
+    "questions": [
+     {
+      "q": "How does a cracked tooth become a split tooth?",
+      "key": [
+       "The crack grows under repeated loading",
+       "Risk factors: older age, a lower molar, a large non-bonded restoration; ice chewing adds load"
+      ],
+      "cites": [
+       "S04-015",
+       "S02-015"
+      ]
+     },
+     {
+      "q": "Why is the pulp inflamed?",
+      "key": [
+       "Bacteria enter along the crack and reach the pulp",
+       "Pulp disease follows bacteria"
+      ],
+      "cites": [
+       "S05-020",
+       "S05-001"
+      ]
+     }
+    ],
+    "followup": "Why are lower molars the teeth that crack most often?"
+   },
+   {
+    "n": 6,
+    "questions": [
+     {
+      "q": "What is your treatment plan?",
+      "key": [
+       "A mesiodistal split through the tooth cannot be kept as one: extract",
+       "Replace with an implant or a bridge",
+       "If the split were oblique and the loose segment ended just below the gingiva, remove the segment and restore, with RCT if needed"
+      ],
+      "cites": [
+       "S02-015",
+       "S09-025"
+      ]
+     },
+     {
+      "q": "She asks to save it with a root canal and a crown. What do you tell her?",
+      "key": [
+       "RCT and a crown cannot hold separated segments together predictably",
+       "Cracked tooth survival figures apply to incomplete cracks, not to a split tooth",
+       "Implant and restored root-filled tooth survival are similar, so extraction does not mean a worse long-term result"
+      ],
+      "cites": [
+       "S02-015",
+       "S09-024",
+       "S09-012"
+      ]
+     }
+    ],
+    "followup": "If the split ran buccolingually through the furcation, what option would open up?"
+   },
+   {
+    "n": 7,
+    "questions": [
+     {
+      "q": "Why does a crown often save a cracked tooth but not a split one?",
+      "key": [
+       "Cuspal coverage stops an incomplete crack flexing and spreading",
+       "Once the segments separate, bacteria live in the fracture and the PDL beside it"
+      ],
+      "cites": [
+       "S06-017",
+       "S09-029",
+       "S02-015"
+      ]
+     },
+     {
+      "q": "Why does bone break down along the fracture?",
+      "key": [
+       "Bacteria in the fracture line keep the PDL inflamed",
+       "Cytokines such as IL-1 and TNF drive the bone resorption"
+      ],
+      "cites": [
+       "S05-016",
+       "S02-016"
+      ]
+     }
+    ],
+    "followup": "Why does this matter for the implant site?"
+   },
+   {
+    "n": 8,
+    "questions": [
+     {
+      "q": "What could go wrong if you tried to keep it?",
+      "key": [
+       "Persistent pain",
+       "The segments keep separating",
+       "The pocket deepens and bone is lost, which harms a later implant site"
+      ],
+      "cites": [
+       "S09-024",
+       "S02-016"
+      ]
+     },
+     {
+      "q": "How could this split have been prevented?",
+      "key": [
+       "Cuspal coverage of a heavily restored molar",
+       "Treating the crack early while it was incomplete"
+      ],
+      "cites": [
+       "S06-017",
+       "S09-029"
+      ]
+     }
+    ],
+    "followup": "How would you preserve the ridge for an implant?"
+   },
+   {
+    "n": 9,
+    "questions": [
+     {
+      "q": "What is the prognosis?",
+      "key": [
+       "Hopeless for the tooth as a whole",
+       "Compare: root-filled cracked teeth about 84% survival at 5 years; vital cracked teeth 93-98% at 1-6 years"
+      ],
+      "cites": [
+       "S02-015",
+       "S09-024",
+       "S09-029"
+      ]
+     },
+     {
+      "q": "How do implants compare with root-filled teeth?",
+      "key": [
+       "Similar survival: about 97% at 6+ years for both (Torabinejad 2007)",
+       "Single implants and restored root-filled teeth did equally well (Iqbal & Kim 2007)"
+      ],
+      "cites": [
+       "S09-025",
+       "S09-012"
+      ]
+     }
+    ],
+    "followup": "What would you tell her about her other heavily restored molars?"
+   },
+   {
+    "n": 10,
+    "questions": [
+     {
+      "q": "How do you follow her up?",
+      "key": [
+       "Review the extraction site",
+       "At each recall check the other restored molars for cracks: bite test, transillumination, probing"
+      ],
+      "cites": [
+       "S02-014",
+       "S04-015"
+      ]
+     },
+     {
+      "q": "What do you do about #18?",
+      "key": [
+       "Crack line with a normal pulp: cuspal coverage now",
+       "Warn her: about 21% of cracked teeth with reversible pulpitis needed RCT within 6 months of crowning"
+      ],
+      "cites": [
+       "S06-017",
+       "S09-015",
+       "S09-029"
+      ]
+     }
+    ],
+    "followup": "When would you take a CBCT of #18?"
    }
   ]
  },
