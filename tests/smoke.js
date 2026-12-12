@@ -131,6 +131,8 @@ const MOCK = () => {
     if (!mock) check(await p.locator('.xnext a[href="#sprint"]').count() === 1, name + ' results lack the work-on-next panel');
     check(await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.exams; return !!(e && e.m01 && e.m01.secs && e.m01.hist.length === 1); }), name + ' exam result not stored with section scores');
     await p.goto(base + '#progress'); await p.waitForTimeout(300); check(await p.locator('.ready .pill').count() === 1, name + ' progress shows no mock score'); await shot('progress2');
+    check(/Study next/.test(await p.locator('#view').innerText()), name + ' progress has no study-next plan');
+    check(await p.evaluate(() => { const e = JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.exams.m01; return !!(e.hist[0].s && Object.keys(e.hist[0].s).length); }), name + ' mock run lacks section scores for trends');
     // section sprint: start on the default weakest sections, answer, score each question, see results and drill misses
     await p.goto(base + '#sprint'); await p.waitForTimeout(300); await p.click('[data-sp="start"]'); await p.waitForTimeout(200);
     const nsp = +(/of (\d+)/.exec(await p.locator('.xbar').innerText()) || [0, 0])[1]; check(nsp >= 6, name + ' sprint has too few questions: ' + nsp);
