@@ -282,7 +282,7 @@ header{flex-wrap:wrap}
 input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
 .kt td{padding:5px 8px;font-size:14px}.kt kbd{font:600 12px/1 Sora,sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel)}
 @media(max-width:600px){.hright{display:block}.hbtns{position:absolute;top:12px;right:max(4vw,16px)}.wrap{position:relative}.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px calc(-1*max(4vw,16px)) 16px;padding:0 max(4vw,16px)}.subnav a{flex:none}h1{padding-right:104px}.ready thead{display:none}}
-@media (max-width:640px){.act.stk{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-left:-6px;margin-right:-6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 12px -10px rgb(0 0 0/.35);display:flex;flex-wrap:nowrap;gap:6px}.act.stk>.btn{flex:1 1 0;min-width:0;padding:6px 8px;margin:0}.act.stk>.btn.main{flex:2 1 0}.act.stk>.btn.grade{flex:1 1 0;font-size:15px;line-height:1.2}.act.stk>.btn.grade small{font-size:11px}}
+@media (max-width:640px){.act.stk{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-left:-6px;margin-right:-6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 12px -10px rgb(0 0 0/.35);display:flex;flex-wrap:nowrap;gap:6px}.typing .act.stk{position:static;box-shadow:none}.act.stk>.btn{flex:1 1 0;min-width:0;padding:6px 8px;margin:0}.act.stk>.btn.main{flex:2 1 0}.act.stk>.btn.grade{flex:1 1 0;font-size:15px;line-height:1.2}.act.stk>.btn.grade small{font-size:11px}}
 </style>
 <!-- visual-upgrade: optional presentation layer -->
 <link rel="stylesheet" href="ui.css">
@@ -539,8 +539,8 @@ function figText(L){ if(FT[L.id])return FT[L.id]; let out='';
 const secName=k=>'Section '+k+' · '+esc(S.secs[k]);
 /* visual-upgrade: preserve the source diagram if cover art is unavailable */
 function lessonThumb(id,svg){
-  if(id==='drill')return '<div class="thumb drillCover" style="background:#091b21">'+art(visuals.films?.x08,'','Molar furcation practice film')+svg+'<small>Illustration, not a real patient radiograph</small></div>';
-  return '<div class="thumb">'+art(visuals.lessons?.[id])+svg+'</div>';
+  if(id==='drill')return '<div class="thumb drillCover" style="background:#091b21">'+art(visuals.films?.x08,'','')+svg+'<small>Illustration, not a real patient radiograph</small></div>';
+  return '<div class="thumb">'+art(visuals.lessons?.[id],'','')+svg+'</div>';
 }
 function vLessons(){
   if(S.lesson==='xray')return vXray();
@@ -549,7 +549,7 @@ function vLessons(){
   if(!L)return lessonIndex();
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
-  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a>'+art(visuals.lessons?.[L.id],'cover noprint')+'<p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a>'+art(visuals.lessons?.[L.id],'cover noprint','')+'<p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
   const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
   const fdesc=(L.svg.match(/aria-label="([^"]*)"/)||[])[1]||'';
   h+='<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1" role="button" tabindex="0" aria-pressed="'+!!LZ.on+'" aria-label="'+(LZ.on?'Shrink':'Enlarge')+' the figure" aria-describedby="lfdesc"><span class="hide" id="lfdesc">'+fdesc+'</span>'+L.svg+'</figure><span class="lfhint">Open the diagram full screen to zoom and pan.</span><figcaption>'+esc(L.caption)+'</figcaption>'+figText(L);
@@ -614,14 +614,16 @@ function planeLabel(cid,layer){
   if(layer==='PA')return ({m14:'Postoperative',m28:'Angled view',m33:'Working length',m37:'Recipient #30 · Donor #32'})[cid]||'';
   return '';
 }
-function viewer(entries,svg,answer=false,cid=''){
+function viewer(entries,svg,answer=false,cid='',quiz=false){
+  const hideAlt=quiz&&!answer, qAlt='Practice radiograph illustration. Describe what you see before showing the answer.';
+  if(hideAlt&&svg)svg=svg.replace(/aria-label="[^"]*"/,'aria-label="'+qAlt+'"');
   const images=Object.entries(entries).filter(([,a])=>a?.src);
   if(svg)images.push(['Schematic',null]);
   if(!images.length)return '';
   const requested=answer?'Findings':caseViews.get(cid);
   const pick=images.some(([k])=>k===requested)?requested:images[0][0];
   const controls=images.map(([k])=>'<button type="button" data-layer="'+k+'" aria-pressed="'+(pick===k)+'">'+k+'</button>').join('');
-  const panes=images.map(([k,a])=>'<span data-pane="'+k+'"'+(k===pick?'':' hidden')+'>'+(a?art(a):svg)+'</span>').join('');
+  const panes=images.map(([k,a])=>'<span data-pane="'+k+'"'+(k===pick?'':' hidden')+'>'+(a?art(a,'',hideAlt?qAlt:a.alt):svg)+'</span>').join('');
   return '<section class="reader" data-case-view="'+esc(cid)+'"><div class="xfilm"  role="button" tabindex="0" data-expand aria-haspopup="dialog" aria-label="Open full-screen viewer">'+panes+'</div>'+
     '<div class="tools">'+(images.length>1?controls:'')+'<button data-expand>Zoom</button></div>'+
     '<div class="viewLabel">'+planeLabel(cid,pick)+'</div><div class="disclaimer">Illustration, not a real patient radiograph</div></section>';
@@ -796,7 +798,7 @@ $('view').addEventListener('change',e=>{
 function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[XR.i], xm=S.meta.xray||{};
   const film=visuals.films?.[x.id],layers={PA:film};
   if(XR.shown&&film?.key)layers.Findings={...film,src:film.key};
-  let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
+  let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown,'',true)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';
   else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
     h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="note">Cite: '+cs.map(c=>clink(c)+' ('+esc(c.topic)+')').join('; ')+'</p>';
@@ -853,6 +855,8 @@ function vCards0(){
   return h+'<p class="note">Say the answer out loud before you flip, the way you would to an examiner. Tap the card to flip it.</p>';
 }
 // phones: the section and direction controls fold into one summary button (job 104)
+document.addEventListener('focusin',e=>{ if(e.target.matches?.('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.add('typing'); });
+document.addEventListener('focusout',e=>{ if(e.target.matches?.('textarea,input'))document.body.classList.remove('typing'); });
 document.addEventListener('focusin',e=>{ if((e.target.id==='rans'||e.target.id==='xans'||e.target.id==='spans')&&innerWidth<=600){ const f=$('xq')||document.querySelector('#view .film'); if(f)setTimeout(()=>f.scrollIntoView({block:'start',behavior:'smooth'}),250); } });
 function fsumSet(){ const b=$('fsum'); if(!b)return; const d={f:'Finding → study',s:'Study → finding',w:'Situation → study',b:'Mixed'}[S.dir]||'Mixed', o=$('filters').classList.contains('open');
   b.innerHTML=(S.sec?'Section '+S.sec+': '+esc(S.secs[S.sec]||''):'All sections')+(S.tab==='browse'?'':' · '+d)+' <span aria-hidden="true">'+(o?'▴':'▾')+'</span>'; b.setAttribute('aria-expanded',o); }
@@ -957,7 +961,7 @@ function vBrowse(){
   return h+'</tbody></table></div>';
 }
 /* visual-upgrade: the same daily review counts, with dates and a linear scale */
-function spot(k){return art(visuals.brand?.[k],'spot');}
+function spot(k){return art(visuals.brand?.[k],'spot','');}
 function reviewChart(days){
   const data=Array.from({length:14},(_,i)=>{
     const d=new Date();d.setDate(d.getDate()-13+i);

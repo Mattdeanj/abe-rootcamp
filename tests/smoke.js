@@ -52,6 +52,8 @@ const MOCK = () => {
     check(await p.locator('.starthere').count() === 0, name + ' Start here panel did not hide');
     // radiograph drill: tap the film to enlarge it, tap again to shrink
     await p.goto(base + '#xray'); await p.waitForTimeout(300);
+    // job 121: before the answer, the film's description must not give the finding away
+    check(await p.evaluate(() => [...document.querySelectorAll('#view .xfilm img')].every(i => /^Practice radiograph/.test(i.alt))), name + ' x-ray film alt text gives away the finding before the answer');
     await p.click('.xfilm'); await p.waitForTimeout(250);
     check(await p.locator('.xfilm.zoom').count() === 1, name + ' film did not enlarge'); await shot('xray_zoom');
     // job 118: focus moves into the viewer, + zooms, Invert filters the image not the frame
