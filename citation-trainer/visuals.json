@@ -1,0 +1,894 @@
+{
+  "v": 1,
+  "films": {
+    "x01": {
+      "src": "img/films/x01.webp",
+      "key": "img/films/x01-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Single-rooted tooth with a large restoration and a round periapical radiolucency."
+    },
+    "x02": {
+      "src": "img/films/x02.webp",
+      "key": "img/films/x02-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Single root with a radiolucency on the side of the mid-root."
+    },
+    "x03": {
+      "src": "img/films/x03.webp",
+      "key": "img/films/x03-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Canal with a smooth, symmetric oval enlargement in the mid-root."
+    },
+    "x04": {
+      "src": "img/films/x04.webp",
+      "key": "img/films/x04-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Irregular mottled radiolucency at the neck of the tooth with the canal outline visible through it."
+    },
+    "x05": {
+      "src": "img/films/x05.webp",
+      "key": "img/films/x05-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Root shorter than expected with a ragged end and an adjacent radiolucency."
+    },
+    "x06": {
+      "src": "img/films/x06.webp",
+      "key": "img/films/x06-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Root with no visible PDL space and bone-like texture invading the root."
+    },
+    "x07": {
+      "src": "img/films/x07.webp",
+      "key": "img/films/x07-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Root-filled tooth with a long post and a radiolucency running down both sides of the root to the apex."
+    },
+    "x08": {
+      "src": "img/films/x08.webp",
+      "key": "img/films/x08-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Root-filled molar with a small radiopaque speck and radiolucency in the furcation."
+    },
+    "x09": {
+      "src": "img/films/x09.webp",
+      "key": "img/films/x09-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Molar with a short bright line in the apical third of the mesial canal."
+    },
+    "x10": {
+      "src": "img/films/x10.webp",
+      "key": "img/films/x10-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Single root with a diffuse radiopacity around the apex."
+    },
+    "x11": {
+      "src": "img/films/x11.webp",
+      "key": "img/films/x11-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Single root with a thin dark line crossing the middle third."
+    },
+    "x12": {
+      "src": "img/films/x12.webp",
+      "key": "img/films/x12-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Root-filled molar with an unfilled canal shadow in the mesial root and an apical radiolucency."
+    },
+    "x13": {
+      "src": "img/films/x13.webp",
+      "key": "img/films/x13-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Short root with thin walls, a wide canal open at the end, and a periapical radiolucency."
+    },
+    "x14": {
+      "src": "img/films/x14.webp",
+      "key": "img/films/x14-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Root filling extending beyond the apex into a periapical radiolucency, with a small sealer puff."
+    },
+    "x15": {
+      "src": "img/films/x15.webp",
+      "key": "img/films/x15-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Root filling ending well short with voids, a restoration with a gap at the margin, and an apical radiolucency."
+    },
+    "x16": {
+      "src": "img/films/x16.webp",
+      "key": "img/films/x16-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Resected root with a root-end filling and a small eccentric radiolucency separated from the root end."
+    },
+    "x17": {
+      "src": "img/films/x17.webp",
+      "key": "img/films/x17-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Incisor with no visible pulp chamber and only a faint thin canal line in the apical half."
+    },
+    "x18": {
+      "src": "img/films/x18.webp",
+      "key": "img/films/x18-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Lateral incisor with an enamel-lined invagination extending into the root."
+    },
+    "x19": {
+      "src": "img/films/x19.webp",
+      "key": "img/films/x19-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Two lower incisors, each with an apical radiolucency, one with a radiopaque centre."
+    },
+    "x20": {
+      "src": "img/films/x20.webp",
+      "key": "img/films/x20-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Upper molar with a radiolucency at the mesiobuccal root apex and a domed soft-tissue thickening in the sinus above."
+    },
+    "x21": {
+      "src": "img/films/x21.webp",
+      "key": "img/films/x21-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Lower molar with fused, conical roots and a single wide canal shadow."
+    },
+    "x22": {
+      "src": "img/films/x22.webp",
+      "key": "img/films/x22-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Two incisors: the right one sits higher in the bone with its crown shorter and no visible PDL space."
+    },
+    "x23": {
+      "src": "img/films/x23.webp",
+      "key": "img/films/x23-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Molar with a normal PDL space, a small pulp chamber and narrow canals."
+    },
+    "x24": {
+      "src": "img/films/x24.webp",
+      "key": "img/films/x24-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "A file extends beyond the radiographic apex."
+    },
+    "x25": {
+      "src": "img/films/x25.webp",
+      "key": "img/films/x25-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Single incisor with a dark horizontal line crossing the middle third of the root."
+    },
+    "x26": {
+      "src": "img/films/x26.webp",
+      "key": "img/films/x26-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Incisor whose canal widens into an oval in the mid-root, with the defect reaching the side of the root and a radiolucency beside it."
+    },
+    "x27": {
+      "src": "img/films/x27.webp",
+      "key": "img/films/x27-key.webp",
+      "w": 900,
+      "h": 1200,
+      "alt": "Root-filled incisor with a shortened root, a bright root-end filling and a small irregular radiolucency beside the apex."
+    },
+    "x28": {
+      "src": "img/films/x28.webp",
+      "key": "img/films/x28-key.webp",
+      "w": 1200,
+      "h": 900,
+      "alt": "Lower molar region with only the mesial half and mesial root present, restored with a crown, and bone filling the distal site."
+    }
+  },
+  "cases": {
+    "m01": {
+      "pa": {
+        "src": "img/cases/m01-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #30 showing deep distal caries approaching the distal pulp horn, widened PDL at the mesial apex, no clear periapical radiolucency."
+      }
+    },
+    "m02": {
+      "pa": {
+        "src": "img/cases/m02-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "A post and short root filling in #8 with apical radiolucency and a tracing cone."
+      }
+    },
+    "m03": {
+      "pa": {
+        "src": "img/cases/m03-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #8 showing empty socket at #8, no alveolar fracture."
+      }
+    },
+    "m04": {
+      "pa": {
+        "src": "img/cases/m04-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Root-filled #19 with a J-shaped lucency alongside the mesial root."
+      },
+      "cbct": {
+        "src": "img/cases/m04-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing bone loss buccal to the mesial root."
+      }
+    },
+    "m05": {
+      "pa": {
+        "src": "img/cases/m05-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #9 showing an irregular, mottled radiolucency at the cervical third of #9."
+      },
+      "cbct": {
+        "src": "img/cases/m05-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a cervical defect external to the canal."
+      }
+    },
+    "m06": {
+      "pa": {
+        "src": "img/cases/m06-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #14 showing deep mesial restoration near the pulp, periapical radiolucency at the mesiobuccal root."
+      },
+      "cbct": {
+        "src": "img/cases/m06-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing apical lucencies and thickened sinus mucosa."
+      }
+    },
+    "m07": {
+      "pa": {
+        "src": "img/cases/m07-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "A tracing cone leads to a furcal lucency connected to both apical lucencies on #18."
+      }
+    },
+    "m08": {
+      "pa": {
+        "src": "img/cases/m08-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "An open apex with thin walls and an apical radiolucency on #9 beside the longer root of #8."
+      }
+    },
+    "m09": {
+      "pa": {
+        "src": "img/cases/m09-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "An obliterated canal and an apical radiolucency on #8."
+      },
+      "cbct": {
+        "src": "img/cases/m09-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a narrow canal visible apically."
+      }
+    },
+    "m10": {
+      "pa": {
+        "src": "img/cases/m10-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #19 showing a 3 mm file fragment in the apical third of the mesiolingual canal, beyond the curve."
+      }
+    },
+    "m11": {
+      "pa": {
+        "src": "img/cases/m11-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #3 showing large MOD amalgam, normal periapical tissues, no visible crack."
+      }
+    },
+    "m12": {
+      "pa": {
+        "src": "img/cases/m12-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #3 showing well-condensed root filling in #3 with normal periapical tissues, no other dental disease."
+      }
+    },
+    "m13": {
+      "pa": {
+        "src": "img/cases/m13-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Mottled cervical radiolucency on #7 with a faint canal outline."
+      },
+      "cbct": {
+        "src": "img/cases/m13-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a palatal defect extending into the canal."
+      }
+    },
+    "m14": {
+      "pa": {
+        "src": "img/cases/m14-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #29 showing 3 mm resection, root-end filling in place, no radiopaque material in the soft tissues."
+      },
+      "cbct": {
+        "src": "img/cases/m14-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing the mental foramen below the preoperative apex."
+      }
+    },
+    "m15": {
+      "pa": {
+        "src": "img/cases/m15-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #9 showing empty #9 socket with no alveolar fracture."
+      }
+    },
+    "m16": {
+      "pa": {
+        "src": "img/cases/m16-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Short mesial filling with voids and an apical radiolucency on the mesial root of #19."
+      },
+      "cbct": {
+        "src": "img/cases/m16-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing an untreated middle mesial canal."
+      }
+    },
+    "m17": {
+      "pa": {
+        "src": "img/cases/m17-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #31 showing deep distal caries reaching the pulp of #31 and a 3 mm periapical radiolucency on the distal root."
+      }
+    },
+    "m18": {
+      "pa": {
+        "src": "img/cases/m18-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #30 showing a 3 mm file fragment in the apical third of the MB canal, beyond the curve."
+      }
+    },
+    "m19": {
+      "pa": {
+        "src": "img/cases/m19-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #8 showing a horizontal fracture line in the middle third of the #8 root, the coronal segment slightly displaced."
+      }
+    },
+    "m20": {
+      "pa": {
+        "src": "img/cases/m20-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Enamel-lined invagination extending into the root of #7 with periapical radiolucency."
+      },
+      "cbct": {
+        "src": "img/cases/m20-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing an invagination separate from the main canal."
+      }
+    },
+    "m21": {
+      "pa": {
+        "src": "img/cases/m21-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #3 showing deep restoration near the pulp, apices obscured by the zygoma and sinus floor."
+      },
+      "cbct": {
+        "src": "img/cases/m21-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing periapical disease extending into the sinus floor with thickened mucosa."
+      }
+    },
+    "m22": {
+      "pa": {
+        "src": "img/cases/m22-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Root fillings to length on #14 without a periapical radiolucency."
+      },
+      "cbct": {
+        "src": "img/cases/m22-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing filled canals without a visible defect."
+      }
+    },
+    "m23": {
+      "pa": {
+        "src": "img/cases/m23-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "A cast post, J-shaped lucency and tracing cone near mid-root on #5."
+      },
+      "cbct": {
+        "src": "img/cases/m23-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing buccal dehiscence with image artefact."
+      }
+    },
+    "m24": {
+      "pa": {
+        "src": "img/cases/m24-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Thin root walls and open apices on #8 and #9."
+      }
+    },
+    "m25": {
+      "pa": {
+        "src": "img/cases/m25-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #8 showing a round, smooth-walled radiolucency in the middle third of the #8 canal, the canal outline cannot be followed through it."
+      },
+      "cbct": {
+        "src": "img/cases/m25-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a central defect within intact root walls."
+      }
+    },
+    "m26": {
+      "pa": {
+        "src": "img/cases/m26-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Access extending toward the furcation of #19 with a small opacity below the chamber floor and a mesial apical lucency."
+      },
+      "cbct": {
+        "src": "img/cases/m26-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a perforation in the pulp floor."
+      }
+    },
+    "m27": {
+      "pa": {
+        "src": "img/cases/m27-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Widened apical periodontal ligament space on #9."
+      }
+    },
+    "m28": {
+      "pa": {
+        "src": "img/cases/m28-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #20 showing the canal divides into two in the middle third."
+      }
+    },
+    "m29": {
+      "pa": {
+        "src": "img/cases/m29-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #24 and #25 showing a 15 mm well-defined radiolucency around the apices of #24 and #25, with a thin corticated border reaching toward #23."
+      },
+      "cbct": {
+        "src": "img/cases/m29-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a lesion with an expanded and interrupted labial cortex."
+      }
+    },
+    "m30": {
+      "pa": {
+        "src": "img/cases/m30-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #30 showing caries reaching the pulp, small apical radiolucencies on both roots."
+      }
+    },
+    "m31": {
+      "pa": {
+        "src": "img/cases/m31-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #18 showing well-condensed root fillings to length in both roots, radiolucency at the mesial apex."
+      },
+      "cbct": {
+        "src": "img/cases/m31-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a mesial root lesion above the inferior alveolar canal."
+      }
+    },
+    "m32": {
+      "pa": {
+        "src": "img/cases/m32-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #31 showing fused, conical roots with a single wide canal shadow, PDL widened apically."
+      },
+      "cbct": {
+        "src": "img/cases/m32-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a continuous C-shaped canal coronally."
+      }
+    },
+    "m33": {
+      "pa": {
+        "src": "img/cases/m33-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #3 showing a file beyond the radiographic apex in the palatal canal."
+      }
+    },
+    "m34": {
+      "pa": {
+        "src": "img/cases/m34-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #19 showing MOD amalgam, slight widening of the PDL at the mesial root, no fracture line."
+      },
+      "cbct": {
+        "src": "img/cases/m34-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a narrow lingual defect between the roots."
+      }
+    },
+    "m35": {
+      "pa": {
+        "src": "img/cases/m35-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #30 showing caries close to the pulp, widened apical PDL, no clear radiolucency."
+      }
+    },
+    "m36": {
+      "pa": {
+        "src": "img/cases/m36-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "An open apex and periapical lucency with a tracing cone directed toward #29."
+      }
+    },
+    "m37": {
+      "pa": {
+        "src": "img/cases/m37-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Caries through the pulp floor with furcal and apical radiolucencies at #30 alongside developing donor #32 with open apices."
+      },
+      "cbct": {
+        "src": "img/cases/m37-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing a developing donor tooth with open apices."
+      }
+    },
+    "m38": {
+      "pa": {
+        "src": "img/cases/m38-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #18-#19 showing normal PDL spaces and lamina dura, no lesions."
+      }
+    },
+    "m39": {
+      "pa": {
+        "src": "img/cases/m39-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #4 showing #4 periapical radiolucency, gutta-percha traced through the sinus tract points to #4."
+      }
+    },
+    "m40": {
+      "pa": {
+        "src": "img/cases/m40-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #13 showing deep caries on #13 reaching the pulp, apical radiolucency."
+      }
+    },
+    "m41": {
+      "pa": {
+        "src": "img/cases/m41-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #30 showing deep recurrent caries near the pulp, a diffuse radiopacity around the mesial root apex, continuous with the PDL space."
+      }
+    },
+    "m42": {
+      "pa": {
+        "src": "img/cases/m42-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Apical displacement of #8 with loss of periodontal ligament space."
+      }
+    },
+    "m43": {
+      "pa": {
+        "src": "img/cases/m43-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #19 showing radiolucent caries reaching the inner quarter of dentin, close to the distal pulp horn."
+      }
+    },
+    "m44": {
+      "pa": {
+        "src": "img/cases/m44-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #30 showing J-shaped radiolucency along the distal root to its apex, the mesial root and its periapex look normal."
+      },
+      "cbct": {
+        "src": "img/cases/m44-cbct.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Simulated CBCT slice showing buccal bone loss at the distal root."
+      }
+    },
+    "m45": {
+      "pa": {
+        "src": "img/cases/m45-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Thin root walls, an open apex, a cervical barrier and apical radiolucency on #9."
+      }
+    },
+    "m46": {
+      "pa": {
+        "src": "img/cases/m46-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #12 showing 7 mm periapical radiolucency at #12."
+      }
+    },
+    "m47": {
+      "pa": {
+        "src": "img/cases/m47-pa.webp",
+        "w": 1200,
+        "h": 900,
+        "alt": "Periapical illustration of #20 showing recurrent caries into the pulp, widened apical PDL, small periapical radiolucency."
+      }
+    },
+    "m48": {
+      "pa": {
+        "src": "img/cases/m48-pa.webp",
+        "w": 900,
+        "h": 1200,
+        "alt": "Periapical illustration of #8 showing resected root with a root-end filling, small irregular radiolucency at the apex, asymmetric and not continuous with the PDL, with bone trabeculae growing in."
+      }
+    }
+  },
+  "brand": {
+    "logo": "img/brand/logo.svg",
+    "favicon": "img/brand/favicon.svg",
+    "icon": "img/brand/icon-192.png",
+    "progress": {
+      "src": "img/brand/empty-progress.webp",
+      "w": 800,
+      "h": 600,
+      "alt": "A fresh deck of study cards."
+    },
+    "caught": {
+      "src": "img/brand/empty-caught.webp",
+      "w": 800,
+      "h": 600,
+      "alt": "A trophy with a tooth emblem."
+    },
+    "due": {
+      "src": "img/brand/empty-due.webp",
+      "w": 800,
+      "h": 600,
+      "alt": "An alarm clock and resting tooth."
+    },
+    "search": {
+      "src": "img/brand/empty-search.webp",
+      "w": 800,
+      "h": 600,
+      "alt": "A magnifier above an empty tray."
+    }
+  },
+  "lessons": {
+    "diagnosis": {
+      "src": "img/lessons/diagnosis.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A mirror over a molar."
+    },
+    "cbct": {
+      "src": "img/lessons/cbct.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A tooth in a transparent imaging volume."
+    },
+    "vpt": {
+      "src": "img/lessons/vpt.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A protective layer over the pulp."
+    },
+    "lesions": {
+      "src": "img/lessons/lesions.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A focus at a root tip."
+    },
+    "trauma": {
+      "src": "img/lessons/trauma.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "An incisor suspended in liquid."
+    },
+    "resorption": {
+      "src": "img/lessons/resorption.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A cervical defect in an incisor."
+    },
+    "outcomes": {
+      "src": "img/lessons/outcomes.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A molar beside a rising chart."
+    },
+    "microsurgery": {
+      "src": "img/lessons/microsurgery.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A microscope over an isolated tooth."
+    },
+    "medhx": {
+      "src": "img/lessons/medhx.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A medical chart and stethoscope."
+    },
+    "micro": {
+      "src": "img/lessons/micro.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A cluster of microbes."
+    },
+    "complications": {
+      "src": "img/lessons/complications.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A fractured file."
+    },
+    "irrigation": {
+      "src": "img/lessons/irrigation.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A drop at an irrigation tip."
+    },
+    "pain": {
+      "src": "img/lessons/pain.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A tooth radiating pain."
+    },
+    "anatomy": {
+      "src": "img/lessons/anatomy.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A transparent tooth with branching canals."
+    },
+    "restoration": {
+      "src": "img/lessons/restoration.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A crown over a prepared tooth."
+    },
+    "endoperio": {
+      "src": "img/lessons/endoperio.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A section through a tooth and supporting tissue."
+    },
+    "regen": {
+      "src": "img/lessons/regen.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A sprout at an open apex."
+    },
+    "anesthesia": {
+      "src": "img/lessons/anesthesia.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A dental syringe."
+    },
+    "radiographs": {
+      "src": "img/lessons/radiographs.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "Overlapping dental films."
+    },
+    "healing": {
+      "src": "img/lessons/healing.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A glint at the root tip."
+    },
+    "pulptests": {
+      "src": "img/lessons/pulptests.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A cotton pellet touching an incisor."
+    },
+    "retreat": {
+      "src": "img/lessons/retreat.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "Filling material lifted from a tooth."
+    },
+    "restorability": {
+      "src": "img/lessons/restorability.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A crown and prepared tooth."
+    },
+    "replant": {
+      "src": "img/lessons/replant.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A tooth above its socket."
+    },
+    "emergencies": {
+      "src": "img/lessons/emergencies.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "An emergency kit."
+    },
+    "pulpbio": {
+      "src": "img/lessons/pulpbio.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "A branching pulp network."
+    },
+    "lookalikes": {
+      "src": "img/lessons/lookalikes.webp",
+      "w": 1200,
+      "h": 675,
+      "alt": "Two teeth under comparison."
+    }
+  }
+}
