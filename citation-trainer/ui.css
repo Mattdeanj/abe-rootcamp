@@ -287,3 +287,6 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 .rbar i{display:block;height:100%;width:100%;background:light-dark(#1d6f78,#5fb8c2);transition:width .25s linear}
 .rbar i.low{background:var(--gp)}
 @media (hover:none) and (pointer:coarse){.btn small.kbd{display:none}}
+/* job 133: start-here step times show on phones, where the step descriptions are hidden */
+.shsteps em.tm{display:none}
+@media (max-width:600px){.shsteps em.tm{display:inline;margin-left:auto;font-style:normal;font-size:13px;color:var(--soft);padding-right:6px}}
