@@ -94,6 +94,9 @@ const MOCK = () => {
     check(await p.evaluate(async () => (await fetch('citations.json').then(r => r.json())).filter(c => /\b(1[89]|20)\d\d\b/.test(wText(c))).map(c => c.id).join()) === '', name + ' a cite-when prompt names a year');
     check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const S7 = cs.find(c => c.id === 'S07-028'), S3 = cs.find(c => c.id === 'S03-001');
       return cs.every(c => !/[\u0000\u0001]/.test(maskText(c)) && !maskText(c).includes(c.year)) && /^This guidance: antibiotics/.test(maskText(S7)) && /Reaffirmed in 2021\.$/.test(maskText(S3)); }), name + ' masked prompts do not read naturally');
+    check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const by = id => cs.find(c => c.id === id);
+      return sayName(by('S07-016')) === 'Lockhart and colleagues, for the ADA, 2019' && sayName(by('S02-019')) === 'Miller and Glickman, 1950' && sayName(by('S06-022')) === 'AAE Position Statement on VPT, 2021'
+        && spoken('store in HBSS/milk/saline; MD -1.11') === 'store in HBSS or milk or saline; mean difference minus 1.11'; }), name + ' Listen wording wrong');
     check(await p.evaluate(() => dayWeak({exs: []}, {rows: {1: [1, 1], 2: [0, null], 3: [3, 3], 4: [2, "p"], 5: [1.5, 2]}}).map(w => w.k).join() === "2,1,5"), name + " exam day weakest sections wrong");
     // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
     check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);
@@ -232,6 +235,10 @@ const MOCK = () => {
     await p.selectOption('#cshcase', 'm07'); await p.waitForTimeout(200); check(/casesheet\/m07\/examiner$/.test(p.url()), name + ' case switch lost examiner mode');
     if (mock) { await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-furcation/.test(f)), name + ' answer sheet not saved: ' + (await p.evaluate(() => window.__saved)).join(',')); }
     if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).includes('abe-rootcamp-1-radiographic-examination.html'), name + ' printable copy not saved'); }
+    // printing (job 109): tabs, back links and buttons stay off paper
+    await p.goto(base + '#lesson-replant'); await p.waitForTimeout(300); await p.emulateMedia({ media: 'print' });
+    check(await p.evaluate(() => ['#subnav', '.backl'].every(q => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none'; })), name + ' print shows tabs or back link');
+    await p.emulateMedia({ media: null });
     check(!errs.length, name + ' console errors: ' + errs.join(' | '));
     await ctx.close();
   }
