@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const DIR = path.join(__dirname, '..', 'citation-trainer');
 const SHOTS = process.env.SHOTS || '';
-const TYPES = { '.html': 'text/html', '.json': 'application/json', '.webp': 'image/webp' };
+const TYPES = { '.css': 'text/css', '.svg': 'image/svg+xml', '.html': 'text/html', '.json': 'application/json', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {
   const f = path.join(DIR, path.normalize(decodeURIComponent(req.url.split('?')[0])).replace(/^([/\\]|\.\.)+/, '') || 'index.html');
   fs.readFile(f.endsWith(path.sep) || f === DIR ? path.join(DIR, 'index.html') : f, (e, b) => {

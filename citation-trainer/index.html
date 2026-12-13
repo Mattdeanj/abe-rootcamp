@@ -283,13 +283,17 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 .kt td{padding:5px 8px;font-size:14px}.kt kbd{font:600 12px/1 Sora,sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel)}
 @media(max-width:600px){.hright{display:block}.hbtns{position:absolute;top:12px;right:max(4vw,16px)}.wrap{position:relative}.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px calc(-1*max(4vw,16px)) 16px;padding:0 max(4vw,16px)}.subnav a{flex:none}h1{padding-right:104px}.ready thead{display:none}}
 </style>
+<!-- visual-upgrade: optional presentation layer -->
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="img/brand/favicon.svg">
+<link rel="apple-touch-icon" href="img/brand/icon-192.png">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
 <div class="wrap">
 <header>
   <div>
-    <h1><a href="#home">ABE Rootcamp</a></h1>
+    <h1><a href="#home"><img src="img/brand/logo.svg" alt="" width="40" height="40" decoding="async" loading="lazy">ABE Rootcamp</a></h1>
     <p class="sub" id="sub">Loading citations…</p>
   </div>
   <div class="hright">
@@ -470,12 +474,16 @@ function vHome(){
     +'<a href="#cases"><span class="n">3</span><b>Try a case drill</b>'+okm(cd)+'<span class="s">5 min. Pick the citations that back up the answer.</span></a>'
     +'</div><button class="btn" id="introdone">Got it, hide this</button></section>'
     :'';
+  /* visual-upgrade: keep onboarding available after the daily plan */
+  const returning=back||cd||Object.keys(S.meta.xray||{}).length||Object.keys(S.meta.days||{}).length;
+  const intro=returning?h:'';
+  if(returning)h='';
   // returning users see today's work first; the exam plan and the rest follow (job 84)
-  h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">';
-  h+='<a class="todo first" href="#cards"><span class="k">1 · REVIEW</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
-  h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'"><span class="k">2 · LEARN</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
-  h+=nextC?'<a class="todo" href="#exam"><span class="k">3 · PRACTISE</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':(nextC===wkC&&hits(wkC)>0?forWk:'')+'Mock oral case, about 30 minutes')+'</span></a>':'';
-  h+='</div>'+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
+  h+='<h2 style="margin-top:0">Today</h2><div class="hero">';
+  h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
+  h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
+  h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':(nextC===wkC&&hits(wkC)>0?forWk:'')+'Mock oral case, about 30 minutes')+'</span></a>':'';
+  h+='</div>'+contBar()+intro+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
   if(back){ h+='<a class="part cours" href="#progress"><h3>Your course so far</h3><p>'+nRead+' of '+L.length+' lessons read · '+mast+' of '+all.length+' cards mastered · '+cd+' of '+S.cases.length+' case drills · '+tried.length+' of '+XS.cases.length+' mock cases'+(tried.length?' (average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3)':'')+'</p><span class="soft">Section by section on Progress →</span></a>'; }
   else { h+='<h2>Your course</h2><div class="parts">';
   const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
@@ -528,6 +536,11 @@ function figText(L){ if(FT[L.id])return FT[L.id]; let out='';
   }catch(e){}
   return FT[L.id]=out; }
 const secName=k=>'Section '+k+' · '+esc(S.secs[k]);
+/* visual-upgrade: preserve the source diagram if cover art is unavailable */
+function lessonThumb(id,svg){
+  if(id==='drill')return '<div class="thumb drillCover" style="background:#091b21">'+art(visuals.films?.x08,'','Molar furcation practice film')+svg+'<small>Illustration, not a real patient radiograph</small></div>';
+  return '<div class="thumb">'+art(visuals.lessons?.[id])+svg+'</div>';
+}
 function vLessons(){
   if(S.lesson==='xray')return vXray();
   if(!S.lessons.length)return loadMsg('lessons');
@@ -535,10 +548,10 @@ function vLessons(){
   if(!L)return lessonIndex();
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
-  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a>'+art(visuals.lessons?.[L.id],'cover noprint')+'<p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
   const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
   const fdesc=(L.svg.match(/aria-label="([^"]*)"/)||[])[1]||'';
-  h+='<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1" role="button" tabindex="0" aria-pressed="'+!!LZ.on+'" aria-label="'+(LZ.on?'Shrink':'Enlarge')+' the figure" aria-describedby="lfdesc"><span class="hide" id="lfdesc">'+fdesc+'</span>'+L.svg+'</figure><span class="lfhint">Swipe sideways to see the whole figure. Tap it to '+(LZ.on?'shrink':'enlarge')+' the text.</span><figcaption>'+esc(L.caption)+'</figcaption>'+figText(L);
+  h+='<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1" role="button" tabindex="0" aria-pressed="'+!!LZ.on+'" aria-label="'+(LZ.on?'Shrink':'Enlarge')+' the figure" aria-describedby="lfdesc"><span class="hide" id="lfdesc">'+fdesc+'</span>'+L.svg+'</figure><span class="lfhint">Open the diagram full screen to zoom and pan.</span><figcaption>'+esc(L.caption)+'</figcaption>'+figText(L);
   h+='<h2 style="font-size:22px">Key points</h2><ul class="pts">'+L.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>';
   if(L.table){ h+='<h2 style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i].replace(/\?$/,''))+'">'+(i?'':'<b>')+esc(x)+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(L.tablenote)h+='<p class="note">'+esc(L.tablenote)+'</p>'; }
@@ -583,22 +596,225 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-coach]')
   if(t.dataset.coach==='rapid'){ RS.sec=k; RS.run=null; location.hash='rapid'; }
   else { S.deck=null; S.sec=k; const sel=$('sec'); if(sel)sel.value=String(k); S.quiz=null; S.test=null; location.hash='quiz'; } });
 const LC={}, XR={items:[],i:0,shown:false};
+/* visual-upgrade: optional art, shared film controls and full-screen figure viewer */
+let visuals={};
+function art(a,cls='',alt=a?.alt){
+  if(!a?.src)return '';
+  return '<img class="art '+cls+'" loading="lazy" decoding="async" width="'+Number(a.w)+'" height="'+Number(a.h)+'" alt="'+esc(alt||'')+'" src="'+esc(a.src)+'">';
+}
+// Transient only. Maintain the chosen case view as answers and grades render.
+const caseViews=new Map();
+function planeLabel(cid,layer){
+  if(layer==='CBCT'){
+    if(cid==='m14')return 'Preoperative · Long axis';
+    if(cid==='m37')return 'Donor #32 · Long axis';
+    return ['m06','m09','m21','m31'].includes(cid)?'Long axis':'Axial';
+  }
+  if(layer==='PA')return ({m14:'Postoperative',m28:'Angled view',m33:'Working length',m37:'Recipient #30 · Donor #32'})[cid]||'';
+  return '';
+}
+function viewer(entries,svg,answer=false,cid=''){
+  const images=Object.entries(entries).filter(([,a])=>a?.src);
+  if(svg)images.push(['Schematic',null]);
+  if(!images.length)return '';
+  const requested=answer?'Findings':caseViews.get(cid);
+  const pick=images.some(([k])=>k===requested)?requested:images[0][0];
+  const controls=images.map(([k])=>'<button type="button" data-layer="'+k+'" aria-pressed="'+(pick===k)+'">'+k+'</button>').join('');
+  const panes=images.map(([k,a])=>'<span data-pane="'+k+'"'+(k===pick?'':' hidden')+'>'+(a?art(a):svg)+'</span>').join('');
+  return '<section class="reader" data-case-view="'+esc(cid)+'"><div class="xfilm"  role="button" tabindex="0" data-expand aria-haspopup="dialog" aria-label="Open full-screen viewer">'+panes+'</div>'+
+    '<div class="tools">'+(images.length>1?controls:'')+'<button data-expand>Zoom</button></div>'+
+    '<div class="viewLabel">'+planeLabel(cid,pick)+'</div><div class="disclaimer">Illustration, not a real patient radiograph</div></section>';
+}
+function selectLayer(box,key){
+  if(box.dataset.caseView)caseViews.set(box.dataset.caseView,key);
+  box.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==key);
+  box.querySelectorAll('[data-layer]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.layer===key));
+  box.querySelector('.viewLabel').textContent=planeLabel(box.dataset.caseView,key);
+  box.querySelector('.disclaimer').textContent='Illustration, not a real patient '+(key==='Clinical'?'photo':'radiograph');
+}
+document.addEventListener('error',e=>{
+  const img=e.target;
+  if(!img.matches?.('img.art,header img'))return;
+  const pane=img.closest('[data-pane]'),box=img.closest('.reader');
+  if(!pane){img.remove();return;}
+  const active=!pane.hidden;
+  box.querySelector('[data-layer="'+pane.dataset.pane+'"]')?.remove();
+  pane.remove();
+  const next=box.querySelector('[data-pane="PA"]')||box.querySelector('[data-pane="Schematic"]')||box.querySelector('[data-pane]');
+  if(!next){
+    if(scope.contains(box))scope.close();
+    box.replaceChildren();
+    box.hidden=true;
+  }else if(active){
+    selectLayer(box,next.dataset.pane);
+    const msg=document.createElement('span');
+    msg.setAttribute('role','status');
+    msg.className='assetNotice';
+    msg.textContent=pane.dataset.pane+' unavailable · Showing '+next.dataset.pane;
+    box.querySelector('.assetNotice')?.remove();
+    box.append(msg);
+  }
+},true);
+const scope=document.createElement('dialog');
+scope.id='scope';
+scope.setAttribute('aria-label','Image viewer');
+document.body.append(scope);
+function expandFigure(f,trigger){
+  const origin=f.closest('.reader')||f,anchor=document.createComment('viewer');
+  origin.before(anchor);
+  scope.innerHTML='<div class="scopebar"><button data-less aria-label="Zoom out">−</button><output class="scale" aria-label="Zoom level">100%</output><button data-more aria-label="Zoom in">+</button><button data-reset>Reset</button><button data-close>Close ×</button></div>';
+  if(origin!==f)scope.insertAdjacentHTML('beforeend','<div class="scopebar"><label>Brightness<input aria-label="Brightness" type="range" min="45" max="180" value="100"></label><label>Contrast<input aria-label="Contrast" type="range" min="40" max="220" value="100"></label><button data-invert aria-pressed="false">Invert</button></div>');
+  if(origin===f)scope.insertAdjacentHTML('beforeend','<button class="turnFigure" aria-pressed="false">Rotate diagram</button>');
+  scope.append(origin);
+  f.classList.add('zoom');
+  f.setAttribute('aria-pressed','true');
+  scope.showModal();
+  const diagram=origin===f?f.querySelector('svg'):null,oldStyle=diagram?.getAttribute('style');
+  const level=scope.querySelector('.scale');
+  const sliders=scope.querySelectorAll('input'),points=new Map();
+  let z=1,x=0,y=0,invert=false,drag=false,turned=false;
+  function paint(){
+    z=Math.max(1,Math.min(6,z));
+    // Bound movement to the visible bitmap, excluding object-fit letterboxing.
+    const media=f.querySelector('[data-pane]:not([hidden]) :is(img,svg)')||f.querySelector('svg');
+    const vb=media?.viewBox?.baseVal;
+    const aspect=vb?.width?vb.width/vb.height:Number(media?.getAttribute('width'))/Number(media?.getAttribute('height'));
+    const ratio=turned?1/aspect:aspect;
+    const w=f.clientWidth,h=f.clientHeight;
+    if(f===origin&&media){
+      media.style.width=(turned?h:w)+'px';
+      media.style.height=(turned?w:h)+'px';
+    }
+    const clamp=(v,extra)=>Math.sign(v)*Math.min(Math.abs(v),Math.max(0,extra/2));
+    x=clamp(x,Math.min(w,h*ratio||w)*z-w);
+    y=clamp(y,Math.min(h,w/ratio||h)*z-h);
+    level.value=Math.round(z*100)+'%';
+    scope.querySelector('[data-less]').disabled=z<=1;
+    scope.querySelector('[data-more]').disabled=z>=6;
+    f.style.setProperty('--move','translate('+x+'px,'+y+'px) scale('+z+') rotate('+(turned?90:0)+'deg)');
+    if(sliders.length){
+      f.style.filter='brightness('+sliders[0].value+'%) contrast('+sliders[1].value+'%) invert('+Number(invert)+')';
+      scope.querySelector('[data-invert]').setAttribute('aria-pressed',invert);
+    }
+  }
+  const resize=new ResizeObserver(paint);
+  resize.observe(f);
+  function zoomAt(target,cx,cy){
+    const r=f.getBoundingClientRect(),scale=Math.max(1,Math.min(6,target))/z;
+    const ax=cx-r.left-r.width/2,ay=cy-r.top-r.height/2;
+    x=ax+(x-ax)*scale;y=ay+(y-ay)*scale;z*=scale;paint();
+  }
+  f.onwheel=e=>{
+    if(e.ctrlKey||e.metaKey)return;
+    e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*.002),e.clientX,e.clientY);
+  };
+  scope.oninput=paint;
+  paint();
+  scope.onclick=e=>{
+    const b=e.target.closest('button');
+    if(f.contains(e.target)){if(!drag)scope.close();return;}
+    if(!b)return;
+    if(b.hasAttribute('data-close'))return scope.close();
+    if(b.classList.contains('turnFigure')){
+      turned=!turned;b.setAttribute('aria-pressed',turned);z=1;x=y=0;
+    }
+    if(b.dataset.layer){z=1;x=y=0;}
+    if(b.hasAttribute('data-more'))z+=.5;
+    if(b.hasAttribute('data-less'))z-=.5;
+    if(b.hasAttribute('data-invert'))invert=!invert;
+    if(b.hasAttribute('data-reset')){x=y=0;z=1;invert=false;turned=false;scope.querySelector('.turnFigure')?.setAttribute('aria-pressed','false');sliders.forEach(s=>s.value=100);}
+    paint();
+  };
+  scope.onkeydown=e=>{
+    e.stopPropagation();
+    if(e.target.tagName==='INPUT')return;
+    if(e.target===f&&[' ','Enter'].includes(e.key)){e.preventDefault();scope.close();return;}
+    if(['+','=','-','0'].includes(e.key)){
+      e.preventDefault();z=e.key==='0'?1:z+(e.key==='-'?-.5:.5);paint();return;
+    }
+    if(e.key.startsWith('Arrow')){
+      e.preventDefault();
+      x+=40*((e.key==='ArrowLeft')-(e.key==='ArrowRight'));
+      y+=40*((e.key==='ArrowUp')-(e.key==='ArrowDown'));paint();
+    }
+  };
+  const dist=()=>{const [a,b]=points.values();return b?Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY):0;};
+  f.onpointerdown=e=>{drag=points.size>0;points.set(e.pointerId,e);f.setPointerCapture(e.pointerId);};
+  f.onpointermove=e=>{
+    const a=points.get(e.pointerId);if(!a)return;
+    const d=dist(),dx=e.clientX-a.clientX,dy=e.clientY-a.clientY;
+    if(!drag&&Math.hypot(dx,dy)<4)return;
+    drag=true;points.set(e.pointerId,e);
+    if(d){
+      const [p,q]=points.values();
+      zoomAt(z*dist()/d,(p.clientX+q.clientX)/2,(p.clientY+q.clientY)/2);
+    }else{x+=dx;y+=dy;paint();}
+  };
+  f.onpointerup=f.onpointercancel=e=>points.delete(e.pointerId);
+  scope.onclose=()=>{
+    resize.disconnect();f.onwheel=null;
+    if(diagram){if(oldStyle===null)diagram.removeAttribute('style');else diagram.setAttribute('style',oldStyle);}
+    scope.oninput=scope.onkeydown=scope.onclick=scope.onclose=null;
+    f.onpointerdown=f.onpointermove=f.onpointerup=f.onpointercancel=null;
+    f.classList.remove('zoom');f.setAttribute('aria-pressed','false');
+    f.style.removeProperty('--move');f.style.filter='';
+    anchor.replaceWith(origin);scope.replaceChildren();
+    if(trigger.isConnected)trigger.focus({preventScroll:true});
+  };
+}
+window.addEventListener('hashchange',()=>{if(scope.open)scope.close();});
+document.addEventListener('click',e=>{
+  const layer=e.target.closest('[data-layer]');
+  if(layer){
+    const box=layer.closest('.reader');
+    box.querySelector('.assetNotice')?.remove();
+    selectLayer(box,layer.dataset.layer);
+  }
+  const el=e.target.closest('[data-expand],[data-lz]');
+  if(!el||scope.open)return;
+  e.stopImmediatePropagation();
+  expandFigure(el.closest('.reader')?.querySelector('.xfilm')||el,el);
+},true);
+document.addEventListener('keydown',e=>{
+  if(!scope.open&&e.target.matches?.('[data-expand],[data-lz]')&&['Enter',' '].includes(e.key)){
+    e.preventDefault();e.stopImmediatePropagation();e.target.click();
+  }
+},true);
+function filmPicker(xm){
+  return '<label class="picker">Radiograph drill <select id="filmPick" aria-label="All films">'+XR.items.map((f,i)=>
+    '<option value="'+i+'"'+(i===XR.i?' selected':'')+'>Film '+(i+1)+' / '+XR.items.length+' · '+esc(f.title)+(xm[f.id]===1?' ✓ Got it':xm[f.id]===0?' ↻ Missed':'')+'</option>').join('')+'</select></label>';
+}
+$('view').addEventListener('change',e=>{
+  if(e.target.id==='filmPick'){XR.i=Number(e.target.value);XR.shown=false;render();$('filmPick').focus();}
+});
 function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[XR.i], xm=S.meta.xray||{};
-  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><p class="kicker">Section 1 · Radiograph drill · film '+(XR.i+1)+' of '+XR.items.length+'</p><h2>'+esc(x.title)+'</h2>';
-  h+='<div class="xfilm'+(XR.zoom?' zoom':'')+'" data-xr="zoom" role="button" tabindex="0" aria-pressed="'+!!XR.zoom+'" aria-label="'+(XR.zoom?'Shrink':'Enlarge')+' the film">'+x.svg+'</div><p class="note" style="margin:6px 0 14px">Schematic drawing, not a real radiograph. Tap the film to '+(XR.zoom?'shrink':'enlarge')+' it. Describe it out loud as you would to an examiner, then check.</p><p class="lead">'+esc(x.q)+'</p>';
-  if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small>Space</small></button></div>';
+  const film=visuals.films?.[x.id],layers={PA:film};
+  if(XR.shown&&film?.key)layers.Findings={...film,src:film.key};
+  let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
+  if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';
   else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
-    h+='<ul class="pts">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="note">Cite: '+cs.map(c=>clink(c)+' ('+esc(c.topic)+')').join('; ')+'</p>';
-    h+='<div class="act"><button class="btn'+(xm[x.id]===1?' main':'')+'" data-xr="got">I got it</button><button class="btn'+(xm[x.id]===0?' main':'')+'" data-xr="miss">I missed parts</button></div>'; }
-  h+='<div class="act"><button class="btn" data-xr="prev"'+(XR.i?'':' disabled')+'>Previous</button><button class="btn" data-xr="next"'+(XR.i<XR.items.length-1?'':' disabled')+'>Next film</button></div></article>';
+    h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="note">Cite: '+cs.map(c=>clink(c)+' ('+esc(c.topic)+')').join('; ')+'</p>';
+    h+='<div class="act"><button aria-pressed="'+(xm[x.id]===1)+'" class="btn'+(xm[x.id]===1?' main':'')+'" data-xr="got">I got it</button><button aria-pressed="'+(xm[x.id]===0)+'" class="btn'+(xm[x.id]===0?' main':'')+'" data-xr="miss">I missed parts</button></div>'; }
+  h+='<div class="act"><button class="btn" data-xr="prev"'+(XR.i?'':' disabled')+'>Previous</button><button class="btn" data-xr="next"'+(XR.i<XR.items.length-1?'':' disabled')+'>Next film</button></div></section></div></article>';
+  const count=XR.items.filter(f=>xm[f.id]===1).length;
+  const missed=XR.items.filter(f=>xm[f.id]===0).length;
+  h+='<details class="filmIndex"><summary>All films · '+count+' correct · '+missed+' missed</summary><div class="filmChoices">'+XR.items.map((f,i)=>{
+    const status=xm[f.id]===1?'✓ Correct':xm[f.id]===0?'↻ Missed':'Unrated';
+    return '<button data-film-jump="'+i+'" aria-current="'+(i===XR.i)+'"><b>'+(i+1)+' · '+esc(f.title)+'</b><span>'+status+'</span></button>';
+  }).join('')+'</div></details>';
   return h; }
+$('view').addEventListener('click',e=>{
+  const jump=e.target.closest('[data-film-jump]');
+  if(!jump)return;
+  XR.i=Number(jump.dataset.filmJump);XR.shown=false;render();
+  $('filmPick').focus({preventScroll:true});window.scrollTo(0,0);
+});
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-xr]'); if(!t)return; const v=t.dataset.xr;
-  if(v==='zoom')XR.zoom=!XR.zoom; else if(v==='show')XR.shown=true; else if(v==='next'){XR.i++;XR.shown=false;window.scrollTo(0,0);} else if(v==='prev'){XR.i--;XR.shown=false;window.scrollTo(0,0);}
+  if(v==='show')XR.shown=true; else if(v==='next'){XR.i++;XR.shown=false;window.scrollTo(0,0);} else if(v==='prev'){XR.i--;XR.shown=false;window.scrollTo(0,0);}
   else if(v==='got'||v==='miss'){ const m=Object.assign({},S.meta.xray); m[XR.items[XR.i].id]=v==='got'?1:0; S.meta.xray=m; put('meta',S.meta); }
   render(); });
 const LZ={on:false};
 document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('[data-cz]');if(!f)return;const z=f.classList.toggle('zoom');f.setAttribute('aria-pressed',z);f.setAttribute('aria-label',(z?'Shrink':'Enlarge')+' the film');const n=f.parentNode.querySelector('.note');if(n)n.textContent='Schematic drawing of the periapical film, not a real radiograph. Tap it to '+(z?'shrink':'enlarge')+'.';});
-document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('[data-lz]');if(!f||window.innerWidth>600)return;const sx=f.scrollLeft,r=f.scrollWidth?sx/f.scrollWidth:0;LZ.on=!LZ.on;f.classList.toggle('zoom',LZ.on);f.setAttribute('aria-pressed',LZ.on);f.setAttribute('aria-label',(LZ.on?'Shrink':'Enlarge')+' the figure');f.scrollLeft=r*f.scrollWidth;const h=f.parentNode.querySelector('.lfhint');if(h)h.textContent='Swipe sideways to see the whole figure. Tap it to '+(LZ.on?'shrink':'enlarge')+' the text.';});
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.lz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xr==='zoom'){e.preventDefault();XR.zoom=!XR.zoom;render();const f=document.querySelector('.xfilm');if(f)f.focus();return;} if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
 function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(0,3);
   // wrong options: up to two other studies from this lesson (the ones you just read and could mix up), then plausible look-alikes
@@ -692,7 +908,7 @@ function vCases(){
   const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
   const nDone=S.cases.filter(x=>best[x.id]!=null).length, nFull=S.cases.filter(x=>best[x.id]===1).length;
   let h='<div class="cnav"><button class="btn sm" data-case="'+((k-1+S.cases.length)%S.cases.length)+'" aria-label="Previous case">← Prev</button><span><b>Case '+(k+1)+' of '+S.cases.length+'</b><span class="soft"> · '+nDone+' tried, '+nFull+' all right</span></span><button class="btn sm" data-case="'+((k+1)%S.cases.length)+'" aria-label="Next case">Next →</button></div>';
-  h+='<details class="cdots"'+(CDO.open??window.innerWidth>600?' open':'')+'><summary>All '+S.cases.length+' cases</summary><div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div></details>';
+  h+='<details class="cdots"'+(CDO.open??false?' open':'')+'><summary>All '+S.cases.length+' cases</summary><div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'">'+(i+1)+'</button>').join('')+'</div></details>';
   h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div>';
   const sel=(S.cpick&&S.cpick.sel)||[];
   if(done){ const r=sel.filter(id=>K.ans.includes(id)).length, x=sel.length-r, m=K.ans.length-r;
@@ -722,7 +938,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sess]');
   else { S.sess=null; render(); } });
 function emptyState(t){ const {fresh}=queue(); const any=S.data.some(c=>inSec(c)&&dirs().some(d=>getS(c.id,d)));
   let nx=null; if(!fresh.length&&any) S.data.forEach(c=>{ if(inSec(c))dirs().forEach(d=>{const x=getS(c.id,d); if(x&&(!nx||x.d<nx.d))nx=x;}); }); /* job 112: everything here is learned */
-  return '<div class="empty"><p class="big">'+(fresh.length&&!newLeft()?'Done for today: no reviews due and today’s '+npd()+' new cards are used.':!fresh.length&&any?'Every card here is learned.':'Nothing due in this selection right now.')+'</p><p>'+(nx?'The next review is due '+(nx.i===0?'in 10 minutes':'on '+dueDate(nx))+'. Until then, the mock cases and the section sprint test the same studies out loud. ':'')+(any?'You can study ahead of schedule; cards seen early are rescheduled from today.':'')+'</p><div class="act">'
+  return '<div class="empty">'+spot(nx?'caught':'due')+'<p class="big">'+(fresh.length&&!newLeft()?'Done for today: no reviews due and today’s '+npd()+' new cards are used.':!fresh.length&&any?'Every card here is learned.':'Nothing due in this selection right now.')+'</p><p>'+(nx?'The next review is due '+(nx.i===0?'in 10 minutes':'on '+dueDate(nx))+'. Until then, the mock cases and the section sprint test the same studies out loud. ':'')+(any?'You can study ahead of schedule; cards seen early are rescheduled from today.':'')+'</p><div class="act">'
    +(any?'<button class="btn main" data-ahead="'+t+'">Study ahead</button>':'')+(fresh.length&&!newLeft()?'<button class="btn" id="morenew">Add 10 more new cards</button>':'')+'</div></div>'; }
 function vBrowse(){
   const q=S.q.toLowerCase(); const nst=S.data.filter(c=>inSec(c)&&starred(c.id)).length; const rows=S.data.filter(c=>inSec(c)&&(!S.onlyUnc||c.verification==='memory')&&(!S.onlyStar||starred(c.id))&&(!S.onlyPic||hasPic(c.id))&&(!q||(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference).toLowerCase().includes(q)));
@@ -734,34 +950,58 @@ function vBrowse(){
     h+='<tr><td data-l="Study">'+(hasPic(c.id)?'<img class="pthumb" loading="lazy" src="'+picSrc(c.id)+'" alt="">':'')+clink(c)+(starred(c.id)?' <span class="star on" title="Starred">'+STAR+'</span>':'')+'<br><span class="lbl" style="color:var(--soft)">'+esc(c.topic)+'</span>'+(c.verification==='memory'?'<br><span class="flag">Reference unconfirmed</span>':'')+'</td><td data-l="Finding">'+esc(c.finding)+'<div class="ref">'+esc(c.reference)+'</div></td><td data-l="When to cite">'+esc(c.cite_when)+'</td><td class="st" data-l="Progress"><span class="dot d-'+st[0]+'"></span>'+st[0].toUpperCase()+st.slice(1)+'</td></tr>'; });
   return h+'</tbody></table></div>';
 }
+/* visual-upgrade: the same daily review counts, with dates and a linear scale */
+function spot(k){return art(visuals.brand?.[k],'spot');}
+function reviewChart(days){
+  const data=Array.from({length:14},(_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-13+i);
+    const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    return {key,n:Number(days[key]?.n)||0};
+  });
+  const max=Math.max(1,...data.map(d=>d.n));
+  const bars=data.map(({key,n},i)=>{
+    const h=90*n/max,x=4+i*32;
+    return '<g><title>'+key+' · '+n+' reviews</title><rect x="'+x+'" y="'+(110-h)+'" width="24" height="'+h+'" rx="3" fill="var(--gp)"/><text x="'+(x+12)+'" y="'+(104-h)+'">'+n+'</text><text x="'+(x+12)+'" y="128">'+key.slice(-2)+'</text></g>';
+  }).join('');
+  return '<section class="chart"><h2>Reviews per day</h2><p>'+data.reduce((s,d)=>s+d.n,0)+' reviews · '+data[0].key+' to today</p><svg viewBox="0 0 448 136" role="img" aria-label="'+data.map(d=>d.key+' · '+d.n+' reviews').join(', ')+'">'+bars+'</svg></section>';
+}
 function vProgress(){
   const all=[];S.data.forEach(c=>DIRS.forEach(d=>all.push({c,d,s:getS(c.id,d)})));
   const cnt=a=>({m:a.filter(x=>status(x.s)==='mastered').length,l:a.filter(x=>status(x.s)==='learning').length,n:a.length});
   const T=cnt(all); const days=S.meta.days; let n7=0,c7=0;
   for(let i=0;i<7;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(days[k]){n7+=days[k].n;c7+=days[k].c;}}
-  let h=(T.m+T.l===0&&!Object.keys(S.meta.exams||{}).length)?'<div class="emptyst"><p><b>Nothing to show yet.</b> These numbers fill in as you review citation cards, read lessons and run mock cases. Start with today\'s cards.</p><a class="btn main" href="#cards">Start today\'s cards</a></div>':'';
+  let h=(T.m+T.l===0&&!Object.keys(S.meta.exams||{}).length)?'<div class="emptyst">'+spot('progress')+'<p><b>Nothing to show yet.</b> These numbers fill in as you review citation cards, read lessons and run mock cases. Start with today\'s cards.</p><a class="btn main" href="#cards">Start today\'s cards</a></div>':'';
+  const showReadiness=!h;
+  if(h){
+    const activity=[['lessons','lesson'],['cases','case drill'],['xray','film']]
+      .map(([k,label])=>[Object.keys(S.meta[k]||{}).length,label]).filter(([n])=>n)
+      .map(([n,label])=>n+' '+label+(n===1?'':'s')).join(' · ');
+    if(activity||S.meta.picq||S.meta.rapid||Object.keys(days).length){
+      h='<div class="emptyst">'+spot('progress')+'<p><b>Study activity</b><br>'+
+        (activity||'Practice recorded')+'<br>Review a citation card to start tracking mastery.</p><a class="btn main" href="#cards">Review cards</a></div>';
+    }
+  }
+  h+='<p class="note">'+S.data.length+' citations × 3 directions = '+T.n+' cards. Practise by finding, study or situation.</p>';
   h+='<div class="tot"><div><b>'+T.m+'</b><span>cards mastered (not due for 3+ weeks)</span></div><div><b>'+T.l+'</b><span>cards in progress</span></div><div><b>'+(T.n-T.m-T.l)+'</b><span>cards not seen yet</span></div><div><b>'+(n7?Math.round(100*c7/n7)+'%':'–')+'</b><span>recalled correctly, last 7 days ('+n7+' reviews)</span></div></div>';
   if(T.m+T.l>0||Object.keys(S.meta.exams||{}).length)h+=coach().replace('<h2>Your weakest section</h2>','<h2>Study next</h2>');
   const read=S.meta.lessons||{}, ex=S.meta.exams||{}, bySec={}; Object.values(ex).forEach(v=>{ if(v&&v.secs)Object.keys(v.secs).forEach(k=>{ const b=bySec[k]||(bySec[k]={t:0,n:0}); b.t+=v.secs[k]; b.n++; }); });
   const sruns=[]; Object.values(ex).forEach(v=>(v&&v.hist||[]).forEach(r=>{ if(r.s)sruns.push(r); })); sruns.sort((a,b)=>a.t-b.t);
   const trend=k=>{ const xs=sruns.filter(r=>r.s[k]!=null).map(r=>r.s[k]); if(xs.length<4)return ''; const h2=Math.floor(xs.length/2), a=xs.slice(0,h2).reduce((p,q)=>p+q,0)/h2, b=xs.slice(h2).reduce((p,q)=>p+q,0)/(xs.length-h2), d=b-a;
     return Math.abs(d)<0.2?' <span class="soft" title="Earlier runs vs recent runs">steady</span>':' <span class="'+(d>0?'up':'down')+'" title="Earlier runs '+a.toFixed(1)+', recent runs '+b.toFixed(1)+'">'+(d>0?'▲ +':'▼ ')+d.toFixed(1)+'</span>'; };
+  if(Object.keys(days).length)h+=reviewChart(days);
+  if(showReadiness){
   h+='<h2>Readiness by exam section</h2><div class="legend"><span><i class="dot d-m"></i>Mastered</span><span><i class="dot d-l"></i>In progress</span><span><i class="dot"></i>Not seen</span><span>Mock score: average of your latest run of each case, out of 3. Aim for 2.0 or higher. Once you have 4 or more runs, ▲ or ▼ compares your recent runs with earlier ones.</span></div>';
   h+='<div class="scroll"><table class="stack ready"><thead><tr><th>Section</th><th>Citation cards</th><th></th><th>Lessons read</th><th>Mock score</th><th></th></tr></thead><tbody>';
   for(let k=1;k<=10;k++){ const x=cnt(all.filter(a=>a.c.section===k)), ls=S.lessons.filter(l=>l.section===k), lr=ls.filter(l=>read[l.id]).length, b=bySec[k], ms=b?b.t/b.n:null;
     h+='<tr><td><b>'+k+'. '+esc(S.secs[k])+'</b></td><td><div class="track" role="img" aria-label="'+x.m+' mastered, '+x.l+' in progress of '+x.n+'"><i class="m" style="width:'+(100*x.m/x.n)+'%"></i><i class="l" style="width:'+(100*x.l/x.n)+'%"></i></div></td><td class="num" data-l="Cards">'+(x.m+x.l)+' of '+x.n+' started'+(x.m?' <span class="soft">· '+x.m+' mastered</span>':'')+'</td><td class="num" data-l="Lessons">'+(ls.length?lr+' / '+ls.length:'–')+'</td><td class="num" data-l="Mock score">'+(ms==null?'<span class="soft">no runs yet</span>':'<span class="pill p'+(ms>=2?2:ms>=1?1:0)+'">'+ms.toFixed(1)+'</span> <span class="soft">'+b.n+' case'+(b.n>1?'s':'')+'</span>'+trend(k))+'</td><td><button class="linkb" data-coach="quiz" data-k="'+k+'">Quiz</button></td></tr>'; }
   h+='</tbody></table></div><div class="act"><a class="btn" href="#sprint">Practise your weakest sections <small>section sprint</small></a></div>';
-  h+='<h2>Last 14 days</h2><div class="days">';
-  const mx=Math.max(1,...Object.values(days).map(v=>v.n));
-  for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const v=days[k];h+='<i title="'+k+': '+(v?v.n:0)+' reviews" style="background:'+(v?'color-mix(in srgb,var(--gp) '+(25+75*v.n/mx)+'%,var(--panel))':'')+'"></i>';}
-  let n14=0,d14=0; for(let i=0;i<14;i++){const d=new Date(Date.now()-i*DAY);const v=days[d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')]; if(v&&v.n){n14+=v.n;d14++;}}
-  h+='</div><p class="note" style="margin-top:0">'+(n14?'<b>'+n14+' reviews on '+d14+' of the last 14 days.</b> ':'No reviews in the last 14 days yet. ')+'Each square is a day, oldest on the left; darker means more reviews. Each citation is three cards: finding to study, study to finding, and situation to study.</p>';
+  }
   const leech=[...new Set(all.filter(x=>x.s&&x.s.l>=3).sort((a,b)=>b.s.l-a.s.l).map(x=>x.c.id))].map(id=>S.data.find(c=>c.id===id));
-  h+='<h2>Cards you keep missing</h2>';
+  if(showReadiness)h+='<h2>Cards you keep missing</h2>';
   if(leech.length){ h+='<p class="note" style="margin:0 0 8px">Missed three times or more. Open one to see where it comes up, or drill them together.</p><ul class="pts">'+leech.slice(0,12).map(c=>'<li>'+clink(c)+' · '+esc(c.topic)+'</li>').join('')+'</ul>'+(leech.length>12?'<p class="note">And '+(leech.length-12)+' more.</p>':'')+'<div class="act"><button class="btn" id="drillleech">Drill these '+leech.length+'</button></div>'; }
-  else h+='<p class="soft">None yet. A card lands here once you have pressed Again on it three times.</p>';
+  else if(showReadiness)h+='<p class="soft">None yet. A card lands here once you have pressed Again on it three times.</p>';
   const cs=S.meta.cases||{}, cd=Object.keys(cs).length, cf=Object.values(cs).filter(v=>v===1).length, tried=XS.cases.filter(K=>ex[K.id]), xm=S.meta.xray||{}, ed=S.meta.examday, rp=S.meta.rapid, nst=S.data.filter(c=>starred(c.id)).length;
-  h+='<h2>Everything else</h2><div class="parts">';
+  h+='<h2>Course activity</h2><div class="parts">';
   const part=(href,t,sub)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><p>'+sub+'</p></a>';
   h+=part('#lessons','Lessons',S.lessons.filter(l=>read[l.id]).length+' of '+S.lessons.length+' read · '+Object.keys(S.meta.lchk||{}).length+' checked');
   h+=part('#xray','Radiograph drill',XR.items.filter(x=>xm[x.id]===1).length+' of '+XR.items.length+' films read correctly');
@@ -946,9 +1186,25 @@ function exCase(){ return XS.cases.find(k=>k.id===XS.ex.cid); }
 function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function caseBlock(K,open){
   const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
-  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'</summary>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+caseFilm(K)+'</details>'; }
-function caseFilm(K){ const f=XS.films&&XS.films[K.id]; if(!f)return '';
+  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'</summary><div class="caseLayout"><div>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</div>'+caseFilm(K)+'</div></details>'; }
+/* visual-upgrade: retain the original schematic in printable sheets and saved copies */
+function caseFilm(K){
+  const f=XS.films&&XS.films[K.id],item=visuals.cases?.[K.id];
+  if(!item?.pa&&!item?.cbct&&!item?.clinical&&!f)return '';
+  const views={PA:item?.pa,CBCT:item?.cbct,Clinical:item?.clinical};
+  return '<div class="caseReader noprint">'+viewer(views,f?.svg,false,K.id)+'</div><div class="printFilm">'+originalFilm(f)+'</div>';
+}
+function originalFilm(f){ if(!f)return '';
   return '<div class="cfwrap"><div class="xfilm cfilm" data-cz="1" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge the film">'+f.svg.replace('role="img"','role="img" focusable="false"')+'</div><p class="note">Schematic drawing of the periapical film, not a real radiograph.<span class="noprint"> Tap it to enlarge.</span></p></div>'; }
+/* visual-upgrade: move from Today's recommendation to the corresponding case card */
+$('view').addEventListener('click',e=>{
+  const a=e.target.closest('[data-suggested]');
+  if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){XS.filter='all';XS.focus=a.dataset.suggested;}
+});
+function caseThumb(K){
+  const a=visuals.cases?.[K.id]?.pa;
+  return a?'<span class="casePreview">'+art(a,'','Periapical illustration of '+K.teeth)+'<small>Illustration, not a real patient radiograph</small></span>':'';
+}
 function vExam(){
   if(!XS.cases.length)return loadMsg('exam');
   if(XS.day&&XS.day.done&&XS.day.view==null)return dayReport();
@@ -965,8 +1221,8 @@ function vExam(){
     const nNo=XS.cases.filter(K=>!best[K.id]).length, nLow=XS.cases.filter(K=>best[K.id]&&best[K.id].best<2).length, xf=XS.filter;
     h+=' <div class="seg" role="group" aria-label="Show cases" style="margin-bottom:14px"><button data-xf="all" aria-pressed="'+(xf==='all')+'">All '+XS.cases.length+'</button><button data-xf="new" aria-pressed="'+(xf==='new')+'">Not tried '+nNo+'</button><button data-xf="low" aria-pressed="'+(xf==='low')+'">Best below 2.0 · '+nLow+'</button></div>';
     const shown=XS.cases.filter(K=>xf==='all'||(xf==='new'?!best[K.id]:best[K.id]&&best[K.id].best<2)); if(!shown.length)h+='<p class="note">'+(xf==='new'?'You have tried every case.':'No case with a best score below 2.0.')+'</p>';
-    h+='<div class="lgrid">'; XS.cases.forEach((K,i)=>{ if(!shown.includes(K))return; const b=best[K.id];
-      h+='<button class="lcard" data-x="start" data-cid="'+esc(K.id)+'"><p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Case '+(i+1)+' · '+esc(K.teeth)+'</p><h3>'+esc(K.title)+'</h3><p>'+esc(K.patient)+'. '+esc(K.history.split(/\.\s/)[0])+'.</p><p style="margin-top:8px">'+(b?'Best '+b.best.toFixed(1)+' of 3 · last '+esc(b.at):'Not tried yet')+'</p></button>'; });
+    h+='<div class="lgrid examGrid">'; XS.cases.forEach((K,i)=>{ if(!shown.includes(K))return; const b=best[K.id];
+      h+='<button class="lcard" data-x="start" data-cid="'+esc(K.id)+'">'+caseThumb(K)+'<p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Case '+(i+1)+' · '+(/ and |-#/.test(K.teeth)?'Teeth ':'Tooth ')+esc(K.teeth)+'</p><h3>'+esc(K.title)+'</h3><p>'+esc(K.patient)+'. '+esc(K.history.split(/\.\s/)[0])+'.</p><p class="attempt '+(b?'scored':'')+'">'+(b?'✓ Best '+b.best.toFixed(1)+' of 3 · last '+esc(b.at):'Not tried yet')+'</p></button>'; });
     h+='</div>';
     if(R){ h+='<details class="xcase" style="margin-top:22px"><summary>How answers are scored</summary><div class="scroll"><table class="stack"><thead><tr><th>Score</th><th>Level</th><th>What it looks like</th></tr></thead><tbody>'+R.scale.map(x=>'<tr><td data-l="Score"><b>'+x.score+'</b></td><td data-l="Level">'+esc(x.label)+'</td><td data-l="What it looks like">'+esc(x.desc)+'</td></tr>').join('')+'</tbody></table></div><ul class="pts">'+R.criteria.map(c=>'<li><b>'+esc(c.name)+':</b> '+esc(c.desc)+'</li>').join('')+'</ul><p class="note">'+esc(R.format)+' '+esc(R.selfcheck)+'</p></details>'; }
     try{const od=JSON.parse(localStorage.getItem(LS+'-day')||'null'); if(od&&!od.done&&od.cids) return '<div class="deckbar"><span>You are in the middle of an exam day (session '+(od.i+1)+' of 3). Pick up where you left off?</span><button class="btn main" data-x="dayresume">Resume exam day</button><button class="btn" data-x="dayabandon">Abandon it</button></div>'+h;}catch(e){}
@@ -1155,7 +1411,7 @@ function pqPre(R){ const n=R&&R.ids[R.i+1]; if(n){ const im=new Image(); im.src=
 function pqStart(ids){ const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,hint:false,miss:[],done:false}; pqPre(PQ.run); }
 function vPics(){ const all=pqAll(); if(!all.length)return '<p class="note">No memory pictures are loaded yet.</p>';
   const R=PQ.run, m=S.meta.picq, lm=(m&&m.miss||[]).filter(id=>all.includes(id));
-  if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
+  if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><div class="previews">'+all.slice(0,6).map((id,i)=>art({src:picSrc(id),w:900,h:900,alt:'Cropped memory picture '+(i+1)})).join('')+'</div><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
   if(R.done){ const got=R.ids.length-R.miss.length; return '<div class="pq"><h2 style="font-size:22px;margin-top:0">'+got+' of '+R.ids.length+' named</h2>'+(R.miss.length?'<p>Missed:</p>'+picRow(R.miss):'<p>Every picture named.</p>')+'<div class="act">'+(R.miss.length?'<button class="btn main" data-pq="redo">Try the '+R.miss.length+' missed again</button><button class="btn" data-pq="deck">Drill them as flashcards</button><button class="btn" data-pq="start">Start all '+all.length+'</button>':'<button class="btn main" data-pq="start">Go again</button>')+'</div></div>'; }
   const id=R.ids[R.i], c=S.data.find(x=>x.id===id);
   let h='<div class="pq"><div class="xbar" style="margin:0 0 8px"><div><b>Picture '+(R.i+1)+'</b><span class="soft"> of '+R.ids.length+'</span></div><div class="testbar" style="margin:0;flex:1 1 160px"><span class="meter" aria-hidden="true"><i style="width:'+(100*R.i/R.ids.length)+'%"></i></span></div></div><div class="pqimg'+(R.shown?' full':'')+'"><img src="'+picSrc(id)+'" width="900" height="900" alt="'+(R.shown?esc(S.pics[id]):'Memory picture with the name hidden')+'"></div>';
@@ -1236,12 +1492,33 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sh]'); i
 
 /* ---------- shell: grouped navigation, dialog, citation details, search, settings ---------- */
 const GROUPS={learn:[['lessons','Lessons'],['xray','Radiograph drill'],['sheets','Summaries'],['browse','All citations'],['listen','Listen']],drill:[['cards','Flashcards'],['quiz','Multiple choice'],['cases','Case drill'],['rapid','Rapid fire'],['pics','Picture quiz']]};
+/* visual-upgrade: navigation pictograms share a 24-unit grid */
+const glyphs={
+ home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',
+ learn:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ drill:'M14 2 4 14h7l-1 8 10-12h-7Z',
+ exam:'M8 5H4v16h16V5h-4M8 3h8v5H8ZM8 14l3 3 5-6',
+ progress:'M4 20v-7m8 7V4m8 16V9',
+ lessons:'M4 4h16v16H4ZM8 4v16m4-11h4m-4 5h4',
+ xray:'M3 4h18v16H3ZM8 9q4-4 8 0l-1 7-3-3-3 3Z',
+ sheets:'M5 3h14v18H5ZM9 8h6m-6 4h6m-6 4h4',
+ browse:'M4 4v16M9 4v16m5-15 6 14',
+ listen:'M3 15v-3a9 9 0 0 1 18 0v3M3 14h4v6H3Zm18 0h-4v6h4Z',
+ cards:'M3 7h15v13H3ZM7 3h14v13',
+ quiz:'M3 6l2 2 4-5m3 3h9M3 16l2 2 4-5m3 3h9',
+ cases:'M3 7h18v14H3ZM8 7V3h8v4m-4 4v6m-3-3h6',
+ rapid:'M10 3h4M12 7v6l4-2M4 14a8 8 0 1 0 16 0 8 8 0 1 0-16 0',
+ pics:'M3 4h18v16H3ZM3 16l5-6 5 5 3-3 5 5M15 8h1'
+};
+function glyph(k){return '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyphs[k]+'"/></svg>';}
+document.querySelectorAll('#tabs a').forEach(a=>a.insertAdjacentHTML('afterbegin',glyph(a.dataset.g)));
 const LAST={learn:'lessons',drill:'cards'};
 const viewKey=()=>S.tab==='lessons'&&S.lesson==='xray'?'xray':S.tab;
 const groupOf=v=>GROUPS.learn.some(x=>x[0]===v)?'learn':GROUPS.drill.some(x=>x[0]===v)?'drill':v==='sprint'||v==='casesheet'?'exam':v;
 function shell(){ const vk=viewKey(), g=groupOf(vk); if(LAST[g])LAST[g]=vk;
   document.querySelectorAll('#tabs a').forEach(a=>{ const on=a.dataset.g===g; a.classList.toggle('on',on); if(on)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); if(LAST[a.dataset.g])a.setAttribute('href','#'+LAST[a.dataset.g]); });
-  $('subnav').innerHTML=GROUPS[g]?GROUPS[g].map(([v,t])=>'<a href="#'+v+'"'+(v===vk?' class="on" aria-current="page"':'')+'>'+t+'</a>').join(''):''; { const sn=$('subnav'), on=sn.querySelector('.on'); if(on){ const a=on.getBoundingClientRect(), r=sn.getBoundingClientRect(); if(a.right>r.right-8)sn.scrollLeft+=a.right-r.right+24; else if(a.left<r.left)sn.scrollLeft-=r.left-a.left+24; } }
+  $('subnav').innerHTML=GROUPS[g]?GROUPS[g].map(([v,t])=>'<a href="#'+v+'"'+(v===vk?' class="on" aria-current="page"':'')+'>'+glyph(v)+t+'</a>').join(''):''; { const sn=$('subnav'), on=sn.querySelector('.on'); if(on){ const a=on.getBoundingClientRect(), r=sn.getBoundingClientRect(); if(a.right>r.right-8)sn.scrollLeft+=a.right-r.right+24; else if(a.left<r.left)sn.scrollLeft-=r.left-a.left+24; } }
+  document.body.dataset.route=vk;
   $('sub').hidden=S.tab!=='home'; }
 const sett=()=>S.meta.set||{};
 const npd=()=>sett().npd||20;
@@ -1329,7 +1606,7 @@ function searchRun(){ const box=$('sres'), kb=$('skinds'), ct=$('scount'); if(!b
   SKINDS.slice(1).forEach(([k,t])=>{ const rows=R[k]; if(!rows.length||(SR.k!=='all'&&SR.k!==k))return; const m=SR.k==='all'?max[k]:rows.length;
     h+='<h3>'+t+' ('+rows.length+')</h3>'+rows.slice(0,m).map(row).join('')+(rows.length>m?'<button class="linkb smore" data-d="sk" data-k="'+k+'">Show all '+rows.length+' '+t.toLowerCase()+'</button>':''); });
   if(!tot){ const alone=q.map(w=>{const r=searchHits([w]);return [w,Object.values(r).reduce((n,a)=>n+a.length,0)];}).filter(x=>x[1]);
-    h='<div class="sempty"><p><b>Nothing matches every word of “'+esc(SR.q)+'”.</b></p>'+(q.length>1&&alone.length?'<p>Search one word instead:</p><div class="schips">'+alone.map(([w,n])=>'<button class="chip" data-d="sq" data-q="'+esc(w)+'">'+esc(w)+' · '+n+'</button>').join('')+'</div>':'<p>Try an author’s surname, a year, a tooth number such as #30, or one keyword such as resorption.</p>')+'</div>'; }
+    h='<div class="sempty">'+spot('search')+'<p><b>Nothing matches every word of “'+esc(SR.q)+'”.</b></p>'+(q.length>1&&alone.length?'<p>Search one word instead:</p><div class="schips">'+alone.map(([w,n])=>'<button class="chip" data-d="sq" data-q="'+esc(w)+'">'+esc(w)+' · '+n+'</button>').join('')+'</div>':'<p>Try an author’s surname, a year, a tooth number such as #30, or one keyword such as resorption.</p>')+'</div>'; }
   box.innerHTML=h; }
 function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
   if(kind==='lesson')location.hash='lesson-'+v;
@@ -1412,8 +1689,8 @@ function lessonIndex(){ const read=S.meta.lessons||{}, chk=S.meta.lchk||{}, nRea
   let any=false;
   for(let k=1;k<=10;k++){ const ls=S.lessons.filter(l=>l.section===k&&(f==='all'||!read[l.id])); const film=k===1&&f==='all'&&XR.items.length; if(!ls.length&&!film)continue; any=true;
     h+='<h2 class="lsec">'+secName(k)+'</h2><div class="lgrid">';
-    if(film){ const xm=S.meta.xray||{}, got=XR.items.filter(x=>xm[x.id]===1).length; h+='<a class="lcard" href="#xray"><div class="thumb" style="background:#20292d">'+XR.items[6].svg+'</div><h3>Radiograph drill</h3><p>'+XR.items.length+' films · '+got+' read correctly</p></a>'; }
-    ls.forEach(l=>{ h+='<a class="lcard" href="#lesson-'+esc(l.id)+'"><div class="thumb">'+l.svg+'</div><h3>'+esc(l.title)+(read[l.id]?' <span class="readmark">Read</span>':'')+(chk[l.id]!==undefined?' <span class="readmark">'+chk[l.id]+'/3</span>':'')+'</h3><p>'+l.minutes+' min · '+l.cites.length+' citations</p></a>'; });
+    if(film){ const xm=S.meta.xray||{}, got=XR.items.filter(x=>xm[x.id]===1).length; h+='<a class="lcard" href="#xray">'+lessonThumb('drill',XR.items[6].svg)+'<h3>Radiograph drill</h3><p>'+XR.items.length+' films · '+got+' read correctly</p></a>'; }
+    ls.forEach(l=>{ h+='<a class="lcard" href="#lesson-'+esc(l.id)+'">'+lessonThumb(l.id,l.svg)+'<h3>'+esc(l.title)+(read[l.id]?' <span class="readmark">Read</span>':'')+(chk[l.id]!==undefined?' <span class="readmark">'+chk[l.id]+'/3</span>':'')+'</h3><p>'+l.minutes+' min · '+l.cites.length+' citations</p></a>'; });
     h+='</div>'; }
   if(!any)h+='<div class="empty"><p class="big">Every lesson read.</p><p>Go back over any of them, or drill their citations.</p><div class="act"><button class="btn main" data-lf="all">Show all lessons</button></div></div>';
   return h; }
@@ -1575,7 +1852,9 @@ const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson
 window.addEventListener('hashchange',route);
 
 /* ---------- data files: load what the open tab needs first, the rest shortly after; retry on failure ---------- */
+/* visual-upgrade: load the optional manifest with the other course files */
 const FILES={
+  visuals:{f:'visuals.json',set:k=>{visuals=k||{};},tabs:['lessons','home','progress','exam','casesheet','sprint','cards','pics'],label:'illustrations'},
   lessons:{f:'lessons.json',set:k=>{S.lessons=k.slice().sort((a,b)=>a.section-b.section);},tabs:['lessons','home','progress'],label:'lessons'},
   cases:{f:'cases.json',set:k=>{S.cases=k;},tabs:['cases','progress','home'],label:'case drills'},
   exam:{f:'exam_cases.json',set:k=>{XS.cases=k;},tabs:['exam','sprint','casesheet','home','progress'],label:'mock cases'},
@@ -1584,7 +1863,8 @@ const FILES={
   cfilm:{f:'case_films.json',set:k=>{XS.films=k;},tabs:['exam','casesheet','sprint'],label:'case films'},
   xray:{f:'xray.json',set:k=>{XR.items=k;},tabs:['lessons','progress'],label:'radiograph films'}};
 const TABNEED={home:['lessons','cases'],lessons:['lessons'],xray:['xray'],progress:['lessons','cases','pics','exam','xray'],cases:['cases'],exam:['exam','rubric','cfilm'],sprint:['exam'],casesheet:['exam','cfilm'],pics:['pics'],cards:['pics']};
-function need(key){ const F=FILES[key]; if(!F)return Promise.resolve(); if(F.p&&F.st!=='err')return F.p; F.st='busy';
+for(const tab of ['home','lessons','xray','progress','exam','casesheet','sprint','pics','cards'])TABNEED[tab].push('visuals');
+function need(key){ const F=FILES[key]; if(!F)return Promise.resolve(); if(F.p&&(F.st!=='err'||key==='visuals'))return F.p; F.st='busy';
   return F.p=fetch(F.f).then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(k=>{ F.set(k); F.st='ok'; if(S.data.length&&F.tabs.includes(S.tab))render(); })
    .catch(()=>{ F.st='err'; if(S.data.length&&F.tabs.includes(S.tab))render(); }); }
 function tabNeed(){ const h=location.hash.slice(1).split('/')[0]; return TABNEED[h.startsWith('lesson')?'lessons':h]||TABNEED[S.tab]||[]; }
