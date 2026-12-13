@@ -869,15 +869,18 @@ L26=svg(800,360,b,'A bar from enamel through dentin to pulp with the last half m
 # 27 Look-alikes: two decision flows
 b=''
 b+=box(20,10,360,56,GR,LN,'Apical radiolucency','on a mandibular anterior tooth',fs=15)
-b+=arrow(200,66,200,92,lab='test the pulp',lx=208,ly=84)
-b+=box(20,94,170,110,OKS,OK,'Responds','think cemento-osseous|dysplasia: monitor,|no RCT',fs=14)
-b+=box(210,94,170,110,GPS,GP,'No response','apical periodontitis|of endodontic origin:|treat the canal',fs=14)
+# job 135: one arrow to each answer box, label between them (it used to point at the gap)
+b+='<line x1="200" y1="66" x2="200" y2="82" stroke="#5b676b" stroke-width="2"/>'+arrow(200,82,112,106)+arrow(200,82,288,106)
+b+='<text x="208" y="79" font-size="13" fill="#5b676b" font-weight="600">test the pulp</text>'
+b+=box(20,108,170,110,OKS,OK,'Responds','think cemento-osseous|dysplasia: monitor,|no RCT',fs=14)
+b+=box(210,108,170,110,GPS,GP,'No response','apical periodontitis|of endodontic origin:|treat the canal',fs=14)
 b+=box(420,10,360,56,GR,LN,'Calcified canal','years after a luxation injury',fs=15)
-b+=arrow(600,66,600,92,lab='signs of disease?',lx=608,ly=84)
-b+=box(420,94,170,110,OKS,OK,'None','monitor: only about 1 in|10–20 become necrotic|(Robertson 1996)',fs=14)
-b+=box(610,94,170,110,GPS,GP,'Lesion or symptoms','treat the canal',fs=14)
-b+=box(20,224,760,64,BONE,'#8a9a9e','The radiograph shows a shadow, not a diagnosis','pulp tests, probing and the history decide what the shadow is',fs=14)
-L27=svg(800,302,b,'Two decision flows: an apical radiolucency on a lower anterior tooth leads to a pulp test, with responding teeth pointing to cemento-osseous dysplasia; a calcified canal after trauma is monitored unless there are signs of disease')
+b+='<line x1="600" y1="66" x2="600" y2="82" stroke="#5b676b" stroke-width="2"/>'+arrow(600,82,512,106)+arrow(600,82,688,106)
+b+='<text x="608" y="79" font-size="13" fill="#5b676b" font-weight="600">signs of disease?</text>'
+b+=box(420,108,170,110,OKS,OK,'None','monitor: only about 1 in|10–20 become necrotic|(Robertson 1996)',fs=14)
+b+=box(610,108,170,110,GPS,GP,'Lesion or symptoms','treat the canal',fs=14)
+b+=box(20,238,760,64,BONE,'#8a9a9e','The radiograph shows a shadow, not a diagnosis','pulp tests, probing and the history decide what the shadow is',fs=14)
+L27=svg(800,316,b,'Two decision flows: an apical radiolucency on a lower anterior tooth leads to a pulp test, with responding teeth pointing to cemento-osseous dysplasia; a calcified canal after trauma is monitored unless there are signs of disease')
 
 lessons+=[
 {"id":"pulpbio","title":"How the pulp responds to injury","section":5,"minutes":6,
