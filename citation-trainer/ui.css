@@ -290,3 +290,7 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 /* job 133: start-here step times show on phones, where the step descriptions are hidden */
 .shsteps em.tm{display:none}
 @media (max-width:600px){.shsteps em.tm{display:inline;margin-left:auto;font-style:normal;font-size:13px;color:var(--soft);padding-right:6px}}
+/* job 136: on phones each section score row keeps its bar close to its own label */
+@media(max-width:600px){.srows .srow{row-gap:5px;column-gap:10px;margin:0 0 13px}.srows .srow:last-child{margin-bottom:0}}
+.xcase>summary{position:relative;padding-right:48px}
+.xcase>summary>.xs{position:absolute;right:0;top:10px}

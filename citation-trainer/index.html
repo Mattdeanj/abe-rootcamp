@@ -1293,7 +1293,7 @@ function gradeBox(it,A,qi){
   if(G.hit&&G.hit.length)h+='<p class="lbl2">You covered</p>'+li(G.hit,'ok');
   if(G.missed&&G.missed.length)h+='<p class="lbl2">You missed</p>'+li(G.missed,'miss');
   if(G.wrong&&G.wrong.length)h+='<p class="lbl2">Incorrect or unsafe</p>'+li(G.wrong,'bad');
-  if(G.cites_credited&&G.cites_credited.length)h+='<p class="lbl2">Citations credited</p>'+li(G.cites_credited,'ok');
+  if(G.cites_credited&&G.cites_credited.length)h+='<p class="lbl2">Citations credited</p><ul class="ok">'+G.cites_credited.map(x=>{ const c=S.data.find(z=>z.id===x); return '<li>'+(c?'<button class="linkb" data-cite="'+esc(c.id)+'">'+study(c)+'</button> · '+esc(c.topic):esc(x))+'</li>'; }).join('')+'</ul>'; /* job 136: the grader returns ids; show the study */
   const cm=(G.cites_missed||[]).filter(id=>it.cites.includes(id));
   if(cm.length)h+=citeList(cm,'Worth citing');
   if(G.probe&&it.kind!=='p'&&E_probeAllowed(qi))h+='<div class="act"><button class="btn sm" data-x="probe" data-q="'+qi+'">Answer the examiner\'s probe: '+esc(G.probe)+'</button></div>';
@@ -1367,7 +1367,7 @@ function exReport(E,K){
   let lastSec=0;
   E.items.forEach((it,i)=>{ const A=E.ans[i]; if(!A)return; const G=A.grade;
     if(it.sec!==lastSec){ lastSec=it.sec; const v=sc.secs[it.sec]; h+='<h3 class="xrevsec">'+it.sec+'. '+esc(S.secs[it.sec])+(v!=null?' <span class="xs s'+(v>=2?2:v>=1?1:0)+'">'+v.toFixed(1)+'</span>':'')+'</h3>'; }
-    h+='<details class="xcase"'+(A.self&&!G?' open':'')+'><summary>'+it.sec+'. '+(it.kind==='f'?'Follow-up':it.kind==='p'?'Probe':'Q'+it.n)+': '+esc(it.q)+' <b class="xs s'+(G?G.score:'')+'">'+(it.kind==='p'?'':G?G.score+'/3':A.pending?'…':'?')+'</b></summary><div class="xyours"><p>'+(A.text?esc(A.text):'<i>Passed</i>')+'</p></div>'+gradeBox(it,A,i)+'</details>'; });
+    h+='<details class="xcase"'+(A.self&&!G?' open':'')+'><summary>'+(it.kind==='f'?'Follow-up':it.kind==='p'?'Probe':'Q'+it.n)+': '+esc(it.q)+' <b class="xs s'+(G?G.score:'')+'">'+(it.kind==='p'?'':G?G.score+'/3':A.pending?'…':'?')+'</b></summary><div class="xyours"><p>'+(A.text?esc(A.text):'<i>Passed</i>')+'</p></div>'+gradeBox(it,A,i)+'</details>'; });
   if(E.day&&XS.day){ const D=XS.day; if(D.done)h+='<div class="act"><button class="btn main" data-x="dayback">Back to the exam day report</button></div></article>';
     else h+='<div class="deckbar" style="margin-top:18px"><span>'+(E.day<3?'Session '+E.day+' is over. On the day you get a short break between sessions. Start session '+(E.day+1)+' when you are ready.':'That was the last session.')+'</span><button class="btn main" data-x="daynext">'+(E.day<3?'Start session '+(E.day+1):'See the exam day report')+'</button></div></article>';
     return h; }
