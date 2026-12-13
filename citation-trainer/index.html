@@ -448,11 +448,11 @@ function back(c,d){
 /* ---------- home ---------- */
 function contBar(){ // one-tap way back into unfinished work
   const J=k=>{ try{return JSON.parse(localStorage.getItem(LS+k)||'null');}catch(e){return null;} };
-  const bar=(t,href,b)=>'<div class="deckbar cont" style="margin-bottom:18px;align-items:center"><span>'+t+'</span><a class="btn main" href="#'+href+'">'+b+'</a></div>';
+  const bar=(t,href,b,soft)=>'<div class="deckbar cont'+(soft?' quiet':'')+'"><span>'+t+'</span><a class="btn'+(soft?' sm':' main')+'" href="#'+href+'">'+b+'</a></div>'; /* job 126: unfinished work stands out; the last lesson is a quiet link */
   const d=J('-day'); if(d&&!d.done&&d.cids)return bar('<b>Exam day in progress:</b> session '+(d.i+1)+' of 3.','exam','Resume exam day');
   const e=J('-exam'); if(e&&!e.done&&e.items){ const K=(XS.cases||[]).find(k=>k.id===e.cid); return bar('<b>Unfinished mock case'+(K?':</b> '+esc(K.title):'.</b>')+' · question '+(Math.min(e.items.length,(e.ans||[]).filter(Boolean).length+1))+' of '+e.items.length+'.','exam','Resume the case'); }
   const r=J('-sprint'); if(r&&!r.done&&r.items)return bar('<b>Section sprint in progress.</b>','sprint','Resume the sprint');
-  const l=J('-last'); if(l&&l.h&&Date.now()-l.at<7*DAY)return bar('<b>Last lesson you opened:</b> '+esc(l.t)+'.',l.h,'Go back to it');
+  const l=J('-last'); if(l&&l.h&&Date.now()-l.at<7*DAY)return bar('<b>Last lesson you opened:</b> '+esc(l.t)+'.',l.h,'Go back to it',true);
   return ''; }
 function vHome(){
   const {due,fresh}=queue(), nl=Math.min(newLeft(),fresh.length);
@@ -480,11 +480,11 @@ function vHome(){
   const intro=returning?h:'';
   if(returning)h='';
   // returning users see today's work first; the exam plan and the rest follow (job 84)
-  h+='<h2 style="margin-top:0">Today</h2><div class="hero">';
+  h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">'; /* job 126: unfinished work first, above Today */
   h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
   h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
-  h+='</div>'+contBar()+intro+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
+  h+='</div>'+intro+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
   if(back){ h+='<a class="part cours" href="#progress"><h3>Your course so far</h3><p>'+nRead+' of '+L.length+' lessons read · '+mast+' of '+all.length+' cards mastered · '+cd+' of '+S.cases.length+' case drills · '+tried.length+' of '+XS.cases.length+' mock cases'+(tried.length?' (average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3)':'')+'</p><span class="soft">Section by section on Progress →</span></a>'; }
   else { h+='<h2>Your course</h2><div class="parts">';
   const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
@@ -495,7 +495,7 @@ function vHome(){
   h+='</div>'; }
   h+='<details class="howto"'+(fresh0?' open':'')+'><summary><h2>How to use it</h2></summary><ol class="pts" style="max-width:760px"><li>Do your due cards every day. They take 10 to 15 minutes, and say each answer out loud before you flip.</li><li>Read a lesson, then press <b>Drill these citations</b> to lock in the studies behind it.</li><li>Once a week, run a mock case in Exam mode, then drill the citations it flags. In the last month, sit a full <b>exam day</b> (three cases, 90 minutes) from the Mock exam tab.</li><li>Check <a href="#progress">Progress</a> to see which exam sections need work.</li><li>Press <kbd>/</kbd> or the search button to find any study, lesson or case. Tap a study name anywhere to see its details and where it comes up.</li><li>Before a study session, do a <b>Rapid fire</b> round out loud, and print the <b>Summaries</b> page for a section to review on the go.</li></ol></details>';
   h+='<p class="note">A course for endodontic residents preparing for the ABE oral exam. Built from the ABE oral exam guidelines (September 2025), the Oral Boards Study Guide and Blicher\'s Endodontics Review, updated with the 2025 AAE/AAOMR CBCT statement and the 2026 AAE trauma guidelines. Cases are original practice cases, not real exam content.</p>';
-  return h; }
+  return '<div class="homev">'+h+'</div>'; } /* job 126: Home panels share one width */
 
 /* ---------- lessons ---------- */
 function deckBar(){ if(!S.deck)return ''; return '<div class="deckbar"><span>Drilling <b>'+esc(S.deck.title)+'</b>: '+S.deck.ids.length+' citation'+(S.deck.ids.length===1?'':'s')+'. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }

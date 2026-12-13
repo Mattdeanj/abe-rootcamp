@@ -261,3 +261,9 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 .lhead .lead{margin-bottom:0}
 @media(max-width:600px){.lhead.hascov{grid-template-columns:1fr;gap:12px}.lhead.hascov .cover{order:-1;aspect-ratio:2/1;object-fit:cover;margin:6px 0 0}}
 .lesson:not(.radiology) .pts.prac{gap:6px}.lesson:not(.radiology) .pts.prac li{padding:10px 14px;counter-increment:none}.lesson:not(.radiology) .pts.prac li:before{content:none}
+/* job 126: Home for returning users */
+.homev .plan,.homev .cotd,.homev .coach,.homev .deckbar{max-width:none}
+.homev .deckbar.cont{margin:0 0 18px;align-items:center;padding:10px 10px 10px 16px;border-left:4px solid var(--gp)}
+.homev .deckbar.cont.quiet{border-left:1px solid var(--line);padding:6px 8px 6px 16px;flex-wrap:nowrap}.homev .deckbar.cont.quiet .btn{flex:0 0 auto;white-space:nowrap}
+.homev .hero{margin-bottom:22px;max-width:none}
+@media(max-width:600px){.homev .deckbar.cont .btn.main{flex:1 1 100%}}
