@@ -235,6 +235,11 @@ const MOCK = () => {
     await p.selectOption('#cshcase', 'm07'); await p.waitForTimeout(200); check(/casesheet\/m07\/examiner$/.test(p.url()), name + ' case switch lost examiner mode');
     if (mock) { await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-furcation/.test(f)), name + ' answer sheet not saved: ' + (await p.evaluate(() => window.__saved)).join(',')); }
     if (mock) { await p.goto(base + '#sheets'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).includes('abe-rootcamp-1-radiographic-examination.html'), name + ' printable copy not saved'); }
+    // keyboard focus (job 111): next quiz question lands on option 1; a lesson answer lands on its feedback
+    await p.goto(base + '#quiz'); await p.waitForTimeout(300); if (!(await p.locator('.opt:not([disabled])').count())) { await p.click('#tstart'); await p.waitForTimeout(200); } await p.focus('.opt:not([disabled]) >> nth=0'); await p.keyboard.press('Enter'); await p.waitForTimeout(150); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    check(await p.evaluate(() => document.activeElement.matches('.opt')), name + ' focus lost after the next quiz question');
+    await p.goto(base + '#lesson-replant'); await p.waitForTimeout(300); await p.focus('[data-lq="0"][data-li="1"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    check(await p.evaluate(() => document.activeElement.matches('.lqfb')), name + ' lesson answer feedback not focused');
     // printing (job 109): tabs, back links and buttons stay off paper
     await p.goto(base + '#lesson-replant'); await p.waitForTimeout(300); await p.emulateMedia({ media: 'print' });
     check(await p.evaluate(() => ['#subnav', '.backl'].every(q => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none'; })), name + ' print shows tabs or back link');
