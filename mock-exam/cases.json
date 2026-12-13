@@ -18,7 +18,7 @@
       "key": [
        "Deep distal caries close to the pulp horn under the existing restoration",
        "Widened PDL space at the mesial root apex",
-       "No obvious periapical radiolucency, but a lesion confined to cancellous bone can be missed"
+       "No clear periapical radiolucency"
       ],
       "cites": [
        "S01-001"
@@ -87,13 +87,11 @@
     "followup": "How accurate are pulp sensibility tests compared with histology?",
     "fkey": [
      "Cold is the most accurate single test (about 86% accuracy), EPT a little less, heat least",
-     "Sensibility tests show nerve response, not blood supply; clinical signs match histology poorly in older studies",
-     "Clinical diagnosis matched histology in about 96% of normal/reversible and 84% of irreversible pulpitis cases (Ricucci)"
+     "Sensibility tests show nerve response, not blood supply; clinical signs match histology poorly in older studies"
     ],
     "fcites": [
      "S02-001",
-     "S02-004",
-     "S02-003"
+     "S02-004"
     ]
    },
    {
@@ -126,13 +124,10 @@
     "followup": "Is there evidence that apical periodontitis affects systemic disease?",
     "fkey": [
      "Studies show an association between apical periodontitis and cardiovascular disease and diabetes, not cause and effect",
-     "Diabetes is linked with poorer healing of lesions and more loss of root-filled teeth",
      "Focal infection theory (Price) led to mass extractions and is not supported"
     ],
     "fcites": [
      "S03-006",
-     "S03-003",
-     "S03-004",
      "S05-023"
     ]
    },
@@ -207,13 +202,10 @@
     "followup": "What causes the pain fibres to become more sensitive in pulpitis?",
     "fkey": [
      "Inflammatory mediators (prostaglandins, bradykinin) lower the firing threshold of pulp nociceptors",
-     "Nerve fibres containing CGRP and substance P sprout into inflamed pulp, increasing sensitivity",
-     "Pressure rise stays local because of shunts and collateral circulation; the pulp does not strangle itself"
+     "Nerve fibres containing CGRP and substance P sprout into inflamed pulp, increasing sensitivity"
     ],
     "fcites": [
-     "S05-015",
-     "S05-012",
-     "S05-013"
+     "S05-015"
     ]
    },
    {
@@ -228,14 +220,11 @@
        "Restore with cuspal coverage"
       ],
       "cites": [
-       "S06-023",
        "S06-022",
-       "S06-036",
-       "S04-017",
-       "S06-040",
-       "S06-041",
+       "S06-023",
        "S06-045",
-       "S09-032"
+       "S06-041",
+       "S04-017"
       ]
      },
      {
@@ -383,14 +372,12 @@
     "followup": "How does survival of a root-filled tooth compare with a single implant?",
     "fkey": [
      "Restored root-filled teeth and single implants have similar long-term survival (about 95-97%)",
-     "Implants have more post-placement complications and cost; keeping the natural tooth is usually first choice if restorable",
-     "His diabetes lowers the odds of healing a lesion but does not rule out RCT"
+     "Implants have more post-placement complications and cost; keeping the natural tooth is usually first choice if restorable"
     ],
     "fcites": [
      "S09-012",
      "S09-013",
-     "S09-025",
-     "S03-003"
+     "S09-025"
     ]
    },
    {
@@ -422,7 +409,7 @@
     "fkey": [
      "A new lesion at 1 year is disease, not healing: assess the root filling, coronal seal and for missed canals or a crack",
      "Consider CBCT to look for missed anatomy or fracture before deciding",
-     "Options: non-surgical retreatment first if the root filling or seal is poor, surgery if the canal work is good or access is blocked, extraction if fractured"
+     "Retreat if the root filling or seal is poor, operate if the canal work is good or access is blocked, extract if fractured"
     ],
     "fcites": [
      "S10-003",
@@ -1323,8 +1310,7 @@
     "followup": "Would you recommend a drug holiday?",
     "fkey": [
      "No: drug holidays have little evidence of benefit with oral bisphosphonates and are a decision for her physician",
-     "Her risk of MRONJ on oral alendronate is low, but higher after 4 or more years",
-     "Prefer non-surgical treatment over extraction where possible, and consider her risk if an extraction is needed"
+     "Her risk of MRONJ on oral alendronate is low, but higher after 4 or more years"
     ],
     "fcites": [
      "S03-007"
@@ -1539,12 +1525,10 @@
     "followup": "Which cracked teeth do worse after root canal treatment?",
     "fkey": [
      "Terminal teeth in the arch, multiple cracks, and deep periodontal pockets",
-     "Survival of cracked teeth after RCT is about 84-85% at 2 to 5 years overall",
      "A crack reaching the root with a deep pocket makes the tooth hopeless"
     ],
     "fcites": [
-     "S09-014",
-     "S09-024"
+     "S09-014"
     ]
    },
    {
@@ -1691,8 +1675,7 @@
     "followup": "How does gestational diabetes change your scheduling?",
     "fkey": [
      "Treat in the second trimester when possible, with short morning appointments",
-     "Check she has eaten and know her glucose; have glucose available",
-     "Position her slightly on her left side to avoid supine hypotension"
+     "Check she has eaten and know her glucose; have glucose available"
     ],
     "fcites": [
      "S03-017"
@@ -1886,7 +1869,7 @@
       "q": "What is the prognosis?",
       "key": [
        "Class 3 success about 78%, class 4 about 12.5% (Heithersay 1999)",
-       "In a 2026 multi-centre study survival was about 86% at 5 years; spread over 180 degrees did worse, and Heithersay class did not predict survival (Patel 2026)",
+       "About 86% survived 5 years; spread over 180 degrees did worse, and Heithersay class did not predict survival (Patel 2026)",
        "Better when caught early"
       ],
       "cites": [
@@ -2128,7 +2111,6 @@
     ],
     "followup": "Which antibiotics cover endodontic abscess bacteria best?",
     "fkey": [
-     "Endodontic abscess flora are polymicrobial and anaerobe-dominated",
      "Amoxicillin with clavulanate covered nearly all isolates",
      "For his penicillin allergy, azithromycin, or metronidazole added for anaerobes"
     ],
@@ -2761,13 +2743,11 @@
     "followup": "What other tests could show blood flow in a young pulp?",
     "fkey": [
      "Laser Doppler flowmetry and pulse oximetry",
-     "They measure blood flow, not nerve response, so they suit young teeth",
-     "Immature teeth often do not respond to EPT"
+     "They measure blood flow, not nerve response, so they suit young teeth"
     ],
     "fcites": [
      "S02-012",
-     "S02-013",
-     "S02-007"
+     "S02-013"
     ]
    },
    {
@@ -2972,9 +2952,8 @@
     ],
     "followup": "How would you treat discolouration after regenerative treatment?",
     "fkey": [
-     "Minocycline in triple antibiotic paste stains; use double paste or CaOH2",
-     "Internal bleaching can treat the stain",
-     "Seal the pulp chamber dentin with bonding agent before medicament"
+     "Prevent it next time: double antibiotic paste or calcium hydroxide instead of triple paste",
+     "Internal bleaching can treat the stain"
     ],
     "fcites": [
      "S06-044"
