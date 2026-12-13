@@ -317,9 +317,9 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
   <a href="#exam" data-g="exam"><span class="lg">Mock exam</span><span class="sh">Exam</span></a>
   <a href="#progress" data-g="progress">Progress</a>
 </nav>
-<div class="subnav" id="subnav"></div>
+<div class="subnav" id="subnav" role="navigation" aria-label="Pages in this section"></div>
 
-<div class="bar" id="filters" hidden>
+<div class="bar" id="filters" role="region" aria-label="Card filters" hidden>
   <button class="btn sm" id="fsum" aria-expanded="false" aria-controls="sec dir"></button>
   <label class="hide" for="sec">Exam section</label>
   <select id="sec" aria-label="Exam section"><option value="0">All 10 exam sections</option></select>
@@ -333,8 +333,9 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 
 <main id="view" tabindex="-1" style="outline:0"><p class="note" role="status" id="boot">Loading the course…</p></main>
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dhead"><h2 id="dtitle"></h2><button class="icon" data-d="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dbody" id="dbody"></div></dialog>
-<p class="note keys" id="keys"></p>
-<p class="note" id="store">Checking where your progress is saved…</p>
+<div role="contentinfo"><p class="note keys" id="keys"></p>
+<p class="note" id="store">Checking where your progress is saved…</p></div>
+<div id="sr" class="vh" role="status" aria-live="polite"></div>
 </div>
 
 <script>
@@ -947,8 +948,9 @@ function vCases(){
     h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+esc(K.why)+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
      +'<div class="act stk"><button class="btn main" id="cnext">Next case <small class="kbd">Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
   return h; }
+let RE_SAID='';
 /* job 137: one end-of-round screen for every drill: the score, what you missed, one main next step, then the rest */
-function roundEnd(o){ const id='re'+(o.key||'x');
+function roundEnd(o){ const id='re'+(o.key||'x'); if(RE_SAID!==o.title){ RE_SAID=o.title; announce(o.title); }
   let h='<section class="sess rend" aria-labelledby="'+id+'"><h2 id="'+id+'" tabindex="-1" data-af>'+o.title+'</h2>';
   if(o.stats&&o.stats.length)h+='<div class="sessn">'+o.stats.map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>';
   if(o.missHtml)h+=o.missHtml;
@@ -1449,7 +1451,7 @@ const PQ={run:null};
 const PQ_HOLD=['S01-001'];
 function pqAll(){ return Object.keys(S.pics||{}).filter(id=>!PQ_HOLD.includes(id)&&S.data.some(c=>c.id===id)); }
 function pqPre(R){ const n=R&&R.ids[R.i+1]; if(n){ const im=new Image(); im.src=picSrc(n); } }
-function pqStart(ids){ const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,hint:false,miss:[],done:false}; pqPre(PQ.run); }
+function pqStart(ids){ RE_SAID=''; const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,hint:false,miss:[],done:false}; pqPre(PQ.run); }
 function vPics(){ const all=pqAll(); if(!all.length)return '<p class="note">No memory pictures are loaded yet.</p>';
   const R=PQ.run, m=S.meta.picq, lm=(m&&m.miss||[]).filter(id=>all.includes(id));
   if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><div class="previews">'+all.slice(0,6).map((id,i)=>art({src:'img/thumb/'+id+'.webp',w:240,h:240,alt:'Cropped memory picture '+(i+1)})).join('')+'</div><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
@@ -1480,7 +1482,7 @@ function rfScore(c,ans){ const t=fold(ans).replace(/[^a-z0-9 ]/g,' '), words=t.s
   const hitName=names.some(n=>words.includes(n)||(n.length>=6&&words.some(w=>lev(w,n)<=(n.length>=9?2:1))));
   const hitYear=words.includes(String(c.year).slice(0,4))||(t.includes(String(c.year).slice(2,4))&&/\b(19|20)?\d\d\b/.test(t)&&words.includes(String(c.year).slice(2,4)));
   return hitName?(hitYear?2:1):0; }
-function rfStart(){ const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n);
+function rfStart(){ RE_SAID=''; const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n);
   RS.run={items:pick.map(c=>({id:c.id,w:Math.random()<.35&&c.cite_when?'w':'f'})),i:0,ans:pick.map(()=>null),draft:'',t0:Date.now(),done:false}; rfSpeak(); render(); rfTick(); }
 function rfCur(){ const R=RS.run; return R&&S.data.find(c=>c.id===R.items[R.i].id); }
 /* 'which study would you cite here?' prompts: a few cite-when notes name another study or the answer's own year, which gives it away (job 104) */
@@ -1492,7 +1494,7 @@ function rfPrompt(c,w){ return w==='w'?'Which study would you cite here? '+plain
 function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.speak(rfPrompt(c,R.items[R.i].w)).catch(()=>{}); }
 function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} const bi=$('rbari'); if(bi){ bi.style.width=Math.max(0,Math.min(100,(20000-(Date.now()-R.t0))/200))+'%'; bi.classList.toggle('low',left<=5); } if(left<=0)rfCheck(); },250); }
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
-  const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); }
+  const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
 function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();rfTick();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); } }
 /* job 128/132: a prompt over 200 characters drops to body-size type (flashcards, Listen, Rapid fire) */
 function promptP(t){ return '<p class="prompt'+(t.replace(/<[^>]+>/g,'').length>200?' long':'')+'">'+t+'</p>'; }
@@ -1863,15 +1865,18 @@ $('view').addEventListener('change',e=>{ if(e.target.id!=='pimp')return; const f
    .catch(()=>toast('That file is not an ABE Rootcamp progress copy.')); });
 
 /* ---------- events ---------- */
-function grade(g){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); S.undo={id:c.id,d,prev:getS(c.id,d)?Object.assign({},getS(c.id,d)):null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN,g,name:c.authors+' ('+c.year+')'}; record(c,d,g,g>0); S.undo.nx=getS(c.id,d); if(S.tab==='cards'){ if(!S.sess||S.sess.day!==t)S.sess={day:t,start:Date.now(),log:[]}; S.sess.log.push({id:c.id,d,g}); } S.cur=null;S.shown=false; render(); }
+/* job 138: results are announced through one live region that stays in the page; render() replaces #view, so a
+   status element inside it is new each time and screen readers may not read it */
+function announce(t){ const el=$('sr'); if(!el)return; el.textContent=''; setTimeout(()=>{ el.textContent=String(t||'').replace(/<[^>]+>/g,''); },60); }
+function grade(g){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); S.undo={id:c.id,d,prev:getS(c.id,d)?Object.assign({},getS(c.id,d)):null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN,g,name:c.authors+' ('+c.year+')'}; record(c,d,g,g>0); S.undo.nx=getS(c.id,d); if(S.tab==='cards'){ if(!S.sess||S.sess.day!==t)S.sess={day:t,start:Date.now(),log:[]}; S.sess.log.push({id:c.id,d,g}); } S.cur=null;S.shown=false; render(); announce(['Again','Hard','Good','Easy'][g]+'. '+(S.cur?'Next card.':'')); }
 function undo(){ const u=S.undo; if(!u)return; const c=S.data.find(x=>x.id===u.id); if(!c)return; const m=Object.assign({},S.st[u.id]); if(u.prev)m[u.d]=u.prev; else delete m[u.d]; S.st[u.id]=m; put(u.id,m);
   const days=Object.assign({},S.meta.days); if(u.day)days[u.t]=u.day; else delete days[u.t]; S.meta.days=days; S.meta.newDay=u.newDay; S.meta.newN=u.newN; put('meta',S.meta); S.undo=null; if(S.sess&&S.sess.log.length)S.sess.log.pop(); S.cur={c,d:u.d}; S.shown=true; render(); toast('Grade undone. Grade the card again.'); }
 function answer(i){ const z=S.quiz; if(!z||z.a!==null)return; z.a=i; const ok=z.ch[i]===z.c; record(z.c,z.d,ok?2:0,ok);
-  if(S.test){S.test.n++; if(ok)S.test.right++; else S.test.miss.push(z.c);} render(); }
+  if(S.test){S.test.n++; if(ok)S.test.right++; else S.test.miss.push(z.c);} render(); announce(ok?'Right.':'Not right. The right answer is marked.'); }
 function caseSubmit(){ const K=S.cases[S.ci]; const sel=[...document.querySelectorAll('.chk input:checked')].map(x=>x.dataset.cid);
   const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right; const sc=Math.max(0,(right-wrong)/K.ans.length);
   S.cpick={sel,done:true}; const prev=(S.meta.cases||{})[K.id]; S.meta.cases=Object.assign({},S.meta.cases,{[K.id]:Math.max(prev??0,Math.round(sc*100)/100)});
-  const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(sc===1)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); render(); const rb=$('cres'); if(rb){ rb.focus({preventScroll:true}); rb.scrollIntoView({block:'start',behavior:'smooth'}); } }
+  const t=today(); const day=S.meta.days[t]||{n:0,c:0}; day.n++; if(sc===1)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); render(); const rb=$('cres'); if(rb)announce(rb.querySelector('b')?rb.querySelector('b').textContent+'.':''); if(rb){ rb.focus({preventScroll:true}); rb.scrollIntoView({block:'start',behavior:'smooth'}); } }
 function caseGo(i){ S.ci=(i+S.cases.length)%S.cases.length; S.cpick=null; render(); }
 function cardReveal(){ S.shown=true; render(); if(window.innerWidth<=600){ const g=document.querySelector('#view .grade'); if(g)g.closest('.act').scrollIntoView({block:'nearest',behavior:'smooth'}); } }
 $('view').addEventListener('click',e=>{ const f=e.target.closest('.film.flip'); if(f&&S.tab==='cards'&&!S.shown&&!e.target.closest('a,button')){cardReveal();} });
@@ -1881,7 +1886,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!
   else if(t.dataset.g)grade(+t.dataset.g);
   else if(t.dataset.i!==undefined)answer(+t.dataset.i);
   else if(t.id==='nextq'){S.quiz=null;render();}
-  else if(t.id==='tstart'){S.test={n:0,right:0,total:10,miss:[]};S.quiz=null;render();}
+  else if(t.id==='tstart'){RE_SAID='';S.test={n:0,right:0,total:10,miss:[]};S.quiz=null;render();}
   else if(t.id==='tstop'){S.test=null;S.quiz=null;render();}
   else if(t.id==='tdrill'&&S.test){ const ids=S.test.miss.map(c=>c.id); S.test=null; goDeck('Test misses',ids,'cards'); }
   else if(t.dataset.case!==undefined)caseGo(+t.dataset.case);
