@@ -593,6 +593,7 @@ function coach(skipL){ if(!S.data.length)return ''; const by={};
   h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li>'+(rk.mock!=null?'<li><a href="#sprint">A section sprint on your weakest sections</a> (15 min)</li>':'')+'</ol></div>';
   return h; }
 $('view').addEventListener('click',e=>{ if(e.target.id!=='introdone')return; localStorage.setItem(LS+'-intro','done'); render(); const f=document.querySelector('#view .hero a, #view .hero button'); if(f)f.focus(); toast('Hidden. “How to use it” stays at the bottom of Home.'); });
+$('view').addEventListener('click',e=>{ const a=e.target.closest('[data-xcase]'); if(a){ XS.focus=a.dataset.xcase; } }); /* job 124: Progress link highlights that case on the Mock exam list */
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-coach]'); if(!t)return; const k=+t.dataset.k;
   if(t.dataset.coach==='rapid'){ RS.sec=k; RS.run=null; location.hash='rapid'; }
   else { S.deck=null; S.sec=k; const sel=$('sec'); if(sel)sel.value=String(k); S.quiz=null; S.test=null; location.hash='quiz'; } });
@@ -962,18 +963,21 @@ function vBrowse(){
 }
 /* visual-upgrade: the same daily review counts, with dates and a linear scale */
 function spot(k){return art(visuals.brand?.[k],'spot','');}
+const niceDay=k=>{ if(!k||!/^\d{4}-\d\d-\d\d$/.test(k))return k||''; const p=k.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]), t=new Date(); t.setHours(0,0,0,0); const n=Math.round((t-d)/DAY);
+  return n===0?'today':n===1?'yesterday':d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); }; /* job 124: friendly dates instead of 2026-12-07 */
 function reviewChart(days){
   const data=Array.from({length:14},(_,i)=>{
     const d=new Date();d.setDate(d.getDate()-13+i);
     const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-    return {key,n:Number(days[key]?.n)||0};
+    return {key,d,n:Number(days[key]?.n)||0};
   });
-  const max=Math.max(1,...data.map(d=>d.n));
-  const bars=data.map(({key,n},i)=>{
-    const h=90*n/max,x=4+i*32;
-    return '<g><title>'+key+' · '+n+' reviews</title><rect x="'+x+'" y="'+(110-h)+'" width="24" height="'+h+'" rx="3" fill="var(--gp)"/><text x="'+(x+12)+'" y="'+(104-h)+'">'+n+'</text><text x="'+(x+12)+'" y="128">'+key.slice(-2)+'</text></g>';
+  const max=Math.max(1,...data.map(d=>d.n)), tot=data.reduce((s,d)=>s+d.n,0), on=data.filter(d=>d.n).length, best=data.reduce((a,b)=>b.n>a.n?b:a,data[0]);
+  const long=d=>d.d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  /* job 124: narrower drawing so labels stay ~12 px on a 390 px phone; zero days show a stub, not a "0"; month named where it starts; today marked */
+  const bars=data.map((x,i)=>{ const {n,d}=x, h=n?Math.max(3,92*n/max):2, bx=3+i*24, last=i===13, mo=d.getDate()===1||(i===0&&!data.slice(1,4).some(y=>y.d.getDate()===1));
+    return '<g><title>'+long(x)+': '+n+' review'+(n===1?'':'s')+'</title><rect x="'+bx+'" y="'+(112-h)+'" width="18" height="'+h+'" rx="3" fill="var(--gp)"'+(n?'':' opacity=".35"')+'/>'+(n?'<text x="'+(bx+9)+'" y="'+(106-h)+'" class="v">'+n+'</text>':'')+'<text x="'+(bx+9)+'" y="128"'+(last?' class="td"':'')+'>'+d.getDate()+'</text>'+(mo?'<text x="'+(bx+9)+'" y="143" class="mo">'+d.toLocaleDateString(undefined,{month:'short'})+'</text>':'')+'</g>';
   }).join('');
-  return '<section class="chart"><h2>Reviews per day</h2><p>'+data.reduce((s,d)=>s+d.n,0)+' reviews · '+data[0].key+' to today</p><svg viewBox="0 0 448 136" role="img" aria-label="'+data.map(d=>d.key+' · '+d.n+' reviews').join(', ')+'">'+bars+'</svg></section>';
+  return '<section class="chart"><h2>Reviews per day</h2><p>'+(tot?tot+' card reviews in the last 14 days, on '+on+' of 14 days. Busiest: '+best.n+' on '+niceDay(best.key)+'.':'No card reviews in the last 14 days.')+'</p><svg viewBox="0 0 336 148" role="img" aria-label="Card reviews per day, last 14 days: '+data.map(x=>long(x)+' '+x.n).join(', ')+'">'+bars+'<line x1="0" x2="336" y1="112.5" y2="112.5" stroke="var(--line)"/></svg></section>';
 }
 function vProgress(){
   const all=[];S.data.forEach(c=>DIRS.forEach(d=>all.push({c,d,s:getS(c.id,d)})));
@@ -1017,13 +1021,15 @@ function vProgress(){
   h+=part('#xray','Radiograph drill',XR.items.filter(x=>xm[x.id]===1).length+' of '+XR.items.length+' films read correctly');
   h+=part('#cases','Case drill',cd?cd+' of '+S.cases.length+' tried · '+cf+' perfect':'Not started');
   h+=part('#exam','Mock oral cases',tried.length?tried.length+' of '+XS.cases.length+' tried · average best '+(tried.reduce((a,K)=>a+ex[K.id].best,0)/tried.length).toFixed(1):'Not started');
-  h+=part('#exam','Full exam day',ed?'Best '+ed.best.toFixed(1)+' of 3 · last '+esc(ed.at):'Not sat yet');
-  if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last '+S.meta.picq.last:'Not started');
-  h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last '+rp.last:'Not started');
+  h+=part('#exam','Full exam day',ed?'Best '+ed.best.toFixed(1)+' of 3 · last '+esc(niceDay(ed.at)):'Not sat yet');
+  if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last '+esc(niceDay(S.meta.picq.last)):'Not started');
+  h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last '+esc(niceDay(rp.last)):'Not started');
   h+=part('#browse','Starred citations',nst?nst+' starred':'None yet');
   h+='</div>';
   const runs=tried.filter(K=>ex[K.id].hist&&ex[K.id].hist.length>1);
-  if(runs.length){ h+='<h2>Mock cases you have repeated</h2><ul class="pts">'+runs.map(K=>'<li><b>'+esc(K.title)+':</b> '+ex[K.id].hist.map(x=>x.m.toFixed(1)).join(' → ')+'</li>').join('')+'</ul>'; }
+  if(runs.length){ const lastT=K=>ex[K.id].hist[ex[K.id].hist.length-1].t||0, rs=runs.slice().sort((a,b)=>lastT(b)-lastT(a)), sh=rs.slice(0,6); /* job 124: newest first, capped, with the change */
+    h+='<h2>Mock cases you have repeated</h2><p class="note" style="margin:0 0 8px">Score of each run, out of 3, oldest to newest. Most recent first.</p><ul class="pts reps">'+sh.map(K=>{ const H=ex[K.id].hist, d=H[H.length-1].m-H[0].m;
+      return '<li><a href="#exam" data-xcase="'+esc(K.id)+'"><b>'+esc(K.title)+'</b></a> <span class="num">'+H.map(x=>x.m.toFixed(1)).join(' → ')+'</span> '+(Math.abs(d)<0.05?'<span class="soft">same as the first run</span>':'<span class="'+(d>0?'up':'down')+'">'+(d>0?'▲&nbsp;+':'▼&nbsp;')+d.toFixed(1)+'</span>')+'</li>'; }).join('')+'</ul>'+(rs.length>6?'<p class="note">And '+(rs.length-6)+' more on the Mock exam page.</p>':''); }
   const ncards=Object.values(S.st).reduce((n,v)=>n+Object.keys(v||{}).length,0);
   h+='<h2>Keep your progress safe</h2><p class="note" style="margin:0 0 4px">'+(mode==='db'?'Your progress is saved to your Claude account, so it follows you across devices.':'Your progress is saved in this browser only. Clearing your browser data would erase it, so save a copy now and then.')+' You have '+ncards+' card review'+(ncards===1?'':'s')+' on record.</p>';
   h+='<p class="note" style="margin:0 0 8px">A saved copy is a small file you can load on another device or after a reset. Loading one adds to what is here: for each card the newer review wins, and best mock scores are kept.</p>';

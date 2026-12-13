@@ -245,3 +245,13 @@ header .today{display:none}
 }
 
 #scope img,#scope svg{filter:var(--flt,none)}
+
+/* job 124: Progress polish */
+.chart svg{max-width:460px;display:block;font:600 12px system-ui}
+.chart svg .v{font-size:11px}
+.chart svg .td{font-weight:800;text-decoration:underline}
+.chart svg .mo{font-weight:500;fill:var(--soft,currentColor);opacity:.8}
+button.linkb{min-height:24px;min-width:0;text-align:left}
+.reps li{margin:4px 0}
+.reps .up{color:var(--okt);font-weight:700;font-size:14px}.reps .down{color:var(--bad);font-weight:700;font-size:14px}.reps .num{white-space:nowrap}
+.chart{max-width:540px}.reps a{color:var(--ink);text-decoration-color:var(--line)}
