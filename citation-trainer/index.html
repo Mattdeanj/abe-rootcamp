@@ -1562,25 +1562,33 @@ let toastT=null;
 function toast(t){ let el=$('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); } el.textContent=t; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{el.hidden=true;},3200); }
 
 const dlg=$('dlg'), DL={kind:null,id:null};
-function openDlg(title,html){ $('dtitle').innerHTML=title; $('dbody').innerHTML=html; if(!dlg.open){ if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open',''); } $('dbody').scrollTop=0; }
+/* job 131: the dialog remembers what opened it and gives focus back on close; when its content is replaced while open
+   (search result -> citation), focus moves to the new heading instead of falling to the page body */
+function openDlg(title,html){ const was=dlg.open, inDlg=dlg.contains(document.activeElement);
+  if(!was){ const a=document.activeElement; DL.opener=a&&a!==document.body&&!dlg.contains(a)?a:null; }
+  $('dtitle').innerHTML=title; $('dbody').innerHTML=html; if(!was){ if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open',''); } $('dbody').scrollTop=0;
+  if(was&&(inDlg||!dlg.contains(document.activeElement))){ const t=$('dtitle'); t.tabIndex=-1; t.focus({preventScroll:true}); } }
 function closeDlg(){ DL.kind=null; if(dlg.open){ if(dlg.close)dlg.close(); else dlg.removeAttribute('open'); } }
-dlg.addEventListener('close',()=>{DL.kind=null;});
+dlg.addEventListener('close',()=>{ DL.kind=null; DL.back=null; const o=DL.opener; DL.opener=null; if(o&&o.isConnected&&!o.closest('[hidden]')&&document.activeElement&&(document.activeElement===document.body||dlg.contains(document.activeElement)))o.focus({preventScroll:true}); });
 const DNAME={f:'Finding → study',s:'Study → finding',w:'Situation → study'};
 function dueIn(t){ const d=t-Date.now(); return d<=0?'now':d<36e5?Math.max(1,Math.round(d/6e4))+' min':d<DAY?Math.round(d/36e5)+' h':Math.round(d/DAY)+' days'; }
 function hasPic(id){ return !!(S.pics&&S.pics[id]); }
 function picSrc(id){ return 'img/'+id+'.webp'; }
 function picRow(ids){ const a=ids.filter(hasPic); if(!a.length)return ''; return '<div class="picrow">'+a.map(id=>{ const c=S.data.find(x=>x.id===id); return c?'<button data-cite="'+esc(id)+'"><img loading="lazy" src="'+picSrc(id)+'" alt="'+esc(S.pics[id])+'"><span>'+study(c)+'</span></button>':''; }).join('')+'</div>'; }
-function usage(id){ return { lessons:S.lessons.filter(l=>l.cites.includes(id)), drills:S.cases.map((k,i)=>({k,i})).filter(x=>x.k.ans.includes(id)),
-  mocks:XS.cases.filter(K=>K.sections.some(s=>s.questions.some(q=>q.cites.includes(id)))), films:XR.items.map((x,i)=>({x,i})).filter(o=>o.x.cites.includes(id)) }; }
+function usage(id){ return { lessons:S.lessons.filter(l=>l.cites.includes(id)), drills:S.cases.map((k,i)=>({k,i,alt:!k.ans.includes(id)})).filter(x=>x.k.ans.includes(id)||(x.k.alt||[]).includes(id)),
+  mocks:XS.cases.map((K,i)=>({K,i})).filter(o=>o.K.sections.some(s=>s.questions.some(q=>q.cites.includes(id))||(s.fcites||[]).includes(id))), films:XR.items.map((x,i)=>({x,i})).filter(o=>o.x.cites.includes(id)) }; }
 function openCite(id){ const c=S.data.find(x=>x.id===id); if(!c)return; DL.kind='cite'; DL.id=id; const U=usage(id);
-  let h=(hasPic(id)?'<img class="dpic" src="'+picSrc(id)+'" alt="'+esc(S.pics[id])+'" title="Tap to enlarge">':'')+'<p class="kicker">'+secName(c.section)+' · '+esc(c.topic)+'</p><p class="dfind">'+esc(c.finding)+'</p><p><b>When to cite it.</b> '+esc(c.cite_when)+'</p><p class="ref2">'+esc(c.reference)+'</p><p>'+badge(c)+'</p>';
+  let h=(DL.back==='search'?'<button class="linkb dback" data-d="sback">← Back to results'+(SR.q?' for “'+esc(SR.q)+'”':'')+'</button>':'')+(hasPic(id)?'<img class="dpic" src="'+picSrc(id)+'" alt="'+esc(S.pics[id])+'" title="Tap to enlarge">':'')+'<p class="kicker">'+secName(c.section)+' · '+esc(c.topic)+'</p><p class="dfind">'+esc(c.finding)+'</p><p><b>When to cite it.</b> '+esc(c.cite_when)+'</p><p class="ref2">'+esc(c.reference)+'</p><p>'+badge(c)+'</p>';
   h+='<h3>Your cards</h3><div class="cstat">'+DIRS.map(d=>{ const s=getS(id,d), st=status(s); return '<span><i class="dot d-'+st[0]+'"></i>'+DNAME[d]+': '+(s?(st==='mastered'?'mastered':'learning')+', due '+(s.d<=Date.now()?'now':'in '+dueIn(s.d))+(s.l>=3?', missed '+s.l+' times':''):'not seen yet')+'</span>'; }).join('')+'</div>';
   const n=U.lessons.length+U.drills.length+U.mocks.length+U.films.length;
-  if(n){ h+='<h3>Where it comes up</h3><ul class="uses">';
-    U.lessons.forEach(l=>{h+='<li>Lesson: <a href="#lesson-'+esc(l.id)+'">'+esc(l.title)+'</a></li>';});
-    U.drills.forEach(o=>{h+='<li>Case drill '+(o.i+1)+': <button class="linkb" data-d="goc" data-i="'+o.i+'">'+esc(o.k.title)+'</button></li>';});
-    U.mocks.forEach(K=>{h+='<li>Mock case: <button class="linkb" data-d="gom" data-cid="'+esc(K.id)+'">'+esc(K.title)+'</button></li>';});
-    U.films.forEach(o=>{h+='<li>Film '+(o.i+1)+': <button class="linkb" data-d="gof" data-i="'+o.i+'">'+esc(o.x.title)+'</button></li>';});
+  if(n){ const li=(k,v)=>'<li><span class="ul">'+k+'</span><span>'+v+'</span></li>';
+    h+='<h3>Where it comes up</h3><ul class="uses">';
+    U.lessons.forEach(l=>{h+=li('Lesson','<a href="#lesson-'+esc(l.id)+'">'+esc(l.title)+'</a>');});
+    U.drills.forEach(o=>{h+=li('Case drill '+(o.i+1),'<button class="linkb" data-d="goc" data-i="'+o.i+'">'+esc(o.k.title)+'</button>'+(o.alt?' <small class="soft">(also fair)</small>':''));});
+    const mk=o=>li('Mock case '+(o.i+1),'<button class="linkb" data-d="gom" data-cid="'+esc(o.K.id)+'">'+esc(o.K.title)+'</button>');
+    h+=U.mocks.slice(0,U.mocks.length>6?4:6).map(mk).join('');
+    if(U.mocks.length>6)h+='<li class="more"><details><summary>'+(U.mocks.length-4)+' more mock cases</summary><ul class="uses">'+U.mocks.slice(4).map(mk).join('')+'</ul></details></li>';
+    U.films.forEach(o=>{h+=li('Film '+(o.i+1),'<button class="linkb" data-d="gof" data-i="'+o.i+'">'+esc(o.x.title)+'</button>');});
     h+='</ul>'; }
   h+='<div class="act"><button class="btn main" data-d="drill1">Drill this citation <small>3 flashcards</small></button>'+starBtn(id)+'</div>';
   openDlg(study(c),h); }
@@ -1589,7 +1597,8 @@ const SR={q:'',k:'all'};
 const SKINDS=[['all','All'],['cite','Citations'],['lesson','Lessons'],['mock','Mock cases'],['drill','Case drills'],['film','Films']];
 function srRecent(){ try{ return JSON.parse(localStorage.getItem(LS+'-recent')||'[]'); }catch(e){ return []; } }
 function srRemember(q){ q=q.trim(); if(q.length<2)return; const r=[q,...srRecent().filter(x=>fold(x)!==fold(q))].slice(0,6); try{ localStorage.setItem(LS+'-recent',JSON.stringify(r)); }catch(e){} }
-function openSearch(){ DL.kind='search'; openDlg('Search the course','<div class="sqbar"><input type="search" id="sq" placeholder="Author, year, topic, tooth or keyword" aria-label="Search the course" aria-describedby="scount" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div class="seg skinds" id="skinds" role="group" aria-label="Show"></div><p class="note" id="scount" role="status"></p></div><div id="sres"></div>'); const i=$('sq'); i.value=SR.q; i.focus(); i.select(); searchRun(); }
+function openSearch(back){ DL.kind='search'; DL.back=null; openDlg('Search the course','<div class="sqbar"><input type="search" id="sq" placeholder="Author, year, topic, tooth or keyword" aria-label="Search the course" aria-describedby="scount" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div class="seg skinds" id="skinds" role="group" aria-label="Show"></div><p class="note" id="scount" role="status"></p></div><div id="sres"></div>'); const i=$('sq'); i.value=SR.q; searchRun();
+  const r=back&&SR.last?[...dlg.querySelectorAll('.sres')].find(b=>b.dataset.k+':'+b.dataset.id===SR.last):null; if(r){ r.focus(); r.scrollIntoView({block:'center'}); } else { i.focus(); i.select(); } }
 /* search words match at the start of a word: 'ng' finds Ng, not during */
 function wpos(f,w,from){ let k=f.indexOf(w,from||0); while(k>0&&/[a-z0-9]/.test(f[k-1])&&/[a-z0-9]/.test(w[0]))k=f.indexOf(w,k+1); return k; }
 /* highlight every search word in plain text, then escape it */
@@ -1664,7 +1673,8 @@ document.addEventListener('click',e=>{ const c=e.target.closest('[data-cite]'); 
   const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else openSearch(); return; } });
 dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e.target.classList&&e.target.classList.contains('dpic')){ e.target.classList.toggle('zoom'); return; } const t=e.target.closest('[data-d]'); if(!t){ if(e.target.closest('a[href^="#"]'))closeDlg(); return; } const x=t.dataset.d;
   if(x==='close')closeDlg();
-  else if(x==='res'){ srRemember(SR.q); goto(t.dataset.k,t.dataset.id); }
+  else if(x==='res'){ srRemember(SR.q); SR.last=t.dataset.k+':'+t.dataset.id; if(t.dataset.k==='cite')DL.back='search'; goto(t.dataset.k,t.dataset.id); }
+  else if(x==='sback'){ DL.back=null; openSearch(true); }
   else if(x==='sq'){ SR.q=t.dataset.q; SR.k='all'; $('sq').value=SR.q; searchRun(); $('sq').focus(); }
   else if(x==='sqclear'){ try{localStorage.removeItem(LS+'-recent');}catch(e){} searchRun(); $('sq').focus(); }
   else if(x==='sk'){ SR.k=t.dataset.k; searchRun(); const b=dlg.querySelector('#skinds [aria-pressed=true]'); if(b)b.focus(); $('dbody').scrollTop=0; }

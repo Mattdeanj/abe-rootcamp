@@ -223,6 +223,10 @@ const MOCK = () => {
     check(await p.evaluate(() => [...document.querySelectorAll('.sres')].every(b => b.dataset.k === 'film')), name + ' search kind filter not applied');
     await p.fill('#sq', 'ng zebra'); await p.waitForTimeout(150); check((await p.locator('.sempty .chip').count()) === 1, name + ' no-result state lacks one-word suggestion');
     await p.fill('#sq', 'kakehashi'); await p.waitForTimeout(150); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    // job 131: a citation opened from search has focus on its heading and a way back to the same result
+    await p.waitForSelector('[data-d="sback"]'); check(await p.evaluate(() => document.activeElement && document.activeElement.id === 'dtitle'), name + ' citation from search: focus not on heading');
+    await p.evaluate(() => document.querySelector('[data-d="sback"]').click()); await p.waitForSelector('.sres:focus');
+    await p.keyboard.press('Enter'); await p.waitForSelector('[data-d="sback"]');
     await p.keyboard.press('Escape'); await p.keyboard.press('/'); await p.waitForTimeout(200); await p.fill('#sq', ''); await p.waitForTimeout(150);
     check(/kakehashi/i.test(await p.locator('#sres').innerText()), name + ' recent search not kept'); await p.keyboard.press('Escape');
     // progress copy (job 77): save goes through downloads, a bad file is refused
