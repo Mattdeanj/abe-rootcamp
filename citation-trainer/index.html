@@ -434,8 +434,9 @@ const study=c=>esc(c.authors)+' ('+esc(c.year)+')';
 function badge(c){ const t=VER[c.verification]||''; const inner=c.verification==='web'&&/^https:\/\//.test(c.verification_url)?'<a href="'+esc(c.verification_url)+'" target="_blank" rel="noopener">'+t+'</a>':t; return '<span class="badge b-'+esc(c.verification)+'">'+inner+'</span>'; }
 function front(c,d){
   const tag='<span class="tag">Section '+c.section+' · '+esc(S.secs[c.section])+'</span>';
-  if(d==='f')return tag+'<p class="kind">Which study? '+esc(c.topic)+'</p><p class="prompt">'+masked(c)+'</p>';
-  if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p><p class="prompt">'+masked(c,wText(c))+'</p>';
+  const pl=t=>'<p class="prompt'+(t.replace(/<[^>]+>/g,'').length>200?' long':'')+'">'+t+'</p>'; /* job 128: long findings drop to body-size type instead of 9 lines of heading */
+  if(d==='f')return tag+'<p class="kind">Which study? '+esc(c.topic)+'</p>'+pl(masked(c));
+  if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p>'+pl(masked(c,wText(c)));
   return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>';
 }
 function back(c,d){
@@ -875,11 +876,11 @@ function vQuiz0(){
   if(!S.quiz){ const p=S.ahead||(T?randPick():pick(false)); S.ahead=null; if(!p)return testBar()+emptyState('quiz');
     const {c,d}=p; S.quiz={c,d,ch:quizOpts(c,d),a:null}; }
   const {c,d,ch,a}=S.quiz;
-  let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?back(c,d):'')+'</div><div class="opts">';
+  let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?(d==='s'?back(c,d).replace('<p>'+esc(c.finding)+'</p>','<p class="soft">The right finding is marked below.</p>'):back(c,d)):'')+'</div><div class="opts">'; /* job 128: the finding was printed twice, in the card and in the right option */
   ch.forEach((x,i)=>{ let cl='opt'; if(a!==null){ if(x===c)cl+=' right'; else if(i===a)cl+=' wrong'; }
     h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':i===0?' data-af':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='s'?esc(x.finding):study(x))+'</span></button>'; });
   h+='</div>';
-  if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+esc(w.finding))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small>Enter</small></button></div>';
+  if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+esc(w.finding))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act stk"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small>Enter</small></button></div>';
   return h;
 }
 /* Twins: citations whose findings say the same thing (course-build/audit_twins.py, job 91). Asked which study showed

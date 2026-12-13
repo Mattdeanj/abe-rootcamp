@@ -270,3 +270,4 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 /* job 127: collapsed answer rows were 66 px with a blank second line; summary now carries the padding */
 .xcase{padding-top:0;padding-bottom:0}.xcase>summary{padding:10px 0;box-sizing:border-box}.xcase[open]{padding-bottom:10px}
 .cl .clf{display:block;margin:2px 0 0}
+.prompt.long{font-size:clamp(17px,1.9vw,21px);line-height:1.45;font-weight:500;letter-spacing:-.005em}
