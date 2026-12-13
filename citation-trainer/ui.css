@@ -272,3 +272,4 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 .cl .clf{display:block;margin:2px 0 0}
 .prompt.long{font-size:clamp(17px,1.9vw,21px);line-height:1.45;font-weight:500;letter-spacing:-.005em}
 @media print{.printFilm{display:block}.printPa{margin:8px 0;break-inside:avoid}.printPa img{width:300px;max-width:100%;height:auto;border-radius:6px}}
+#cres{scroll-margin-top:10px}
