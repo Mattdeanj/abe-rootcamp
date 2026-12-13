@@ -278,6 +278,10 @@ from cases7 import more7
 cases+=more7(Q,S)
 from cases8 import more8
 cases+=more8(Q,S)
+from followups import F  # job 114: key points and citations for each examiner follow-up
+for c in cases:
+    for sec in c['sections']:
+        if sec['n'] in F.get(c['id'],{}): sec['fkey'],sec['fcites']=[list(x) for x in F[c['id']][sec['n']]]
 json.dump(cases,open(os.path.join(D,'cases.json'),'w'),ensure_ascii=False,indent=1)
 json.dump(rubric,open(os.path.join(D,'rubric.json'),'w'),ensure_ascii=False,indent=1)
 print(len(cases),sum(len(s['questions']) for c in cases for s in c['sections']))

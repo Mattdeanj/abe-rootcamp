@@ -78,6 +78,9 @@ for K in mock:
     for s in K['sections']:
         if not 2 <= len(s['questions']) <= 3: err(f"{w} section {s['n']}: {len(s['questions'])} questions (expected 2 or 3)")
         if not s.get('followup'): err(f"{w} section {s['n']}: no follow-up")
+        if 'fkey' in s:  # job 114
+            if not 2 <= len(s['fkey']) <= 4: err(f"{w} section {s['n']}: follow-up needs 2 to 4 key points")
+            cites(f"{w} section {s['n']} follow-up", s.get('fcites', []))
         for q in s['questions']:
             nq += 1
             if not q['key']: err(f"{w} section {s['n']}: question without key points: {q['q'][:50]}")

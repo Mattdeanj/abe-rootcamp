@@ -879,7 +879,8 @@ function vCaseSheet(){
     sec.questions.forEach((q,i)=>{ const keys='<ul>'+q.key.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>', cs=q.cites.map(id=>esc(citeLabel(id))).join('; ');
       if(mode==='sheet') h+='<p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>'+keys+(cs?'<p class="soft">Cite: '+cs+'</p>':'');
       else h+='<p class="prompt" style="font-size:18px;margin:10px 0 4px">'+(i+1)+'. '+esc(q.q)+'</p><details><summary>Listen for</summary>'+keys+(cs?'<p class="soft">Cite: '+cs+'</p>':'')+'</details>'; });
-    if(sec.followup) h+='<p><i>Follow-up: '+esc(sec.followup)+'</i></p>';
+    if(sec.followup){ const fk=(sec.fkey||[]).length?'<ul>'+sec.fkey.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'', fc=(sec.fcites||[]).map(id=>esc(citeLabel(id))).join('; '), fb=fk+(fc?'<p class="soft">Cite: '+fc+'</p>':'');
+      h+=mode==='sheet'?'<p><i>Follow-up: '+esc(sec.followup)+'</i></p>'+fb:'<p><i>Follow-up: '+esc(sec.followup)+'</i></p>'+(fb?'<details><summary>Listen for</summary>'+fb+'</details>':''); } /* job 114: follow-ups carry key points */
     if(mode==='examiner'){ const v=CSH.sc[k]; if(v!=null){tot+=v;cnt++;} h+='<div class="act noprint cshsc" role="group" aria-label="Score section '+k+'" style="margin:6px 0 4px">'+SCORE.map((nm,sc)=>'<button class="btn sm" data-csh="'+k+'" data-s="'+sc+'" aria-pressed="'+(v===sc)+'">'+sc+' · '+nm+'</button>').join('')+'</div>'; } });
   if(mode==='examiner'){ const nx=K.sections.map(x=>x.n).find(k=>CSH.sc[k]==null);
     h+='<nav class="cshbar noprint" aria-label="Sections"><div class="cshchips">'+K.sections.map(x=>{const v=CSH.sc[x.n]; return '<a href="#casesheet/'+esc(K.id)+'/examiner" data-cshgo="'+x.n+'" class="'+(v==null?'':'s'+(v>=2?2:v>=1?1:0))+'" aria-label="Section '+x.n+(v==null?', not scored':', scored '+v)+'">'+x.n+'</a>';}).join('')+'</div><span><b>'+(cnt?(tot/cnt).toFixed(1):'–')+'</b> <span class="soft">of 3 · '+cnt+'/10</span></span>'+(nx?'<button class="btn sm" data-cshgo="'+nx+'">Next: '+nx+'</button>':'')+'</nav>'; }
@@ -939,7 +940,7 @@ function dayReport(){ const D=XS.day, G=dayGrid(D);
 function dayStore(){ const D=XS.day; if(!D||!D.done)return; const G=dayGrid(D); const prev=S.meta.examday||{}; S.meta.examday={best:Math.max(prev.best||0,G.mean),last:Math.round(G.mean*10)/10,two:G.two,at:today()}; put('meta',S.meta); }
 function exBuild(K,mode){ const q=[];
   K.sections.forEach(s=>{ s.questions.forEach((x,i)=>q.push({sec:s.n,kind:'q',n:i+1,of:s.questions.length,q:x.q,key:x.key,cites:x.cites}));
-    const sc=[...new Set(s.questions.flatMap(x=>x.cites))]; q.push({sec:s.n,kind:'f',q:s.followup,key:[],cites:sc}); });
+    const sc=[...new Set(s.questions.flatMap(x=>x.cites))]; q.push({sec:s.n,kind:'f',q:s.followup,key:(s.fkey||[]).slice(),cites:s.fcites?s.fcites.slice():sc}); });
   return {cid:K.id,mode,qi:0,items:q,ans:[],start:Date.now(),done:false,caseOpen:true,draft:''}; }
 function exCase(){ return XS.cases.find(k=>k.id===XS.ex.cid); }
 function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}

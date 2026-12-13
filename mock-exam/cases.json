@@ -37,7 +37,17 @@
       ]
      }
     ],
-    "followup": "If the periapical film shows no lesion, does that mean the bone is healthy?"
+    "followup": "If the periapical film shows no lesion, does that mean the bone is healthy?",
+    "fkey": [
+     "No: a lesion confined to cancellous bone is often invisible until it erodes the cortex or the cortical-cancellous junction",
+     "Bone loss must reach the cortical plate to show, so a normal film does not rule out apical periodontitis",
+     "Interpret with the clinical tests; CBCT shows more lesions but is only justified if it would change treatment"
+    ],
+    "fcites": [
+     "S01-001",
+     "S01-017",
+     "S01-008"
+    ]
    },
    {
     "n": 2,
@@ -74,7 +84,17 @@
       ]
      }
     ],
-    "followup": "How accurate are pulp sensibility tests compared with histology?"
+    "followup": "How accurate are pulp sensibility tests compared with histology?",
+    "fkey": [
+     "Cold is the most accurate single test (about 86% accuracy), EPT a little less, heat least",
+     "Sensibility tests show nerve response, not blood supply; clinical signs match histology poorly in older studies",
+     "Clinical diagnosis matched histology in about 96% of normal/reversible and 84% of irreversible pulpitis cases (Ricucci)"
+    ],
+    "fcites": [
+     "S02-001",
+     "S02-004",
+     "S02-003"
+    ]
    },
    {
     "n": 3,
@@ -103,7 +123,18 @@
       ]
      }
     ],
-    "followup": "Is there evidence that apical periodontitis affects systemic disease?"
+    "followup": "Is there evidence that apical periodontitis affects systemic disease?",
+    "fkey": [
+     "Studies show an association between apical periodontitis and cardiovascular disease and diabetes, not cause and effect",
+     "Diabetes is linked with poorer healing of lesions and more loss of root-filled teeth",
+     "Focal infection theory (Price) led to mass extractions and is not supported"
+    ],
+    "fcites": [
+     "S03-006",
+     "S03-003",
+     "S03-004",
+     "S05-023"
+    ]
    },
    {
     "n": 4,
@@ -133,7 +164,18 @@
       ]
      }
     ],
-    "followup": "How well does a clinical diagnosis of irreversible pulpitis match histology?"
+    "followup": "How well does a clinical diagnosis of irreversible pulpitis match histology?",
+    "fkey": [
+     "Older studies (Seltzer, Dummer) found poor agreement between signs, symptoms and histology",
+     "A newer histologic study found close agreement: about 84% of clinically irreversible pulpitis cases matched histologically",
+     "The clinical diagnosis guides treatment; terms follow the AAE consensus"
+    ],
+    "fcites": [
+     "S02-004",
+     "S02-005",
+     "S02-003",
+     "S04-001"
+    ]
    },
    {
     "n": 5,
@@ -162,7 +204,17 @@
       ]
      }
     ],
-    "followup": "What causes the pain fibres to become more sensitive in pulpitis?"
+    "followup": "What causes the pain fibres to become more sensitive in pulpitis?",
+    "fkey": [
+     "Inflammatory mediators (prostaglandins, bradykinin) lower the firing threshold of pulp nociceptors",
+     "Nerve fibres containing CGRP and substance P sprout into inflamed pulp, increasing sensitivity",
+     "Pressure rise stays local because of shunts and collateral circulation; the pulp does not strangle itself"
+    ],
+    "fcites": [
+     "S05-015",
+     "S05-012",
+     "S05-013"
+    ]
    },
    {
     "n": 6,
@@ -197,7 +249,20 @@
       ]
      }
     ],
-    "followup": "What is the evidence that pulpotomy works as well as root canal treatment?"
+    "followup": "What is the evidence that pulpotomy works as well as root canal treatment?",
+    "fkey": [
+     "RCTs in mature molars with irreversible pulpitis show pulpotomy is not inferior to RCT for pain relief and success",
+     "Meta-analyses report pooled clinical success around 86-93% with calcium silicate cements",
+     "The AAE 2021 position statement and ESE guidance accept VPT in irreversible pulpitis; follow-up over 5 years is still limited"
+    ],
+    "fcites": [
+     "S06-023",
+     "S06-045",
+     "S06-041",
+     "S06-051",
+     "S06-022",
+     "S09-032"
+    ]
    },
    {
     "n": 7,
@@ -230,7 +295,18 @@
       ]
      }
     ],
-    "followup": "How would you manage his pain after treatment?"
+    "followup": "How would you manage his pain after treatment?",
+    "fkey": [
+     "Ibuprofen 400-600 mg plus acetaminophen 1000 mg first; opioids only if that fails",
+     "Check his kidneys and blood pressure: NSAIDs can raise BP and interact with lisinopril, so keep the course short",
+     "Long-acting local anaesthetic and occlusal adjustment if tender to biting"
+    ],
+    "fcites": [
+     "S07-027",
+     "S07-014",
+     "S07-013",
+     "S03-014"
+    ]
    },
    {
     "n": 8,
@@ -261,7 +337,17 @@
       ]
      }
     ],
-    "followup": "Does single or multiple-visit treatment change flare-up rates?"
+    "followup": "Does single or multiple-visit treatment change flare-up rates?",
+    "fkey": [
+     "No meaningful difference in flare-ups or post-operative pain between single and multiple visits",
+     "Flare-ups are uncommon (about 3-8%) and more likely with pre-operative pain or swelling",
+     "Choose by case: time, anatomy, and whether the canal can be dried and disinfected"
+    ],
+    "fcites": [
+     "S08-005",
+     "S08-001",
+     "S08-002"
+    ]
    },
    {
     "n": 9,
@@ -294,7 +380,18 @@
       ]
      }
     ],
-    "followup": "How does survival of a root-filled tooth compare with a single implant?"
+    "followup": "How does survival of a root-filled tooth compare with a single implant?",
+    "fkey": [
+     "Restored root-filled teeth and single implants have similar long-term survival (about 95-97%)",
+     "Implants have more post-placement complications and cost; keeping the natural tooth is usually first choice if restorable",
+     "His diabetes lowers the odds of healing a lesion but does not rule out RCT"
+    ],
+    "fcites": [
+     "S09-012",
+     "S09-013",
+     "S09-025",
+     "S03-003"
+    ]
    },
    {
     "n": 10,
@@ -321,7 +418,18 @@
       ]
      }
     ],
-    "followup": "If a lesion appears at 1 year, what would you do?"
+    "followup": "If a lesion appears at 1 year, what would you do?",
+    "fkey": [
+     "A new lesion at 1 year is disease, not healing: assess the root filling, coronal seal and for missed canals or a crack",
+     "Consider CBCT to look for missed anatomy or fracture before deciding",
+     "Options: non-surgical retreatment first if the root filling or seal is poor, surgery if the canal work is good or access is blocked, extraction if fractured"
+    ],
+    "fcites": [
+     "S10-003",
+     "S10-004",
+     "S01-007",
+     "S09-002"
+    ]
    }
   ]
  },
@@ -362,7 +470,17 @@
       ]
      }
     ],
-    "followup": "What is the radiation dose of a limited-field CBCT compared with periapical films?"
+    "followup": "What is the radiation dose of a limited-field CBCT compared with periapical films?",
+    "fkey": [
+     "Limited-field CBCT gives a higher dose than periapicals, roughly equal to several periapical films",
+     "Dose varies widely with field size and settings, from a few to hundreds of microsieverts",
+     "Use the smallest field and lowest settings that answer the question (ALADAIP)"
+    ],
+    "fcites": [
+     "S01-006",
+     "S01-018",
+     "S01-007"
+    ]
    },
    {
     "n": 2,
@@ -386,7 +504,17 @@
       ]
      }
     ],
-    "followup": "What other findings would make you suspect a vertical root fracture?"
+    "followup": "What other findings would make you suspect a vertical root fracture?",
+    "fkey": [
+     "A narrow isolated deep pocket, often on the facial or lingual",
+     "Two sinus tracts or a tract close to the gingival margin",
+     "J-shaped or halo radiolucency along the root, a split post, or a crack seen at surgery"
+    ],
+    "fcites": [
+     "S02-016",
+     "S02-017",
+     "S01-011"
+    ]
    },
    {
     "n": 3,
@@ -416,7 +544,16 @@
       ]
      }
     ],
-    "followup": "Which antibiotic would you give if she were allergic to penicillin?"
+    "followup": "Which antibiotic would you give if she were allergic to penicillin?",
+    "fkey": [
+     "She has a prosthetic valve, so she is in the highest-risk group and needs prophylaxis before surgery",
+     "For penicillin allergy the AHA 2021 options are azithromycin, clarithromycin or doxycycline; clindamycin is no longer recommended",
+     "A single dose 30-60 minutes before the procedure"
+    ],
+    "fcites": [
+     "S03-018",
+     "S03-001"
+    ]
    },
    {
     "n": 4,
@@ -444,7 +581,16 @@
       ]
      }
     ],
-    "followup": "What share of periapical lesions are true cysts?"
+    "followup": "What share of periapical lesions are true cysts?",
+    "fkey": [
+     "About 15% of periapical lesions were cysts; fewer than 10% were true cysts",
+     "Pocket cysts open into the canal and can heal after root canal treatment; true cysts may need surgery",
+     "You cannot tell a cyst from a granuloma on a radiograph"
+    ],
+    "fcites": [
+     "S04-002",
+     "S04-019"
+    ]
    },
    {
     "n": 5,
@@ -473,7 +619,17 @@
       ]
      }
     ],
-    "followup": "How do biofilms contribute to persistent disease?"
+    "followup": "How do biofilms contribute to persistent disease?",
+    "fkey": [
+     "Biofilm bacteria in isthmuses, ramifications and on the apical root surface are protected from instruments and irrigants",
+     "Persistent lesions are mostly caused by intraradicular infection that survives treatment",
+     "Persistent infections have fewer species, with more Gram-positive organisms such as E. faecalis"
+    ],
+    "fcites": [
+     "S05-006",
+     "S05-007",
+     "S05-005"
+    ]
    },
    {
     "n": 6,
@@ -504,7 +660,13 @@
       ]
      }
     ],
-    "followup": "Describe how you would remove the post safely."
+    "followup": "Describe how you would remove the post safely.",
+    "fkey": [
+     "Remove the core, then loosen the post with ultrasonics under the microscope, with water cooling",
+     "Use a post puller if ultrasonics alone do not free it; avoid drilling it out, which removes dentin",
+     "Check for cracks once it is out; the risk of root fracture rises with forceful removal"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -536,7 +698,17 @@
       ]
      }
     ],
-    "followup": "How does sodium hypochlorite dissolve tissue?"
+    "followup": "How does sodium hypochlorite dissolve tissue?",
+    "fkey": [
+     "NaOCl dissolves organic tissue by saponification, amino acid neutralization and chloramination",
+     "Dissolution increases with concentration, temperature, agitation and contact time",
+     "It does not remove the inorganic smear layer, so EDTA is used as well"
+    ],
+    "fcites": [
+     "S07-021",
+     "S06-009",
+     "S06-010"
+    ]
    },
    {
     "n": 8,
@@ -564,7 +736,16 @@
       ]
      }
     ],
-    "followup": "How would you handle bleeding during the surgery?"
+    "followup": "How would you handle bleeding during the surgery?",
+    "fkey": [
+     "Do not stop her warfarin if INR is in range (2.6); local hemostasis is enough for most surgery",
+     "Local measures: anaesthetic with vasoconstrictor, pressure, hemostatic agents such as ferric sulfate or collagen, sutures",
+     "Check INR within 24 hours and liaise with her physician if a larger flap is planned"
+    ],
+    "fcites": [
+     "S03-011",
+     "S03-010"
+    ]
    },
    {
     "n": 9,
@@ -593,7 +774,16 @@
       ]
      }
     ],
-    "followup": "How does an implant compare for this patient?"
+    "followup": "How does an implant compare for this patient?",
+    "fkey": [
+     "Restored root-filled teeth and single implants have similar survival",
+     "An implant in the anterior maxilla carries aesthetic risks and needs bone grafting after extraction of a lesioned tooth",
+     "For her, an implant also means surgery with anticoagulation and IE prophylaxis, so saving the tooth is attractive if it is not fractured"
+    ],
+    "fcites": [
+     "S09-012",
+     "S09-025"
+    ]
    },
    {
     "n": 10,
@@ -623,7 +813,18 @@
       ]
      }
     ],
-    "followup": "Would you use CBCT to judge healing?"
+    "followup": "Would you use CBCT to judge healing?",
+    "fkey": [
+     "Not routinely; periapicals at 1 year and then annually up to 4 years are the standard review",
+     "CBCT shows more lesions as not healed than periapicals, which changes outcome figures",
+     "A persistent radiolucency after surgery can be a scar; CBCT can help decide whether to re-operate"
+    ],
+    "fcites": [
+     "S10-004",
+     "S10-008",
+     "S10-014",
+     "S01-014"
+    ]
    }
   ]
  },
@@ -663,7 +864,15 @@
       ]
      }
     ],
-    "followup": "How would you image the soft tissue of the lip?"
+    "followup": "How would you image the soft tissue of the lip?",
+    "fkey": [
+     "Take a soft-tissue film of the lip at reduced exposure to look for tooth fragments",
+     "CBCT is not needed for soft tissue; reserve it for complex dental injuries",
+     "Palpate the lip and close the wound only after fragments are removed"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 2,
@@ -688,7 +897,17 @@
       ]
      }
     ],
-    "followup": "What tests can measure pulp blood flow rather than nerve response?"
+    "followup": "What tests can measure pulp blood flow rather than nerve response?",
+    "fkey": [
+     "Laser Doppler flowmetry and pulse oximetry measure blood flow or oxygen saturation, not nerve response",
+     "They are more accurate than sensibility tests in young and traumatized teeth",
+     "They are not widely used in practice because of cost and technique sensitivity"
+    ],
+    "fcites": [
+     "S02-012",
+     "S02-013",
+     "S02-002"
+    ]
    },
    {
     "n": 3,
@@ -718,7 +937,15 @@
       ]
      }
     ],
-    "followup": "Is his tetanus status relevant?"
+    "followup": "Is his tetanus status relevant?",
+    "fkey": [
+     "Yes: soil contamination of an avulsion needs tetanus cover",
+     "His tetanus is up to date, so no booster is needed; if it were not, refer him to his physician",
+     "Systemic antibiotics after replantation are also considered (doxycycline is not given to young children; use penicillin or amoxicillin)"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 4,
@@ -747,7 +974,16 @@
       ]
      }
     ],
-    "followup": "How do you tell internal from external resorption on radiographs?"
+    "followup": "How do you tell internal from external resorption on radiographs?",
+    "fkey": [
+     "Internal resorption is a smooth, symmetrical enlargement that stays centred on the canal when the angle changes",
+     "External resorption is irregular and moves relative to the canal with a shifted angle; the canal outline runs through it",
+     "CBCT confirms the type and extent"
+    ],
+    "fcites": [
+     "S04-014",
+     "S01-007"
+    ]
    },
    {
     "n": 5,
@@ -773,7 +1009,16 @@
       ]
      }
     ],
-    "followup": "What makes milk a good storage medium?"
+    "followup": "What makes milk a good storage medium?",
+    "fkey": [
+     "Milk has a pH and osmolality close to the PDL cells and is widely available",
+     "It keeps PDL cells alive for a few hours, much better than water or saliva",
+     "HBSS is better still if available; dry time is the critical factor"
+    ],
+    "fcites": [
+     "S06-032",
+     "S09-018"
+    ]
    },
    {
     "n": 6,
@@ -806,7 +1051,17 @@
       ]
      }
     ],
-    "followup": "When would you start root canal treatment if the apex were closed?"
+    "followup": "When would you start root canal treatment if the apex were closed?",
+    "fkey": [
+     "Start RCT within 2 weeks after replantation of a mature tooth, before inflammatory resorption begins",
+     "Use calcium hydroxide as an intracanal medicament, or a corticosteroid/antibiotic paste placed right after replant",
+     "Do not wait for signs of necrosis in a mature avulsed tooth"
+    ],
+    "fcites": [
+     "S06-032",
+     "S06-033",
+     "S06-038"
+    ]
    },
    {
     "n": 7,
@@ -833,7 +1088,16 @@
       ]
      }
     ],
-    "followup": "How does long-term calcium hydroxide affect an immature root?"
+    "followup": "How does long-term calcium hydroxide affect an immature root?",
+    "fkey": [
+     "Long-term calcium hydroxide reduces dentin fracture strength in immature roots",
+     "Thin-walled teeth with CaOH2 for months fracture more often at the cervical third",
+     "This is why MTA apical plugs or regeneration have replaced long-term CaOH2 apexification"
+    ],
+    "fcites": [
+     "S07-022",
+     "S06-024"
+    ]
    },
    {
     "n": 8,
@@ -861,7 +1125,15 @@
       ]
      }
     ],
-    "followup": "Why does ankylosis cause infraocclusion in a child?"
+    "followup": "Why does ankylosis cause infraocclusion in a child?",
+    "fkey": [
+     "Ankylosed teeth fuse to bone and stop erupting while the neighbouring teeth and alveolar bone keep growing",
+     "The tooth is left behind, so infraocclusion increases with growth, fastest in the growth spurt",
+     "Plan decoronation before infraocclusion becomes large, to keep alveolar bone"
+    ],
+    "fcites": [
+     "S10-012"
+    ]
    },
    {
     "n": 9,
@@ -889,7 +1161,16 @@
       ]
      }
     ],
-    "followup": "How does the stage of root development affect pulp healing?"
+    "followup": "How does the stage of root development affect pulp healing?",
+    "fkey": [
+     "Teeth with open apices have a wide apical opening and a good blood supply, so revascularization is possible",
+     "In mature teeth revascularization after avulsion is unlikely, so the pulp is removed",
+     "Healing also depends on dry time and storage, which govern PDL survival"
+    ],
+    "fcites": [
+     "S09-017",
+     "S09-018"
+    ]
    },
    {
     "n": 10,
@@ -917,7 +1198,16 @@
       ]
      }
     ],
-    "followup": "What signs would show the pulp has revascularized?"
+    "followup": "What signs would show the pulp has revascularized?",
+    "fkey": [
+     "Return of response to sensibility tests, or blood flow on laser Doppler",
+     "Continued root development: longer root, thicker walls, apex closing",
+     "No signs of infection or resorption; pulp canal obliteration is a common sign of revascularization"
+    ],
+    "fcites": [
+     "S10-011",
+     "S04-011"
+    ]
    }
   ]
  },
@@ -956,7 +1246,17 @@
       ]
      }
     ],
-    "followup": "When is a fracture line most visible on a radiograph?"
+    "followup": "When is a fracture line most visible on a radiograph?",
+    "fkey": [
+     "A fracture shows only when the beam passes nearly parallel to the fracture plane",
+     "Take films at different horizontal angles; CBCT axial slices help but are limited by artifact from the root filling",
+     "Often the fracture is seen only with an exploratory flap"
+    ],
+    "fcites": [
+     "S01-012",
+     "S01-011",
+     "S04-016"
+    ]
    },
    {
     "n": 2,
@@ -984,7 +1284,15 @@
       ]
      }
     ],
-    "followup": "How do you classify cracks and fractures?"
+    "followup": "How do you classify cracks and fractures?",
+    "fkey": [
+     "The AAE classification: craze line, fractured cusp, cracked tooth, split tooth, vertical root fracture",
+     "Cracks start on the crown and run apically; VRFs often start in the root",
+     "The class guides prognosis and treatment"
+    ],
+    "fcites": [
+     "S02-015"
+    ]
    },
    {
     "n": 3,
@@ -1012,7 +1320,15 @@
       ]
      }
     ],
-    "followup": "Would you recommend a drug holiday?"
+    "followup": "Would you recommend a drug holiday?",
+    "fkey": [
+     "No: drug holidays have little evidence of benefit with oral bisphosphonates and are a decision for her physician",
+     "Her risk of MRONJ on oral alendronate is low, but higher after 4 or more years",
+     "Prefer non-surgical treatment over extraction where possible, and consider her risk if an extraction is needed"
+    ],
+    "fcites": [
+     "S03-007"
+    ]
    },
    {
     "n": 4,
@@ -1041,7 +1357,17 @@
       ]
      }
     ],
-    "followup": "How would a draining apical lesion differ from a fracture on probing?"
+    "followup": "How would a draining apical lesion differ from a fracture on probing?",
+    "fkey": [
+     "A draining apical lesion usually probes as a narrow defect that heals after RCT",
+     "A fracture pocket is narrow, isolated and often next to a root-filled tooth with a post",
+     "Sensibility tests: an untreated necrotic tooth with a sinus tract points to an endodontic origin"
+    ],
+    "fcites": [
+     "S02-016",
+     "S02-018",
+     "S04-003"
+    ]
    },
    {
     "n": 5,
@@ -1066,7 +1392,15 @@
       "cites": []
      }
     ],
-    "followup": "Does a post strengthen a root-filled tooth?"
+    "followup": "Does a post strengthen a root-filled tooth?",
+    "fkey": [
+     "No: a post adds retention for the core but does not strengthen the root",
+     "Preparing a post space removes dentin and can raise the risk of fracture",
+     "Preserve tooth structure and aim for a ferrule"
+    ],
+    "fcites": [
+     "S06-018"
+    ]
    },
    {
     "n": 6,
@@ -1094,7 +1428,15 @@
       ]
      }
     ],
-    "followup": "Could you bond the fracture instead?"
+    "followup": "Could you bond the fracture instead?",
+    "fkey": [
+     "No reliable evidence supports bonding a vertical root fracture; outcomes are poor",
+     "A VRF has a hopeless prognosis for the root; treatment is extraction or root resection in multi-rooted teeth",
+     "Consider her alendronate history before extraction"
+    ],
+    "fcites": [
+     "S09-021"
+    ]
    },
    {
     "n": 7,
@@ -1121,7 +1463,16 @@
       ]
      }
     ],
-    "followup": "How do NSAIDs reduce pain?"
+    "followup": "How do NSAIDs reduce pain?",
+    "fkey": [
+     "NSAIDs block cyclooxygenase, which reduces prostaglandin production and sensitization of nociceptors",
+     "Ibuprofen plus acetaminophen gives better relief than either alone",
+     "With a sulfa allergy, celecoxib should be avoided"
+    ],
+    "fcites": [
+     "S07-014",
+     "S07-013"
+    ]
    },
    {
     "n": 8,
@@ -1149,7 +1500,16 @@
       ]
      }
     ],
-    "followup": "What role does the ferrule play in preventing fracture?"
+    "followup": "What role does the ferrule play in preventing fracture?",
+    "fkey": [
+     "A 1.5-2 mm circumferential ferrule improves fracture resistance",
+     "It braces the tooth against wedging forces from the post and core",
+     "Cuspal coverage of posterior root-filled teeth reduces loss"
+    ],
+    "fcites": [
+     "S06-018",
+     "S06-017"
+    ]
    },
    {
     "n": 9,
@@ -1176,7 +1536,16 @@
       ]
      }
     ],
-    "followup": "Which cracked teeth do worse after root canal treatment?"
+    "followup": "Which cracked teeth do worse after root canal treatment?",
+    "fkey": [
+     "Terminal teeth in the arch, multiple cracks, and deep periodontal pockets",
+     "Survival of cracked teeth after RCT is about 84-85% at 2 to 5 years overall",
+     "A crack reaching the root with a deep pocket makes the tooth hopeless"
+    ],
+    "fcites": [
+     "S09-014",
+     "S09-024"
+    ]
    },
    {
     "n": 10,
@@ -1200,7 +1569,16 @@
       "cites": []
      }
     ],
-    "followup": "What would make you reconsider the diagnosis at follow-up?"
+    "followup": "What would make you reconsider the diagnosis at follow-up?",
+    "fkey": [
+     "Persistent narrow pocket or sinus tract after treatment points to fracture rather than an endodontic lesion",
+     "New J-shaped or lateral bone loss on films",
+     "Failure to heal despite good root filling and seal"
+    ],
+    "fcites": [
+     "S02-016",
+     "S02-017"
+    ]
    }
   ]
  },
@@ -1242,7 +1620,15 @@
       ]
      }
     ],
-    "followup": "Should she wear a lead apron for the scan?"
+    "followup": "Should she wear a lead apron for the scan?",
+    "fkey": [
+     "Lead aprons are not required for dental imaging, but you may use one to reassure her",
+     "Dental CBCT gives a negligible fetal dose; still keep exposure as low as possible",
+     "Delay non-urgent imaging until after delivery if treatment can wait"
+    ],
+    "fcites": [
+     "S01-007"
+    ]
    },
    {
     "n": 2,
@@ -1265,7 +1651,15 @@
       "cites": []
      }
     ],
-    "followup": "What other cause of a pink tooth would you consider?"
+    "followup": "What other cause of a pink tooth would you consider?",
+    "fkey": [
+     "Internal resorption, which also gives a pink tooth",
+     "Tell them apart by angled films or CBCT: internal stays centred on the canal",
+     "Caries under a restoration or other discolouration can mimic it"
+    ],
+    "fcites": [
+     "S04-014"
+    ]
    },
    {
     "n": 3,
@@ -1294,7 +1688,15 @@
       ]
      }
     ],
-    "followup": "How does gestational diabetes change your scheduling?"
+    "followup": "How does gestational diabetes change your scheduling?",
+    "fkey": [
+     "Treat in the second trimester when possible, with short morning appointments",
+     "Check she has eaten and know her glucose; have glucose available",
+     "Position her slightly on her left side to avoid supine hypotension"
+    ],
+    "fcites": [
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -1324,7 +1726,15 @@
       ]
      }
     ],
-    "followup": "What are the Heithersay classes?"
+    "followup": "What are the Heithersay classes?",
+    "fkey": [
+     "Class 1: small cervical lesion with shallow dentin penetration",
+     "Class 2: well-defined lesion close to the pulp but limited in the radicular dentin",
+     "Class 3: deeper invasion into the coronal third of the root; Class 4: beyond the coronal third"
+    ],
+    "fcites": [
+     "S04-012"
+    ]
    },
    {
     "n": 5,
@@ -1353,7 +1763,15 @@
       ]
      }
     ],
-    "followup": "Why does bleaching with heat increase the risk?"
+    "followup": "Why does bleaching with heat increase the risk?",
+    "fkey": [
+     "Heat with hydrogen peroxide increases its diffusion through cervical dentin to the PDL",
+     "Peroxide can denature dentin and set off an inflammatory response that leads to resorption",
+     "Walking bleach without heat and with a cervical barrier is safer"
+    ],
+    "fcites": [
+     "S08-016"
+    ]
    },
    {
     "n": 6,
@@ -1382,7 +1800,16 @@
       ]
      }
     ],
-    "followup": "When would you choose not to treat at all?"
+    "followup": "When would you choose not to treat at all?",
+    "fkey": [
+     "When the lesion is too extensive to repair (Heithersay class 4) and the tooth is not symptomatic",
+     "Monitoring until the tooth needs extraction is acceptable; explain the options",
+     "During pregnancy, defer elective treatment unless symptomatic"
+    ],
+    "fcites": [
+     "S04-018",
+     "S09-016"
+    ]
    },
    {
     "n": 7,
@@ -1408,7 +1835,15 @@
       ]
      }
     ],
-    "followup": "Which local anesthetics would you avoid in pregnancy?"
+    "followup": "Which local anesthetics would you avoid in pregnancy?",
+    "fkey": [
+     "Lidocaine with epinephrine is safe in pregnancy",
+     "Avoid prilocaine because of the risk of methemoglobinemia; avoid large doses",
+     "Keep within maximum doses"
+    ],
+    "fcites": [
+     "S03-015"
+    ]
    },
    {
     "n": 8,
@@ -1434,7 +1869,15 @@
       "cites": []
      }
     ],
-    "followup": "How would you restore the defect?"
+    "followup": "How would you restore the defect?",
+    "fkey": [
+     "Remove the resorptive tissue and restore with glass ionomer or composite",
+     "Topical 90% trichloroacetic acid helps control the granulation tissue",
+     "If the pulp is involved, root canal treatment first"
+    ],
+    "fcites": [
+     "S06-031"
+    ]
    },
    {
     "n": 9,
@@ -1462,7 +1905,16 @@
       ]
      }
     ],
-    "followup": "How does the 3D classification help with prognosis?"
+    "followup": "How does the 3D classification help with prognosis?",
+    "fkey": [
+     "The 3D classification records height, circumferential spread and proximity to the canal",
+     "Lesions with greater spread and deeper extent have lower survival and success",
+     "Outcome data: survival about 95% at 1 year; success lower with larger lesions"
+    ],
+    "fcites": [
+     "S04-013",
+     "S09-027"
+    ]
    },
    {
     "n": 10,
@@ -1485,7 +1937,15 @@
       "cites": []
      }
     ],
-    "followup": "When is it safe to take a follow-up CBCT for this patient?"
+    "followup": "When is it safe to take a follow-up CBCT for this patient?",
+    "fkey": [
+     "After delivery for routine review",
+     "Use the smallest field and settings; only if it would change treatment",
+     "Clinical exam and periapicals first"
+    ],
+    "fcites": [
+     "S01-007"
+    ]
    }
   ]
  },
@@ -1526,7 +1986,17 @@
       ]
      }
     ],
-    "followup": "How often do maxillary first molars have an MB2 canal?"
+    "followup": "How often do maxillary first molars have an MB2 canal?",
+    "fkey": [
+     "Most maxillary first molars have a second mesiobuccal canal: about 95% on sectioning",
+     "Clinically it is found in fewer teeth; microscopes and CBCT find more",
+     "CBCT detects MB2 at rates close to sectioning"
+    ],
+    "fcites": [
+     "S07-005",
+     "S07-032",
+     "S01-013"
+    ]
    },
    {
     "n": 2,
@@ -1552,7 +2022,16 @@
       "cites": []
      }
     ],
-    "followup": "How does a cellulitis differ from an abscess on examination?"
+    "followup": "How does a cellulitis differ from an abscess on examination?",
+    "fkey": [
+     "Cellulitis is diffuse, firm and spreading with poorly defined borders",
+     "An abscess is a localized, fluctuant collection of pus",
+     "Fever, malaise and spreading swelling call for antibiotics as well as drainage"
+    ],
+    "fcites": [
+     "S07-016",
+     "S07-028"
+    ]
    },
    {
     "n": 3,
@@ -1581,7 +2060,13 @@
       ]
      }
     ],
-    "followup": "What is the evidence on smoking and endodontic outcomes?"
+    "followup": "What is the evidence on smoking and endodontic outcomes?",
+    "fkey": [
+     "Evidence is limited: smoking has been associated with more apical periodontitis in cross-sectional studies, but not clearly with healing after RCT",
+     "It clearly raises the risk of periodontal disease and implant failure, which matters if the tooth is lost",
+     "Encourage cessation; it does not contraindicate RCT"
+    ],
+    "fcites": []
    },
    {
     "n": 4,
@@ -1608,7 +2093,15 @@
       ]
      }
     ],
-    "followup": "How would a periodontal abscess test?"
+    "followup": "How would a periodontal abscess test?",
+    "fkey": [
+     "The tooth often responds to sensibility tests",
+     "Pocketing is broad and the swelling is near the gingival margin",
+     "Look for periodontal bone loss elsewhere"
+    ],
+    "fcites": [
+     "S04-003"
+    ]
    },
    {
     "n": 5,
@@ -1633,7 +2126,16 @@
       "cites": []
      }
     ],
-    "followup": "Which antibiotics cover endodontic abscess bacteria best?"
+    "followup": "Which antibiotics cover endodontic abscess bacteria best?",
+    "fkey": [
+     "Endodontic abscess flora are polymicrobial and anaerobe-dominated",
+     "Amoxicillin with clavulanate covered nearly all isolates",
+     "For his penicillin allergy, azithromycin, or metronidazole added for anaerobes"
+    ],
+    "fcites": [
+     "S05-010",
+     "S07-019"
+    ]
    },
    {
     "n": 6,
@@ -1663,7 +2165,16 @@
       ]
      }
     ],
-    "followup": "Would you finish the root canal treatment in one visit?"
+    "followup": "Would you finish the root canal treatment in one visit?",
+    "fkey": [
+     "Not if drainage continues or the canal cannot be dried",
+     "Clean, disinfect and place calcium hydroxide; finish when the swelling has resolved",
+     "Single-visit treatment gives similar healing when the canal can be dried"
+    ],
+    "fcites": [
+     "S06-014",
+     "S06-046"
+    ]
    },
    {
     "n": 7,
@@ -1692,7 +2203,15 @@
       ]
      }
     ],
-    "followup": "Why was clindamycin dropped from the AHA 2021 endocarditis recommendations?"
+    "followup": "Why was clindamycin dropped from the AHA 2021 endocarditis recommendations?",
+    "fkey": [
+     "Clindamycin is linked with C. difficile infection and adverse reactions",
+     "The AHA 2021 statement removed it and recommends azithromycin, clarithromycin or doxycycline for penicillin allergy",
+     "Prophylaxis only for highest-risk cardiac conditions"
+    ],
+    "fcites": [
+     "S03-018"
+    ]
    },
    {
     "n": 8,
@@ -1717,7 +2236,15 @@
       ]
      }
     ],
-    "followup": "How would you manage NaOCl extruding into the sinus?"
+    "followup": "How would you manage NaOCl extruding into the sinus?",
+    "fkey": [
+     "Stop, keep the patient upright, irrigate with saline",
+     "Analgesics, cold compresses; antibiotics and steroids if severe",
+     "Refer to ENT or oral surgery if sinusitis develops"
+    ],
+    "fcites": [
+     "S08-012"
+    ]
    },
    {
     "n": 9,
@@ -1744,7 +2271,16 @@
       ]
      }
     ],
-    "followup": "What is the 4-year survival of root-filled teeth?"
+    "followup": "What is the 4-year survival of root-filled teeth?",
+    "fkey": [
+     "About 95% of root-filled teeth survive 4 years",
+     "Loss is linked with pre-operative pain, cracks, missing proximal contacts and no crown",
+     "Survival of 97% at 8 years in a population study"
+    ],
+    "fcites": [
+     "S09-003",
+     "S09-010"
+    ]
    },
    {
     "n": 10,
@@ -1771,7 +2307,15 @@
       ]
      }
     ],
-    "followup": "If the sinus symptoms persist after treatment, who do you refer to?"
+    "followup": "If the sinus symptoms persist after treatment, who do you refer to?",
+    "fkey": [
+     "Look for odontogenic sinusitis on CBCT first",
+     "Refer to ENT if the tooth has been treated and sinusitis persists",
+     "Consider non-odontogenic causes"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    }
   ]
  },
@@ -1809,7 +2353,15 @@
       ]
      }
     ],
-    "followup": "Why might a lesion from an accessory canal show in the furcation?"
+    "followup": "Why might a lesion from an accessory canal show in the furcation?",
+    "fkey": [
+     "Accessory and lateral canals are common in the furcation of molars and can carry infection from a necrotic pulp",
+     "The lesion forms where the canal exits, so bone loss can appear in the furcation rather than at the apex",
+     "It heals after root canal treatment if it is endodontic in origin"
+    ],
+    "fcites": [
+     "S07-001"
+    ]
    },
    {
     "n": 2,
@@ -1837,7 +2389,15 @@
       ]
      }
     ],
-    "followup": "How do you record mobility and furcation involvement?"
+    "followup": "How do you record mobility and furcation involvement?",
+    "fkey": [
+     "Mobility by Miller's index (0 to 3)",
+     "Furcation involvement by Glickman's grades (I to IV)",
+     "Record them before treatment to compare at review"
+    ],
+    "fcites": [
+     "S02-019"
+    ]
    },
    {
     "n": 3,
@@ -1866,7 +2426,15 @@
       ]
      }
     ],
-    "followup": "What is an adrenal crisis, and how would you recognize one?"
+    "followup": "What is an adrenal crisis, and how would you recognize one?",
+    "fkey": [
+     "Acute adrenal insufficiency in a patient on long-term steroids, under stress such as surgery or infection",
+     "Signs: hypotension, weakness, confusion, nausea and abdominal pain, possibly collapse",
+     "Treat as an emergency: call for help, lay flat, oxygen and IV hydrocortisone; routine dental care rarely needs extra steroid"
+    ],
+    "fcites": [
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -1895,7 +2463,15 @@
       ]
      }
     ],
-    "followup": "What would change the classification to one with root damage?"
+    "followup": "What would change the classification to one with root damage?",
+    "fkey": [
+     "A crack or vertical root fracture, a perforation, or external root resorption",
+     "The 2017 classification separates endo-periodontal lesions with root damage from those without",
+     "Root damage gives a poor prognosis"
+    ],
+    "fcites": [
+     "S04-004"
+    ]
    },
    {
     "n": 5,
@@ -1922,7 +2498,15 @@
       ]
      }
     ],
-    "followup": "What makes the bacteria of the root canal and the pocket different?"
+    "followup": "What makes the bacteria of the root canal and the pocket different?",
+    "fkey": [
+     "Canal flora are anaerobic and polymicrobial, in a closed space",
+     "Pocket flora are periodontal pathogens with contact to the oral cavity",
+     "Both are anaerobe-rich; spirochetes are typical of deep pockets, and the two floras mix once the lesions communicate"
+    ],
+    "fcites": [
+     "S05-005"
+    ]
    },
    {
     "n": 6,
@@ -1950,7 +2534,15 @@
       ]
      }
     ],
-    "followup": "When would you add periodontal surgery?"
+    "followup": "When would you add periodontal surgery?",
+    "fkey": [
+     "When the periodontal defect persists 2-3 months after good root canal treatment",
+     "Treat the endodontic part first, then reassess the pocket",
+     "Primary periodontal disease or a combined lesion needs periodontal treatment"
+    ],
+    "fcites": [
+     "S04-003"
+    ]
    },
    {
     "n": 7,
@@ -1978,7 +2570,15 @@
       ]
      }
     ],
-    "followup": "What happens to the PDL in the furcation when infection is removed?"
+    "followup": "What happens to the PDL in the furcation when infection is removed?",
+    "fkey": [
+     "Inflammation resolves and bone fills the furcation once the canal infection is removed",
+     "A pocket of endodontic origin closes quickly because the attachment was not truly lost",
+     "If the pocket persists, a periodontal component or root damage is likely"
+    ],
+    "fcites": [
+     "S04-003"
+    ]
    },
    {
     "n": 8,
@@ -2006,7 +2606,16 @@
       ]
      }
     ],
-    "followup": "Where on a molar is a perforation hardest to repair?"
+    "followup": "Where on a molar is a perforation hardest to repair?",
+    "fkey": [
+     "In the furcation and at the crestal level, where the perforation connects to the pocket",
+     "Prognosis depends on time to repair, size and location",
+     "Repair quickly with MTA; healing about 86%"
+    ],
+    "fcites": [
+     "S08-010",
+     "S08-011"
+    ]
    },
    {
     "n": 9,
@@ -2033,7 +2642,16 @@
       ]
      }
     ],
-    "followup": "How would a crack in the furcation change the prognosis?"
+    "followup": "How would a crack in the furcation change the prognosis?",
+    "fkey": [
+     "A crack through the furcation splits the tooth: hopeless for the whole tooth",
+     "A crack on one root may allow root resection or hemisection",
+     "Assess with probing, magnification and an exploratory flap if needed"
+    ],
+    "fcites": [
+     "S09-021",
+     "S09-014"
+    ]
    },
    {
     "n": 10,
@@ -2058,7 +2676,16 @@
       ]
      }
     ],
-    "followup": "If the pocket closes but the apical lesion persists, what would you do?"
+    "followup": "If the pocket closes but the apical lesion persists, what would you do?",
+    "fkey": [
+     "The pocket closing shows the endodontic-periodontal part healed; the apical lesion may need more time",
+     "Review at 1 year and up to 4 years; if not healing, retreatment or surgery",
+     "Consider CBCT and other causes"
+    ],
+    "fcites": [
+     "S10-001",
+     "S10-004"
+    ]
    }
   ]
  },
@@ -2097,7 +2724,15 @@
       ]
      }
     ],
-    "followup": "How would you measure root growth at follow-up?"
+    "followup": "How would you measure root growth at follow-up?",
+    "fkey": [
+     "Compare standardized periapical films taken with the same angle",
+     "Measure root length, dentin wall thickness and apical width",
+     "Look for continued apical closure as well as length"
+    ],
+    "fcites": [
+     "S06-025"
+    ]
    },
    {
     "n": 2,
@@ -2123,7 +2758,17 @@
       ]
      }
     ],
-    "followup": "What other tests could show blood flow in a young pulp?"
+    "followup": "What other tests could show blood flow in a young pulp?",
+    "fkey": [
+     "Laser Doppler flowmetry and pulse oximetry",
+     "They measure blood flow, not nerve response, so they suit young teeth",
+     "Immature teeth often do not respond to EPT"
+    ],
+    "fcites": [
+     "S02-012",
+     "S02-013",
+     "S02-007"
+    ]
    },
    {
     "n": 3,
@@ -2151,7 +2796,15 @@
       ]
      }
     ],
-    "followup": "Would you use nitrous oxide for this child?"
+    "followup": "Would you use nitrous oxide for this child?",
+    "fkey": [
+     "Nitrous oxide is safe with caution in sickle cell disease: give high oxygen and avoid hypoxia",
+     "Hypoxia can trigger a crisis",
+     "Discuss with her haematologist"
+    ],
+    "fcites": [
+     "S03-009"
+    ]
    },
    {
     "n": 4,
@@ -2176,7 +2829,15 @@
       "cites": []
      }
     ],
-    "followup": "What happens to root development after the pulp dies?"
+    "followup": "What happens to root development after the pulp dies?",
+    "fkey": [
+     "Root development stops, leaving a short root with thin walls and an open apex",
+     "Thin walls fracture easily",
+     "Hertwig's sheath can survive, which is why regeneration may work"
+    ],
+    "fcites": [
+     "S06-025"
+    ]
    },
    {
     "n": 5,
@@ -2203,7 +2864,15 @@
       ]
      }
     ],
-    "followup": "What are stem cells of the apical papilla?"
+    "followup": "What are stem cells of the apical papilla?",
+    "fkey": [
+     "Stem cells of the apical papilla (SCAP) are mesenchymal stem cells in the apical papilla of immature teeth",
+     "They can survive infection and form hard tissue",
+     "Regenerative treatment relies on bringing them into the canal by bleeding"
+    ],
+    "fcites": [
+     "S06-044"
+    ]
    },
    {
     "n": 6,
@@ -2234,7 +2903,16 @@
       ]
      }
     ],
-    "followup": "Why use 1.5% NaOCl instead of 6%?"
+    "followup": "Why use 1.5% NaOCl instead of 6%?",
+    "fkey": [
+     "Lower concentration NaOCl is less toxic to stem cells",
+     "It still disinfects with low-pressure irrigation",
+     "AAE protocol: 1.5% NaOCl followed by saline or EDTA"
+    ],
+    "fcites": [
+     "S06-026",
+     "S06-044"
+    ]
    },
    {
     "n": 7,
@@ -2259,7 +2937,15 @@
       ]
      }
     ],
-    "followup": "How does EDTA help the stem cells?"
+    "followup": "How does EDTA help the stem cells?",
+    "fkey": [
+     "EDTA releases growth factors from dentin",
+     "It improves stem cell attachment and differentiation",
+     "It removes the smear layer so the cells can attach to the dentin wall"
+    ],
+    "fcites": [
+     "S06-026"
+    ]
    },
    {
     "n": 8,
@@ -2284,7 +2970,15 @@
       ]
      }
     ],
-    "followup": "How would you treat discolouration after regenerative treatment?"
+    "followup": "How would you treat discolouration after regenerative treatment?",
+    "fkey": [
+     "Minocycline in triple antibiotic paste stains; use double paste or CaOH2",
+     "Internal bleaching can treat the stain",
+     "Seal the pulp chamber dentin with bonding agent before medicament"
+    ],
+    "fcites": [
+     "S06-044"
+    ]
    },
    {
     "n": 9,
@@ -2313,7 +3007,15 @@
       ]
      }
     ],
-    "followup": "What are the primary, secondary and tertiary goals of regenerative treatment?"
+    "followup": "What are the primary, secondary and tertiary goals of regenerative treatment?",
+    "fkey": [
+     "Primary: eliminate symptoms and heal bone",
+     "Secondary: increase root wall thickness and length",
+     "Tertiary: positive response to sensibility tests"
+    ],
+    "fcites": [
+     "S06-044"
+    ]
    },
    {
     "n": 10,
@@ -2340,7 +3042,17 @@
       ]
      }
     ],
-    "followup": "If the lesion persists at 1 year, what next?"
+    "followup": "If the lesion persists at 1 year, what next?",
+    "fkey": [
+     "Repeat disinfection or consider apexification with an MTA plug",
+     "Check for reinfection and coronal leakage",
+     "Outcomes of apexification and regeneration are similar"
+    ],
+    "fcites": [
+     "S06-024",
+     "S06-047",
+     "S09-020"
+    ]
    }
   ]
  },
@@ -2380,7 +3092,15 @@
       ]
      }
     ],
-    "followup": "What is guided endodontics?"
+    "followup": "What is guided endodontics?",
+    "fkey": [
+     "Planning access with CBCT and a surface scan, then a 3D-printed template guides the bur to the canal",
+     "It removes less tooth structure and reduces the risk of perforation",
+     "Static or dynamic navigation"
+    ],
+    "fcites": [
+     "S06-043"
+    ]
    },
    {
     "n": 2,
@@ -2404,7 +3124,15 @@
       "cites": []
      }
     ],
-    "followup": "Would you treat a calcified tooth with no lesion?"
+    "followup": "Would you treat a calcified tooth with no lesion?",
+    "fkey": [
+     "No: canal obliteration alone is not an indication for treatment",
+     "Only a minority of teeth with obliteration develop necrosis",
+     "Monitor with periodic tests and films"
+    ],
+    "fcites": [
+     "S04-011"
+    ]
    },
    {
     "n": 3,
@@ -2431,7 +3159,15 @@
       ]
      }
     ],
-    "followup": "How would you recognize and treat an allergic reaction in the chair?"
+    "followup": "How would you recognize and treat an allergic reaction in the chair?",
+    "fkey": [
+     "Hives, itching, wheeze, swelling, low blood pressure",
+     "Stop treatment, remove the allergen (latex gloves), call for help",
+     "Anaphylaxis: epinephrine 0.3-0.5 mg IM, oxygen, emergency services"
+    ],
+    "fcites": [
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -2459,7 +3195,15 @@
       ]
      }
     ],
-    "followup": "Why not treat calcified teeth prophylactically?"
+    "followup": "Why not treat calcified teeth prophylactically?",
+    "fkey": [
+     "Most teeth with canal obliteration do not develop necrosis (about 1 in 10-20)",
+     "Treating creates risk of perforation",
+     "Treat only if there are signs of pulp or periapical disease"
+    ],
+    "fcites": [
+     "S04-011"
+    ]
    },
    {
     "n": 5,
@@ -2485,7 +3229,16 @@
       ]
      }
     ],
-    "followup": "Which injuries most often cause canal obliteration?"
+    "followup": "Which injuries most often cause canal obliteration?",
+    "fkey": [
+     "Luxation injuries, especially extrusive and lateral luxation",
+     "More often in teeth with incomplete root development",
+     "Obliteration after trauma is a sign of pulp survival"
+    ],
+    "fcites": [
+     "S04-011",
+     "S09-017"
+    ]
    },
    {
     "n": 6,
@@ -2513,7 +3266,15 @@
       ]
      }
     ],
-    "followup": "When would you choose surgery first?"
+    "followup": "When would you choose surgery first?",
+    "fkey": [
+     "When the canal cannot be found or negotiated",
+     "Root-end surgery can treat the apex",
+     "Guided access first if available; surgery if that fails or the lesion persists"
+    ],
+    "fcites": [
+     "S06-035"
+    ]
    },
    {
     "n": 7,
@@ -2538,7 +3299,16 @@
       ]
      }
     ],
-    "followup": "Where is the apical constriction relative to the radiographic apex?"
+    "followup": "Where is the apical constriction relative to the radiographic apex?",
+    "fkey": [
+     "The minor diameter lies about 0.5-0.7 mm from the major foramen",
+     "The foramen is often away from the radiographic apex",
+     "Apex locators are accurate within 0.5 mm"
+    ],
+    "fcites": [
+     "S07-002",
+     "S06-007"
+    ]
    },
    {
     "n": 8,
@@ -2566,7 +3336,15 @@
       ]
      }
     ],
-    "followup": "How does the location of a perforation change its prognosis?"
+    "followup": "How does the location of a perforation change its prognosis?",
+    "fkey": [
+     "Perforations at or above the crest have worse prognosis because of the pocket",
+     "Apical perforations are better",
+     "Time to repair and size also matter: repair as soon as possible"
+    ],
+    "fcites": [
+     "S08-010"
+    ]
    },
    {
     "n": 9,
@@ -2593,7 +3371,16 @@
       ]
      }
     ],
-    "followup": "What does a perforation do to the prognosis?"
+    "followup": "What does a perforation do to the prognosis?",
+    "fkey": [
+     "Perforation repaired with MTA has good healing",
+     "Delayed repair and large size worsen prognosis",
+     "Bacterial contamination before sealing is the main risk"
+    ],
+    "fcites": [
+     "S08-010",
+     "S08-011"
+    ]
    },
    {
     "n": 10,
@@ -2616,7 +3403,17 @@
       "cites": []
      }
     ],
-    "followup": "How long can periapical healing take?"
+    "followup": "How long can periapical healing take?",
+    "fkey": [
+     "Most healing by 1 year but some take up to 4 years",
+     "A smaller lesion at 1 year is healing; review until it is healed, up to 4 years",
+     "Decide on retreatment only if it is enlarging or symptoms appear"
+    ],
+    "fcites": [
+     "S10-001",
+     "S10-002",
+     "S10-007"
+    ]
    }
   ]
  },
@@ -2655,7 +3452,15 @@
       ]
      }
     ],
-    "followup": "Why does the absence of a lesion matter?"
+    "followup": "Why does the absence of a lesion matter?",
+    "fkey": [
+     "Without a pre-operative lesion, a retained fragment did not reduce healing",
+     "The prognosis depends on the stage of cleaning",
+     "A lesion makes the infection status more important"
+    ],
+    "fcites": [
+     "S08-006"
+    ]
    },
    {
     "n": 2,
@@ -2678,7 +3483,15 @@
       ]
      }
     ],
-    "followup": "How would you confirm she has no other symptomatic teeth?"
+    "followup": "How would you confirm she has no other symptomatic teeth?",
+    "fkey": [
+     "Test the neighbouring and opposing teeth with cold, percussion and palpation",
+     "Ask where and when it hurts; referred pain crosses to other teeth in the same quadrant",
+     "Bitewings and periapicals of the area for caries or lesions"
+    ],
+    "fcites": [
+     "S02-001"
+    ]
    },
    {
     "n": 3,
@@ -2706,7 +3519,16 @@
       ]
      }
     ],
-    "followup": "Would you use a corticosteroid for post-operative pain in her?"
+    "followup": "Would you use a corticosteroid for post-operative pain in her?",
+    "fkey": [
+     "Corticosteroids reduce postoperative pain",
+     "She uses inhaled steroids, but short-term oral steroid is generally safe",
+     "NSAIDs are contraindicated because of aspirin-exacerbated asthma"
+    ],
+    "fcites": [
+     "S07-015",
+     "S07-031"
+    ]
    },
    {
     "n": 4,
@@ -2731,7 +3553,15 @@
       "cites": []
      }
     ],
-    "followup": "How would you check for a strip perforation?"
+    "followup": "How would you check for a strip perforation?",
+    "fkey": [
+     "Bleeding in the canal, sudden pain, apex locator reading zero in the middle of the root",
+     "Paper point shows blood at one level; take radiographs at a shifted angle",
+     "Look under the microscope on the furcal wall of the mesial root, the danger zone"
+    ],
+    "fcites": [
+     "S08-010"
+    ]
    },
    {
     "n": 5,
@@ -2756,7 +3586,15 @@
       ]
      }
     ],
-    "followup": "Why is NiTi more flexible than stainless steel?"
+    "followup": "Why is NiTi more flexible than stainless steel?",
+    "fkey": [
+     "NiTi has superelasticity because of its phase transformation",
+     "Its low modulus of elasticity lets it bend more before permanent deformation",
+     "NiTi files were 2-3 times more flexible than stainless steel"
+    ],
+    "fcites": [
+     "S06-003"
+    ]
    },
    {
     "n": 6,
@@ -2785,7 +3623,16 @@
       ]
      }
     ],
-    "followup": "What technique would you use to try to bypass it?"
+    "followup": "What technique would you use to try to bypass it?",
+    "fkey": [
+     "Small hand files with chelator, under the microscope",
+     "Ultrasonics to loosen",
+     "Do not force it: bypassing works more often when the fragment is visible and short"
+    ],
+    "fcites": [
+     "S08-009",
+     "S08-008"
+    ]
    },
    {
     "n": 7,
@@ -2813,7 +3660,15 @@
       ]
      }
     ],
-    "followup": "How common are isthmuses in mesial roots?"
+    "followup": "How common are isthmuses in mesial roots?",
+    "fkey": [
+     "Isthmuses are present in most mesial roots of mandibular molars",
+     "They hold tissue and bacteria that files cannot reach",
+     "Irrigant activation helps; in surgery, prepare the isthmus with the root end"
+    ],
+    "fcites": [
+     "S07-004"
+    ]
    },
    {
     "n": 8,
@@ -2839,7 +3694,15 @@
       ]
      }
     ],
-    "followup": "Is the referring dentist at fault?"
+    "followup": "Is the referring dentist at fault?",
+    "fkey": [
+     "Instrument separation is a known risk, not necessarily negligence",
+     "Tell the patient; it's an ethical duty",
+     "Do not criticize colleagues"
+    ],
+    "fcites": [
+     "S08-007"
+    ]
    },
    {
     "n": 9,
@@ -2864,7 +3727,15 @@
       ]
      }
     ],
-    "followup": "What does the literature say about removal success?"
+    "followup": "What does the literature say about removal success?",
+    "fkey": [
+     "Removal success is higher when the fragment is visible under the microscope",
+     "Removal in straight sections is more successful",
+     "Removal may weaken the root"
+    ],
+    "fcites": [
+     "S08-009"
+    ]
    },
    {
     "n": 10,
@@ -2888,7 +3759,15 @@
       ]
      }
     ],
-    "followup": "How would you document the fragment for her future dentists?"
+    "followup": "How would you document the fragment for her future dentists?",
+    "fkey": [
+     "Record the instrument type and size, fragment length, canal and level in the chart",
+     "Tell her and give her a written note and a copy of the radiograph",
+     "Send a report to the referring dentist"
+    ],
+    "fcites": [
+     "S08-008"
+    ]
    }
   ]
  },
@@ -2927,7 +3806,16 @@
       ]
      }
     ],
-    "followup": "What radiographic sign suggests a crack has reached the root?"
+    "followup": "What radiographic sign suggests a crack has reached the root?",
+    "fkey": [
+     "A narrow, deep isolated pocket or a J-shaped or halo radiolucency along the root",
+     "A widened PDL along one side of the root rather than at the apex",
+     "Crack lines rarely show on films because the beam must run parallel to the crack"
+    ],
+    "fcites": [
+     "S02-016",
+     "S01-012"
+    ]
    },
    {
     "n": 2,
@@ -2955,7 +3843,15 @@
       ]
      }
     ],
-    "followup": "How do you tell a cracked tooth from a split tooth?"
+    "followup": "How do you tell a cracked tooth from a split tooth?",
+    "fkey": [
+     "A cracked tooth has an incomplete crack running mesiodistally; the segments do not move",
+     "A split tooth has a complete crack and the segments separate on wedging",
+     "A split tooth cannot be kept intact; a cracked tooth often can"
+    ],
+    "fcites": [
+     "S02-015"
+    ]
    },
    {
     "n": 3,
@@ -2981,7 +3877,13 @@
       ]
      }
     ],
-    "followup": "What role might his GERD play in his dentition?"
+    "followup": "What role might his GERD play in his dentition?",
+    "fkey": [
+     "Acid reflux causes erosion, which thins enamel and exposes dentin",
+     "Erosion with grinding speeds up wear and may add to crack risk",
+     "Ask about symptoms and coordinate with his physician"
+    ],
+    "fcites": []
    },
    {
     "n": 4,
@@ -3009,7 +3911,16 @@
       ]
      }
     ],
-    "followup": "What else could cause pain on biting?"
+    "followup": "What else could cause pain on biting?",
+    "fkey": [
+     "Symptomatic apical periodontitis, a high restoration, or a fractured cusp",
+     "Sinusitis and periodontal abscess",
+     "Myofascial pain from clenching"
+    ],
+    "fcites": [
+     "S04-010",
+     "S04-008"
+    ]
    },
    {
     "n": 5,
@@ -3034,7 +3945,15 @@
       ]
      }
     ],
-    "followup": "How do bacteria in the crack affect the pulp?"
+    "followup": "How do bacteria in the crack affect the pulp?",
+    "fkey": [
+     "Bacteria enter the pulp through the crack, causing inflammation and later necrosis",
+     "The crack becomes a pathway for leakage even after treatment",
+     "Cracks in dentin can harbour bacteria in intact teeth"
+    ],
+    "fcites": [
+     "S05-020"
+    ]
    },
    {
     "n": 6,
@@ -3062,7 +3981,16 @@
       ]
      }
     ],
-    "followup": "Would you do root canal treatment before the crown?"
+    "followup": "Would you do root canal treatment before the crown?",
+    "fkey": [
+     "Not if the pulp is reversible: crown first, and about 1 in 5 needed RCT within 6 months",
+     "RCT before the crown if the pulp shows irreversible pulpitis or necrosis",
+     "Tell him that RCT may be needed later"
+    ],
+    "fcites": [
+     "S09-015",
+     "S09-029"
+    ]
    },
    {
     "n": 7,
@@ -3088,7 +4016,15 @@
       ]
      }
     ],
-    "followup": "How does heat during preparation affect the pulp?"
+    "followup": "How does heat during preparation affect the pulp?",
+    "fkey": [
+     "Heat generated during preparation can injure the pulp",
+     "A rise of 5.5 °C caused irreversible damage in some monkey pulps",
+     "Use water cooling and intermittent cutting"
+    ],
+    "fcites": [
+     "S05-019"
+    ]
    },
    {
     "n": 8,
@@ -3114,7 +4050,13 @@
       ]
      }
     ],
-    "followup": "How do you access through a crown without making the crack worse?"
+    "followup": "How do you access through a crown without making the crack worse?",
+    "fkey": [
+     "Reduce the occlusion and place an orthodontic band or temporary crown to hold the tooth together",
+     "Make a conservative access through the crown",
+     "Place the final cuspal-coverage restoration promptly"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -3141,7 +4083,16 @@
       ]
      }
     ],
-    "followup": "What factors make a cracked tooth hopeless?"
+    "followup": "What factors make a cracked tooth hopeless?",
+    "fkey": [
+     "Crack extending into the root with a deep pocket",
+     "Terminal tooth, multiple cracks, deep pockets lower survival",
+     "Split tooth or crack through the floor"
+    ],
+    "fcites": [
+     "S09-014",
+     "S09-024"
+    ]
    },
    {
     "n": 10,
@@ -3166,7 +4117,13 @@
       ]
      }
     ],
-    "followup": "Would you advise a night guard, and why?"
+    "followup": "Would you advise a night guard, and why?",
+    "fkey": [
+     "Yes: grinding at night adds load that can propagate cracks",
+     "A hard full-coverage guard spreads the load",
+     "He uses CPAP, so check with his sleep physician that the guard suits his mask and airway"
+    ],
+    "fcites": []
    }
   ]
  },
@@ -3204,7 +4161,16 @@
       ]
      }
     ],
-    "followup": "What would make you look for a missed MB2 canal?"
+    "followup": "What would make you look for a missed MB2 canal?",
+    "fkey": [
+     "Persistent pain or a lesion around the mesiobuccal root after treatment",
+     "MB2 is present in most maxillary first molars, often missed clinically",
+     "CBCT can show an untreated MB2"
+    ],
+    "fcites": [
+     "S07-005",
+     "S01-013"
+    ]
    },
    {
     "n": 2,
@@ -3230,7 +4196,15 @@
       "cites": []
      }
     ],
-    "followup": "How do you use local anesthesia as a diagnostic test?"
+    "followup": "How do you use local anesthesia as a diagnostic test?",
+    "fkey": [
+     "Selective anesthesia: anesthetize one tooth or area at a time to localize the pain source",
+     "If the pain persists after anesthetizing the tooth, it is unlikely to be the source",
+     "Pain not relieved by local anesthesia suggests non-odontogenic causes"
+    ],
+    "fcites": [
+     "S03-013"
+    ]
    },
    {
     "n": 3,
@@ -3256,7 +4230,13 @@
       ]
      }
     ],
-    "followup": "Which medications are used for chronic orofacial pain?"
+    "followup": "Which medications are used for chronic orofacial pain?",
+    "fkey": [
+     "Tricyclic antidepressants, gabapentinoids and SNRIs such as duloxetine",
+     "Topical agents for localized neuropathic pain",
+     "Prescribe with or through a pain specialist"
+    ],
+    "fcites": []
    },
    {
     "n": 4,
@@ -3287,7 +4267,16 @@
       ]
      }
     ],
-    "followup": "How common is persistent pain after root canal treatment?"
+    "followup": "How common is persistent pain after root canal treatment?",
+    "fkey": [
+     "About 5% of teeth have persistent pain 6 months or more after treatment",
+     "Roughly half is non-odontogenic",
+     "Not every pain after RCT means failure"
+    ],
+    "fcites": [
+     "S04-009",
+     "S08-017"
+    ]
    },
    {
     "n": 5,
@@ -3314,7 +4303,16 @@
       ]
      }
     ],
-    "followup": "Why do endodontic patients with pre-op pain more often have pain afterwards?"
+    "followup": "Why do endodontic patients with pre-op pain more often have pain afterwards?",
+    "fkey": [
+     "Central sensitization: pre-existing pain changes how the nervous system processes signals",
+     "Pre-operative pain is the strongest predictor of post-operative pain",
+     "Pain falls quickly after treatment for most patients"
+    ],
+    "fcites": [
+     "S08-019",
+     "S08-004"
+    ]
    },
    {
     "n": 6,
@@ -3343,7 +4341,15 @@
       ]
      }
     ],
-    "followup": "What is your duty when treatment has not helped?"
+    "followup": "What is your duty when treatment has not helped?",
+    "fkey": [
+     "Re-examine and reconsider the diagnosis honestly",
+     "Refer to an orofacial pain specialist",
+     "Avoid more irreversible treatment without a clear diagnosis"
+    ],
+    "fcites": [
+     "S04-009"
+    ]
    },
    {
     "n": 7,
@@ -3368,7 +4374,15 @@
       "cites": []
      }
     ],
-    "followup": "Why are opioids a poor choice for chronic orofacial pain?"
+    "followup": "Why are opioids a poor choice for chronic orofacial pain?",
+    "fkey": [
+     "Opioids do not treat neuropathic or central pain well",
+     "Risk of dependence and tolerance",
+     "Non-opioids are first line for acute dental pain"
+    ],
+    "fcites": [
+     "S07-027"
+    ]
    },
    {
     "n": 8,
@@ -3394,7 +4408,13 @@
       "cites": []
      }
     ],
-    "followup": "What are the ethical issues with treating a tooth you are unsure about?"
+    "followup": "What are the ethical issues with treating a tooth you are unsure about?",
+    "fkey": [
+     "Informed consent needs honesty about how unsure the diagnosis is",
+     "Do no harm: irreversible treatment for unclear pain can make it worse",
+     "Respect her choice, but do not treat just because she asks"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -3420,7 +4440,15 @@
       ]
      }
     ],
-    "followup": "What factors predict pain that persists after root canal treatment?"
+    "followup": "What factors predict pain that persists after root canal treatment?",
+    "fkey": [
+     "Pre-operative pain, chronic pain conditions, female sex",
+     "Prior painful conditions such as fibromyalgia, migraine",
+     "Persistent pain is more common with other pain conditions"
+    ],
+    "fcites": [
+     "S04-009"
+    ]
    },
    {
     "n": 10,
@@ -3445,7 +4473,13 @@
       ]
      }
     ],
-    "followup": "How would a pain diary help?"
+    "followup": "How would a pain diary help?",
+    "fkey": [
+     "She records when the pain occurs, its intensity, triggers and what helps",
+     "Patterns linked to stress, sleep or jaw use point away from the tooth",
+     "It gives the pain specialist an objective record"
+    ],
+    "fcites": []
    }
   ]
  },
@@ -3487,7 +4521,16 @@
       ]
      }
     ],
-    "followup": "What on the CBCT tells you that external repair alone would be hard?"
+    "followup": "What on the CBCT tells you that external repair alone would be hard?",
+    "fkey": [
+     "The lesion has reached the pulp (Patel class with pulp involvement, p) and spreads around much of the circumference",
+     "It extends apically below the bone crest",
+     "Access from outside would need removing much tooth and bone"
+    ],
+    "fcites": [
+     "S04-013",
+     "S04-018"
+    ]
    },
    {
     "n": 2,
@@ -3513,7 +4556,15 @@
       ]
      }
     ],
-    "followup": "How would you examine the palatal margin to find the portal?"
+    "followup": "How would you examine the palatal margin to find the portal?",
+    "fkey": [
+     "Probe carefully along the palatal gingival margin for a bleeding defect",
+     "A pink spot and a hard edge under the gingiva",
+     "The portal of entry is usually at the cervical margin"
+    ],
+    "fcites": [
+     "S04-018"
+    ]
    },
    {
     "n": 3,
@@ -3540,7 +4591,15 @@
       ]
      }
     ],
-    "followup": "Which other predisposing factors would you ask about?"
+    "followup": "Which other predisposing factors would you ask about?",
+    "fkey": [
+     "Orthodontics, trauma, internal bleaching",
+     "Periodontal treatment, surgery near the cervix and bruxism",
+     "Often more than one factor is present; ask about all of them"
+    ],
+    "fcites": [
+     "S04-012"
+    ]
    },
    {
     "n": 4,
@@ -3568,7 +4627,16 @@
       ]
      }
     ],
-    "followup": "Why does the Patel classification help more than Heithersay's for this tooth?"
+    "followup": "Why does the Patel classification help more than Heithersay's for this tooth?",
+    "fkey": [
+     "Patel's 3D classification records height, circumferential spread and pulp involvement from CBCT",
+     "Heithersay's is based on 2D depth and does not record spread",
+     "3D classification predicts management and outcome better"
+    ],
+    "fcites": [
+     "S04-013",
+     "S09-027"
+    ]
    },
    {
     "n": 5,
@@ -3595,7 +4663,16 @@
       ]
      }
     ],
-    "followup": "How is ECR different from internal inflammatory resorption?"
+    "followup": "How is ECR different from internal inflammatory resorption?",
+    "fkey": [
+     "ECR starts at the root surface and spreads in dentin around the canal, with a pericanalar protective layer",
+     "Internal resorption starts inside the canal and needs a vital pulp",
+     "On angled films the canal outline is visible through ECR but not through internal resorption"
+    ],
+    "fcites": [
+     "S04-014",
+     "S04-018"
+    ]
    },
    {
     "n": 6,
@@ -3627,7 +4704,15 @@
       ]
      }
     ],
-    "followup": "When would you add a palatal flap to the internal approach?"
+    "followup": "When would you add a palatal flap to the internal approach?",
+    "fkey": [
+     "When the palatal portal is reachable and the lesion cannot be cleaned and sealed from inside",
+     "When resorbing tissue keeps bleeding into the cavity",
+     "A flap lets you remove granulation tissue and seal the entry point directly"
+    ],
+    "fcites": [
+     "S04-018"
+    ]
    },
    {
     "n": 7,
@@ -3655,7 +4740,16 @@
       ]
      }
     ],
-    "followup": "How does sodium hypochlorite help inside the lesion?"
+    "followup": "How does sodium hypochlorite help inside the lesion?",
+    "fkey": [
+     "It dissolves the resorptive tissue that files cannot reach in the lesion",
+     "It disinfects the lesion where it communicates with the mouth",
+     "Trichloroacetic acid is used for the same purpose from outside"
+    ],
+    "fcites": [
+     "S06-009",
+     "S06-031"
+    ]
    },
    {
     "n": 8,
@@ -3686,7 +4780,15 @@
       ]
      }
     ],
-    "followup": "How would you protect the weakened cervical root when you restore it?"
+    "followup": "How would you protect the weakened cervical root when you restore it?",
+    "fkey": [
+     "Restore the defect with a bonded material and keep as much dentin as possible",
+     "Avoid a post, which weakens the cervical root further",
+     "Check the occlusion, since she is a canine"
+    ],
+    "fcites": [
+     "S06-018"
+    ]
    },
    {
     "n": 9,
@@ -3716,7 +4818,15 @@
       ]
      }
     ],
-    "followup": "How would you explain the guarded prognosis to her?"
+    "followup": "How would you explain the guarded prognosis to her?",
+    "fkey": [
+     "Survival is high in the first years but success is lower with deeper lesions",
+     "Explain that the lesion can recur and that extraction and an implant remain an option",
+     "Agree a review plan with periapicals or CBCT"
+    ],
+    "fcites": [
+     "S09-027"
+    ]
    },
    {
     "n": 10,
@@ -3746,7 +4856,15 @@
       ]
      }
     ],
-    "followup": "Would you screen her other teeth that were moved orthodontically? How?"
+    "followup": "Would you screen her other teeth that were moved orthodontically? How?",
+    "fkey": [
+     "Yes: ECR is often multiple after orthodontics",
+     "Probe, check for pink spots, and take periapicals",
+     "CBCT if suspicious"
+    ],
+    "fcites": [
+     "S04-018"
+    ]
    }
   ]
  },
@@ -3787,7 +4905,15 @@
       ]
      }
     ],
-    "followup": "Why is the mental nerve at more risk in premolar surgery than in molar surgery?"
+    "followup": "Why is the mental nerve at more risk in premolar surgery than in molar surgery?",
+    "fkey": [
+     "The mental foramen lies near the apices of the mandibular premolars",
+     "The nerve leaves the foramen and runs in the soft tissue of the flap",
+     "In molar surgery the nerve is inside bone, away from the flap"
+    ],
+    "fcites": [
+     "S08-013"
+    ]
    },
    {
     "n": 2,
@@ -3814,7 +4940,13 @@
       ]
      }
     ],
-    "followup": "What is the difference between neuropraxia, axonotmesis and neurotmesis?"
+    "followup": "What is the difference between neuropraxia, axonotmesis and neurotmesis?",
+    "fkey": [
+     "Neuropraxia: a conduction block without axon damage; recovers in days to weeks",
+     "Axonotmesis: axons damaged but sheath intact; recovers over months",
+     "Neurotmesis: nerve cut; recovery unlikely without repair"
+    ],
+    "fcites": []
    },
    {
     "n": 3,
@@ -3841,7 +4973,15 @@
       ]
      }
     ],
-    "followup": "What would you do if she were taking warfarin?"
+    "followup": "What would you do if she were taking warfarin?",
+    "fkey": [
+     "Do not stop warfarin if the INR is in range; check it within 24 hours of surgery",
+     "Plan local hemostasis: vasoconstrictor, pressure, hemostatic agents and sutures",
+     "Talk to her physician before a large flap"
+    ],
+    "fcites": [
+     "S03-011"
+    ]
    },
    {
     "n": 4,
@@ -3868,7 +5008,13 @@
       ]
      }
     ],
-    "followup": "When would numbness without a dental cause worry you?"
+    "followup": "When would numbness without a dental cause worry you?",
+    "fkey": [
+     "Numbness of the chin with no dental cause (numb chin syndrome) can be a sign of malignancy or metastasis",
+     "Also consider multiple sclerosis and other neurologic causes",
+     "Refer promptly for medical assessment and imaging"
+    ],
+    "fcites": []
    },
    {
     "n": 5,
@@ -3894,7 +5040,15 @@
       ]
      }
     ],
-    "followup": "How do you protect the mental nerve during the flap?"
+    "followup": "How do you protect the mental nerve during the flap?",
+    "fkey": [
+     "Locate the foramen on the CBCT before surgery",
+     "Place the vertical releasing incision well away from the foramen",
+     "Retract gently; cut a groove in the bone to seat the retractor"
+    ],
+    "fcites": [
+     "S01-007"
+    ]
    },
    {
     "n": 6,
@@ -3924,7 +5078,13 @@
       ]
      }
     ],
-    "followup": "What would make you refer within days rather than months?"
+    "followup": "What would make you refer within days rather than months?",
+    "fkey": [
+     "Complete loss of sensation, or painful burning (dysaesthesia)",
+     "A nerve seen to be cut or crushed at surgery",
+     "Refer to a nerve specialist within days: repair works best early"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -3949,7 +5109,16 @@
       ]
      }
     ],
-    "followup": "Why is a root-end filling needed after resection?"
+    "followup": "Why is a root-end filling needed after resection?",
+    "fkey": [
+     "Resection exposes the canal and dentin tubules, which must be sealed",
+     "A 3 mm root-end preparation and filling seal the canal from the tissues",
+     "MTA leaked less than other materials and is linked with better outcomes"
+    ],
+    "fcites": [
+     "S06-030",
+     "S09-009"
+    ]
    },
    {
     "n": 8,
@@ -3978,7 +5147,13 @@
       ]
      }
     ],
-    "followup": "How would you document the injury in the record?"
+    "followup": "How would you document the injury in the record?",
+    "fkey": [
+     "Map and record the numb area, with two-point and light-touch tests and the date",
+     "Record what you told her and her questions",
+     "Write the review plan and any referral"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -4005,7 +5180,15 @@
       ]
      }
     ],
-    "followup": "How does the surgical healing classification work?"
+    "followup": "How does the surgical healing classification work?",
+    "fkey": [
+     "Rud's classification: complete, incomplete (scar), uncertain, unsatisfactory",
+     "Based on radiographic healing",
+     "Used for evaluating surgery outcomes"
+    ],
+    "fcites": [
+     "S10-009"
+    ]
    },
    {
     "n": 10,
@@ -4032,7 +5215,16 @@
       ]
      }
     ],
-    "followup": "What does incomplete healing (a scar) look like on a radiograph?"
+    "followup": "What does incomplete healing (a scar) look like on a radiograph?",
+    "fkey": [
+     "A smaller radiolucency with an irregular outline, often away from the apex",
+     "The PDL space around the apex looks normal",
+     "It stays the same size; CBCT and biopsy show many are fibrous scars"
+    ],
+    "fcites": [
+     "S10-009",
+     "S10-014"
+    ]
    }
   ]
  },
@@ -4071,7 +5263,15 @@
       ]
      }
     ],
-    "followup": "Why take a soft tissue radiograph of the lip?"
+    "followup": "Why take a soft tissue radiograph of the lip?",
+    "fkey": [
+     "To find tooth fragments or foreign bodies in a lip wound after a facial injury",
+     "Use a short exposure film placed between the lip and the teeth",
+     "Fragments left in the lip cause infection and scarring"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 2,
@@ -4100,7 +5300,15 @@
       ]
      }
     ],
-    "followup": "Why might #8 not respond at the next visit?"
+    "followup": "Why might #8 not respond at the next visit?",
+    "fkey": [
+     "Teeth often stop responding after trauma while still vital, because nerve conduction is disturbed",
+     "Response can return over weeks to months",
+     "Do not diagnose necrosis on a negative test alone; look for other signs"
+    ],
+    "fcites": [
+     "S02-008"
+    ]
    },
    {
     "n": 3,
@@ -4127,7 +5335,16 @@
       ]
      }
     ],
-    "followup": "Why doxycycline rather than penicillin?"
+    "followup": "Why doxycycline rather than penicillin?",
+    "fkey": [
+     "Doxycycline reduces inflammatory resorption after replantation in animal studies",
+     "It has anti-inflammatory and anti-collagenase effects as well as antibacterial ones",
+     "Tetracyclines stain developing teeth, so avoid them under about 12 years; he is 15"
+    ],
+    "fcites": [
+     "S07-025",
+     "S06-032"
+    ]
    },
    {
     "n": 4,
@@ -4153,7 +5370,16 @@
       ]
      }
     ],
-    "followup": "What is the longest dry time compatible with PDL survival?"
+    "followup": "What is the longest dry time compatible with PDL survival?",
+    "fkey": [
+     "PDL cells start dying within minutes; after about 60 minutes dry they are considered non-viable",
+     "With 90 minutes dry here, replacement resorption is expected",
+     "Storage medium matters as much as the clock"
+    ],
+    "fcites": [
+     "S09-018",
+     "S06-032"
+    ]
    },
    {
     "n": 5,
@@ -4181,7 +5407,15 @@
       ]
      }
     ],
-    "followup": "Why is replacement resorption faster in children?"
+    "followup": "Why is replacement resorption faster in children?",
+    "fkey": [
+     "Bone turnover is faster in growing patients, so ankylosed roots are replaced by bone faster",
+     "In children an ankylosed tooth can be lost in 3 to 7 years",
+     "Infraocclusion also appears as the jaw grows"
+    ],
+    "fcites": [
+     "S10-012"
+    ]
    },
    {
     "n": 6,
@@ -4214,7 +5448,15 @@
       ]
      }
     ],
-    "followup": "What about Emdogain on the root?"
+    "followup": "What about Emdogain on the root?",
+    "fkey": [
+     "Enamel matrix derivative on the root may improve PDL healing and reduce replacement resorption",
+     "Evidence is from animal and small clinical studies; IADT says it may be considered",
+     "It will not rescue a root with dead PDL cells"
+    ],
+    "fcites": [
+     "S07-024"
+    ]
    },
    {
     "n": 7,
@@ -4241,7 +5483,15 @@
       ]
      }
     ],
-    "followup": "Why is a rigid splint avoided?"
+    "followup": "Why is a rigid splint avoided?",
+    "fkey": [
+     "A rigid splint encourages ankylosis; physiologic movement helps PDL healing",
+     "Use a flexible splint for 2 weeks after avulsion",
+     "Longer splinting is for root fractures and alveolar fractures"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 8,
@@ -4270,7 +5520,15 @@
       ]
      }
     ],
-    "followup": "Why not just extract the ankylosed tooth?"
+    "followup": "Why not just extract the ankylosed tooth?",
+    "fkey": [
+     "Keeping the tooth preserves bone and width while he grows",
+     "Plan decoronation when infraocclusion appears, to keep the ridge for an implant later",
+     "Implants should wait until growth stops"
+    ],
+    "fcites": [
+     "S10-012"
+    ]
    },
    {
     "n": 9,
@@ -4296,7 +5554,16 @@
       ]
      }
     ],
-    "followup": "How would your plan differ if he were 8 years old with an open apex?"
+    "followup": "How would your plan differ if he were 8 years old with an open apex?",
+    "fkey": [
+     "With an open apex the pulp can revascularize, so you would not start RCT at once",
+     "Monitor closely; start treatment only if there are signs of necrosis or infection",
+     "If the pulp dies, consider regeneration or apexification"
+    ],
+    "fcites": [
+     "S06-032",
+     "S09-017"
+    ]
    },
    {
     "n": 10,
@@ -4324,7 +5591,15 @@
       ]
      }
     ],
-    "followup": "How do you tell inflammatory from replacement resorption on a radiograph?"
+    "followup": "How do you tell inflammatory from replacement resorption on a radiograph?",
+    "fkey": [
+     "Inflammatory resorption: bowl-shaped radiolucencies in root and bone, with an infected canal",
+     "Replacement resorption: no PDL space, root replaced by bone, high metallic percussion sound",
+     "Inflammatory resorption shows in weeks and is stopped by root canal treatment"
+    ],
+    "fcites": [
+     "S10-012"
+    ]
    }
   ]
  },
@@ -4367,7 +5642,16 @@
       ]
      }
     ],
-    "followup": "Why might a periapical film miss a lesion in the mandible?"
+    "followup": "Why might a periapical film miss a lesion in the mandible?",
+    "fkey": [
+     "Lesions confined to cancellous bone may not show until they erode the cortex",
+     "Thick mandibular cortex hides small lesions",
+     "CBCT detected more lesions in mandibular molars than periapicals"
+    ],
+    "fcites": [
+     "S01-001",
+     "S01-009"
+    ]
    },
    {
     "n": 2,
@@ -4395,7 +5679,16 @@
       ]
      }
     ],
-    "followup": "How long should you wait before calling a lesion a failure?"
+    "followup": "How long should you wait before calling a lesion a failure?",
+    "fkey": [
+     "Most healing is visible by 1 year but some lesions take up to 4 years",
+     "A lesion that is smaller at 1 year is healing; review again",
+     "A lesion that is new or larger is disease"
+    ],
+    "fcites": [
+     "S10-001",
+     "S10-004"
+    ]
    },
    {
     "n": 3,
@@ -4422,7 +5715,16 @@
       ]
      }
     ],
-    "followup": "What HbA1c would make you delay elective treatment?"
+    "followup": "What HbA1c would make you delay elective treatment?",
+    "fkey": [
+     "There is no fixed cut-off; many clinicians defer elective surgery above about 8-9%, or if glucose is out of range on the day",
+     "His 6.8% is acceptable",
+     "Poor control lowers the odds of a lesion healing"
+    ],
+    "fcites": [
+     "S03-003",
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -4449,7 +5751,16 @@
       ]
      }
     ],
-    "followup": "Which bacteria are typical of persistent infection?"
+    "followup": "Which bacteria are typical of persistent infection?",
+    "fkey": [
+     "Gram-positive facultative bacteria, especially Enterococcus faecalis",
+     "Fewer species than in primary infection",
+     "Fungi such as Candida may be present"
+    ],
+    "fcites": [
+     "S05-005",
+     "S05-008"
+    ]
    },
    {
     "n": 5,
@@ -4477,7 +5788,16 @@
       ]
      }
     ],
-    "followup": "What role does coronal leakage play in failure?"
+    "followup": "What role does coronal leakage play in failure?",
+    "fkey": [
+     "Coronal leakage lets bacteria reinfect the canal",
+     "Periapical health depends on both the root filling and coronal restoration",
+     "A poor restoration with a good root filling is common in failures"
+    ],
+    "fcites": [
+     "S06-016",
+     "S09-022"
+    ]
    },
    {
     "n": 6,
@@ -4505,7 +5825,13 @@
       ]
      }
     ],
-    "followup": "When would you remove the crown first?"
+    "followup": "When would you remove the crown first?",
+    "fkey": [
+     "When there is recurrent caries, a leaking margin or a crack under the crown",
+     "When the crown needs replacing anyway",
+     "Removing it lets you see the tooth and assess restorability"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -4531,7 +5857,13 @@
       ]
      }
     ],
-    "followup": "What does chloroform do to gutta-percha?"
+    "followup": "What does chloroform do to gutta-percha?",
+    "fkey": [
+     "It softens and dissolves gutta-percha so files and paper points can remove it",
+     "It also helps clean sealer from canal walls in the last stage",
+     "It is toxic and a suspected carcinogen: small amounts, good suction, rubber dam"
+    ],
+    "fcites": []
    },
    {
     "n": 8,
@@ -4559,7 +5891,16 @@
       ]
      }
     ],
-    "followup": "How would you repair a perforation in the furcation?"
+    "followup": "How would you repair a perforation in the furcation?",
+    "fkey": [
+     "Seal it promptly with MTA or a calcium silicate cement under the microscope",
+     "Control bleeding and avoid overfilling into the furcation",
+     "Prognosis depends on time, size and location"
+    ],
+    "fcites": [
+     "S08-011",
+     "S08-010"
+    ]
    },
    {
     "n": 9,
@@ -4591,7 +5932,16 @@
       ]
      }
     ],
-    "followup": "What does the literature say about patient satisfaction with implants versus RCT?"
+    "followup": "What does the literature say about patient satisfaction with implants versus RCT?",
+    "fkey": [
+     "Satisfaction is high with both; good comparative data are limited",
+     "Survival is similar, so the decision rests on restorability, cost, time and his wishes",
+     "His smoking and diabetes raise the risk for an implant as well as for healing"
+    ],
+    "fcites": [
+     "S09-025",
+     "S09-012"
+    ]
    },
    {
     "n": 10,
@@ -4619,7 +5969,15 @@
       ]
      }
     ],
-    "followup": "How do you define healed, healing and disease?"
+    "followup": "How do you define healed, healing and disease?",
+    "fkey": [
+     "Healed: normal clinical and radiographic findings",
+     "Healing: reduced lesion, no symptoms",
+     "Disease: lesion has appeared, persisted or enlarged, or symptoms are present; functional means retained and symptom-free"
+    ],
+    "fcites": [
+     "S10-003"
+    ]
    }
   ]
  },
@@ -4660,7 +6018,13 @@
       ]
      }
     ],
-    "followup": "What does radiation caries look like?"
+    "followup": "What does radiation caries look like?",
+    "fkey": [
+     "Fast-spreading caries at the cervical margins, cusp tips and incisal edges, often brown or black",
+     "It follows dry mouth and changes in the teeth after radiation",
+     "Prevent it with daily high-fluoride gel in trays, diet advice and saliva substitutes"
+    ],
+    "fcites": []
    },
    {
     "n": 2,
@@ -4687,7 +6051,13 @@
       ]
      }
     ],
-    "followup": "How would you manage the limited opening during treatment?"
+    "followup": "How would you manage the limited opening during treatment?",
+    "fkey": [
+     "Trismus after radiation limits his opening",
+     "Use short or bent-handle instruments, a bite block and short appointments",
+     "Jaw-stretching exercises and referral to physiotherapy can help"
+    ],
+    "fcites": []
    },
    {
     "n": 3,
@@ -4715,7 +6085,15 @@
       ]
      }
     ],
-    "followup": "How would you manage bleeding if you had to do surgery?"
+    "followup": "How would you manage bleeding if you had to do surgery?",
+    "fkey": [
+     "Avoid surgery in irradiated bone where possible: osteoradionecrosis risk is the bigger worry",
+     "If unavoidable, keep the anticoagulant and use local hemostasis and gentle technique",
+     "Plan it with his oncology team and physician"
+    ],
+    "fcites": [
+     "S03-011"
+    ]
    },
    {
     "n": 4,
@@ -4741,7 +6119,15 @@
       ]
      }
     ],
-    "followup": "When would you biopsy?"
+    "followup": "When would you biopsy?",
+    "fkey": [
+     "A non-healing ulcer, a mass, or bone change that does not fit an endodontic lesion",
+     "Any lesion that could be recurrence in the radiation field",
+     "Refer to his oncology team for biopsy rather than doing it yourself in irradiated bone"
+    ],
+    "fcites": [
+     "S04-007"
+    ]
    },
    {
     "n": 5,
@@ -4767,7 +6153,15 @@
       ]
      }
     ],
-    "followup": "How does MRONJ differ from osteoradionecrosis?"
+    "followup": "How does MRONJ differ from osteoradionecrosis?",
+    "fkey": [
+     "MRONJ follows antiresorptive or antiangiogenic drugs; osteoradionecrosis follows radiotherapy to the jaw",
+     "Both present as exposed, non-healing bone",
+     "The history tells them apart; MRONJ needs no radiation to the jaw"
+    ],
+    "fcites": [
+     "S03-007"
+    ]
    },
    {
     "n": 6,
@@ -4796,7 +6190,13 @@
       ]
      }
     ],
-    "followup": "Would you consider decoronation and keeping the roots if the tooth were unrestorable?"
+    "followup": "Would you consider decoronation and keeping the roots if the tooth were unrestorable?",
+    "fkey": [
+     "Yes: root canal treatment and keeping the roots avoids an extraction in irradiated bone",
+     "Reduce the roots to the bone level and seal them, or cover with an overdenture",
+     "This lowers the risk of osteoradionecrosis"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -4822,7 +6222,13 @@
       ]
      }
     ],
-    "followup": "Would you use hyperbaric oxygen?"
+    "followup": "Would you use hyperbaric oxygen?",
+    "fkey": [
+     "Evidence for hyperbaric oxygen to prevent osteoradionecrosis after extraction is mixed",
+     "It is not needed for root canal treatment",
+     "If an extraction is planned, decide with his oncology team"
+    ],
+    "fcites": []
    },
    {
     "n": 8,
@@ -4850,7 +6256,13 @@
       ]
      }
     ],
-    "followup": "How would you document this?"
+    "followup": "How would you document this?",
+    "fkey": [
+     "Record the radiation dose and field, and the date",
+     "Record the risks you discussed, especially osteoradionecrosis",
+     "Record contact with his oncology team and physician"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -4877,7 +6289,15 @@
       ]
      }
     ],
-    "followup": "What would make the tooth unrestorable?"
+    "followup": "What would make the tooth unrestorable?",
+    "fkey": [
+     "Caries or fracture extending below the bone, so no ferrule can be made",
+     "A vertical root fracture",
+     "Too little tooth left to retain a restoration; crown lengthening is risky in irradiated bone"
+    ],
+    "fcites": [
+     "S06-018"
+    ]
    },
    {
     "n": 10,
@@ -4903,7 +6323,13 @@
       ]
      }
     ],
-    "followup": "How often should he have a dental review?"
+    "followup": "How often should he have a dental review?",
+    "fkey": [
+     "At least every 3 to 6 months for life",
+     "Check fluoride use and diet each time",
+     "Look for new caries, bone exposure and recurrence"
+    ],
+    "fcites": []
    }
   ]
  },
@@ -4941,7 +6367,16 @@
       ]
      }
     ],
-    "followup": "Why does the fragment's position matter?"
+    "followup": "Why does the fragment's position matter?",
+    "fkey": [
+     "Fragments in the coronal or middle third of a straight canal are easier to remove",
+     "A fragment beyond a curve is hard to reach and removal risks perforation",
+     "Removal success is much higher when the fragment can be seen under the microscope"
+    ],
+    "fcites": [
+     "S08-009",
+     "S08-008"
+    ]
    },
    {
     "n": 2,
@@ -4969,7 +6404,15 @@
       ]
      }
     ],
-    "followup": "How would you discuss a fragment you cannot remove?"
+    "followup": "How would you discuss a fragment you cannot remove?",
+    "fkey": [
+     "Tell her honestly what happened and what it means",
+     "Without a pre-operative lesion, a retained fragment did not lower healing",
+     "Explain the plan: clean around it, monitor, surgery if a lesion appears"
+    ],
+    "fcites": [
+     "S08-006"
+    ]
    },
    {
     "n": 3,
@@ -4996,7 +6439,15 @@
       ]
      }
     ],
-    "followup": "What would you do if she had a latex reaction in the chair?"
+    "followup": "What would you do if she had a latex reaction in the chair?",
+    "fkey": [
+     "Stop, remove the latex, call for help",
+     "Mild hives: antihistamine; wheeze or low blood pressure: anaphylaxis",
+     "Anaphylaxis: epinephrine IM 0.3-0.5 mg, oxygen, call emergency services"
+    ],
+    "fcites": [
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -5022,7 +6473,15 @@
       ]
      }
     ],
-    "followup": "Does the pulp diagnosis before treatment affect prognosis here?"
+    "followup": "Does the pulp diagnosis before treatment affect prognosis here?",
+    "fkey": [
+     "Yes: her pulp was vital (irreversible pulpitis), so the canal beyond the fragment is likely not infected",
+     "Without a lesion, a retained fragment does not lower healing",
+     "With a lesion and infection, the fragment matters more"
+    ],
+    "fcites": [
+     "S08-006"
+    ]
    },
    {
     "n": 5,
@@ -5051,7 +6510,15 @@
       ]
      }
     ],
-    "followup": "How do glide paths reduce separation?"
+    "followup": "How do glide paths reduce separation?",
+    "fkey": [
+     "A manual or rotary glide path reduces the torsional load on NiTi files",
+     "It lowers separation and canal aberrations",
+     "Files can follow the canal rather than screwing in"
+    ],
+    "fcites": [
+     "S06-006"
+    ]
    },
    {
     "n": 6,
@@ -5082,7 +6549,16 @@
       ]
      }
     ],
-    "followup": "What is a staging platform?"
+    "followup": "What is a staging platform?",
+    "fkey": [
+     "A flat platform cut at the top of the fragment with a modified Gates Glidden bur",
+     "It gives access for ultrasonic tips to loosen the fragment",
+     "Done under the microscope, keeping dentin removal to a minimum"
+    ],
+    "fcites": [
+     "S08-008",
+     "S08-009"
+    ]
    },
    {
     "n": 7,
@@ -5108,7 +6584,16 @@
       ]
      }
     ],
-    "followup": "How would you improve disinfection beyond the fragment?"
+    "followup": "How would you improve disinfection beyond the fragment?",
+    "fkey": [
+     "Activate the irrigant with ultrasonics so NaOCl reaches past the fragment",
+     "Use copious NaOCl and a calcium hydroxide dressing between visits",
+     "Clean the canal wall around the fragment as far as it can be bypassed"
+    ],
+    "fcites": [
+     "S06-013",
+     "S06-014"
+    ]
    },
    {
     "n": 8,
@@ -5136,7 +6621,15 @@
       ]
      }
     ],
-    "followup": "Where is a perforation most dangerous?"
+    "followup": "Where is a perforation most dangerous?",
+    "fkey": [
+     "At the level of the bone crest or in the furcation",
+     "The mesial root of a lower molar: strip perforation on the furcal wall",
+     "Prognosis depends on location, size and time to repair"
+    ],
+    "fcites": [
+     "S08-010"
+    ]
    },
    {
     "n": 9,
@@ -5161,7 +6654,15 @@
       ]
      }
     ],
-    "followup": "When would you choose surgery?"
+    "followup": "When would you choose surgery?",
+    "fkey": [
+     "If a lesion appears or persists after the canal has been cleaned as far as possible",
+     "If symptoms persist and the fragment cannot be removed or bypassed",
+     "Resecting 3 mm of root end removes an apical fragment; microsurgery succeeds in about 94%"
+    ],
+    "fcites": [
+     "S09-008"
+    ]
    },
    {
     "n": 10,
@@ -5187,7 +6688,15 @@
       ]
      }
     ],
-    "followup": "How do you document a retained fragment?"
+    "followup": "How do you document a retained fragment?",
+    "fkey": [
+     "Record the file type and size, fragment length, canal and level",
+     "Tell her and give written information and a copy of the radiograph",
+     "Send a report to her dentist and keep it for future clinicians"
+    ],
+    "fcites": [
+     "S08-008"
+    ]
    }
   ]
  },
@@ -5228,7 +6737,15 @@
       ]
      }
     ],
-    "followup": "Why is a mid-root fracture often oblique?"
+    "followup": "Why is a mid-root fracture often oblique?",
+    "fkey": [
+     "Horizontal root fractures usually run obliquely from labial-cervical to palatal-apical",
+     "So a single film can miss them; the beam must pass along the fracture plane",
+     "Take films at more than one vertical angle, or CBCT"
+    ],
+    "fcites": [
+     "S01-012"
+    ]
    },
    {
     "n": 2,
@@ -5254,7 +6771,16 @@
       ]
      }
     ],
-    "followup": "How would laser Doppler help?"
+    "followup": "How would laser Doppler help?",
+    "fkey": [
+     "Laser Doppler measures blood flow, so it can show the coronal pulp is alive when cold and EPT do not respond",
+     "Sensibility tests often fail after trauma even in vital teeth",
+     "It helps avoid unnecessary root canal treatment"
+    ],
+    "fcites": [
+     "S02-012",
+     "S02-008"
+    ]
    },
    {
     "n": 3,
@@ -5279,7 +6805,13 @@
       ]
      }
     ],
-    "followup": "What signs of head injury would make you refer first?"
+    "followup": "What signs of head injury would make you refer first?",
+    "fkey": [
+     "Loss of consciousness, amnesia, vomiting, severe headache or confusion",
+     "Unequal pupils, drowsiness, or clear fluid from the nose or ears",
+     "Neck pain or a suspected facial fracture: medical care comes first"
+    ],
+    "fcites": []
    },
    {
     "n": 4,
@@ -5306,7 +6838,15 @@
       ]
      }
     ],
-    "followup": "How would you describe the fracture to a colleague?"
+    "followup": "How would you describe the fracture to a colleague?",
+    "fkey": [
+     "Name the tooth, the level (middle third) and the direction (oblique)",
+     "Say whether the coronal fragment is displaced or mobile",
+     "Give the pulp status and the splint you placed"
+    ],
+    "fcites": [
+     "S09-019"
+    ]
    },
    {
     "n": 5,
@@ -5332,7 +6872,15 @@
       ]
      }
     ],
-    "followup": "What are the four healing types after a root fracture?"
+    "followup": "What are the four healing types after a root fracture?",
+    "fkey": [
+     "Hard tissue (calcified) union, the best result",
+     "Interposition of PDL (connective tissue)",
+     "Interposition of bone and PDL; and non-healing with granulation tissue from pulp necrosis"
+    ],
+    "fcites": [
+     "S09-019"
+    ]
    },
    {
     "n": 6,
@@ -5360,7 +6908,16 @@
       ]
      }
     ],
-    "followup": "Why not root fill the whole root?"
+    "followup": "Why not root fill the whole root?",
+    "fkey": [
+     "The apical fragment usually keeps a vital pulp",
+     "Necrosis is usually confined to the coronal fragment",
+     "Treat only the coronal segment to the fracture line, with an apical barrier there"
+    ],
+    "fcites": [
+     "S09-019",
+     "S06-032"
+    ]
    },
    {
     "n": 7,
@@ -5385,7 +6942,15 @@
       ]
      }
     ],
-    "followup": "What would you use to make a flexible splint?"
+    "followup": "What would you use to make a flexible splint?",
+    "fkey": [
+     "A passive, flexible splint: 0.4 mm wire or nylon line bonded with composite",
+     "Keep it on for 4 weeks for a mid-root fracture",
+     "Up to 4 months if the fracture is near the cervical third"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 8,
@@ -5413,7 +6978,15 @@
       ]
      }
     ],
-    "followup": "How do you manage a fracture that has not healed?"
+    "followup": "How do you manage a fracture that has not healed?",
+    "fkey": [
+     "Non-healing with granulation tissue means the coronal pulp has become necrotic and infected",
+     "Root canal treatment of the coronal segment to the fracture line, with an apical barrier",
+     "If that fails, remove the apical fragment surgically"
+    ],
+    "fcites": [
+     "S09-019"
+    ]
    },
    {
     "n": 9,
@@ -5438,7 +7011,15 @@
       ]
      }
     ],
-    "followup": "Does the fracture level matter for long-term survival?"
+    "followup": "Does the fracture level matter for long-term survival?",
+    "fkey": [
+     "Yes: cervical fractures have a poorer long-term outcome than middle and apical fractures",
+     "Cervical fragments are more often lost",
+     "Middle and apical third fractures usually do well"
+    ],
+    "fcites": [
+     "S09-019"
+    ]
    },
    {
     "n": 10,
@@ -5464,7 +7045,16 @@
       ]
      }
     ],
-    "followup": "When would you call the pulp necrotic?"
+    "followup": "When would you call the pulp necrotic?",
+    "fkey": [
+     "Persistent negative tests are not enough on their own after trauma",
+     "Signs: crown discolouration that does not fade, a sinus tract, swelling, or a lesion at the fracture line",
+     "Give it at least 3 months unless infection is clear"
+    ],
+    "fcites": [
+     "S02-008",
+     "S10-011"
+    ]
    }
   ]
  },
@@ -5505,7 +7095,16 @@
       ]
      }
     ],
-    "followup": "How would a type III invagination look?"
+    "followup": "How would a type III invagination look?",
+    "fkey": [
+     "The invagination extends through the root and opens at the apex or laterally as a second foramen",
+     "It can look like a separate canal running beside the main canal",
+     "CBCT shows the anatomy best"
+    ],
+    "fcites": [
+     "S07-007",
+     "S01-007"
+    ]
    },
    {
     "n": 2,
@@ -5530,7 +7129,15 @@
       ]
      }
     ],
-    "followup": "What would you do for #10?"
+    "followup": "What would you do for #10?",
+    "fkey": [
+     "Check #10 for an invagination too; it is often bilateral",
+     "If it is present and the pulp is healthy, seal the opening with a fissure sealant or restoration",
+     "Review it with films"
+    ],
+    "fcites": [
+     "S07-007"
+    ]
    },
    {
     "n": 3,
@@ -5557,7 +7164,16 @@
       ]
      }
     ],
-    "followup": "When would antibiotics be indicated here?"
+    "followup": "When would antibiotics be indicated here?",
+    "fkey": [
+     "Only if there are systemic signs: fever, malaise, spreading swelling or lymph nodes",
+     "A localized swelling needs drainage and disinfection, not antibiotics",
+     "Amoxicillin first choice in a healthy child"
+    ],
+    "fcites": [
+     "S07-016",
+     "S07-028"
+    ]
    },
    {
     "n": 4,
@@ -5585,7 +7201,15 @@
       ]
      }
     ],
-    "followup": "What does Oehlers type I mean?"
+    "followup": "What does Oehlers type I mean?",
+    "fkey": [
+     "Type I: the invagination stays inside the crown",
+     "Type II: it extends into the root but stays blind, not reaching the PDL",
+     "Type III: it reaches the PDL through the root"
+    ],
+    "fcites": [
+     "S07-007"
+    ]
    },
    {
     "n": 5,
@@ -5610,7 +7234,15 @@
       ]
      }
     ],
-    "followup": "Which teeth are most often affected?"
+    "followup": "Which teeth are most often affected?",
+    "fkey": [
+     "Maxillary lateral incisors, then maxillary central incisors",
+     "Peg-shaped laterals are especially likely to be affected",
+     "Often bilateral, so check the other side"
+    ],
+    "fcites": [
+     "S07-007"
+    ]
    },
    {
     "n": 6,
@@ -5638,7 +7270,15 @@
       ]
      }
     ],
-    "followup": "When would you choose surgery or intentional replantation?"
+    "followup": "When would you choose surgery or intentional replantation?",
+    "fkey": [
+     "When the invagination or canal cannot be cleaned through the crown",
+     "When the lesion persists after non-surgical treatment",
+     "Intentional replantation when surgical access is poor"
+    ],
+    "fcites": [
+     "S06-034"
+    ]
    },
    {
     "n": 7,
@@ -5664,7 +7304,15 @@
       ]
      }
     ],
-    "followup": "Why is ultrasonic irrigation useful here?"
+    "followup": "Why is ultrasonic irrigation useful here?",
+    "fkey": [
+     "The invagination and canal have irregular spaces files cannot reach",
+     "Passive ultrasonic irrigation improves debris removal from irregularities",
+     "It helps disinfect both spaces"
+    ],
+    "fcites": [
+     "S06-013"
+    ]
    },
    {
     "n": 8,
@@ -5691,7 +7339,16 @@
       ]
      }
     ],
-    "followup": "How would you manage a perforation in the invagination wall?"
+    "followup": "How would you manage a perforation in the invagination wall?",
+    "fkey": [
+     "Seal it with MTA or a calcium silicate cement under the microscope",
+     "Small perforations repaired early do well (about 86% healed with MTA)",
+     "Its prognosis depends on time, size and location"
+    ],
+    "fcites": [
+     "S08-011",
+     "S08-010"
+    ]
    },
    {
     "n": 9,
@@ -5717,7 +7374,13 @@
       ]
      }
     ],
-    "followup": "How would you discuss the prognosis with his parents?"
+    "followup": "How would you discuss the prognosis with his parents?",
+    "fkey": [
+     "Explain the unusual anatomy and that treatment is harder",
+     "Success is good when the canals can be cleaned and sealed",
+     "Surgery or extraction remain options if it does not heal"
+    ],
+    "fcites": []
    },
    {
     "n": 10,
@@ -5743,7 +7406,16 @@
       ]
      }
     ],
-    "followup": "If the lesion looks the same at 1 year, what would you do?"
+    "followup": "If the lesion looks the same at 1 year, what would you do?",
+    "fkey": [
+     "Most lesions heal by 1 year, but some take up to 4 years",
+     "If smaller, keep reviewing",
+     "If the same or larger with symptoms, consider retreatment or surgery"
+    ],
+    "fcites": [
+     "S10-001",
+     "S10-004"
+    ]
    }
   ]
  },
@@ -5784,7 +7456,15 @@
       ]
      }
     ],
-    "followup": "What is the 'halo' sign around a maxillary root?"
+    "followup": "What is the 'halo' sign around a maxillary root?",
+    "fkey": [
+     "A radiolucent rim around a root apex with the sinus floor lifted over it",
+     "It shows apical periodontitis pushing up the sinus floor (periostitis) rather than sinus disease alone",
+     "CBCT shows it much better than periapicals, often with a thickened sinus lining over the tooth"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    },
    {
     "n": 2,
@@ -5810,7 +7490,15 @@
       ]
      }
     ],
-    "followup": "Why might several teeth be tender to percussion in sinusitis?"
+    "followup": "Why might several teeth be tender to percussion in sinusitis?",
+    "fkey": [
+     "Several maxillary posterior roots lie under the sinus floor",
+     "Inflamed sinus lining and shared nerve supply make them all tender",
+     "Tenderness of several teeth that all test vital points to the sinus"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    },
    {
     "n": 3,
@@ -5838,7 +7526,15 @@
       ]
      }
     ],
-    "followup": "Who else should be involved in her care?"
+    "followup": "Who else should be involved in her care?",
+    "fkey": [
+     "Her physician and an ENT surgeon",
+     "Share the CBCT and your findings with them",
+     "Agree the order: treat the tooth first if it is the source"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    },
    {
     "n": 4,
@@ -5868,7 +7564,15 @@
       ]
      }
     ],
-    "followup": "What is endo-antral syndrome?"
+    "followup": "What is endo-antral syndrome?",
+    "fkey": [
+     "Apical periodontitis of a maxillary posterior tooth spreading to the sinus lining",
+     "It causes localized mucosal thickening and can lead to odontogenic sinusitis",
+     "Treating the tooth is needed for it to resolve; nasal treatment alone fails"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    },
    {
     "n": 5,
@@ -5894,7 +7598,15 @@
       ]
      }
     ],
-    "followup": "Which roots of the upper first molar are closest to the sinus?"
+    "followup": "Which roots of the upper first molar are closest to the sinus?",
+    "fkey": [
+     "The mesiobuccal root of the first molar is often closest, with the palatal root also near the floor",
+     "Roots can project into the sinus with only lining between them",
+     "It varies, so check on her CBCT"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    },
    {
     "n": 6,
@@ -5924,7 +7636,15 @@
       ]
      }
     ],
-    "followup": "When would ENT treat first?"
+    "followup": "When would ENT treat first?",
+    "fkey": [
+     "When the sinusitis is not from the tooth, or the tooth tests normal",
+     "When the sinus does not clear after the tooth is treated",
+     "When there is a complication such as orbital spread, polyps or fungal disease"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    },
    {
     "n": 7,
@@ -5949,7 +7669,16 @@
       ]
      }
     ],
-    "followup": "How would you find MB2?"
+    "followup": "How would you find MB2?",
+    "fkey": [
+     "Check the CBCT she already has for a second canal in the MB root",
+     "Under the microscope, trough along the groove from MB1 toward the palatal orifice",
+     "MB2 is present in most maxillary first molars"
+    ],
+    "fcites": [
+     "S01-013",
+     "S07-005"
+    ]
    },
    {
     "n": 8,
@@ -5978,7 +7707,15 @@
       ]
      }
     ],
-    "followup": "What does a sinus perforation during surgery mean for healing?"
+    "followup": "What does a sinus perforation during surgery mean for healing?",
+    "fkey": [
+     "A small opening into the sinus at surgery usually heals without lasting problems",
+     "Keep root tips and materials out of the sinus; a gauze barrier helps",
+     "Tell her to avoid blowing her nose for a week; consider decongestants"
+    ],
+    "fcites": [
+     "S08-014"
+    ]
    },
    {
     "n": 9,
@@ -6004,7 +7741,16 @@
       ]
      }
     ],
-    "followup": "How would you explain to her why the antibiotics did not work?"
+    "followup": "How would you explain to her why the antibiotics did not work?",
+    "fkey": [
+     "Antibiotics cannot reach bacteria in a necrotic canal, which has no blood supply",
+     "The source has to be removed by cleaning the canal",
+     "Antibiotics are not indicated for apical periodontitis without systemic spread"
+    ],
+    "fcites": [
+     "S07-016",
+     "S07-028"
+    ]
    },
    {
     "n": 10,
@@ -6031,7 +7777,15 @@
       ]
      }
     ],
-    "followup": "What would you expect the sinus lining to look like once the tooth has healed?"
+    "followup": "What would you expect the sinus lining to look like once the tooth has healed?",
+    "fkey": [
+     "The local mucosal thickening over the tooth should shrink and the lining look normal",
+     "Sinus symptoms should resolve over weeks to months",
+     "Thickening that persists needs ENT review"
+    ],
+    "fcites": [
+     "S04-008"
+    ]
    }
   ]
  },
@@ -6070,7 +7824,16 @@
       ]
      }
     ],
-    "followup": "What would you have looked for on the CBCT?"
+    "followup": "What would you have looked for on the CBCT?",
+    "fkey": [
+     "A missed canal, especially MB2",
+     "A periapical lesion not seen on periapicals",
+     "A crack, a perforation or an overextended root filling"
+    ],
+    "fcites": [
+     "S01-008",
+     "S01-013"
+    ]
    },
    {
     "n": 2,
@@ -6098,7 +7861,13 @@
       ]
      }
     ],
-    "followup": "How would you examine the cranial nerves?"
+    "followup": "How would you examine the cranial nerves?",
+    "fkey": [
+     "Test each cranial nerve quickly: sensation of the three trigeminal branches, facial movement",
+     "Eye movements and pupils, hearing, swallowing and tongue movement",
+     "Any deficit needs a medical or neurologic referral"
+    ],
+    "fcites": []
    },
    {
     "n": 3,
@@ -6124,7 +7893,15 @@
       ]
      }
     ],
-    "followup": "Can migraine present as toothache?"
+    "followup": "Can migraine present as toothache?",
+    "fkey": [
+     "Yes: migraine and other headaches can present as tooth pain in the upper jaw",
+     "Clues: throbbing, attacks, nausea, light sensitivity, and relief with triptans",
+     "Local anesthesia of the tooth does not stop it"
+    ],
+    "fcites": [
+     "S04-010"
+    ]
    },
    {
     "n": 4,
@@ -6154,7 +7931,16 @@
       ]
      }
     ],
-    "followup": "What is persistent dentoalveolar pain disorder?"
+    "followup": "What is persistent dentoalveolar pain disorder?",
+    "fkey": [
+     "Persistent pain in a tooth or site after treatment, with no dental cause found",
+     "Pain present most of the day for at least 3 months",
+     "A neuropathic pain disorder, once called atypical odontalgia"
+    ],
+    "fcites": [
+     "S04-009",
+     "S08-017"
+    ]
    },
    {
     "n": 5,
@@ -6180,7 +7966,15 @@
       ]
      }
     ],
-    "followup": "What is central sensitization?"
+    "followup": "What is central sensitization?",
+    "fkey": [
+     "Increased responsiveness of central neurons, so normal input is felt as pain",
+     "Pain spreads, lasts longer and is felt with lighter stimuli",
+     "Pre-existing pain makes it more likely"
+    ],
+    "fcites": [
+     "S08-019"
+    ]
    },
    {
     "n": 6,
@@ -6208,7 +8002,13 @@
       ]
      }
     ],
-    "followup": "When would you reconsider a dental cause?"
+    "followup": "When would you reconsider a dental cause?",
+    "fkey": [
+     "New signs: swelling, a sinus tract, or a lesion on films or CBCT",
+     "Pain that an injection at that tooth alone reliably stops",
+     "Evidence of a crack or a missed canal"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -6233,7 +8033,13 @@
       ]
      }
     ],
-    "followup": "What is the role of tricyclic antidepressants in chronic orofacial pain?"
+    "followup": "What is the role of tricyclic antidepressants in chronic orofacial pain?",
+    "fkey": [
+     "Low-dose tricyclics such as amitriptyline or nortriptyline reduce neuropathic pain",
+     "They take weeks to work and cause dry mouth and drowsiness",
+     "She is on sertraline: watch for serotonin syndrome; this belongs with her physician or pain specialist"
+    ],
+    "fcites": []
    },
    {
     "n": 8,
@@ -6257,7 +8063,13 @@
       ]
      }
     ],
-    "followup": "What would you tell her referring dentist?"
+    "followup": "What would you tell her referring dentist?",
+    "fkey": [
+     "What you examined and what you ruled out, with the CBCT result",
+     "That more dental treatment is not indicated now and could make it worse",
+     "That you referred her to an orofacial pain specialist, and that the root canal treatment was not at fault"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -6282,7 +8094,15 @@
       ]
      }
     ],
-    "followup": "What factors make chronic pain harder to treat?"
+    "followup": "What factors make chronic pain harder to treat?",
+    "fkey": [
+     "Long duration and other chronic pain conditions such as migraine",
+     "Anxiety, depression and poor sleep",
+     "Catastrophizing and fear of pain, and repeated procedures"
+    ],
+    "fcites": [
+     "S04-009"
+    ]
    },
    {
     "n": 10,
@@ -6307,7 +8127,15 @@
       ]
      }
     ],
-    "followup": "When would you use CBCT again?"
+    "followup": "When would you use CBCT again?",
+    "fkey": [
+     "When new signs or symptoms appear",
+     "When the diagnosis is unclear and CBCT would change treatment",
+     "Not routinely; avoid repeated scans"
+    ],
+    "fcites": [
+     "S01-007"
+    ]
    }
   ]
  },
@@ -6349,7 +8177,16 @@
       ]
      }
     ],
-    "followup": "Why does a VRF often not show on the radiograph?"
+    "followup": "Why does a VRF often not show on the radiograph?",
+    "fkey": [
+     "The fracture line is only visible when the beam passes parallel to it",
+     "Gutta-percha and the post hide fine lines",
+     "Radiographic signs are often indirect: J-shaped or halo lesion, lateral bone loss"
+    ],
+    "fcites": [
+     "S01-012",
+     "S02-016"
+    ]
    },
    {
     "n": 2,
@@ -6378,7 +8215,15 @@
       ]
      }
     ],
-    "followup": "What does a double sinus tract suggest?"
+    "followup": "What does a double sinus tract suggest?",
+    "fkey": [
+     "Two sinus tracts (buccal and lingual) strongly suggest a vertical root fracture",
+     "A narrow isolated pocket adds to the suspicion",
+     "Confirm with a flap if needed"
+    ],
+    "fcites": [
+     "S02-017"
+    ]
    },
    {
     "n": 3,
@@ -6405,7 +8250,15 @@
       ]
      }
     ],
-    "followup": "What HbA1c would make you delay surgery?"
+    "followup": "What HbA1c would make you delay surgery?",
+    "fkey": [
+     "There is no fixed cut-off; many defer elective surgery above about 8-9%",
+     "His 7.4% is acceptable",
+     "Check that he has eaten and taken his medication, and his glucose on the day"
+    ],
+    "fcites": [
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -6432,7 +8285,15 @@
       ]
      }
     ],
-    "followup": "How does root damage change the 2017 classification's prognosis?"
+    "followup": "How does root damage change the 2017 classification's prognosis?",
+    "fkey": [
+     "Root damage (fracture, perforation, resorption) gives an endo-periodontal lesion with a poor prognosis",
+     "Without root damage, the prognosis depends on periodontitis severity",
+     "So a VRF changes the outlook to hopeless for the root"
+    ],
+    "fcites": [
+     "S04-004"
+    ]
    },
    {
     "n": 5,
@@ -6458,7 +8319,15 @@
       ]
      }
     ],
-    "followup": "Does lateral compaction cause VRF?"
+    "followup": "Does lateral compaction cause VRF?",
+    "fkey": [
+     "Excessive spreader forces above about 7 kg could fracture roots in vitro",
+     "Over-preparation and post spaces also weaken roots",
+     "Use controlled forces and keep dentin; warm techniques avoid wedging forces"
+    ],
+    "fcites": [
+     "S08-015"
+    ]
    },
    {
     "n": 6,
@@ -6485,7 +8354,15 @@
       ]
      }
     ],
-    "followup": "What options exist for a VRF in a molar?"
+    "followup": "What options exist for a VRF in a molar?",
+    "fkey": [
+     "Root resection or hemisection if only one root is fractured",
+     "Extraction if the fracture involves the whole tooth or the remaining roots are weak",
+     "Bonding or repairing the fracture has poor evidence"
+    ],
+    "fcites": [
+     "S09-021"
+    ]
    },
    {
     "n": 7,
@@ -6510,7 +8387,15 @@
       ]
      }
     ],
-    "followup": "What makes a good post design?"
+    "followup": "What makes a good post design?",
+    "fkey": [
+     "Use a post only when the core needs it; it does not strengthen the root",
+     "Keep it narrow and passive; parallel posts wedge less than tapered ones",
+     "A 1.5-2 mm ferrule matters more than the post"
+    ],
+    "fcites": [
+     "S06-018"
+    ]
    },
    {
     "n": 8,
@@ -6535,7 +8420,16 @@
       ]
      }
     ],
-    "followup": "How would you manage his expectations about an implant?"
+    "followup": "How would you manage his expectations about an implant?",
+    "fkey": [
+     "Implant survival is similar to root-filled teeth",
+     "He will likely need a bone graft and several months before the implant is restored",
+     "His diabetes raises the risk of implant complications; be clear about cost and time"
+    ],
+    "fcites": [
+     "S09-012",
+     "S09-025"
+    ]
    },
    {
     "n": 9,
@@ -6562,7 +8456,13 @@
       ]
      }
     ],
-    "followup": "How does buccal bone loss affect implant planning?"
+    "followup": "How does buccal bone loss affect implant planning?",
+    "fkey": [
+     "Buccal bone lost along the fracture often means a graft before or with the implant",
+     "Extract gently to keep the remaining bone",
+     "Immediate placement is less predictable; delayed placement is likely"
+    ],
+    "fcites": []
    },
    {
     "n": 10,
@@ -6586,7 +8486,13 @@
       ]
      }
     ],
-    "followup": "What would you look for on the neighbouring teeth?"
+    "followup": "What would you look for on the neighbouring teeth?",
+    "fkey": [
+     "Test the pulp of #4 and #6 so a neighbour is not the source",
+     "Look for cracks and large restorations, since he may clench",
+     "Check probing depths and bone levels around them"
+    ],
+    "fcites": []
    }
   ]
  },
@@ -6625,7 +8531,15 @@
       ]
      }
     ],
-    "followup": "What would you do if the fragment were in the lip?"
+    "followup": "What would you do if the fragment were in the lip?",
+    "fkey": [
+     "Take a soft-tissue radiograph of the lip to find it",
+     "Remove it before suturing",
+     "Fragments left in the lip cause infection and scarring"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 2,
@@ -6653,7 +8567,15 @@
       ]
      }
     ],
-    "followup": "Why might #9 respond to cold but not to EPT?"
+    "followup": "Why might #9 respond to cold but not to EPT?",
+    "fkey": [
+     "Immature teeth often do not respond to EPT because A-delta fibres are not fully developed",
+     "Cold responses are more reliable in young teeth",
+     "So a cold response with no EPT response is normal at 8"
+    ],
+    "fcites": [
+     "S02-007"
+    ]
    },
    {
     "n": 3,
@@ -6680,7 +8602,13 @@
       ]
      }
     ],
-    "followup": "What would raise concern about non-accidental injury?"
+    "followup": "What would raise concern about non-accidental injury?",
+    "fkey": [
+     "Injuries that do not match the story or the child's age",
+     "Delay in seeking care, or injuries at different stages of healing",
+     "Bruising in unusual places; you have a duty to report concerns"
+    ],
+    "fcites": []
    },
    {
     "n": 4,
@@ -6708,7 +8636,15 @@
       ]
      }
     ],
-    "followup": "How does time since injury affect the pulp?"
+    "followup": "How does time since injury affect the pulp?",
+    "fkey": [
+     "After a traumatic exposure, inflammation stays near the surface (about 2 mm) for days",
+     "Partial pulpotomy succeeded regardless of exposure size or time since injury",
+     "Treat soon anyway, before contamination goes deeper"
+    ],
+    "fcites": [
+     "S06-020"
+    ]
    },
    {
     "n": 5,
@@ -6733,7 +8669,16 @@
       ]
      }
     ],
-    "followup": "How does a carious exposure differ?"
+    "followup": "How does a carious exposure differ?",
+    "fkey": [
+     "A carious exposure has bacterial invasion and chronic inflammation deeper into the pulp",
+     "A traumatic exposure in a healthy pulp has only superficial inflammation",
+     "So prognosis of VPT is better after trauma"
+    ],
+    "fcites": [
+     "S06-020",
+     "S05-011"
+    ]
    },
    {
     "n": 6,
@@ -6762,7 +8707,15 @@
       ]
      }
     ],
-    "followup": "Why not a direct pulp cap?"
+    "followup": "Why not a direct pulp cap?",
+    "fkey": [
+     "A pulp cap of a larger exposure after hours has a less predictable outcome",
+     "Partial pulpotomy removes the inflamed surface",
+     "Success of Cvek pulpotomy is about 96%"
+    ],
+    "fcites": [
+     "S06-020"
+    ]
    },
    {
     "n": 7,
@@ -6787,7 +8740,15 @@
       ]
      }
     ],
-    "followup": "How does sodium hypochlorite help control bleeding?"
+    "followup": "How does sodium hypochlorite help control bleeding?",
+    "fkey": [
+     "A NaOCl-soaked pellet helps control bleeding and disinfects the wound surface",
+     "If bleeding does not stop in a few minutes, the inflammation is deeper",
+     "Then remove more tissue and try again before capping"
+    ],
+    "fcites": [
+     "S06-020"
+    ]
    },
    {
     "n": 8,
@@ -6816,7 +8777,16 @@
       ]
      }
     ],
-    "followup": "Why is apexification with long-term calcium hydroxide avoided?"
+    "followup": "Why is apexification with long-term calcium hydroxide avoided?",
+    "fkey": [
+     "Long-term calcium hydroxide weakens dentin in immature roots",
+     "Thin-walled teeth then fracture at the cervical third",
+     "If the pulp dies, an MTA plug or regeneration is preferred"
+    ],
+    "fcites": [
+     "S07-022",
+     "S06-024"
+    ]
    },
    {
     "n": 9,
@@ -6842,7 +8812,15 @@
       ]
      }
     ],
-    "followup": "What does success mean for a pulpotomy in a child?"
+    "followup": "What does success mean for a pulpotomy in a child?",
+    "fkey": [
+     "Continued root development: length, wall thickness and apex closure",
+     "No symptoms, no lesion and no resorption",
+     "A response to sensibility tests once the tooth matures"
+    ],
+    "fcites": [
+     "S06-020"
+    ]
    },
    {
     "n": 10,
@@ -6869,7 +8847,13 @@
       ]
      }
     ],
-    "followup": "When would you consider her root development complete?"
+    "followup": "When would you consider her root development complete?",
+    "fkey": [
+     "When the apex has closed on a periapical film",
+     "Usually about 3 years after eruption, so around age 10 for a central incisor",
+     "Compare with the other central incisor"
+    ],
+    "fcites": []
    }
   ]
  },
@@ -6909,7 +8893,15 @@
       ]
      }
     ],
-    "followup": "What would a perforation of the root wall look like on CBCT?"
+    "followup": "What would a perforation of the root wall look like on CBCT?",
+    "fkey": [
+     "A break in the thin dentin wall between the resorption defect and the PDL",
+     "Often with a bone lesion or a defect in the lamina dura next to it",
+     "Look in all three planes; artifacts can mimic or hide a small opening"
+    ],
+    "fcites": [
+     "S01-007"
+    ]
    },
    {
     "n": 2,
@@ -6935,7 +8927,16 @@
       ]
      }
     ],
-    "followup": "Why can a tooth with active internal resorption be completely painless?"
+    "followup": "Why can a tooth with active internal resorption be completely painless?",
+    "fkey": [
+     "Internal resorption needs a vital pulp, and the tissue is granulation tissue, not an inflamed pulp under pressure",
+     "Pain appears only once the pulp coronal to it dies or the root perforates",
+     "So it is often found by chance on a radiograph"
+    ],
+    "fcites": [
+     "S04-014",
+     "S05-021"
+    ]
    },
    {
     "n": 3,
@@ -6959,7 +8960,16 @@
       ]
      }
     ],
-    "followup": "What would you ask a patient on IV bisphosphonates before treating this tooth?"
+    "followup": "What would you ask a patient on IV bisphosphonates before treating this tooth?",
+    "fkey": [
+     "Which drug, what dose, for what (cancer or osteoporosis) and for how long",
+     "Any history of exposed bone or jaw problems",
+     "IV antiresorptives for cancer carry a much higher MRONJ risk, so avoid extraction and surgery: root canal treatment is preferred"
+    ],
+    "fcites": [
+     "S03-007",
+     "S03-008"
+    ]
    },
    {
     "n": 4,
@@ -6987,7 +8997,16 @@
       ]
      }
     ],
-    "followup": "Why does it matter whether this is internal or external?"
+    "followup": "Why does it matter whether this is internal or external?",
+    "fkey": [
+     "Internal resorption stops once the pulp is removed, so root canal treatment is the answer",
+     "External resorption is fed from the PDL and needs a different approach, sometimes surgical",
+     "Misdiagnosis leads to the wrong treatment"
+    ],
+    "fcites": [
+     "S04-014",
+     "S04-018"
+    ]
    },
    {
     "n": 5,
@@ -7012,7 +9031,15 @@
       ]
      }
     ],
-    "followup": "Where do the clastic cells get their blood supply in internal resorption?"
+    "followup": "Where do the clastic cells get their blood supply in internal resorption?",
+    "fkey": [
+     "From the vital pulp tissue apical to the defect, through the apical foramen",
+     "That is why the pulp apical to the lesion must be alive for resorption to continue",
+     "Removing the pulp cuts off the supply and stops it"
+    ],
+    "fcites": [
+     "S05-021"
+    ]
    },
    {
     "n": 6,
@@ -7042,7 +9069,15 @@
       ]
      }
     ],
-    "followup": "Why does a cold lateral fill not work well here?"
+    "followup": "Why does a cold lateral fill not work well here?",
+    "fkey": [
+     "The defect is wider than the canal, so spreaders cannot compact gutta-percha into it",
+     "It leaves voids in the resorption cavity",
+     "Warm vertical compaction or thermoplastic fill adapts to the irregular shape"
+    ],
+    "fcites": [
+     "S06-015"
+    ]
    },
    {
     "n": 7,
@@ -7068,7 +9103,16 @@
       ]
      }
     ],
-    "followup": "Would you leave calcium hydroxide in a thin-walled root for months? Why not?"
+    "followup": "Would you leave calcium hydroxide in a thin-walled root for months? Why not?",
+    "fkey": [
+     "No: long-term calcium hydroxide weakens dentin and the wall is already thin",
+     "Use it for a short time to dissolve tissue and disinfect, about 1-2 weeks",
+     "Then fill the defect, with MTA if perforated"
+    ],
+    "fcites": [
+     "S07-022",
+     "S06-014"
+    ]
    },
    {
     "n": 8,
@@ -7096,7 +9140,15 @@
       ]
      }
     ],
-    "followup": "How would you know a perforation had happened during treatment?"
+    "followup": "How would you know a perforation had happened during treatment?",
+    "fkey": [
+     "Sudden bleeding that does not stop, or the apex locator reading zero at the defect",
+     "A paper point bloody at one side",
+     "Confirm with angled films or CBCT"
+    ],
+    "fcites": [
+     "S06-007"
+    ]
    },
    {
     "n": 9,
@@ -7122,7 +9174,15 @@
       ]
      }
     ],
-    "followup": "What would you tell the patient about the risk of root fracture?"
+    "followup": "What would you tell the patient about the risk of root fracture?",
+    "fkey": [
+     "The wall is thin at the defect, so the root is weaker",
+     "Avoid a post and heavy forces; restore with bonded materials",
+     "Report any new mobility or pain"
+    ],
+    "fcites": [
+     "S07-022"
+    ]
    },
    {
     "n": 10,
@@ -7149,7 +9209,16 @@
       ]
      }
     ],
-    "followup": "How long would you keep reviewing this tooth?"
+    "followup": "How long would you keep reviewing this tooth?",
+    "fkey": [
+     "At least 1 year, and up to 4 years if a lesion or perforation was present",
+     "Look for new resorption, lesion healing and signs of fracture",
+     "Then at routine check-ups"
+    ],
+    "fcites": [
+     "S10-004",
+     "S10-001"
+    ]
    }
   ]
  },
@@ -7189,7 +9258,13 @@
       ]
      }
     ],
-    "followup": "Why is a periapical film poor at showing a furcal perforation?"
+    "followup": "Why is a periapical film poor at showing a furcal perforation?",
+    "fkey": [
+     "The furcal perforation lies over the root and floor, so the image overlaps it",
+     "Small perforations and early bone loss in the furcation do not show",
+     "Angled films help; CBCT shows more but artifact from materials limits it"
+    ],
+    "fcites": []
    },
    {
     "n": 2,
@@ -7215,7 +9290,15 @@
       ]
      }
     ],
-    "followup": "How does an apex locator help you find a perforation?"
+    "followup": "How does an apex locator help you find a perforation?",
+    "fkey": [
+     "The apex locator reads zero (at the apex) where the file contacts the PDL through the perforation",
+     "A reading at the floor level before the file reaches the canal means a perforation",
+     "Confirm with a paper point and the microscope"
+    ],
+    "fcites": [
+     "S06-007"
+    ]
    },
    {
     "n": 3,
@@ -7241,7 +9324,15 @@
       ]
      }
     ],
-    "followup": "At what blood pressure would you stop and refer?"
+    "followup": "At what blood pressure would you stop and refer?",
+    "fkey": [
+     "Defer elective care if BP is 180/110 or higher and refer urgently",
+     "Her 138/86 is acceptable",
+     "Retake BP before treatment and limit vasoconstrictor if high"
+    ],
+    "fcites": [
+     "S03-017"
+    ]
    },
    {
     "n": 4,
@@ -7268,7 +9359,15 @@
       ]
      }
     ],
-    "followup": "Why is a crestal perforation worse than an apical one?"
+    "followup": "Why is a crestal perforation worse than an apical one?",
+    "fkey": [
+     "A crestal perforation is close to the gingival sulcus, so bacteria from the pocket reach it",
+     "It leads to a periodontal pocket that is hard to treat",
+     "Apical perforations are sealed off from the mouth"
+    ],
+    "fcites": [
+     "S08-010"
+    ]
    },
    {
     "n": 5,
@@ -7294,7 +9393,15 @@
       ]
      }
     ],
-    "followup": "What periodontal lesion can follow a perforation?"
+    "followup": "What periodontal lesion can follow a perforation?",
+    "fkey": [
+     "Loss of attachment with a pocket reaching the furcation",
+     "Furcation bone loss that may not heal",
+     "An endo-periodontal lesion with root damage in the 2017 classification"
+    ],
+    "fcites": [
+     "S04-004"
+    ]
    },
    {
     "n": 6,
@@ -7321,7 +9428,15 @@
       ]
      }
     ],
-    "followup": "Would you place a matrix under the repair? With what?"
+    "followup": "Would you place a matrix under the repair? With what?",
+    "fkey": [
+     "Yes, if the perforation is large: an internal matrix prevents overfilling",
+     "Collagen or calcium sulfate is placed against the bone",
+     "Then MTA or a calcium silicate cement on top"
+    ],
+    "fcites": [
+     "S08-011"
+    ]
    },
    {
     "n": 7,
@@ -7345,7 +9460,15 @@
       ]
      }
     ],
-    "followup": "How does MTA set?"
+    "followup": "How does MTA set?",
+    "fkey": [
+     "MTA is a calcium silicate cement that sets by hydration",
+     "It forms calcium hydroxide, which raises pH and helps healing",
+     "It needs moisture to set, which suits a bleeding perforation"
+    ],
+    "fcites": [
+     "S07-023"
+    ]
    },
    {
     "n": 8,
@@ -7374,7 +9497,15 @@
       ]
      }
     ],
-    "followup": "What laws of pulp chamber anatomy guide access?"
+    "followup": "What laws of pulp chamber anatomy guide access?",
+    "fkey": [
+     "Centrality: the floor is in the center of the tooth at the CEJ level",
+     "Concentricity: the chamber walls follow the outer crown",
+     "CEJ and symmetry laws locate the orifices"
+    ],
+    "fcites": [
+     "S07-003"
+    ]
    },
    {
     "n": 9,
@@ -7400,7 +9531,15 @@
       ]
      }
     ],
-    "followup": "Would the prognosis change if the perforation were 1 week old?"
+    "followup": "Would the prognosis change if the perforation were 1 week old?",
+    "fkey": [
+     "Yes: a delayed repair has a worse prognosis because the site gets contaminated",
+     "Prognosis depends on time, size and location",
+     "Still repair it with MTA, but expect less healing"
+    ],
+    "fcites": [
+     "S08-010"
+    ]
    },
    {
     "n": 10,
@@ -7425,7 +9564,15 @@
       ]
      }
     ],
-    "followup": "What would you do if a furcal pocket develops at 1 year?"
+    "followup": "What would you do if a furcal pocket develops at 1 year?",
+    "fkey": [
+     "Look for leakage of the repair or a crack",
+     "Consider surgical repair, root resection or hemisection",
+     "Extraction and an implant if the tooth cannot be saved"
+    ],
+    "fcites": [
+     "S08-010"
+    ]
    }
   ]
  },
@@ -7464,7 +9611,15 @@
       ]
      }
     ],
-    "followup": "Why does the apex move the opposite way to the crown?"
+    "followup": "Why does the apex move the opposite way to the crown?",
+    "fkey": [
+     "The tooth rotates around a point in the root, so the crown moves palatally and the apex moves labially",
+     "The apex is pushed into the labial bone, often locking the tooth",
+     "The labial bone plate is often fractured"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 2,
@@ -7488,7 +9643,16 @@
       ]
      }
     ],
-    "followup": "Which test would tell you about blood supply rather than nerves?"
+    "followup": "Which test would tell you about blood supply rather than nerves?",
+    "fkey": [
+     "Laser Doppler flowmetry or pulse oximetry",
+     "They measure blood flow rather than nerve response",
+     "Useful after trauma when sensibility tests fail"
+    ],
+    "fcites": [
+     "S02-012",
+     "S02-013"
+    ]
    },
    {
     "n": 3,
@@ -7514,7 +9678,15 @@
       ]
      }
     ],
-    "followup": "When would you give systemic antibiotics after dental trauma?"
+    "followup": "When would you give systemic antibiotics after dental trauma?",
+    "fkey": [
+     "After avulsion and replantation, according to IADT",
+     "With contaminated soft-tissue wounds or associated injuries",
+     "When his medical history needs cover; not routinely for luxation alone"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 4,
@@ -7541,7 +9713,15 @@
       ]
      }
     ],
-    "followup": "How would you tell lateral luxation from extrusion?"
+    "followup": "How would you tell lateral luxation from extrusion?",
+    "fkey": [
+     "Lateral luxation: the tooth is displaced sideways and locked; percussion gives a high metallic sound",
+     "Extrusion: the tooth is longer and mobile",
+     "Films show widened PDL apically in extrusion"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 5,
@@ -7567,7 +9747,15 @@
       ]
      }
     ],
-    "followup": "Why is necrosis more likely in a mature tooth than an immature one?"
+    "followup": "Why is necrosis more likely in a mature tooth than an immature one?",
+    "fkey": [
+     "A mature tooth has a narrow apex, so the vessels tear when the tooth moves",
+     "An immature tooth has a wide apex and good blood supply, so it can revascularize",
+     "Necrosis risk after lateral luxation is high in mature teeth"
+    ],
+    "fcites": [
+     "S09-017"
+    ]
    },
    {
     "n": 6,
@@ -7595,7 +9783,16 @@
       ]
      }
     ],
-    "followup": "What would you put in the canal if RCT is needed?"
+    "followup": "What would you put in the canal if RCT is needed?",
+    "fkey": [
+     "Calcium hydroxide as the intracanal dressing",
+     "An antibiotic-corticosteroid paste is an option if placed within days of the injury",
+     "Both aim to stop inflammatory resorption"
+    ],
+    "fcites": [
+     "S06-032",
+     "S06-033"
+    ]
    },
    {
     "n": 7,
@@ -7620,7 +9817,15 @@
       ]
      }
     ],
-    "followup": "How long would you leave calcium hydroxide in?"
+    "followup": "How long would you leave calcium hydroxide in?",
+    "fkey": [
+     "About a month in a mature tooth",
+     "Then root fill, since long-term dressing adds nothing here",
+     "Longer only if resorption is active, changing it as needed"
+    ],
+    "fcites": [
+     "S06-032"
+    ]
    },
    {
     "n": 8,
@@ -7649,7 +9854,15 @@
       ]
      }
     ],
-    "followup": "What would grey crown colour at 3 months mean?"
+    "followup": "What would grey crown colour at 3 months mean?",
+    "fkey": [
+     "Grey colour that persists or darkens at 3 months points to pulp necrosis",
+     "Colour change soon after injury can fade if the pulp recovers",
+     "Look for other signs before treating: a lesion, a sinus tract, tenderness"
+    ],
+    "fcites": [
+     "S10-011"
+    ]
    },
    {
     "n": 9,
@@ -7675,7 +9888,15 @@
       ]
      }
     ],
-    "followup": "Why would canal obliteration not need treatment on its own?"
+    "followup": "Why would canal obliteration not need treatment on its own?",
+    "fkey": [
+     "Only a minority of teeth with canal obliteration later become necrotic",
+     "Obliteration shows the pulp survived the injury",
+     "Treat only if signs of pulp or periapical disease appear"
+    ],
+    "fcites": [
+     "S04-011"
+    ]
    },
    {
     "n": 10,
@@ -7701,7 +9922,15 @@
       ]
      }
     ],
-    "followup": "Why can a luxated tooth fail to respond to cold for weeks and still recover?"
+    "followup": "Why can a luxated tooth fail to respond to cold for weeks and still recover?",
+    "fkey": [
+     "The nerve fibres are injured and conduct poorly while blood supply returns",
+     "So the pulp can be alive without responding to cold",
+     "Responses often return over weeks to months"
+    ],
+    "fcites": [
+     "S02-008"
+    ]
    }
   ]
  },
@@ -7739,7 +9968,13 @@
       ]
      }
     ],
-    "followup": "Which angle shift helps separate buccal and lingual canals, and what rule do you use?"
+    "followup": "Which angle shift helps separate buccal and lingual canals, and what rule do you use?",
+    "fkey": [
+     "Shift the horizontal angle of the tube by about 20 degrees, mesially or distally",
+     "SLOB rule (same lingual, opposite buccal): the lingual canal moves the same way as the tube, the buccal one the opposite way",
+     "Two canals that overlapped on a straight film then separate"
+    ],
+    "fcites": []
    },
    {
     "n": 2,
@@ -7765,7 +10000,15 @@
       ]
      }
     ],
-    "followup": "What signs would make you send her to hospital?"
+    "followup": "What signs would make you send her to hospital?",
+    "fkey": [
+     "Difficulty breathing or swallowing, a raised floor of the mouth, or severe trismus",
+     "Swelling spreading to the neck or around the eye, or a high fever",
+     "Dehydration, or a patient who looks systemically unwell"
+    ],
+    "fcites": [
+     "S07-016"
+    ]
    },
    {
     "n": 3,
@@ -7791,7 +10034,15 @@
       ]
      }
     ],
-    "followup": "What risk comes with clindamycin?"
+    "followup": "What risk comes with clindamycin?",
+    "fkey": [
+     "Clostridioides difficile infection with severe diarrhoea",
+     "It was removed from AHA prophylaxis guidance partly for this reason",
+     "Use azithromycin or another alternative for penicillin allergy"
+    ],
+    "fcites": [
+     "S03-018"
+    ]
    },
    {
     "n": 4,
@@ -7819,7 +10070,16 @@
       ]
      }
     ],
-    "followup": "What is the definition of a flare-up?"
+    "followup": "What is the definition of a flare-up?",
+    "fkey": [
+     "Pain, swelling or both within a few hours to days after an appointment",
+     "Severe enough to need an unscheduled visit",
+     "More common with pre-operative pain or swelling"
+    ],
+    "fcites": [
+     "S08-001",
+     "S08-003"
+    ]
    },
    {
     "n": 5,
@@ -7846,7 +10106,17 @@
       ]
      }
     ],
-    "followup": "How common are flare-ups?"
+    "followup": "How common are flare-ups?",
+    "fkey": [
+     "About 3-8% of cases",
+     "More likely with pre-operative pain, and in some studies in women and retreatments",
+     "Single or multiple visits do not change the rate"
+    ],
+    "fcites": [
+     "S08-001",
+     "S08-002",
+     "S08-005"
+    ]
    },
    {
     "n": 6,
@@ -7875,7 +10145,13 @@
       ]
      }
     ],
-    "followup": "Would you leave the tooth open to drain? Why not?"
+    "followup": "Would you leave the tooth open to drain? Why not?",
+    "fkey": [
+     "No: leaving a tooth open lets oral bacteria into the canal",
+     "It does not relieve pain faster and makes later treatment harder",
+     "Drain through the canal or an incision, clean, dress with calcium hydroxide and seal"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -7900,7 +10176,15 @@
       ]
      }
     ],
-    "followup": "What Vertucci type is a canal that splits into two in the middle third?"
+    "followup": "What Vertucci type is a canal that splits into two in the middle third?",
+    "fkey": [
+     "Vertucci type V: one canal leaves the chamber and divides into two separate canals before the apex",
+     "Mandibular premolars often have it",
+     "Find the split with a pre-curved file and the microscope"
+    ],
+    "fcites": [
+     "S07-001"
+    ]
    },
    {
     "n": 8,
@@ -7927,7 +10211,16 @@
       ]
      }
     ],
-    "followup": "What would you tell her about pain over the next week?"
+    "followup": "What would you tell her about pain over the next week?",
+    "fkey": [
+     "Some pain is common in the first days, then falls quickly over a week",
+     "Take ibuprofen 400-600 mg with acetaminophen 1000 mg, as advised",
+     "Call if swelling spreads or fever appears"
+    ],
+    "fcites": [
+     "S08-019",
+     "S07-014"
+    ]
    },
    {
     "n": 9,
@@ -7953,7 +10246,15 @@
       ]
      }
     ],
-    "followup": "What does a negative culture at root filling predict?"
+    "followup": "What does a negative culture at root filling predict?",
+    "fkey": [
+     "Teeth with a negative culture healed in 94%, those with bacteria left in 68%",
+     "Bacteria remaining at root filling lower the chance of healing",
+     "Thorough disinfection before obturation matters more than the filling"
+    ],
+    "fcites": [
+     "S09-026"
+    ]
    },
    {
     "n": 10,
@@ -7978,7 +10279,15 @@
       ]
      }
     ],
-    "followup": "How would you describe a lesion that is smaller but still present at 1 year?"
+    "followup": "How would you describe a lesion that is smaller but still present at 1 year?",
+    "fkey": [
+     "Healing: smaller lesion and no symptoms, in Friedman and Mor's terms",
+     "Not failure: keep reviewing until it is healed, up to 4 years",
+     "Only a lesion that persists unchanged or grows is called disease"
+    ],
+    "fcites": [
+     "S10-003"
+    ]
    }
   ]
  },
@@ -8017,7 +10326,17 @@
       ]
      }
     ],
-    "followup": "Why does CBCT show more than the periapical film?"
+    "followup": "Why does CBCT show more than the periapical film?",
+    "fkey": [
+     "CBCT removes overlap of the thick anterior cortex and shows the lesion in three planes",
+     "It shows the true size, cortical perforation and relation to the roots and mental foramen",
+     "Periapical films miss lesions confined to cancellous bone"
+    ],
+    "fcites": [
+     "S01-008",
+     "S01-009",
+     "S01-017"
+    ]
    },
    {
     "n": 2,
@@ -8043,7 +10362,16 @@
       ]
      }
     ],
-    "followup": "How reliable is a negative EPT?"
+    "followup": "How reliable is a negative EPT?",
+    "fkey": [
+     "A negative EPT is fairly reliable for necrosis but has false negatives after trauma or with calcified canals",
+     "Cold and EPT together are more accurate than either alone",
+     "After trauma, teeth can be vital without responding"
+    ],
+    "fcites": [
+     "S02-001",
+     "S02-008"
+    ]
    },
    {
     "n": 3,
@@ -8068,7 +10396,15 @@
       ]
      }
     ],
-    "followup": "What would lip numbness suggest?"
+    "followup": "What would lip numbness suggest?",
+    "fkey": [
+     "Pressure on the mental nerve from a large lesion near the foramen",
+     "It should also raise suspicion of a malignant or non-endodontic lesion",
+     "Needs prompt imaging and biopsy"
+    ],
+    "fcites": [
+     "S04-007"
+    ]
    },
    {
     "n": 4,
@@ -8097,7 +10433,16 @@
       ]
      }
     ],
-    "followup": "Which of these lesions would you expect if the teeth tested vital?"
+    "followup": "Which of these lesions would you expect if the teeth tested vital?",
+    "fkey": [
+     "Non-endodontic lesions: a cyst such as a lateral periodontal cyst or odontogenic keratocyst, or a tumour",
+     "Cemento-osseous dysplasia in the lower anterior region",
+     "Biopsy is needed"
+    ],
+    "fcites": [
+     "S04-006",
+     "S04-007"
+    ]
    },
    {
     "n": 5,
@@ -8122,7 +10467,15 @@
       ]
      }
     ],
-    "followup": "What is the difference between a true and a pocket cyst?"
+    "followup": "What is the difference between a true and a pocket cyst?",
+    "fkey": [
+     "A true cyst has a closed epithelial lining separate from the canal",
+     "A pocket cyst opens into the canal",
+     "Pocket cysts can heal after RCT; true cysts usually need surgery"
+    ],
+    "fcites": [
+     "S04-002"
+    ]
    },
    {
     "n": 6,
@@ -8150,7 +10503,13 @@
       ]
      }
     ],
-    "followup": "Would you consider decompression? When?"
+    "followup": "Would you consider decompression? When?",
+    "fkey": [
+     "For a very large lesion near the nerve or other roots, after biopsy",
+     "A drain or tube keeps it open for some months and the lesion shrinks",
+     "Then reassess, and remove what remains surgically if needed"
+    ],
+    "fcites": []
    },
    {
     "n": 7,
@@ -8175,7 +10534,15 @@
       ]
      }
     ],
-    "followup": "What does Kakehashi's study show?"
+    "followup": "What does Kakehashi's study show?",
+    "fkey": [
+     "Exposed pulps in germ-free rats healed with dentin bridges",
+     "In conventional rats the same exposures became necrotic with periapical lesions",
+     "So bacteria, not trauma alone, cause apical periodontitis"
+    ],
+    "fcites": [
+     "S05-001"
+    ]
    },
    {
     "n": 8,
@@ -8202,7 +10569,13 @@
       ]
      }
     ],
-    "followup": "How would you protect #23 during surgery?"
+    "followup": "How would you protect #23 during surgery?",
+    "fkey": [
+     "Test #23 before surgery and record it; see its apex on the CBCT",
+     "Curette gently around its apex and avoid cutting its vessels",
+     "Tell him it may lose vitality and need treatment later; test it at reviews"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -8229,7 +10602,16 @@
       ]
      }
     ],
-    "followup": "How would you explain the healing time to the patient?"
+    "followup": "How would you explain the healing time to the patient?",
+    "fkey": [
+     "Large lesions take longer to fill with bone, up to 4 years",
+     "Most show clear healing by 1 year",
+     "So he will need yearly films until it is healed"
+    ],
+    "fcites": [
+     "S10-001",
+     "S10-007"
+    ]
    },
    {
     "n": 10,
@@ -8257,7 +10639,15 @@
       ]
      }
     ],
-    "followup": "What would a smaller lesion at 1 year mean in Friedman and Mor's terms?"
+    "followup": "What would a smaller lesion at 1 year mean in Friedman and Mor's terms?",
+    "fkey": [
+     "Healing: smaller lesion, no symptoms",
+     "Keep reviewing until it is healed",
+     "It is not disease unless it stops shrinking or grows"
+    ],
+    "fcites": [
+     "S10-003"
+    ]
    }
   ]
  },
@@ -8296,7 +10686,16 @@
       ]
      }
     ],
-    "followup": "Why may a periapical film miss bone loss in cancellous bone?"
+    "followup": "Why may a periapical film miss bone loss in cancellous bone?",
+    "fkey": [
+     "Bone loss confined to cancellous bone is often invisible until the cortex is eroded",
+     "Thick mandibular cortex hides early lesions",
+     "A normal film does not rule out disease"
+    ],
+    "fcites": [
+     "S01-001",
+     "S01-017"
+    ]
    },
    {
     "n": 2,
@@ -8323,7 +10722,13 @@
       ]
      }
     ],
-    "followup": "Why remove all caries before deciding on treatment?"
+    "followup": "Why remove all caries before deciding on treatment?",
+    "fkey": [
+     "Only after caries removal can you see how much sound tooth is left",
+     "Restorability decides between root canal treatment and extraction",
+     "It avoids starting root canal treatment on a tooth that cannot be restored"
+    ],
+    "fcites": []
    },
    {
     "n": 3,
@@ -8350,7 +10755,15 @@
       ]
      }
     ],
-    "followup": "When might the orthopaedic surgeon still ask for prophylaxis?"
+    "followup": "When might the orthopaedic surgeon still ask for prophylaxis?",
+    "fkey": [
+     "Routine prophylaxis is not recommended for prosthetic joints",
+     "The surgeon may still ask for it after a previous joint infection or in an immunocompromised patient",
+     "Then the surgeon should prescribe it, after discussing it with you"
+    ],
+    "fcites": [
+     "S03-002"
+    ]
    },
    {
     "n": 4,
@@ -8378,7 +10791,15 @@
       ]
      }
     ],
-    "followup": "When would you call a tooth non-restorable?"
+    "followup": "When would you call a tooth non-restorable?",
+    "fkey": [
+     "Caries or fracture extending below the bone, so no ferrule is possible",
+     "Too little tooth left to retain a restoration",
+     "Crown lengthening would expose the furcation or leave a poor crown-to-root ratio"
+    ],
+    "fcites": [
+     "S06-018"
+    ]
    },
    {
     "n": 5,
@@ -8403,7 +10824,15 @@
       ]
      }
     ],
-    "followup": "How fast can saliva contaminate an exposed root filling?"
+    "followup": "How fast can saliva contaminate an exposed root filling?",
+    "fkey": [
+     "Bacteria and their products can pass along an exposed root filling within weeks in lab studies",
+     "Coronal leakage is a key cause of failure: a good restoration matters as much as a good root filling",
+     "Seal the access and restore promptly"
+    ],
+    "fcites": [
+     "S06-016"
+    ]
    },
    {
     "n": 6,
@@ -8429,7 +10858,15 @@
       ]
      }
     ],
-    "followup": "Would you place a post?"
+    "followup": "Would you place a post?",
+    "fkey": [
+     "Only if the core cannot be retained by the chamber and remaining walls",
+     "A post does not strengthen the tooth and costs dentin",
+     "A ferrule is more important than a post"
+    ],
+    "fcites": [
+     "S06-018"
+    ]
    },
    {
     "n": 7,
@@ -8454,7 +10891,13 @@
       ]
      }
     ],
-    "followup": "What is biologic width and why does crown lengthening need to respect it?"
+    "followup": "What is biologic width and why does crown lengthening need to respect it?",
+    "fkey": [
+     "The junctional epithelium and connective tissue attachment above the bone, about 2 mm (now called the supracrestal tissue attachment)",
+     "Placing a margin into it causes inflammation and bone loss",
+     "Crown lengthening must leave about 3 mm from bone to the planned margin"
+    ],
+    "fcites": []
    },
    {
     "n": 8,
@@ -8481,7 +10924,13 @@
       ]
      }
     ],
-    "followup": "What problem can crown lengthening cause on a short-rooted molar?"
+    "followup": "What problem can crown lengthening cause on a short-rooted molar?",
+    "fkey": [
+     "It can expose the furcation, which is close to the CEJ on short roots",
+     "It removes bone support and worsens the crown-to-root ratio",
+     "Mobility and a poor long-term outlook can follow"
+    ],
+    "fcites": []
    },
    {
     "n": 9,
@@ -8508,7 +10957,15 @@
       ]
      }
     ],
-    "followup": "What did Salehrabi and Rotstein find about teeth without crowns?"
+    "followup": "What did Salehrabi and Rotstein find about teeth without crowns?",
+    "fkey": [
+     "About 97% of 1.46 million root-filled teeth were retained at 8 years",
+     "Most of the teeth that were extracted had no crown",
+     "So posterior root-filled teeth should get cuspal coverage"
+    ],
+    "fcites": [
+     "S09-010"
+    ]
    },
    {
     "n": 10,
@@ -8534,7 +10991,16 @@
       ]
      }
     ],
-    "followup": "How would diabetes change your follow-up?"
+    "followup": "How would diabetes change your follow-up?",
+    "fkey": [
+     "Lesions heal less often in diabetic patients, so review carefully",
+     "Ask about his HbA1c and check his periodontal health",
+     "Review at 1 year and yearly up to 4 years if a lesion was present"
+    ],
+    "fcites": [
+     "S03-003",
+     "S10-004"
+    ]
    }
   ]
  },

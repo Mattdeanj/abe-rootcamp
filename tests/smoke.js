@@ -242,6 +242,9 @@ const MOCK = () => {
     check(await p.evaluate(() => document.activeElement.matches('.opt')), name + ' focus lost after the next quiz question');
     await p.goto(base + '#lesson-replant'); await p.waitForTimeout(300); await p.focus('[data-lq="0"][data-li="1"]'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     check(await p.evaluate(() => document.activeElement.matches('.lqfb')), name + ' lesson answer feedback not focused');
+    // follow-ups (job 114): key points on the answer sheet
+    await p.goto(base + '#casesheet/m01'); await p.waitForTimeout(300);
+    check(/Follow-up: If the periapical film shows no lesion[\s\S]*cancellous bone is often invisible/.test(await p.locator('#view').innerText()), name + ' follow-up key points missing on the answer sheet');
     // printing (job 109): tabs, back links and buttons stay off paper
     await p.goto(base + '#lesson-replant'); await p.waitForTimeout(300); await p.emulateMedia({ media: 'print' });
     check(await p.evaluate(() => ['#subnav', '.backl'].every(q => { const e = document.querySelector(q); return !e || getComputedStyle(e).display === 'none'; })), name + ' print shows tabs or back link');
