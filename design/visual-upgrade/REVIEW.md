@@ -14,8 +14,8 @@ The drill rings highlight visible features only. Diagnostic inferences, pulp tes
 
 ## Content issues spotted
 
-- In x18, x21 and x24 the legacy SVG accessibility descriptions mention an apical lucency that the written answer does not specify. The new drawings omit that extra finding. Confirm the preferred representation.
-- In x16 the old SVG label places a shadow at the resected apex. The written key separates it from the root end. The new drawing follows the key.
+- In x18, x21 and x24 the legacy SVG accessibility descriptions mention an apical lucency that the written answer does not specify. The new drawings omit that extra finding. Confirm the preferred representation. Resolved 2026-12-13: the SVG schematics and their descriptions now omit the lucency, matching the answers and the approved images.
+- In x16 the old SVG label places a shadow at the resected apex. The written key separates it from the root end. The new drawing follows the key. Resolved 2026-12-13: the SVG schematic now places the shadow beside, not on, the root end.
 - In m22 verify the intended canal count in the phrase “all three canals including MB2” against the three roots of #14. The proposed axial slice shows two mesial filling profiles plus distal and palatal profiles. Resolve before release.
 - In m06 confirm how to depict untreated MB2 anatomy alongside the reported deep restoration. No prior root filling was assumed.
 
