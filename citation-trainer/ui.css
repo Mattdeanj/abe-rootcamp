@@ -243,3 +243,5 @@ header .today{display:none}
 .drillCover:not(:has(img)) small{display:none}
 @media(max-width:600px){.radiology .shortcut{display:none}}
 }
+
+#scope img,#scope svg{filter:var(--flt,none)}

@@ -54,6 +54,12 @@ const MOCK = () => {
     await p.goto(base + '#xray'); await p.waitForTimeout(300);
     await p.click('.xfilm'); await p.waitForTimeout(250);
     check(await p.locator('.xfilm.zoom').count() === 1, name + ' film did not enlarge'); await shot('xray_zoom');
+    // job 118: focus moves into the viewer, + zooms, Invert filters the image not the frame
+    check(await p.evaluate(() => document.getElementById('scope').contains(document.activeElement)), name + ' viewer opened without focus inside it');
+    await p.keyboard.press('+'); await p.waitForTimeout(80);
+    check(await p.evaluate(() => document.querySelector('#scope .scale').value) === '150%', name + ' + key did not zoom the viewer');
+    await p.evaluate(() => document.querySelector('#scope [data-invert]').click()); await p.waitForTimeout(80);
+    check(await p.evaluate(() => { const f = document.querySelector('#scope .xfilm'); return !f.style.filter && /invert\(1\)/.test(f.style.getPropertyValue('--flt')); }), name + ' invert should filter the image, not the frame');
     await p.click('.xfilm'); await p.waitForTimeout(150);
     check(await p.locator('.xfilm.zoom').count() === 0, name + ' film did not shrink');
     // lesson figure: on a phone, tap to enlarge the text

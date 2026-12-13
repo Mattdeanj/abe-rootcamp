@@ -669,7 +669,11 @@ function expandFigure(f,trigger){
   scope.append(origin);
   f.classList.add('zoom');
   f.setAttribute('aria-pressed','true');
+  const oldLabel=f.getAttribute('aria-label');
   scope.showModal();
+  f.setAttribute('aria-label','Image. Plus and minus zoom, arrow keys pan, 0 resets, Escape or Enter closes');
+  if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','0');
+  f.focus({preventScroll:true});
   const diagram=origin===f?f.querySelector('svg'):null,oldStyle=diagram?.getAttribute('style');
   const level=scope.querySelector('.scale');
   const sliders=scope.querySelectorAll('input'),points=new Map();
@@ -694,7 +698,7 @@ function expandFigure(f,trigger){
     scope.querySelector('[data-more]').disabled=z>=6;
     f.style.setProperty('--move','translate('+x+'px,'+y+'px) scale('+z+') rotate('+(turned?90:0)+'deg)');
     if(sliders.length){
-      f.style.filter='brightness('+sliders[0].value+'%) contrast('+sliders[1].value+'%) invert('+Number(invert)+')';
+      f.style.setProperty('--flt','brightness('+sliders[0].value+'%) contrast('+sliders[1].value+'%) invert('+Number(invert)+')');
       scope.querySelector('[data-invert]').setAttribute('aria-pressed',invert);
     }
   }
@@ -728,6 +732,7 @@ function expandFigure(f,trigger){
   };
   scope.onkeydown=e=>{
     e.stopPropagation();
+    if(e.key==='Tab'){const fs=[...scope.querySelectorAll('button:not([disabled]),input,[tabindex="0"]')].filter(x=>x.offsetParent!==null&&!x.closest('[hidden]'));if(fs.length){const a=fs[0],z2=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z2.focus();}else if(!e.shiftKey&&document.activeElement===z2){e.preventDefault();a.focus();}}return;}
     if(e.target.tagName==='INPUT')return;
     if(e.target===f&&[' ','Enter'].includes(e.key)){e.preventDefault();scope.close();return;}
     if(['+','=','-','0'].includes(e.key)){
@@ -758,7 +763,7 @@ function expandFigure(f,trigger){
     scope.oninput=scope.onkeydown=scope.onclick=scope.onclose=null;
     f.onpointerdown=f.onpointermove=f.onpointerup=f.onpointercancel=null;
     f.classList.remove('zoom');f.setAttribute('aria-pressed','false');
-    f.style.removeProperty('--move');f.style.filter='';
+    f.style.removeProperty('--move');f.style.removeProperty('--flt');if(oldLabel!==null)f.setAttribute('aria-label',oldLabel);
     anchor.replaceWith(origin);scope.replaceChildren();
     if(trigger.isConnected)trigger.focus({preventScroll:true});
   };
@@ -1204,7 +1209,7 @@ $('view').addEventListener('click',e=>{
 });
 function caseThumb(K){
   const a=visuals.cases?.[K.id]?.pa;
-  return a?'<span class="casePreview">'+art(a,'','Periapical illustration of '+K.teeth)+'<small>Illustration, not a real patient radiograph</small></span>':'';
+  return a?'<span class="casePreview">'+art({src:'img/cases/thumb/'+K.id+'.webp',w:480,h:360},'','Periapical illustration of '+K.teeth)+'<small>Illustration, not a real patient radiograph</small></span>':'';
 }
 function vExam(){
   if(!XS.cases.length)return loadMsg('exam');
@@ -1412,7 +1417,7 @@ function pqPre(R){ const n=R&&R.ids[R.i+1]; if(n){ const im=new Image(); im.src=
 function pqStart(ids){ const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,hint:false,miss:[],done:false}; pqPre(PQ.run); }
 function vPics(){ const all=pqAll(); if(!all.length)return '<p class="note">No memory pictures are loaded yet.</p>';
   const R=PQ.run, m=S.meta.picq, lm=(m&&m.miss||[]).filter(id=>all.includes(id));
-  if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><div class="previews">'+all.slice(0,6).map((id,i)=>art({src:picSrc(id),w:900,h:900,alt:'Cropped memory picture '+(i+1)})).join('')+'</div><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
+  if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><div class="previews">'+all.slice(0,6).map((id,i)=>art({src:'img/thumb/'+id+'.webp',w:240,h:240,alt:'Cropped memory picture '+(i+1)})).join('')+'</div><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
   if(R.done){ const got=R.ids.length-R.miss.length; return '<div class="pq"><h2 style="font-size:22px;margin-top:0">'+got+' of '+R.ids.length+' named</h2>'+(R.miss.length?'<p>Missed:</p>'+picRow(R.miss):'<p>Every picture named.</p>')+'<div class="act">'+(R.miss.length?'<button class="btn main" data-pq="redo">Try the '+R.miss.length+' missed again</button><button class="btn" data-pq="deck">Drill them as flashcards</button><button class="btn" data-pq="start">Start all '+all.length+'</button>':'<button class="btn main" data-pq="start">Go again</button>')+'</div></div>'; }
   const id=R.ids[R.i], c=S.data.find(x=>x.id===id);
   let h='<div class="pq"><div class="xbar" style="margin:0 0 8px"><div><b>Picture '+(R.i+1)+'</b><span class="soft"> of '+R.ids.length+'</span></div><div class="testbar" style="margin:0;flex:1 1 160px"><span class="meter" aria-hidden="true"><i style="width:'+(100*R.i/R.ids.length)+'%"></i></span></div></div><div class="pqimg'+(R.shown?' full':'')+'"><img src="'+picSrc(id)+'" width="900" height="900" alt="'+(R.shown?esc(S.pics[id]):'Memory picture with the name hidden')+'"></div>';

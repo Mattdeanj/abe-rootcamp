@@ -188,7 +188,7 @@ cases.append({"id":"m04","title":"Deep isolated pocket on a root-filled molar","
 cases.append({"id":"m05","title":"Pink spot on a front tooth during pregnancy","teeth":"#9",
 "patient":"31-year-old woman, 22 weeks pregnant",
 "cc":"\"My dentist noticed a pink spot near the gum on my front tooth.\"",
-"history":"Pregnant, 22 weeks. Gestational diabetes managed with diet. Orthodontic treatment as a teenager. #9 was internally bleached 10 years ago after a sports injury. No medications except prenatal vitamins.",
+"history":"Gestational diabetes managed with diet. Orthodontic treatment as a teenager. #9 was internally bleached 10 years ago after a sports injury. No medications except prenatal vitamins.",
 "exam":"Pink discolouration at the cervical third of #9 labially. Probing 3 mm; bleeding on probing at the defect. Not mobile.",
 "tests":"#9: positive cold response within normal limits. Percussion and palpation: normal.",
 "images":"Periapical radiographs at two angles: an irregular, mottled radiolucency at the cervical third of #9. The canal outline can be traced through the lesion and the lesion shifts with the angle. Limited-field CBCT: lesion reaches into the coronal third of the root, involving 90–180° of the circumference, and has not entered the canal.",
