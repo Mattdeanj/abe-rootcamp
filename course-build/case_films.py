@@ -46,9 +46,9 @@ add('m41',molar(fill=False,extra=f'<path d="M150 74 Q186 64 222 78 L220 112 L176
 add('m44',molar(fill=False)+jlesion('M222 186 Q234 282 196 344'),
     'Lower molar with a J-shaped radiolucency along the outer surface of the distal root to its apex; the mesial root, its periapex and the furcation look normal')
 add('m48',incisor(fill=True,root_end=296)+f'<rect x="139" y="274" width="22" height="12" fill="{WHITE}"/>'
-    +f'<path d="M150 298 q24 2 26 16 q-4 12 -18 9 q-10 9 -18 0 q-8 -11 10 -25 z" fill="{DARK}" opacity=".7"/>'
-    +''.join(f'<path d="M{150+i*6} {302+(i%2)*4} q3 8 -2 14" stroke="{BONE}" stroke-width="2" fill="none"/>' for i in range(4)),
-    'Upper incisor with a resected root, a bright root-end filling and a small, irregular radiolucency beside the apex with bone trabeculae growing into it')
+    +f'<path d="M158 312 q24 2 26 16 q-4 12 -18 9 q-10 9 -18 0 q-8 -11 10 -25 z" fill="{DARK}" opacity=".7"/>'
+    +''.join(f'<path d="M{158+i*6} {316+(i%2)*4} q3 8 -2 14" stroke="{BONE}" stroke-width="2" fill="none"/>' for i in range(4)),
+    'Upper incisor with a resected root, a bright root-end filling and a small, irregular radiolucency near but not touching the root end, with bone trabeculae growing into it')
 
 # ---- round 2 (job 78) ----
 def wpdl(x,y): return f'<path d="M{x-15} {y-26} Q{x-17} {y+13} {x} {y+13} Q{x+17} {y+13} {x+15} {y-26}" stroke="{DARK}" stroke-width="5" fill="none" opacity=".9"/>'

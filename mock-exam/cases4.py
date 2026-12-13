@@ -124,7 +124,7 @@ def more4(Q,S):
 "history":"Migraine on sumatriptan. Anxiety on sertraline. Clenches her teeth. #14 was root filled 8 months ago for irreversible pulpitis; a crown followed. No allergies.",
 "exam":"#14 crown fits well, probing 2-3 mm, no swelling, no sinus tract. Palpation of the right masseter reproduces her toothache. Limited opening (35 mm) with pain at the end of opening.",
 "tests":"#14: previously treated. Percussion: mildly tender. #13 and #15: normal cold response. An anesthetic infiltration at #14 reduces but does not abolish the ache; masseter trigger point injection eases it more.",
-"images":"Periapical radiograph: well-condensed root fillings to length in all three canals including MB2, no periapical radiolucency. Limited CBCT: no lesion, no fracture, no missed canal.",
+"images":"Periapical radiograph: well-condensed root fillings to length in all four canals (MB1, MB2, DB and palatal), no periapical radiolucency. Limited CBCT: no lesion, no fracture, no missed canal.",
 "sections":[
  S(1,[Q("What do the images tell you?",["Good root filling, no lesion","No missed canal or fracture on CBCT"],["S01-014","S01-011"]),
       Q("Was the CBCT justified?",["Yes: persistent pain after RCT with no 2D explanation is a listed indication"],["S01-007"])],
