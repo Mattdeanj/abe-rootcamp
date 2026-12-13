@@ -81,8 +81,11 @@ async function verify(url) {
     assert(await p.isVisible('.reader svg'));
     await go('lesson-anatomy');
     await p.tap('.lfig');
-    await p.tap('.turnFigure');
+    // job 125: a wide diagram opens turned sideways on a portrait phone; the button turns it back
     assert.equal(await p.getAttribute('.turnFigure','aria-pressed'),'true');
+    await p.tap('.turnFigure');
+    assert.equal(await p.getAttribute('.turnFigure','aria-pressed'),'false');
+    assert.equal(await p.textContent('.turnFigure'),'Turn sideways');
     await p.tap('[data-close]');
     await p.waitForSelector('#view .lfig');
     await go('casesheet/m14');

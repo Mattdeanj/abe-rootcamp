@@ -255,3 +255,9 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 .reps li{margin:4px 0}
 .reps .up{color:var(--okt);font-weight:700;font-size:14px}.reps .down{color:var(--bad);font-weight:700;font-size:14px}.reps .num{white-space:nowrap}
 .chart{max-width:540px}.reps a{color:var(--ink);text-decoration-color:var(--line)}
+/* job 125: lesson header */
+.lhead.hascov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:28px;align-items:center;margin:0 0 18px}
+.lhead.hascov .cover{float:none;width:100%;margin:0}
+.lhead .lead{margin-bottom:0}
+@media(max-width:600px){.lhead.hascov{grid-template-columns:1fr;gap:12px}.lhead.hascov .cover{order:-1;aspect-ratio:2/1;object-fit:cover;margin:6px 0 0}}
+.lesson:not(.radiology) .pts.prac{gap:6px}.lesson:not(.radiology) .pts.prac li{padding:10px 14px;counter-increment:none}.lesson:not(.radiology) .pts.prac li:before{content:none}

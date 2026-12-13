@@ -549,10 +549,11 @@ function vLessons(){
   if(!L)return lessonIndex();
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
-  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a>'+art(visuals.lessons?.[L.id],'cover noprint','')+'<p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p>';
+  const cov=art(visuals.lessons?.[L.id],'cover noprint',''); /* job 125: title and lead beside the cover on desktop (the lead used to wrap under a floated image) */
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><div class="lhead'+(cov?' hascov':'')+'"><div><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+esc(L.lead)+'</p></div>'+cov+'</div>';
   const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
   const fdesc=(L.svg.match(/aria-label="([^"]*)"/)||[])[1]||'';
-  h+='<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1" role="button" tabindex="0" aria-pressed="'+!!LZ.on+'" aria-label="'+(LZ.on?'Shrink':'Enlarge')+' the figure" aria-describedby="lfdesc"><span class="hide" id="lfdesc">'+fdesc+'</span>'+L.svg+'</figure><span class="lfhint">Open the diagram full screen to zoom and pan.</span><figcaption>'+esc(L.caption)+'</figcaption>'+figText(L);
+  h+='<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1" role="button" tabindex="0" aria-pressed="'+!!LZ.on+'" aria-label="'+(LZ.on?'Shrink':'Enlarge')+' the figure" aria-describedby="lfdesc"><span class="hide" id="lfdesc">'+fdesc+'</span>'+L.svg+'</figure><span class="lfhint">Tap the diagram to open it full screen. It opens sideways, so turn your phone to read the labels.</span><figcaption>'+esc(L.caption)+'</figcaption>'+figText(L);
   h+='<h2 style="font-size:22px">Key points</h2><ul class="pts">'+L.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>';
   if(L.table){ h+='<h2 style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i].replace(/\?$/,''))+'">'+(i?'':'<b>')+esc(x)+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(L.tablenote)h+='<p class="note">'+esc(L.tablenote)+'</p>'; }
@@ -668,7 +669,7 @@ function expandFigure(f,trigger){
   origin.before(anchor);
   scope.innerHTML='<div class="scopebar"><button data-less aria-label="Zoom out">−</button><output class="scale" aria-label="Zoom level">100%</output><button data-more aria-label="Zoom in">+</button><button data-reset>Reset</button><button data-close>Close ×</button></div>';
   if(origin!==f)scope.insertAdjacentHTML('beforeend','<div class="scopebar"><label>Brightness<input aria-label="Brightness" type="range" min="45" max="180" value="100"></label><label>Contrast<input aria-label="Contrast" type="range" min="40" max="220" value="100"></label><button data-invert aria-pressed="false">Invert</button></div>');
-  if(origin===f)scope.insertAdjacentHTML('beforeend','<button class="turnFigure" aria-pressed="false">Rotate diagram</button>');
+  if(origin===f)scope.insertAdjacentHTML('beforeend','<button class="turnFigure" aria-pressed="false">Turn sideways</button>');
   scope.append(origin);
   f.classList.add('zoom');
   f.setAttribute('aria-pressed','true');
@@ -717,6 +718,11 @@ function expandFigure(f,trigger){
     e.preventDefault();zoomAt(z*Math.exp(-e.deltaY*.002),e.clientX,e.clientY);
   };
   scope.oninput=paint;
+  /* job 125: on a portrait phone a wide lesson diagram opens turned sideways, so its labels are readable without pinching */
+  const vb0=diagram?.viewBox?.baseVal, autoTurn=!!(diagram&&vb0&&vb0.width/vb0.height>1.3&&f.clientHeight>f.clientWidth*1.3&&f.clientWidth<600);
+  const turnBtn=scope.querySelector('.turnFigure');
+  const setTurn=v=>{ turned=v; if(turnBtn){ turnBtn.setAttribute('aria-pressed',v); turnBtn.textContent=v?'Turn upright':'Turn sideways'; } };
+  setTurn(autoTurn);
   paint();
   scope.onclick=e=>{
     const b=e.target.closest('button');
@@ -724,13 +730,13 @@ function expandFigure(f,trigger){
     if(!b)return;
     if(b.hasAttribute('data-close'))return scope.close();
     if(b.classList.contains('turnFigure')){
-      turned=!turned;b.setAttribute('aria-pressed',turned);z=1;x=y=0;
+      setTurn(!turned);z=1;x=y=0;
     }
     if(b.dataset.layer){z=1;x=y=0;}
     if(b.hasAttribute('data-more'))z+=.5;
     if(b.hasAttribute('data-less'))z-=.5;
     if(b.hasAttribute('data-invert'))invert=!invert;
-    if(b.hasAttribute('data-reset')){x=y=0;z=1;invert=false;turned=false;scope.querySelector('.turnFigure')?.setAttribute('aria-pressed','false');sliders.forEach(s=>s.value=100);}
+    if(b.hasAttribute('data-reset')){x=y=0;z=1;invert=false;setTurn(autoTurn);sliders.forEach(s=>s.value=100);}
     paint();
   };
   scope.onkeydown=e=>{
@@ -1692,7 +1698,7 @@ function related(L){ const set=new Set(L.cites);
   return {dr,mk}; }
 const lessonOrder=()=>S.lessons.slice().sort((a,b)=>a.section-b.section);
 function lessonFoot(L){ const R=related(L), ord=lessonOrder(), i=ord.findIndex(l=>l.id===L.id), prev=ord[i-1], nxt=ord[i+1]; let h=''; const pr=picRow(L.cites); if(pr)h+='<h2 style="font-size:22px">Memory pictures</h2><p class="note" style="margin:0">Your illustrations for studies in this lesson. Tap one for the study details.</p>'+pr;
-  if(R.dr.length||R.mk.length){ h+='<h2 style="font-size:22px">Practise this topic</h2><ul class="pts">';
+  if(R.dr.length||R.mk.length){ h+='<h2 style="font-size:22px">Practise this topic</h2><ul class="pts prac">';
     R.dr.forEach(o=>{h+='<li>Case drill: <button class="linkb" data-go="drill" data-v="'+o.i+'">'+esc(o.k.title)+'</button></li>';});
     R.mk.forEach(o=>{h+='<li>Mock oral case: <button class="linkb" data-go="mock" data-v="'+esc(o.K.id)+'">'+esc(o.K.title)+'</button> <span class="soft">('+o.n+' of these citations come up)</span></li>';});
     h+='</ul>'; }
