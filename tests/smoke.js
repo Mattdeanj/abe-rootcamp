@@ -92,6 +92,8 @@ const MOCK = () => {
       check(!bad.length, name + ' search misses: ' + bad.join(', '));
     }
     check(await p.evaluate(async () => (await fetch('citations.json').then(r => r.json())).filter(c => /\b(1[89]|20)\d\d\b/.test(wText(c))).map(c => c.id).join()) === '', name + ' a cite-when prompt names a year');
+    check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const S7 = cs.find(c => c.id === 'S07-028'), S3 = cs.find(c => c.id === 'S03-001');
+      return cs.every(c => !/[\u0000\u0001]/.test(maskText(c)) && !maskText(c).includes(c.year)) && /^This guidance: antibiotics/.test(maskText(S7)) && /Reaffirmed in 2021\.$/.test(maskText(S3)); }), name + ' masked prompts do not read naturally');
     check(await p.evaluate(() => dayWeak({exs: []}, {rows: {1: [1, 1], 2: [0, null], 3: [3, 3], 4: [2, "p"], 5: [1.5, 2]}}).map(w => w.k).join() === "2,1,5"), name + " exam day weakest sections wrong");
     // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
     check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);
