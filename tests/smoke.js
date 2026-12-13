@@ -94,6 +94,8 @@ const MOCK = () => {
     check(await p.evaluate(async () => (await fetch('citations.json').then(r => r.json())).filter(c => /\b(1[89]|20)\d\d\b/.test(wText(c))).map(c => c.id).join()) === '', name + ' a cite-when prompt names a year');
     check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const S7 = cs.find(c => c.id === 'S07-028'), S3 = cs.find(c => c.id === 'S03-001');
       return cs.every(c => !/[\u0000\u0001]/.test(maskText(c)) && !maskText(c).includes(c.year)) && /^This guidance: antibiotics/.test(maskText(S7)) && /Reaffirmed in 2021\.$/.test(maskText(S3)); }), name + ' masked prompts do not read naturally');
+    check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const A = cs.find(c => c.id === 'S06-038');
+      return /^The revised trauma guidelines/.test(maskText(A)) && !cs.some(c => /Endodontists/.test(c.authors) && /\bAAE\b/.test(maskText(c))); }), name + ' an AAE prompt names the AAE');
     check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const by = id => cs.find(c => c.id === id);
       return sayName(by('S07-016')) === 'Lockhart and colleagues, for the ADA, 2019' && sayName(by('S02-019')) === 'Miller and Glickman, 1950' && sayName(by('S06-022')) === 'AAE Position Statement on VPT, 2021'
         && spoken('store in HBSS/milk/saline; MD -1.11') === 'store in HBSS or milk or saline; mean difference minus 1.11'; }), name + ' Listen wording wrong');

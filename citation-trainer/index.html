@@ -417,7 +417,7 @@ function pick(ahead){ const {due,fresh}=queue();
 /* ---------- prompts ---------- */
 /* hide the answer's author names and year inside a prompt, and keep the sentence readable (job 108):
    'AAOMS 2022 update: ...' -> 'This update: ...', 'Reaffirmed by AHA 2021' -> 'Reaffirmed in 2021', '(Miller 0-3)' -> '(0-3)' */
-function maskText(c,txt){ let t=String(txt??c.finding); const words=(c.authors.match(/[A-ZÀ-Þ][A-Za-zÀ-ÿ'’-]{2,}/g)||[]).filter(w=>!/^(The|And|Joint|Position|Statement)$/.test(w));
+function maskText(c,txt){ let t=String(txt??c.finding); const words=(c.authors.match(/[A-ZÀ-Þ][A-Za-zÀ-ÿ'’-]{2,}/g)||[]).filter(w=>!/^(The|And|Joint|Position|Statement)$/.test(w)); [[/Endodontists/,'AAE'],[/European Society of Endodontology/,'ESE'],[/American Heart/,'AHA'],[/American Dental Association/,'ADA']].forEach(([re,o])=>{ if(re.test(c.authors)&&!words.includes(o)){ words.push(o); t=t.replace(new RegExp('^'+o+'[’\']s ','g'),'The ').replace(new RegExp('\\b'+o+'[’\']s ','g'),'the '); } }); /* job 113: an organisation's acronym gives it away too */
   [...new Set([...words,c.year])].sort((a,b)=>b.length-a.length).forEach(w=>{t=t.split(w).join('\u0000')}); if(!t.includes('\u0000'))return t;
   t=t.replace(/\u0000(?:\s*(?:&|\/|and|,)?\s*\u0000)*/g,'\u0001');
   t=t.replace(/^(?:The |Current )?\u0001\s*:/,'This guidance:').replace(/^(?:The |Current )?\u0001\s+(update|guideline|guidelines|statement|scientific|protocol)\b/i,(m,w)=>(/s$/i.test(w)?'These ':'This ')+w.toLowerCase())
@@ -572,6 +572,7 @@ function coach(skipL){ if(!S.data.length)return ''; const by={};
   S.data.forEach(c=>{ const b=by[c.section]||(by[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
   const rk=spRank()[0], k=rk.k, pct=Math.round(100*by[k].sc/by[k].n);
   const read=S.meta.lessons||{}, ls=S.lessons.filter(l=>l.section===k), L=ls.find(l=>!read[l.id])||ls[0];
+  if(pct>=100&&rk.mock==null) return '<h2>Next: say it out loud</h2><div class="coach"><p>Every card is learned. Cards test recall; the exam tests whether you can use the studies on a case. Your mock scores will rank the sections once you have some.</p><ol><li><a href="#exam">Run a mock case</a> (25 min)</li><li><a href="#sprint">A section sprint</a> (15 min)</li><li><a href="#listen">Listen mode</a> to keep the names fresh (6 min)</li></ol></div>'; /* job 112: nothing left to drill on cards */
   let h='<h2>Your weakest section</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+(rk.mock!=null?'mock average '+rk.mock.toFixed(1)+' of 3, cards '+pct+'% of the way to mastered':pct+'% of the way to mastered')+'. '+(L&&L.id===skipL?'After the lesson in Today:':'A 20-minute plan:')+'</p><ol>';
   if(L&&L.id!==skipL)h+='<li><a href="#lesson-'+esc(L.id)+'">Read “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
   if(k===1&&XR.items.length)h+='<li><a href="#xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
@@ -601,7 +602,7 @@ document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.lz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xr==='zoom'){e.preventDefault();XR.zoom=!XR.zoom;render();const f=document.querySelector('.xfilm');if(f)f.focus();return;} if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
 function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(0,3);
   // wrong options: up to two other studies from this lesson (the ones you just read and could mix up), then plausible look-alikes
-  return {id:L.id,qs:pool.map(c=>{ const key=x=>x.authors+x.year; const ds=[], tw=twinOf(c.id);
+  return {id:L.id,qs:pool.map(c=>{ const key=x=>x.authors.replace(/\s*\(.*?\)/g,'')+' '+x.year; /* job 113: compare the chip text, so two chips never read the same (IADT 2020, Ng et al 2011) */ const ds=[], tw=twinOf(c.id);
     cs.filter(x=>x.id!==c.id&&key(x)!==key(c)&&!tw.includes(x.id)).sort(()=>Math.random()-.5).forEach(x=>{ if(ds.length<2&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
     quizOpts(c,'f').forEach(x=>{ if(x!==c&&ds.length<3&&!tw.includes(x.id)&&key(x)!==key(c)&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
     const ch=[c,...ds].sort(()=>Math.random()-.5); return {c:c.id,ch:ch.map(x=>x.id),a:null}; })}; }
@@ -720,7 +721,8 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sess]');
   if(t.dataset.sess==='drill'&&X){ const ids=[...new Set(X.log.filter(x=>x.g===0).map(x=>x.id))]; S.sess=null; goDeck('Missed this session',ids); }
   else { S.sess=null; render(); } });
 function emptyState(t){ const {fresh}=queue(); const any=S.data.some(c=>inSec(c)&&dirs().some(d=>getS(c.id,d)));
-  return '<div class="empty"><p class="big">'+(fresh.length&&!newLeft()?'Done for today: no reviews due and today’s '+npd()+' new cards are used.':'Nothing due in this selection right now.')+'</p><p>'+(any?'You can study ahead of schedule; cards seen early are rescheduled from today.':'')+'</p><div class="act">'
+  let nx=null; if(!fresh.length&&any) S.data.forEach(c=>{ if(inSec(c))dirs().forEach(d=>{const x=getS(c.id,d); if(x&&(!nx||x.d<nx.d))nx=x;}); }); /* job 112: everything here is learned */
+  return '<div class="empty"><p class="big">'+(fresh.length&&!newLeft()?'Done for today: no reviews due and today’s '+npd()+' new cards are used.':!fresh.length&&any?'Every card here is learned.':'Nothing due in this selection right now.')+'</p><p>'+(nx?'The next review is due '+(nx.i===0?'in 10 minutes':'on '+dueDate(nx))+'. Until then, the mock cases and the section sprint test the same studies out loud. ':'')+(any?'You can study ahead of schedule; cards seen early are rescheduled from today.':'')+'</p><div class="act">'
    +(any?'<button class="btn main" data-ahead="'+t+'">Study ahead</button>':'')+(fresh.length&&!newLeft()?'<button class="btn" id="morenew">Add 10 more new cards</button>':'')+'</div></div>'; }
 function vBrowse(){
   const q=S.q.toLowerCase(); const nst=S.data.filter(c=>inSec(c)&&starred(c.id)).length; const rows=S.data.filter(c=>inSec(c)&&(!S.onlyUnc||c.verification==='memory')&&(!S.onlyStar||starred(c.id))&&(!S.onlyPic||hasPic(c.id))&&(!q||(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference).toLowerCase().includes(q)));
@@ -792,7 +794,7 @@ function focusBack(f){ const v=$('view'); let t=f.sel&&v.querySelector(f.sel);
   t.focus({preventScroll:true}); if(!KBD)return; const r=t.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0)t.scrollIntoView({block:'nearest'}); }
 let KBD=false; addEventListener('keydown',()=>{KBD=true;},true); addEventListener('pointerdown',()=>{KBD=false;},true);
 function render(){
-  const {due}=queue(); $('nDue').textContent=due.length; $('nNew').textContent=newLeft(); $('nStreak').textContent=streak();
+  const {due,fresh}=queue(); $('nDue').textContent=due.length; $('nNew').textContent=Math.min(newLeft(),fresh.length); $('nStreak').textContent=streak();
   shell(); if(S.data.length)tabNeed().forEach(k=>{ if(!FILES[k].st)need(k); });
   $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse'; fsumSet();
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
