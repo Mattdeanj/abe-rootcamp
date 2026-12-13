@@ -134,9 +134,11 @@ const MOCK = () => {
     check((await p.locator('.grade').allInnerTexts()).some(t => /back (tomorrow|in \d+ days)/.test(t)), name + ' grade buttons do not say when the card comes back');
     check(await p.evaluate(() => document.activeElement.classList.contains('grade')), name + ' focus lost after showing a flashcard answer with the keyboard');
     await p.click('[data-g="2"]');
+    // wait for the re-render instead of checking at once: a slow CI runner failed here on Dec 12 (run 48981730153)
+    await p.waitForSelector('#undo', { timeout: 5000 }).catch(() => {});
     check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');
     check(/Good/.test(await p.locator('#undo').innerText()) && /^Last card: .+, Good, back /.test(await p.locator('.lastg').innerText()), name + ' last-grade line or undo label wrong');
-    await p.click('#undo'); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
+    await p.click('#undo'); await p.waitForSelector('[data-g="2"]', { timeout: 5000 }).catch(() => {}); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
     await p.click('[data-g="0"]'); await p.click('.cardtools [data-star]');
     check(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.star || {}).length) === 1, name + ' star not saved');
     // search -> citation details -> where it comes up
