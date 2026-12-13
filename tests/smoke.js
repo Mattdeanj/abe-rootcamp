@@ -239,10 +239,11 @@ const MOCK = () => {
     await p.reload(); await p.waitForTimeout(400); check(/2\.0 of 3 over 2 of 10/.test(await p.locator('#view').innerText()), name + ' examiner scores not kept after reload');
     // case film (job 75): m11 has none, m07 has one that enlarges on tap
     await p.goto(base + '#casesheet/m11'); await p.waitForTimeout(300);
-    check(!(await p.locator('.cfilm').count()), name + ' film shown for a case without one');
+    check(!(await p.locator('[data-layer=Schematic]').count()), name + ' schematic layer shown for a case without one');
     await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300);
-    check((await p.locator('.cfilm svg').count()) === 1, name + ' case film missing on m07');
-    await p.evaluate(() => document.querySelector('.cfilm').click()); check(await p.evaluate(() => document.querySelector('.cfilm').classList.contains('zoom')), name + ' case film does not enlarge');
+    // job 129: the printed sheet carries the PA illustration; the schematic film lives in the on-screen viewer as a layer
+    check((await p.locator('.printFilm .printPa img').count()) === 1, name + ' printable PA illustration missing on m07');
+    check((await p.locator('[data-layer=Schematic]').count()) >= 1, name + ' schematic layer missing on m07');
     await p.goto(base + '#casesheet/m05/examiner'); await p.waitForTimeout(300);
     await p.selectOption('#cshcase', 'm07'); await p.waitForTimeout(200); check(/casesheet\/m07\/examiner$/.test(p.url()), name + ' case switch lost examiner mode');
     if (mock) { await p.goto(base + '#casesheet/m07'); await p.waitForTimeout(300); await p.click('[data-sh="save"]'); await p.waitForTimeout(100); check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-furcation/.test(f)), name + ' answer sheet not saved: ' + (await p.evaluate(() => window.__saved)).join(',')); }
