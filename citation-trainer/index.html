@@ -64,7 +64,7 @@ a.btn{text-decoration:none;display:inline-flex;flex-direction:column;align-items
 .xopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:0 0 6px}
 .xopt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .xopt>b{font-size:16px}.xopt>span{color:var(--soft);font-size:14px;flex:1}
-.xbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.xbtns .btn{min-height:42px}.xbtns .btn.main{min-width:0}
+.xbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.xbtns .btn{min-height:44px}.xbtns .btn.main{min-width:0}
 @media(max-width:600px){.xopt{padding:12px 14px}}
 .starthere{border:1px solid var(--line);border-left:4px solid var(--gp);border-radius:14px;padding:18px 20px;margin:0 0 22px;max-width:1000px}
 .starthere h2{margin:0 0 4px}.starthere>p{margin:0 0 14px;color:var(--soft)}
@@ -282,6 +282,7 @@ header{flex-wrap:wrap}
 input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
 .kt td{padding:5px 8px;font-size:14px}.kt kbd{font:600 12px/1 Sora,sans-serif;border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--panel)}
 @media(max-width:600px){.hright{display:block}.hbtns{position:absolute;top:12px;right:max(4vw,16px)}.wrap{position:relative}.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px calc(-1*max(4vw,16px)) 16px;padding:0 max(4vw,16px)}.subnav a{flex:none}h1{padding-right:104px}.ready thead{display:none}}
+@media (max-width:640px){.act.stk{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-left:-6px;margin-right:-6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 12px -10px rgb(0 0 0/.35);display:flex;flex-wrap:nowrap;gap:6px}.act.stk>.btn{flex:1 1 0;min-width:0;padding:6px 8px;margin:0}.act.stk>.btn.main{flex:2 1 0}.act.stk>.btn.grade{flex:1 1 0;font-size:15px;line-height:1.2}.act.stk>.btn.grade small{font-size:11px}}
 </style>
 <!-- visual-upgrade: optional presentation layer -->
 <link rel="stylesheet" href="ui.css">
@@ -482,7 +483,7 @@ function vHome(){
   h+='<h2 style="margin-top:0">Today</h2><div class="hero">';
   h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+'Spaced repetition keeps the citations you have learned from slipping.</span></a>';
   h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
-  h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':(nextC===wkC&&hits(wkC)>0?forWk:'')+'Mock oral case, about 30 minutes')+'</span></a>':'';
+  h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
   h+='</div>'+contBar()+intro+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
   if(back){ h+='<a class="part cours" href="#progress"><h3>Your course so far</h3><p>'+nRead+' of '+L.length+' lessons read · '+mast+' of '+all.length+' cards mastered · '+cd+' of '+S.cases.length+' case drills · '+tried.length+' of '+XS.cases.length+' mock cases'+(tried.length?' (average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3)':'')+'</p><span class="soft">Section by section on Progress →</span></a>'; }
   else { h+='<h2>Your course</h2><div class="parts">';
@@ -586,7 +587,7 @@ function coach(skipL){ if(!S.data.length)return ''; const by={};
   const rk=spRank()[0], k=rk.k, pct=Math.round(100*by[k].sc/by[k].n);
   const read=S.meta.lessons||{}, ls=S.lessons.filter(l=>l.section===k), L=ls.find(l=>!read[l.id])||ls[0];
   if(pct>=100&&rk.mock==null) return '<h2>Next: say it out loud</h2><div class="coach"><p>Every card is learned. Cards test recall; the exam tests whether you can use the studies on a case. Your mock scores will rank the sections once you have some.</p><ol><li><a href="#exam">Run a mock case</a> (25 min)</li><li><a href="#sprint">A section sprint</a> (15 min)</li><li><a href="#listen">Listen mode</a> to keep the names fresh (6 min)</li></ol></div>'; /* job 112: nothing left to drill on cards */
-  let h='<h2>Your weakest section</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+(rk.mock!=null?'mock average '+rk.mock.toFixed(1)+' of 3, cards '+pct+'% of the way to mastered':pct+'% of the way to mastered')+'. '+(L&&L.id===skipL?'After the lesson in Today:':'A 20-minute plan:')+'</p><ol>';
+  let h='<h2>Your weakest section</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+(rk.mock!=null?'mock average '+rk.mock.toFixed(1)+' of 3, cards '+pct+'% of the way to mastered':pct?pct+'% of the way to mastered':'not started yet')+'. '+(L&&L.id===skipL?'After the lesson in Today:':'A 20-minute plan:')+'</p><ol>';
   if(L&&L.id!==skipL)h+='<li><a href="#lesson-'+esc(L.id)+'">Read “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
   if(k===1&&XR.items.length)h+='<li><a href="#xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
   h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li>'+(rk.mock!=null?'<li><a href="#sprint">A section sprint on your weakest sections</a> (15 min)</li>':'')+'</ol></div>';
@@ -840,7 +841,7 @@ function vCards0(){
   if(!S.cur)S.cur=pick(false);
   if(!S.cur)return sessSummary()+emptyState('cards');
   const {c,d}=S.cur,s=getS(c.id,d);
-  let h='<div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act">';
+  let h='<div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act stk">';
   if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small>Space</small></button>';
   else ['Again','Hard','Good','Easy'].forEach((n,g)=>{const x=next(s,g),ae=afterExam(x); h+='<button class="btn grade g'+g+'" data-g="'+g+'" aria-keyshortcuts="'+(g+1)+'" title="'+esc(n+': '+(x.i?'comes back '+dueDate(x):'comes back later in this session')+(ae?', after your exam date':''))+'">'+n+' <small><span class="kn">'+(g+1)+' · </span>'+dueWhen(x)+(ae?' <b class="aex">after exam</b>':'')+'</small></button>'});
   h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy'][S.undo.g]+', '+(S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)?'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(S.pics[c.id])+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>':'')+'<div class="cardtools">'+starBtn(c.id)+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">Details</button>':'')+'</div>';
@@ -918,7 +919,7 @@ function vCases(){
     if(done)cl=on&&ok?'right':on&&!ok?'wrong':ok?'miss':'';
     h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&(ok||on)?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
   h+='</div>';
-  if(!done)h+='<div class="act"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
+  if(!done)h+='<div class="act stk"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
     h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+esc(K.why)+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
      +'<div class="act"><button class="btn main" id="cnext">Next case <small>Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
@@ -994,7 +995,7 @@ function vProgress(){
   h+='<div class="scroll"><table class="stack ready"><thead><tr><th>Section</th><th>Citation cards</th><th></th><th>Lessons read</th><th>Mock score</th><th></th></tr></thead><tbody>';
   for(let k=1;k<=10;k++){ const x=cnt(all.filter(a=>a.c.section===k)), ls=S.lessons.filter(l=>l.section===k), lr=ls.filter(l=>read[l.id]).length, b=bySec[k], ms=b?b.t/b.n:null;
     h+='<tr><td><b>'+k+'. '+esc(S.secs[k])+'</b></td><td><div class="track" role="img" aria-label="'+x.m+' mastered, '+x.l+' in progress of '+x.n+'"><i class="m" style="width:'+(100*x.m/x.n)+'%"></i><i class="l" style="width:'+(100*x.l/x.n)+'%"></i></div></td><td class="num" data-l="Cards">'+(x.m+x.l)+' of '+x.n+' started'+(x.m?' <span class="soft">· '+x.m+' mastered</span>':'')+'</td><td class="num" data-l="Lessons">'+(ls.length?lr+' / '+ls.length:'–')+'</td><td class="num" data-l="Mock score">'+(ms==null?'<span class="soft">no runs yet</span>':'<span class="pill p'+(ms>=2?2:ms>=1?1:0)+'">'+ms.toFixed(1)+'</span> <span class="soft">'+b.n+' case'+(b.n>1?'s':'')+'</span>'+trend(k))+'</td><td><button class="linkb" data-coach="quiz" data-k="'+k+'">Quiz</button></td></tr>'; }
-  h+='</tbody></table></div><div class="act"><a class="btn" href="#sprint">Practise your weakest sections <small>section sprint</small></a></div>';
+  h+='</tbody></table></div><div class="act"><a class="btn" href="#sprint">Section sprint <small>about 8 questions on your weakest sections</small></a></div>';
   }
   const leech=[...new Set(all.filter(x=>x.s&&x.s.l>=3).sort((a,b)=>b.s.l-a.s.l).map(x=>x.c.id))].map(id=>S.data.find(c=>c.id===id));
   if(showReadiness)h+='<h2>Cards you keep missing</h2>';
@@ -1237,7 +1238,7 @@ function vExam(){
   h+=caseBlock(K,E.caseOpen);
   h+='<div class="film" id="xq" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+(it.kind==='f'?'Examiner follow-up':it.kind==='p'?'Examiner probes further (not scored)':'Question '+it.n+' of '+it.of)+'</p><p class="prompt">'+esc(it.q)+'</p>'+(XS.tts?'<button class="btn sm ghost" data-x="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
   if(!A){ h+='<label class="hide" for="xans">Your answer</label><textarea id="xans" data-af rows="6" placeholder="Answer as you would to the examiner. Name the studies you would cite.">'+esc(E.draft)+'</textarea><p class="note" id="xpart" style="margin-top:4px">'+esc(XS.partial)+'</p>';
-    h+='<div class="act">'+(XS.dict?'<button class="btn" data-x="mic" id="xmic">'+(XS.listening?'Stop listening':'Speak my answer')+'</button>':'')+'<button class="btn main" data-x="submit">Submit answer <small>Ctrl + Enter</small></button><button class="btn" data-x="pass">Pass</button></div>';
+    h+='<div class="act stk">'+(XS.dict?'<button class="btn" data-x="mic" id="xmic">'+(XS.listening?'Stop listening':'Speak my answer')+'</button>':'')+'<button class="btn main" data-x="submit">Submit answer <small>Ctrl + Enter</small></button><button class="btn" data-x="pass">Pass</button></div>';
     if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type here instead.</p>';
     return h; }
   h+='<div class="xyours"><span class="lbl" style="color:var(--soft)">Your answer</span><p>'+(A.text?esc(A.text):'<i>Passed</i>')+'</p></div>';
