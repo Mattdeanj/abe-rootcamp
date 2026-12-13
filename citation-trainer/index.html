@@ -917,7 +917,13 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   const alt=(K.alt||[]).concat(...K.ans.map(twinOf)); // citations that also fit this case (and twins of the answers) are never offered as wrong answers (jobs 82, 91)
   const near=S.data.filter(c=>secs.has(c.section)&&!K.ans.includes(c.id)&&!alt.includes(c.id)), far=S.data.filter(c=>!secs.has(c.section)&&!alt.includes(c.id));
   const shuf=a=>a.map(x=>[rnd(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-  const opts=[...ans]; for(const c of [...shuf(near),...shuf(far)]){ if(opts.length>=8)break; if(!opts.some(o=>o.authors+o.year===c.authors+c.year))opts.push(c); }
+  // job 134: rank same-section studies by how close their topic is to the answers and to the case, so three wrong options
+  // are near misses rather than obviously off-topic; the rest stay random. course-build/audit_drills.py mirrors this exactly.
+  const at=new Set(); ans.forEach(c=>qWords(c.topic).forEach(w=>at.add(w))); const ctx=qWords(K.title+' '+K.stem);
+  const sc=near.map(c=>[2*qJac(qWords(c.topic),at)+qJac(qWords(c.topic+' '+c.cite_when),ctx)+rnd()*0.3,c]).sort((p,q)=>q[0]-p[0]).map(x=>x[1]);
+  const dup=(o,c)=>o.some(x=>x.authors+x.year===c.authors+c.year);
+  const opts=[...ans]; let close=0; for(const c of sc){ if(close>=3)break; if(!dup(opts,c)){opts.push(c);close++;} }
+  for(const c of [...shuf(sc),...shuf(far)]){ if(opts.length>=8)break; if(!dup(opts,c))opts.push(c); }
   return shuf(opts); }
 const CDO={open:null};
 document.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('cdots'))CDO.open=e.target.open; },true);

@@ -9,7 +9,12 @@
    "S01-001",
    "S06-022"
   ],
-  "why": "Name the diagnosis in AAE terms (symptomatic irreversible pulpitis, normal apical tissues). A normal film does not rule out bone change: lesions confined to cancellous bone stay invisible until they reach the cortex (Bender & Seltzer 1961). Vital pulp therapy is now an accepted option for irreversible pulpitis (AAE 2021 position statement)."
+  "why": "Name the diagnosis in AAE terms (symptomatic irreversible pulpitis, normal apical tissues). A normal film does not rule out bone change: lesions confined to cancellous bone stay invisible until they reach the cortex (Bender & Seltzer 1961). Vital pulp therapy is now an accepted option for irreversible pulpitis (AAE 2021 position statement).",
+  "alt": [
+   "S06-040",
+   "S06-051",
+   "S04-017"
+  ]
  },
  {
   "id": "c02",
@@ -45,7 +50,10 @@
    "S01-011",
    "S09-021"
   ],
-  "why": "A narrow isolated pocket and a J-shaped lesion in a post-retained tooth are the typical findings of a vertical root fracture (Tamse 1999); a narrow isolated pocket or two sinus tracts are highly suggestive (Pitts & Natkin 1983). CBCT detects VRF better than periapicals, but root filling material lowers its specificity (Hassan 2009). The fractured root is hopeless: extraction or root resection (Tamse 2006)."
+  "why": "A narrow isolated pocket and a J-shaped lesion in a post-retained tooth are the typical findings of a vertical root fracture (Tamse 1999); a narrow isolated pocket or two sinus tracts are highly suggestive (Pitts & Natkin 1983). CBCT detects VRF better than periapicals, but root filling material lowers its specificity (Hassan 2009). The fractured root is hopeless: extraction or root resection (Tamse 2006).",
+  "alt": [
+   "S01-007"
+  ]
  },
  {
   "id": "c05",
@@ -58,7 +66,10 @@
    "S09-018",
    "S10-011"
   ],
-  "why": "Follow the AAE 2026 trauma guidelines, which adapt the IADT 2020 avulsion protocol. After more than 60 minutes dry the PDL is unlikely to survive, so replacement resorption is expected (Andreasen 1995); schedule the recalls."
+  "why": "Follow the AAE 2026 trauma guidelines, which adapt the IADT 2020 avulsion protocol. After more than 60 minutes dry the PDL is unlikely to survive, so replacement resorption is expected (Andreasen 1995); schedule the recalls.",
+  "alt": [
+   "S06-042"
+  ]
  },
  {
   "id": "c06",
@@ -73,7 +84,11 @@
   ],
   "why": "Periapical films missed about a third of lesions in posterior maxillary teeth compared with CBCT (Low 2008), so a limited-FOV CBCT is justified under the 2025 AAE/AAOMR statement. A missed MB2 is the likely cause: about 95% of maxillary first molars had two MB canals (Kulild & Peters 1990), and CBCT found MB2 about as well as sectioning (Blattner 2010).",
   "alt": [
-   "S01-017"
+   "S01-017",
+   "S01-009",
+   "S01-011",
+   "S01-010",
+   "S01-016"
   ]
  },
  {
@@ -115,7 +130,10 @@
    "S06-031",
    "S09-027"
   ],
-  "why": "This is external cervical resorption. Stage it with Heithersay's classes or the Patel 3D classification on CBCT, follow the ESE position statement, and use TCA, curettage and restoration for lower classes. For prognosis, a 2026 multi-centre study found about 86% survival at 5 years, worse with spread over 180 degrees (Patel 2026)."
+  "why": "This is external cervical resorption. Stage it with Heithersay's classes or the Patel 3D classification on CBCT, follow the ESE position statement, and use TCA, curettage and restoration for lower classes. For prognosis, a 2026 multi-centre study found about 86% survival at 5 years, worse with spread over 180 degrees (Patel 2026).",
+  "alt": [
+   "S04-014"
+  ]
  },
  {
   "id": "c10",
@@ -127,7 +145,10 @@
    "S03-004",
    "S09-001"
   ],
-  "why": "Diabetic patients with preoperative lesions had lower odds of healing (Fouad & Burleson 2003) and a higher risk of losing root-filled teeth (Segura-Egea 2019). Ng's prospective study shows how a preoperative lesion affects outcome in general (Ng 2011)."
+  "why": "Diabetic patients with preoperative lesions had lower odds of healing (Fouad & Burleson 2003) and a higher risk of losing root-filled teeth (Segura-Egea 2019). Ng's prospective study shows how a preoperative lesion affects outcome in general (Ng 2011).",
+  "alt": [
+   "S09-004"
+  ]
  },
  {
   "id": "c11",
@@ -139,7 +160,10 @@
    "S08-006",
    "S08-009"
   ],
-  "why": "Choose between retrieving, bypassing, or leaving the fragment and monitoring, by its location and the risk (Madarati, Hunter & Dummer 2013). Fragments visible under the microscope were removed or bypassed far more often (85% vs 48%, Nevares 2012), so one beyond the curve is often left. A retained fragment did not significantly lower healing; the pre-operative lesion mattered more (Spili, Parashos & Messer 2005)."
+  "why": "Choose between retrieving, bypassing, or leaving the fragment and monitoring, by its location and the risk (Madarati, Hunter & Dummer 2013). Fragments visible under the microscope were removed or bypassed far more often (85% vs 48%, Nevares 2012), so one beyond the curve is often left. A retained fragment did not significantly lower healing; the pre-operative lesion mattered more (Spili, Parashos & Messer 2005).",
+  "alt": [
+   "S08-007"
+  ]
  },
  {
   "id": "c12",
@@ -182,7 +206,9 @@
   ],
   "why": "Cold had the best accuracy of the pulp tests (about 86%, Petersson 1999), so lesions on teeth that respond normally point to periapical cemento-osseous dysplasia, which needs monitoring, not root canal treatment (Blicher, ch. 7).",
   "alt": [
-   "S02-010"
+   "S02-010",
+   "S02-002",
+   "S04-007"
   ]
  },
  {
@@ -195,7 +221,11 @@
    "S07-009",
    "S07-010"
   ],
-  "why": "IANB often fails in irreversible pulpitis, so supplemental techniques are frequently needed (Reader, Nusstein & Drum 2011). After a failed block, articaine buccal infiltration succeeded most often, ahead of intraosseous and PDL injections (Kanaa 2012). Ibuprofen taken an hour before raised block success (Parirokh 2010)."
+  "why": "IANB often fails in irreversible pulpitis, so supplemental techniques are frequently needed (Reader, Nusstein & Drum 2011). After a failed block, articaine buccal infiltration succeeded most often, ahead of intraosseous and PDL injections (Kanaa 2012). Ibuprofen taken an hour before raised block success (Parirokh 2010).",
+  "alt": [
+   "S07-030",
+   "S07-031"
+  ]
  },
  {
   "id": "c16",
@@ -208,7 +238,8 @@
   ],
   "why": "Most dental procedures can proceed without interrupting the anticoagulant, using local haemostatic measures (Kaplovitch & Dounaevskaia 2019). Do not routinely stop aspirin: bleeding is manageable locally and stopping raises thrombotic risk (Napeñas 2009).",
   "alt": [
-   "S03-014"
+   "S03-014",
+   "S03-017"
   ]
  },
  {
@@ -222,7 +253,10 @@
    "S07-018",
    "S07-029"
   ],
-  "why": "Without systemic signs or spreading infection, incision and drainage plus canal debridement are enough. Penicillin added nothing to drainage for a localized abscess (Fouad, Rivera & Walton 1996) or to pain in untreated pulpitis (Nagle 2000), and the ADA guideline reserves antibiotics for spreading or systemic infection (Lockhart 2019). The AAE 2017 guidance agrees: amoxicillin 500 mg three times daily for 3-7 days only when there are systemic signs."
+  "why": "Without systemic signs or spreading infection, incision and drainage plus canal debridement are enough. Penicillin added nothing to drainage for a localized abscess (Fouad, Rivera & Walton 1996) or to pain in untreated pulpitis (Nagle 2000), and the ADA guideline reserves antibiotics for spreading or systemic infection (Lockhart 2019). The AAE 2017 guidance agrees: amoxicillin 500 mg three times daily for 3-7 days only when there are systemic signs.",
+  "alt": [
+   "S07-027"
+  ]
  },
  {
   "id": "c18",
@@ -249,7 +283,8 @@
   ],
   "why": "Regenerative treatment gained more root length and width than apexification (Jeeruphan 2012) and uses 1.5% NaOCl then 17% EDTA to protect the stem cells of the apical papilla (Martin 2014). An MTA apical plug heals well, about 90% (Mente 2013) and about 94% at 10 years (Pace 2014), but does not strengthen the root.",
   "alt": [
-   "S09-028"
+   "S09-028",
+   "S06-047"
   ]
  },
  {
@@ -274,7 +309,12 @@
    "S02-015",
    "S09-015"
   ],
-  "why": "Pain on biting and to cold, most often in mandibular molars, is the classic cracked tooth picture (Cameron 1964); call it a cracked tooth in the AAE classification (Rivera & Walton 2007). With reversible pulpitis, a crown kept most vital, but about 21% needed RCT within 6 months (Krell & Rivera 2007)."
+  "why": "Pain on biting and to cold, most often in mandibular molars, is the classic cracked tooth picture (Cameron 1964); call it a cracked tooth in the AAE classification (Rivera & Walton 2007). With reversible pulpitis, a crown kept most vital, but about 21% needed RCT within 6 months (Krell & Rivera 2007).",
+  "alt": [
+   "S09-014",
+   "S09-024",
+   "S09-029"
+  ]
  },
  {
   "id": "c22",
@@ -285,7 +325,12 @@
    "S04-008",
    "S01-008"
   ],
-  "why": "CBCT often shows sinus mucosal thickening linked to apical periodontitis in maxillary posterior teeth (Maillet 2011), and periapical films missed about a third of these lesions (Low 2008)."
+  "why": "CBCT often shows sinus mucosal thickening linked to apical periodontitis in maxillary posterior teeth (Maillet 2011), and periapical films missed about a third of these lesions (Low 2008).",
+  "alt": [
+   "S01-010",
+   "S01-007",
+   "S01-016"
+  ]
  },
  {
   "id": "c23",
@@ -321,7 +366,11 @@
    "S06-041",
    "S06-045"
   ],
-  "why": "The AAE 2021 VPT statement supports pulpotomy in irreversible pulpitis. Asgary's 5-year RCT matched RCT outcomes; a systematic review found success over 90% at 12 months on low-quality evidence (Cushley 2019) and a meta-analysis 86% (Ather 2022). A 2023 RCT found 93% success for both Biodentine pulpotomy and RCT at 1 year, with less pain after pulpotomy (Taha 2023)."
+  "why": "The AAE 2021 VPT statement supports pulpotomy in irreversible pulpitis. Asgary's 5-year RCT matched RCT outcomes; a systematic review found success over 90% at 12 months on low-quality evidence (Cushley 2019) and a meta-analysis 86% (Ather 2022). A 2023 RCT found 93% success for both Biodentine pulpotomy and RCT at 1 year, with less pain after pulpotomy (Taha 2023).",
+  "alt": [
+   "S06-051",
+   "S09-032"
+  ]
  },
  {
   "id": "c26",
@@ -334,7 +383,10 @@
    "S07-014",
    "S08-019"
   ],
-  "why": "The ADA 2024 guideline puts NSAIDs, with or without acetaminophen, first, and opioids only if these fail or are contraindicated (Carrasco-Labra 2024). That is the stepped strategy of Hargreaves & Keiser 2002, and ibuprofen 600 mg with acetaminophen 1000 mg beat ibuprofen alone (Menhinick 2004). Tell the patient pain usually falls a lot within a day and is minimal by a week (Pak & White 2011)."
+  "why": "The ADA 2024 guideline puts NSAIDs, with or without acetaminophen, first, and opioids only if these fail or are contraindicated (Carrasco-Labra 2024). That is the stepped strategy of Hargreaves & Keiser 2002, and ibuprofen 600 mg with acetaminophen 1000 mg beat ibuprofen alone (Menhinick 2004). Tell the patient pain usually falls a lot within a day and is minimal by a week (Pak & White 2011).",
+  "alt": [
+   "S08-004"
+  ]
  },
  {
   "id": "c27",
@@ -347,7 +399,11 @@
    "S07-029",
    "S07-019"
   ],
-  "why": "Spreading infection with systemic signs is the situation where antibiotics are indicated, as an adjunct to drainage and removing the source: the ADA guideline (Lockhart 2019) and the ESE position statement (Segura-Egea 2018) both reserve them for this. The AAE 2017 guidance puts amoxicillin first, adding clavulanate or metronidazole if there is no improvement, and amoxicillin-clavulanate and clindamycin covered nearly all abscess isolates (Baumgartner & Xia 2003). Difficulty breathing or swallowing would mean same-day hospital referral."
+  "why": "Spreading infection with systemic signs is the situation where antibiotics are indicated, as an adjunct to drainage and removing the source: the ADA guideline (Lockhart 2019) and the ESE position statement (Segura-Egea 2018) both reserve them for this. The AAE 2017 guidance puts amoxicillin first, adding clavulanate or metronidazole if there is no improvement, and amoxicillin-clavulanate and clindamycin covered nearly all abscess isolates (Baumgartner & Xia 2003). Difficulty breathing or swallowing would mean same-day hospital referral.",
+  "alt": [
+   "S07-013",
+   "S07-017"
+  ]
  },
  {
   "id": "c28",
@@ -359,7 +415,11 @@
    "S09-014",
    "S09-015"
   ],
-  "why": "About 84% survive 5 years after RCT (Leong 2020), and about 85% at 2 years in an earlier cohort, where a terminal tooth, several cracks and deep pockets lowered survival (Tan 2006). Had the pulp been reversible, a crown alone might have done: about 21% then needed RCT within 6 months (Krell & Rivera 2007)."
+  "why": "About 84% survive 5 years after RCT (Leong 2020), and about 85% at 2 years in an earlier cohort, where a terminal tooth, several cracks and deep pockets lowered survival (Tan 2006). Had the pulp been reversible, a crown alone might have done: about 21% then needed RCT within 6 months (Krell & Rivera 2007).",
+  "alt": [
+   "S09-029",
+   "S09-030"
+  ]
  },
  {
   "id": "c29",
@@ -386,7 +446,11 @@
   "alt": [
    "S10-001",
    "S10-002",
-   "S10-010"
+   "S10-010",
+   "S10-008",
+   "S10-007",
+   "S10-003",
+   "S10-004"
   ]
  },
  {
@@ -411,7 +475,11 @@
    "S09-028",
    "S06-025"
   ],
-  "why": "Regeneration and apexification had comparable success, above 85%, with regeneration better for root thickening and lengthening on weak evidence (Tewari 2025; Jeeruphan 2012). Healing exceeded 81% whatever the pre-operative factor, but root development failed more often after trauma, in incisors and with an apical lesion (Vitali 2025), so promise healing, not root growth."
+  "why": "Regeneration and apexification had comparable success, above 85%, with regeneration better for root thickening and lengthening on weak evidence (Tewari 2025; Jeeruphan 2012). Healing exceeded 81% whatever the pre-operative factor, but root development failed more often after trauma, in incisors and with an apical lesion (Vitali 2025), so promise healing, not root growth.",
+  "alt": [
+   "S09-020",
+   "S06-024"
+  ]
  },
  {
   "id": "c33",
@@ -424,7 +492,11 @@
    "S07-010",
    "S07-008"
   ],
-  "why": "The block alone often fails in irreversible pulpitis (Reader). A supplemental injection after a failed block or an extra injection given with it both improved success, with no difference between them (Rujirawan 2025). Pre-op ibuprofen (Parirokh 2010) or a systemic corticosteroid (RR 1.66, Alajlan 2024) raises block success."
+  "why": "The block alone often fails in irreversible pulpitis (Reader). A supplemental injection after a failed block or an extra injection given with it both improved success, with no difference between them (Rujirawan 2025). Pre-op ibuprofen (Parirokh 2010) or a systemic corticosteroid (RR 1.66, Alajlan 2024) raises block success.",
+  "alt": [
+   "S07-009",
+   "S07-011"
+  ]
  },
  {
   "id": "c34",
@@ -450,7 +522,10 @@
    "S09-029",
    "S09-015"
   ],
-  "why": "Vital cracked teeth restored directly without cuspal coverage had more pulpal complications (RR 3.2) than crowned ones, and root-filled cracked teeth without a full crown had an 11.3-fold higher risk of extraction (Zhang 2024). Even with a crown, about 21% with reversible pulpitis needed RCT within 6 months (Krell & Rivera 2007)."
+  "why": "Vital cracked teeth restored directly without cuspal coverage had more pulpal complications (RR 3.2) than crowned ones, and root-filled cracked teeth without a full crown had an 11.3-fold higher risk of extraction (Zhang 2024). Even with a crown, about 21% with reversible pulpitis needed RCT within 6 months (Krell & Rivera 2007).",
+  "alt": [
+   "S09-014"
+  ]
  },
  {
   "id": "c36",
@@ -461,7 +536,10 @@
    "S06-034",
    "S09-018"
   ],
-  "why": "A systematic review found about 88% survival for intentional replantation, a viable option when surgery is not feasible (Torabinejad 2015). PDL healing depends on extra-alveolar dry time and storage medium; dry time over 60 minutes predicts replacement resorption (Andreasen 1995), so keep the root moist and the procedure short."
+  "why": "A systematic review found about 88% survival for intentional replantation, a viable option when surgery is not feasible (Torabinejad 2015). PDL healing depends on extra-alveolar dry time and storage medium; dry time over 60 minutes predicts replacement resorption (Andreasen 1995), so keep the root moist and the procedure short.",
+  "alt": [
+   "S06-032"
+  ]
  },
  {
   "id": "c37",
@@ -483,7 +561,10 @@
    "S07-017",
    "S07-016"
   ],
-  "why": "Penicillin added nothing to debridement and drainage for a localized acute apical abscess (Fouad 1996). The ADA 2019 guideline advises against antibiotics for pulpitis, apical periodontitis or a localized abscess, reserving them for spreading or systemic infection (Lockhart 2019)."
+  "why": "Penicillin added nothing to debridement and drainage for a localized acute apical abscess (Fouad 1996). The ADA 2019 guideline advises against antibiotics for pulpitis, apical periodontitis or a localized abscess, reserving them for spreading or systemic infection (Lockhart 2019).",
+  "alt": [
+   "S07-018"
+  ]
  },
  {
   "id": "c39",
@@ -495,7 +576,12 @@
    "S08-003",
    "S08-005"
   ],
-  "why": "Flare-ups occurred in about 3% of cases, more often with pre-operative pain or swelling and in necrotic teeth with lesions (Walton & Fouad 1992). Interappointment emergencies were associated with female sex, pre-operative pain, allergies and retreatment (Torabinejad 1988). Single- and multiple-visit treatment did not differ meaningfully in post-operative pain or flare-up (Sathorn 2008)."
+  "why": "Flare-ups occurred in about 3% of cases, more often with pre-operative pain or swelling and in necrotic teeth with lesions (Walton & Fouad 1992). Interappointment emergencies were associated with female sex, pre-operative pain, allergies and retreatment (Torabinejad 1988). Single- and multiple-visit treatment did not differ meaningfully in post-operative pain or flare-up (Sathorn 2008).",
+  "alt": [
+   "S08-019",
+   "S08-020",
+   "S08-004"
+  ]
  },
  {
   "id": "c40",
@@ -520,7 +606,9 @@
   ],
   "why": "A final cold saline irrigation lowered pain at 6 and 24 hours, though with low-certainty evidence (Almohaimede & Al-Madi 2021). Ibuprofen 600 mg with acetaminophen 1000 mg relieved pain better than ibuprofen alone (Menhinick 2004). About 40% report some pain after treatment, rarely severe, more with pre-operative pain (Ng 2004).",
   "alt": [
-   "S08-005"
+   "S08-005",
+   "S08-019",
+   "S07-027"
   ]
  },
  {
@@ -535,7 +623,9 @@
   "why": "The AAE/AAOMR 2025 statement supports limited field of view CBCT selectively, when 2D imaging is not enough (Sousa Melo 2025). Dose depends on field of view and settings: adult effective doses ranged about 5-652 µSv for small fields and 46-1073 µSv for large (Ludlow 2015), so choose the smallest field that answers the question.",
   "alt": [
    "S01-010",
-   "S01-015"
+   "S01-015",
+   "S01-006",
+   "S01-016"
   ]
  },
  {
@@ -550,7 +640,8 @@
   ],
   "why": "The ESE 2019 position statement recommends selective caries removal in deep lesions and calcium silicate cements for capping or pulpotomy of exposed vital pulps (Duncan 2019). The reason to avoid exposure is biological: inflammation became severe and irreversible once bacteria were within about 0.5 mm of the pulp (Reeves & Stanley 1966). If you do expose it, MTA direct caps of carious exposures in young permanent teeth had about 98% favourable outcomes over up to 9 years (Bogen 2008).",
   "alt": [
-   "S05-018"
+   "S05-018",
+   "S05-012"
   ]
  },
  {
@@ -563,7 +654,11 @@
    "S09-021",
    "S01-011"
   ],
-  "why": "A narrow isolated pocket, a sinus tract near the margin and a J-shaped lesion are the typical findings of a vertical root fracture (Tamse 1999). The fractured root is hopeless, and treatment is extraction or root resection (Tamse 2006), so hemisection keeps the sound mesial half. CBCT axial slices detected fractures better than periapicals, though root filling material lowers specificity (Hassan 2009)."
+  "why": "A narrow isolated pocket, a sinus tract near the margin and a J-shaped lesion are the typical findings of a vertical root fracture (Tamse 1999). The fractured root is hopeless, and treatment is extraction or root resection (Tamse 2006), so hemisection keeps the sound mesial half. CBCT axial slices detected fractures better than periapicals, though root filling material lowers specificity (Hassan 2009).",
+  "alt": [
+   "S01-016",
+   "S01-007"
+  ]
  },
  {
   "id": "c45",
@@ -575,7 +670,12 @@
    "S06-024",
    "S09-020"
   ],
-  "why": "An umbrella review found regenerative treatment and apexification had comparable success, above 85%, with neither superior (Tewari 2025), so moving to an apical barrier is a sound fallback. An MTA apical barrier healed in about 90% of open-apex teeth (Mente 2013), and MTA apexification healed in about 94% after 10 years (Pace 2014)."
+  "why": "An umbrella review found regenerative treatment and apexification had comparable success, above 85%, with neither superior (Tewari 2025), so moving to an apical barrier is a sound fallback. An MTA apical barrier healed in about 90% of open-apex teeth (Mente 2013), and MTA apexification healed in about 94% after 10 years (Pace 2014).",
+  "alt": [
+   "S06-036",
+   "S06-044",
+   "S09-028"
+  ]
  },
  {
   "id": "c46",
@@ -589,7 +689,9 @@
   ],
   "why": "A meta-analysis of 3 RCTs found single-visit treatment healed slightly more often (about 6%), but the difference was not significant (Sathorn 2005), and there was no meaningful difference in post-operative pain or flare-ups (Sathorn 2008). The argument for two visits is microbial: a 7-day calcium hydroxide dressing eliminated bacteria that survived instrumentation (Sjögren 1991).",
   "alt": [
-   "S06-053"
+   "S06-053",
+   "S08-004",
+   "S08-019"
   ]
  },
  {
@@ -603,7 +705,8 @@
   ],
   "why": "Apex locators and electric pulp testers did not interfere with pacemakers or implantable defibrillators in the patients tested (Wilson 2006). Do not routinely stop aspirin or clopidogrel before dental surgery: bleeding is manageable locally and stopping raises thrombotic risk (Napeñas 2009).",
   "alt": [
-   "S03-014"
+   "S03-014",
+   "S03-017"
   ]
  },
  {
@@ -621,7 +724,9 @@
    "S10-002",
    "S10-005",
    "S10-007",
-   "S10-010"
+   "S10-010",
+   "S10-001",
+   "S10-003"
   ]
  }
 ]
