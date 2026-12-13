@@ -294,3 +294,10 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 @media(max-width:600px){.srows .srow{row-gap:5px;column-gap:10px;margin:0 0 13px}.srows .srow:last-child{margin-bottom:0}}
 .xcase>summary{position:relative;padding-right:48px}
 .xcase>summary>.xs{position:absolute;right:0;top:10px}
+/* job 137: shared end-of-round screen (.sess.rend) */
+.sess .pts{display:block;padding:0;margin:0 0 4px;list-style:none}
+.sess .pts li{margin:0;padding:7px 0;border-top:1px solid var(--line);line-height:1.45}
+.sess .pts li:first-child{border-top:0}
+.rend .sessn{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.rend h2:focus{outline:none}
+.rend .rres{margin-top:10px}

@@ -907,10 +907,9 @@ function randPick(){ const pool=[];S.data.filter(inSec).forEach(c=>dirs().forEac
 function testBar(){ const T=S.test; const where=S.sec?'section '+S.sec:'all sections';
   if(!T)return '<div class="testbar"><button class="btn" id="tstart">Take a 10-question test on '+where+'</button><span class="note" style="margin:0">Questions come from your current section and direction, due or not.</span></div>';
   return '<div class="testbar"><b>Test: question '+Math.min(T.n+(S.quiz&&S.quiz.a!==null?0:1),T.total)+' of '+T.total+'</b><span class="meter" aria-hidden="true"><i style="width:'+(100*T.n/T.total)+'%"></i></span><span>'+T.right+' right</span><button class="btn" id="tstop">End test</button></div>'; }
-function testSummary(){ const T=S.test,p=Math.round(100*T.right/T.total);
-  let h='<div class="empty"><p class="big">You scored '+T.right+' of '+T.total+' ('+p+'%).</p>';
-  if(T.miss.length){h+='<p>Review these:</p><ul>'+T.miss.map(c=>'<li><b>'+study(c)+'</b>: '+esc(c.topic)+'</li>').join('')+'</ul>';}
-  return h+'<div class="act"><button class="btn main" id="tstart">Take another test</button><button class="btn" id="tstop">Back to review</button></div></div>'; }
+function testSummary(){ const T=S.test,p=Math.round(100*T.right/T.total), m=T.miss.length;
+  return roundEnd({key:'test',title:'Test done: '+T.right+' of '+T.total,stats:[[p+'%','right'],[m,'missed'],[T.total,'questions']],miss:T.miss,missLabel:'You missed these',allRight:'Every answer right.',
+    buttons:[m?'<button class="btn main" id="tdrill">Drill the '+m+' you missed</button>':'','<button class="btn'+(m?'':' main')+'" id="tstart">Take another test</button>','<button class="btn" id="tstop">Back to review</button>']}); }
 function caseOpts(k){ // the right answers plus same-section distractors, stable per case
   const K=S.cases[k]; const ans=K.ans.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   const secs=new Set(ans.map(c=>c.section)); let seed=[...K.id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%2147483647,7)||1;
@@ -947,6 +946,15 @@ function vCases(){
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
     h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+esc(K.why)+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
      +'<div class="act stk"><button class="btn main" id="cnext">Next case <small class="kbd">Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
+  return h; }
+/* job 137: one end-of-round screen for every drill: the score, what you missed, one main next step, then the rest */
+function roundEnd(o){ const id='re'+(o.key||'x');
+  let h='<section class="sess rend" aria-labelledby="'+id+'"><h2 id="'+id+'" tabindex="-1" data-af>'+o.title+'</h2>';
+  if(o.stats&&o.stats.length)h+='<div class="sessn">'+o.stats.map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>';
+  if(o.missHtml)h+=o.missHtml;
+  else if(o.miss&&o.miss.length)h+='<p style="margin:12px 0 6px"><b>'+(o.missLabel||'Look at these again')+'</b></p><ul class="pts">'+o.miss.slice(0,8).map(c=>'<li>'+clink(c)+' · '+esc(c.topic)+'</li>').join('')+'</ul>'+(o.miss.length>8?'<p class="note">and '+(o.miss.length-8)+' more.</p>':'');
+  else if(o.allRight)h+='<p style="margin:12px 0 0">'+o.allRight+'</p>';
+  h+='<div class="act">'+(o.buttons||[]).join('')+'</div>'+(o.note?'<p class="note" style="margin:8px 0 0">'+o.note+'</p>':'')+(o.more||'')+'</section>';
   return h; }
 /* end of a flashcard session: what went well, what to look at again, one next step (job 79) */
 function sessSummary(){ const X=S.sess; if(!X||!X.log.length||X.day!==today())return '';
@@ -1445,7 +1453,9 @@ function pqStart(ids){ const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;
 function vPics(){ const all=pqAll(); if(!all.length)return '<p class="note">No memory pictures are loaded yet.</p>';
   const R=PQ.run, m=S.meta.picq, lm=(m&&m.miss||[]).filter(id=>all.includes(id));
   if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><div class="previews">'+all.slice(0,6).map((id,i)=>art({src:'img/thumb/'+id+'.webp',w:240,h:240,alt:'Cropped memory picture '+(i+1)})).join('')+'</div><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
-  if(R.done){ const got=R.ids.length-R.miss.length; return '<div class="pq"><h2 style="font-size:22px;margin-top:0">'+got+' of '+R.ids.length+' named</h2>'+(R.miss.length?'<p>Missed:</p>'+picRow(R.miss):'<p>Every picture named.</p>')+'<div class="act">'+(R.miss.length?'<button class="btn main" data-pq="redo">Try the '+R.miss.length+' missed again</button><button class="btn" data-pq="deck">Drill them as flashcards</button><button class="btn" data-pq="start">Start all '+all.length+'</button>':'<button class="btn main" data-pq="start">Go again</button>')+'</div></div>'; }
+  if(R.done){ const got=R.ids.length-R.miss.length; return '<div class="pq">'+roundEnd({key:'pq',title:'Picture quiz done: '+got+' of '+R.ids.length+' named',stats:[[got,'named'],[R.miss.length,'missed'],[Math.round(100*got/R.ids.length)+'%','of the round']],
+    missHtml:R.miss.length?'<p style="margin:12px 0 6px"><b>The pictures you missed</b></p>'+picRow(R.miss):'',allRight:'Every picture named.',
+    buttons:R.miss.length?['<button class="btn main" data-pq="redo">Try the '+R.miss.length+' missed again</button>','<button class="btn" data-pq="deck">Drill them as flashcards</button>','<button class="btn" data-pq="start">Start all '+all.length+'</button>']:['<button class="btn main" data-pq="start">Go again</button>']})+'</div>'; }
   const id=R.ids[R.i], c=S.data.find(x=>x.id===id);
   let h='<div class="pq"><div class="xbar" style="margin:0 0 8px"><div><b>Picture '+(R.i+1)+'</b><span class="soft"> of '+R.ids.length+'</span></div><div class="testbar" style="margin:0;flex:1 1 160px"><span class="meter" aria-hidden="true"><i style="width:'+(100*R.i/R.ids.length)+'%"></i></span></div></div><div class="pqimg'+(R.shown?' full':'')+'"><img src="'+picSrc(id)+'" width="900" height="900" alt="'+(R.shown?esc(S.pics[id]):'Memory picture with the name hidden')+'"></div>';
   if(!R.shown)h+='<p>Which study is this? Say the author, year and finding.</p>'+(R.hint?'<p class="note pqhint" role="status">Hint: '+secName(c.section)+' · '+esc(c.topic)+'</p>':'')+'<div class="act"><button class="btn main" data-pq="show">Show answer <small>Space</small></button>'+(R.hint?'':'<button class="btn" data-pq="hint">Hint <small>H</small></button>')+'</div>';
@@ -1491,9 +1501,14 @@ function vRapid(){ const R=RS.run;
     h+='<div class="bar" style="margin-top:0"><select id="rsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===RS.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select>'+(XS.tts?'<label><input type="checkbox" id="rvoice"'+(RS.voice?' checked':'')+'> Read questions aloud</label>':'')+'</div>';
     h+='<div class="act"><button class="btn main" data-r="start">Start 10 questions</button></div>';
     const m=S.meta.rapid; if(m)h+='<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>';
-    if(R&&R.done){ const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const full=R.ans.filter(x=>x&&x.s===2).length; h+='<h2>Round result: '+pts+' of '+R.items.length*2+'</h2><p class="soft" style="margin:-4px 0 10px">'+full+' of '+R.items.length+' named with author and year.</p><ol class="rres">';
-      R.items.forEach((it,i)=>{const c=S.data.find(x=>x.id===it.id),A=R.ans[i],sc=A?A.s:0; h+='<li><div><b>'+esc(c.authors)+' ('+esc(c.year)+')</b> <span class="pill p'+(sc===2?2:sc===1?1:0)+'">'+sc+' of 2</span></div><div class="soft">'+esc(c.topic)+' · you said: '+esc(A&&A.a||'nothing')+'</div></li>';});
-      h+='</ol>'; const miss=R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>it.id); if(miss.length)h+='<div class="act"><button class="btn" data-r="drill">Drill the '+miss.length+' I missed</button></div>'; }
+    if(R&&R.done){ const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0), full=R.ans.filter(x=>x&&x.s===2).length, miss=R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>S.data.find(c=>c.id===it.id)).filter(Boolean);
+      let rows='<details class="xcase" style="margin-top:14px"><summary>Question by question</summary><ol class="rres">';
+      R.items.forEach((it,i)=>{const c=S.data.find(x=>x.id===it.id),A=R.ans[i],sc=A?A.s:0; rows+='<li><div><b>'+esc(c.authors)+' ('+esc(c.year)+')</b> <span class="pill p'+(sc===2?2:sc===1?1:0)+'">'+sc+' of 2</span></div><div class="soft">'+esc(c.topic)+' · you said: '+esc(A&&A.a||'nothing')+'</div></li>';});
+      rows+='</ol></details>';
+      // job 137: the result comes first, the setup for the next round after it
+      h=roundEnd({key:'rapid',title:'Round done: '+pts+' of '+R.items.length*2+' points',stats:[[full,'named with the year'],[R.ans.filter(x=>x&&x.s===1).length,'author only'],[miss.length,'to drill']],
+        miss,missLabel:'Not named in full',allRight:'Every study named with its year.',
+        buttons:[miss.length?'<button class="btn main" data-r="drill">Drill the '+miss.length+' I missed</button>':''],more:rows})+'<h3 style="margin:22px 0 8px">Next round</h3>'+(miss.length?h.replace('<button class="btn main" data-r="start">Start 10 questions</button>','<button class="btn" data-r="start">Start 10 questions</button>'):h); }
     if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type instead.</p>';
     return h; }
   const c=rfCur(), it=R.items[R.i], A=R.ans[R.i];
@@ -1868,6 +1883,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!
   else if(t.id==='nextq'){S.quiz=null;render();}
   else if(t.id==='tstart'){S.test={n:0,right:0,total:10,miss:[]};S.quiz=null;render();}
   else if(t.id==='tstop'){S.test=null;S.quiz=null;render();}
+  else if(t.id==='tdrill'&&S.test){ const ids=S.test.miss.map(c=>c.id); S.test=null; goDeck('Test misses',ids,'cards'); }
   else if(t.dataset.case!==undefined)caseGo(+t.dataset.case);
   else if(t.id==='csub')caseSubmit();
   else if(t.id==='cnext'||t.id==='cskip')caseGo(S.ci+1);
