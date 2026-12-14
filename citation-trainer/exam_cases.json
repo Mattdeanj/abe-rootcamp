@@ -3106,7 +3106,6 @@
     "followup": "Would you treat a calcified tooth with no lesion?",
     "fkey": [
      "No: canal obliteration alone is not an indication for treatment",
-     "Only a minority of teeth with obliteration develop necrosis",
      "Monitor with periodic tests and films"
     ],
     "fcites": [
@@ -3176,7 +3175,6 @@
     ],
     "followup": "Why not treat calcified teeth prophylactically?",
     "fkey": [
-     "Most teeth with canal obliteration do not develop necrosis (about 1 in 10-20)",
      "Treating creates risk of perforation",
      "Treat only if there are signs of pulp or periapical disease"
     ],
@@ -4065,7 +4063,6 @@
     "followup": "What factors make a cracked tooth hopeless?",
     "fkey": [
      "Crack extending into the root with a deep pocket",
-     "Terminal tooth, multiple cracks, deep pockets lower survival",
      "Split tooth or crack through the floor"
     ],
     "fcites": [
@@ -4323,7 +4320,6 @@
     "followup": "What is your duty when treatment has not helped?",
     "fkey": [
      "Re-examine and reconsider the diagnosis honestly",
-     "Refer to an orofacial pain specialist",
      "Avoid more irreversible treatment without a clear diagnosis"
     ],
     "fcites": [
@@ -6386,7 +6382,6 @@
     "followup": "How would you discuss a fragment you cannot remove?",
     "fkey": [
      "Tell her honestly what happened and what it means",
-     "Without a pre-operative lesion, a retained fragment did not lower healing",
      "Explain the plan: clean around it, monitor, surgery if a lesion appears"
     ],
     "fcites": [
@@ -6890,8 +6885,7 @@
     "followup": "Why not root fill the whole root?",
     "fkey": [
      "The apical fragment usually keeps a vital pulp",
-     "Necrosis is usually confined to the coronal fragment",
-     "Treat only the coronal segment to the fracture line, with an apical barrier there"
+     "Necrosis is usually confined to the coronal fragment"
     ],
     "fcites": [
      "S09-019",
@@ -7285,7 +7279,6 @@
     ],
     "followup": "Why is ultrasonic irrigation useful here?",
     "fkey": [
-     "The invagination and canal have irregular spaces files cannot reach",
      "Passive ultrasonic irrigation improves debris removal from irregularities",
      "It helps disinfect both spaces"
     ],
@@ -7651,8 +7644,7 @@
     "followup": "How would you find MB2?",
     "fkey": [
      "Check the CBCT she already has for a second canal in the MB root",
-     "Under the microscope, trough along the groove from MB1 toward the palatal orifice",
-     "MB2 is present in most maxillary first molars"
+     "Under the microscope, trough along the groove from MB1 toward the palatal orifice"
     ],
     "fcites": [
      "S01-013",
@@ -8197,7 +8189,6 @@
     "followup": "What does a double sinus tract suggest?",
     "fkey": [
      "Two sinus tracts (buccal and lingual) strongly suggest a vertical root fracture",
-     "A narrow isolated pocket adds to the suspicion",
      "Confirm with a flap if needed"
     ],
     "fcites": [
@@ -8549,7 +8540,6 @@
     "followup": "Why might #9 respond to cold but not to EPT?",
     "fkey": [
      "Immature teeth often do not respond to EPT because A-delta fibres are not fully developed",
-     "Cold responses are more reliable in young teeth",
      "So a cold response with no EPT response is normal at 8"
     ],
     "fcites": [
@@ -9374,7 +9364,6 @@
     ],
     "followup": "What periodontal lesion can follow a perforation?",
     "fkey": [
-     "Loss of attachment with a pocket reaching the furcation",
      "Furcation bone loss that may not heal",
      "An endo-periodontal lesion with root damage in the 2017 classification"
     ],
@@ -9729,8 +9718,7 @@
     "followup": "Why is necrosis more likely in a mature tooth than an immature one?",
     "fkey": [
      "A mature tooth has a narrow apex, so the vessels tear when the tooth moves",
-     "An immature tooth has a wide apex and good blood supply, so it can revascularize",
-     "Necrosis risk after lateral luxation is high in mature teeth"
+     "An immature tooth has a wide apex and good blood supply, so it can revascularize"
     ],
     "fcites": [
      "S09-017"
@@ -10127,8 +10115,7 @@
     "followup": "Would you leave the tooth open to drain? Why not?",
     "fkey": [
      "No: leaving a tooth open lets oral bacteria into the canal",
-     "It does not relieve pain faster and makes later treatment harder",
-     "Drain through the canal or an incision, clean, dress with calcium hydroxide and seal"
+     "It does not relieve pain faster and makes later treatment harder"
     ],
     "fcites": []
    },
