@@ -1689,9 +1689,11 @@ const SALIAS=[['naocl','sodium hypochlorite','hypochlorite'],['chx','chlorhexidi
 function salias(f){ let x=''; SALIAS.forEach(g=>{ if(g.some(a=>wpos(f,a)>=0))x+=' '+g.join(' '); }); return f+x; }
 /* each query word also matches its plain stem: fractured -> fractur, avulsed -> avuls */
 const sforms=w=>{ const v=[w]; if(w.length>=6){ const m=w.match(/^(.{4,}?)(ed|ing|es|s)$/); if(m)v.push(m[1].replace(/e$/,'')); } return v; };
-function searchHits(q){ const qf=q.map(sforms); const hit=t=>{ const f=salias(fold(t)); return qf.every(v=>v.some(w=>wpos(f,w)>=0)); };
-  const cs=S.data.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>hit(c.authors+' '+c.year+' '+c.topic)?1:0, yr=c=>q.includes(String(c.year))?1:0;
-  cs.sort((a,b)=>head(b)-head(a)||yr(b)-yr(a));
+function sHit(q){ const qf=q.map(sforms); return t=>{ const f=salias(fold(t)); return qf.every(v=>v.some(w=>wpos(f,w)>=0)); }; }
+/* citation hits in rank order; tests/search.js runs this same code */
+function citeRank(D,q){ const hit=sHit(q), cs=D.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>hit(c.authors+' '+c.year+' '+c.topic)?1:0, yr=c=>q.includes(String(c.year))?1:0, lead=c=>{ const f=fold(c.authors); return q.some(w=>f.indexOf(w)===0)?1:0; };
+  return cs.sort((a,b)=>head(b)-head(a)||lead(b)-lead(a)||yr(b)-yr(a)); }
+function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
   return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),
     lesson:S.lessons.filter(l=>hit(l.title+' '+l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):''))).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),
     mock:XS.cases.map((K,i)=>({K,i})).filter(o=>hit(o.K.title+' '+o.K.teeth+' '+o.K.patient+' '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images)).map(o=>['mock',o.K.id,hl(o.K.title,q),'Case '+(o.i+1)+' · '+hl(o.K.teeth,q)+' · '+snip(o.K.patient+'. '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images,q,90)]),
