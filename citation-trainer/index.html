@@ -404,7 +404,7 @@ const ivl=s=>s.i===0?'10 min':s.i===1?'1 day':s.i<30?s.i+' days':Math.round(s.i/
 // plain words for when a graded card comes back, and whether that is after the exam
 const dueWhen=s=>s.i===0?'again in 10 min':s.i===1?'back tomorrow':s.i<30?'back in '+s.i+' days':'back in '+Math.round(s.i/30)+' mo';
 const dueDate=s=>s.i===0?'in 10 minutes':new Date(s.d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
-function afterExam(s){ const e=(S.meta.set||{}).exam; if(!e||!s.i)return false; const p=e.split('-').map(Number); return s.d>new Date(p[0],p[1]-1,p[2]).getTime(); }
+function afterExam(s){ const e=(S.meta.set||{}).exam; if(!e||!s.i||daysTo(e)<0)return false; const p=e.split('-').map(Number); return s.d>new Date(p[0],p[1]-1,p[2]).getTime(); }
 function record(c,d,g,correct){
   const id=c.id; S.st[id]=Object.assign({},S.st[id]); const wasNew=!S.st[id][d];
   S.st[id][d]=next(S.st[id][d],g); put(id,S.st[id]);
@@ -492,9 +492,10 @@ function vHome0(){
   h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">'; /* job 126: unfinished work first, above Today */
   /* job 152: after a break, a pile of due cards gets a daily target instead of one big number, and new cards wait */
   const dk=Object.keys(S.meta.days||{}).filter(k=>S.meta.days[k]&&S.meta.days[k].n).sort(), last=dk[dk.length-1], gap=last?Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/DAY):0, pile=due.length>80;
+  const PI=paceInfo(), lateNew=!due.length&&nl&&PI.state==='late'; /* job 153 */
   const per=Math.max(60,Math.ceil(due.length/7)), ndays=Math.ceil(due.length/per);
   if(gap>=7&&seen)h+='<p class="wback" role="status"><b>Welcome back.</b> Your last review was '+(gap>=14?Math.round(gap/7)+' weeks':gap+' days')+' ago. Nothing is lost: cards you knew well come back quickly, and the ones you were still learning come first.</p>';
-  h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(pile?'About '+per+' cards today':due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(pile?due.length+' are due. At about '+per+' a day (roughly '+Math.round(per/4)+' minutes) you are caught up in '+ndays+' day'+(ndays>1?'s':'')+'. New cards wait until the pile is down. ':(due.length&&nl?'Plus '+nl+' new cards. ':''))+(pile?'':seen||due.length?'Spaced repetition keeps the citations you have learned from slipping.':'Read a finding, say the study out loud, then flip. About 10 minutes.')+'</span></a>';
+  h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(pile?'About '+per+' cards today':due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(pile?due.length+' are due. At about '+per+' a day (roughly '+Math.round(per/4)+' minutes) you are caught up in '+ndays+' day'+(ndays>1?'s':'')+'. New cards wait until the pile is down. ':(due.length&&nl?'Plus '+nl+' new cards. ':''))+(pile?'':lateNew?'Optional with '+(PI.D===0?'the exam today':PI.D+' day'+(PI.D===1?'':'s')+' to go')+': Rapid fire and the section summaries are a better use of the time.':seen||due.length?'Spaced repetition keeps the citations you have learned from slipping.':'Read a finding, say the study out loud, then flip. About 10 minutes.')+'</span></a>';
   h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
   h+='</div>'+intro+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
@@ -1718,12 +1719,16 @@ function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
 const root=document.documentElement, hostTheme=root.dataset.theme||'';
 function themePref(){ try{ return LSX.getItem(LS+'-theme')||'auto'; }catch(e){ return 'auto'; } }
 function applyTheme(first){ const t=themePref(); if(t==='auto'){ if(!first){ if(hostTheme)root.dataset.theme=hostTheme; else delete root.dataset.theme; } } else root.dataset.theme=t; }
-function setEffect(){ const s=sett(), n=npd(); let unseen=0; S.data.forEach(c=>DIRS.forEach(d=>{ if(!getS(c.id,d))unseen++; }));
-  const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}), days=unseen?Math.ceil(unseen/n):0, end=new Date(Date.now()+Math.max(0,days-1)*DAY);
-  let pace=!unseen?'You have seen every card, so this only matters if cards are added.':'You have '+unseen+' cards left to see. At '+n+' a day, the last new card comes on '+fmt(end)+' ('+days+' day'+(days===1?'':'s')+').';
+function setEffect(){ const P=paceInfo(), n=P.cur, unseen=P.unseen, days=P.fin;
+  const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}), end=new Date(Date.now()+Math.max(0,days-1)*DAY);
+  let pace=!unseen?'You have seen every card, so this only matters if cards are added.':'You have '+unseen+' cards left to see. At '+n+' a day'+(P.catchup?', once the '+P.due+' due cards are cleared ('+P.catchup+' day'+(P.catchup===1?'':'s')+')':'')+', the last new card comes on '+fmt(end)+' ('+days+' day'+(days===1?'':'s')+').';
   let date='';
-  if(s.exam){ const D=daysTo(s.exam); if(D<0)date='That date has passed. Set your next sitting or clear it.'; else { const room=Math.max(1,D-14), need=unseen?Math.ceil(unseen/room):0;
-    date='That is '+D+' day'+(D===1?'':'s')+' away. '+(!unseen?'You have already seen every card.':need<=n?'Your pace finishes new cards with two weeks or more to spare for review.':'To see every card two weeks before the exam you need about '+need+' new cards a day.'); pace+=need>n&&unseen?' That is behind your exam date.':''; } }
+  if(P.D!=null){ const D=P.D, away='That is '+(D===0?'today':D+' day'+(D===1?'':'s')+' away')+'. ';
+    if(D<0)date='That date has passed. Set your next sitting or clear it.';
+    else if(P.state==='done')date=away+'You have already seen every card.';
+    else if(P.state==='late'){ date=away+'With under two weeks to go, put due cards first; new cards are optional now.'; }
+    else if(P.state==='ok')date=away+'Your pace finishes new cards with two weeks or more to spare for review.';
+    else { date=away+'To see every card two weeks before the exam you need about '+P.need+' new cards a day.'; pace+=' That is behind your exam date.'; } }
   return {pace,date}; }
 function openSettings(focusSel){ DL.kind='set'; const s=sett(), th=themePref(), n=npd(), E=setEffect();
   let h='<h3 style="margin-top:4px"><label for="sdate">Exam date</label></h3><p class="note" style="margin:0 0 8px">Home counts down to it, says what to focus on this week, and checks that your daily pace gets you through every card in time.</p><div class="act" style="margin-top:0"><input type="date" id="sdate" value="'+esc(s.exam||'')+'" aria-describedby="sdateeff">'+(s.exam?'<button class="btn" data-d="nodate">Clear date</button>':'')+'</div>'+(E.date?'<p class="note seteff" id="sdateeff" role="status">'+esc(E.date)+'</p>':'<p id="sdateeff" class="vh" role="status"></p>');
@@ -1758,18 +1763,26 @@ document.addEventListener('keydown',e=>{ if(dlg.open||e.metaKey||e.altKey)return
 
 /* ---------- exam date and pace ---------- */
 function daysTo(ds){ const p=ds.split('-').map(Number), t=new Date(p[0],p[1]-1,p[2]), n=new Date(); n.setHours(0,0,0,0); return Math.round((t-n)/DAY); }
+/* job 153: one set of pace numbers for Home, Settings and the plan, so they always agree.
+   A backlog of due cards (over 80) is worked off first at about max(60, due/7) a day, and new cards wait until then. */
+function paceInfo(){ const s=sett(), cur=npd(), now=Date.now(); let unseen=0, due=0;
+  S.data.forEach(c=>DIRS.forEach(d=>{ const x=getS(c.id,d); if(!x)unseen++; else if(x.d<=now)due++; }));
+  const per=Math.max(60,Math.ceil(due/7)), catchup=due>80?Math.ceil(due/per):0, newDays=unseen?Math.ceil(unseen/cur):0, fin=catchup+newDays;
+  const D=s.exam?daysTo(s.exam):null, room=D==null?0:D-14-catchup, need=unseen&&room>0?Math.ceil(unseen/room):0;
+  const state=D==null?'none':D<0?'passed':!unseen?'done':D<=14||room<=0?'late':fin>D-14?'tight':'ok';
+  return {cur,unseen,due,per,catchup,newDays,fin,D,need,state}; }
 function examPlan(){ const s=sett();
   if(!s.exam)return '<div class="plan slim"><p><b>When is your exam?</b> Set the date and Home counts down to it and checks your daily pace.</p><button class="btn sm" data-open="set">Set my exam date</button></div>';
   const D=daysTo(s.exam), p=s.exam.split('-').map(Number), nice=new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
   if(D<0)return '<div class="plan"><div><p class="big"><b>Your exam date has passed.</b></p><p>It was set to '+esc(nice)+'. Set a new date if you are sitting again, or clear it.</p></div><button class="btn" data-open="set">Change the date</button></div>';
-  let unseen=0; S.data.forEach(c=>DIRS.forEach(d=>{ if(!getS(c.id,d))unseen++; }));
-  const cur=npd(), fin=unseen?Math.ceil(unseen/cur):0, room=Math.max(1,D-14), need=unseen?Math.ceil(unseen/room):0, tight=unseen&&fin>room;
+  const P=paceInfo(), {unseen,cur,fin,need,catchup}=P, tight=P.state==='tight', cu=catchup?' after '+catchup+' day'+(catchup===1?'':'s')+' catching up on due cards':'';
   const phase=D===0?'Today is the day. Trust your preparation, answer in full sentences and name your studies.':D<=7?'Last week: due cards, Rapid fire and the section summaries. Do not start new material.':D<=28?'Final month: sit a full exam day each week and drill the citations it flags.':D<=84?'Add one mock case a week in exam mode on top of your daily cards.':'Build the base: one lesson a day plus your daily cards.';
   let h='<div class="plan"><div><p class="big"><b>'+(D===0?'Exam day':D+' day'+(D===1?'':'s')+' to your exam')+'</b> <span class="soft" style="font-size:15px">· '+esc(nice)+'</span></p><p>'+phase+'</p><p class="soft" style="margin-top:4px">';
   if(!unseen)h+='You have seen every card. Keep up the reviews.';
-  else if(tight)h+=unseen+' cards not seen yet. At '+cur+' new a day that takes '+fin+' days, which leaves too little time for review. You need about '+need+' a day to finish two weeks before the exam.';
-  else h+=unseen+' cards not seen yet. At '+cur+' new a day you will have seen them all in '+fin+' days, with '+(D-fin)+' days left for review.';
-  h+='</p></div>'+(tight&&need<=80?'<button class="btn" data-pace="'+need+'">Set '+need+' new cards a day</button>':'<button class="btn" data-open="set">Change</button>')+'</div>'; return h; }
+  else if(P.state==='late')h+=unseen+' cards not seen yet. This close to the exam, due cards and the citations you half know are worth more than new ones. If you add new cards, take them from your weakest section.';
+  else if(tight)h+=unseen+' cards not seen yet. At '+cur+' new a day'+cu+', that takes '+fin+' days, which leaves under two weeks for review. You need about '+need+' new a day to finish two weeks before the exam.';
+  else h+=unseen+' cards not seen yet. At '+cur+' new a day'+cu+', you will have seen them all in '+fin+' days, with '+(D-fin)+' days left for review.';
+  h+='</p></div>'+(tight&&need>cur&&need<=80?'<button class="btn" data-pace="'+need+'">Set '+need+' new cards a day</button>':'<button class="btn" data-open="set">Change</button>')+'</div>'; return h; }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-pace]'); if(t){ setSet('npd',+t.dataset.pace); toast('New cards set to '+t.dataset.pace+' a day.'); render(); } });
 
 /* ---------- lesson extras ---------- */
