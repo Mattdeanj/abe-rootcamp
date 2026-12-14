@@ -11189,7 +11189,6 @@
     "followup": "Why must extraoral time be kept short?",
     "fkey": [
      "PDL cells on the root die as the root dries, and dead PDL leads to replacement resorption (ankylosis)",
-     "Keep the root moist and touch only the crown; keep the time out of the mouth as short as possible",
      "Dry time over 60 minutes predicts replacement resorption in avulsion"
     ],
     "fcites": [
@@ -12082,12 +12081,10 @@
     "followup": "What would a J-shaped radiolucency suggest?",
     "fkey": [
      "A vertical root fracture, as the bone loss runs along the side of the root to the apex",
-     "Like a 'halo' around the root, it is a sign of fracture, not a typical endodontic lesion",
-     "A fracture only shows on film if the beam is nearly parallel to it"
+     "Like a 'halo' around the root, it is a sign of fracture, not a typical endodontic lesion"
     ],
     "fcites": [
-     "S02-016",
-     "S01-012"
+     "S02-016"
     ]
    },
    {
@@ -13550,12 +13547,9 @@
     "followup": "How would you use a diagnostic block to localize pain?",
     "fkey": [
      "Numb the suspect tooth first",
-     "If pain doesn't go, it isn't coming from that tooth",
-     "Cardiac pain isn't relieved by local anaesthesia"
+     "If pain doesn't go, it isn't coming from that tooth"
     ],
-    "fcites": [
-     "S03-013"
-    ]
+    "fcites": []
    },
    {
     "n": 3,
@@ -13751,13 +13745,11 @@
     ],
     "followup": "What would you do if he had already had root canal treatment for this pain?",
     "fkey": [
-     "Persistent pain after RCT may be non-odontogenic",
      "Rule out a cardiac cause first",
      "Don't treat further without a clear dental cause"
     ],
     "fcites": [
-     "S04-009",
-     "S08-017"
+     "S04-009"
     ]
    },
    {
