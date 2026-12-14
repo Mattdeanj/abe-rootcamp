@@ -137,7 +137,7 @@ def more3(Q,S):
    "What HbA1c would make you delay elective treatment?"),
  S(4,[Q("What is your diagnosis?",["Previously treated #19","Symptomatic apical periodontitis"],["S04-001"]),
       Q("Why has the treatment failed?",["Persistent intraradicular infection in the untreated MM canal and short, poorly filled mesial canals","Less often: extraradicular infection or a cyst"],["S05-007","S05-005"])],
-   "Which bacteria are typical of persistent infection?"),
+   "Why can one missed canal cause failure when the others are well filled?"),
  S(5,[Q("Which organism is linked to persistent infection?",["Enterococcus faecalis: survives high pH and starvation, invades tubules","Mixed flora with fewer species than primary infection"],["S05-008","S05-005"]),
       Q("Can a crown with good margins still leak?",["Yes, but coronal seal is good here; the missed canal is the more likely cause","Coronal leakage is a cause of failure when margins are poor"],["S06-016","S09-022"])],
    "What role does coronal leakage play in failure?"),

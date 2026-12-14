@@ -56,7 +56,7 @@ def more4(Q,S):
    "What would you do for #10?"),
  S(3,[Q("Does he need antibiotics?",["No: localized fluctuant swelling in a healthy patient","Drain and clean the canal"],["S07-016","S07-028","S07-029"]),
       Q("Any medical considerations?",["Healthy adolescent; consent from a parent"],["S03-017"])],
-   "When would antibiotics be indicated here?"),
+   "If the swelling spreads despite drainage, what would you prescribe and for how long?"),
  S(4,[Q("What is your diagnosis?",["Pulp necrosis","Acute apical abscess","Dens invaginatus, Oehlers type II"],["S04-001","S07-007"]),
       Q("What else would you consider for the radiolucency?",["Non-endodontic lesion only if the pulp were vital","Tests and history support an endodontic cause"],["S04-007"])],
    "What does Oehlers type I mean?"),

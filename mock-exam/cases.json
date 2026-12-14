@@ -3348,15 +3348,15 @@
       ]
      }
     ],
-    "followup": "What does a perforation do to the prognosis?",
+    "followup": "How does a lesion before treatment change the prognosis?",
     "fkey": [
-     "Perforation repaired with MTA has good healing",
-     "Delayed repair and large size worsen prognosis",
-     "Bacterial contamination before sealing is the main risk"
+     "A periapical lesion before treatment lowers the chance of healing (Ng 2011; de Chevigny 2008)",
+     "Keeping patency, filling to length and a good coronal restoration improve the odds (Ng 2011)",
+     "Functional retention stays high even when complete healing is slower (about 95%, de Chevigny 2008)"
     ],
     "fcites": [
-     "S08-010",
-     "S08-011"
+     "S09-001",
+     "S09-004"
     ]
    },
    {
@@ -5726,15 +5726,14 @@
       ]
      }
     ],
-    "followup": "Which bacteria are typical of persistent infection?",
+    "followup": "Why can one missed canal cause failure when the others are well filled?",
     "fkey": [
-     "Gram-positive facultative bacteria, especially Enterococcus faecalis",
-     "Fewer species than in primary infection",
-     "Fungi such as Candida may be present"
+     "Persistent lesions are caused mainly by infection left inside the canal system (Nair 2006)",
+     "An untreated canal keeps bacteria and their products next to the apex, whatever the quality of the other fillings",
+     "Find it before retreatment: CBCT and the microscope, then clean and fill it"
     ],
     "fcites": [
-     "S05-005",
-     "S05-008"
+     "S05-007"
     ]
    },
    {
@@ -7137,14 +7136,14 @@
       ]
      }
     ],
-    "followup": "When would antibiotics be indicated here?",
+    "followup": "If the swelling spreads despite drainage, what would you prescribe and for how long?",
     "fkey": [
-     "Only if there are systemic signs: fever, malaise, spreading swelling or lymph nodes",
-     "A localized swelling needs drainage and disinfection, not antibiotics",
-     "Amoxicillin first choice in a healthy child"
+     "Antibiotics only as an adjunct once the infection spreads or he has systemic signs; drainage and disinfection stay the main treatment",
+     "Amoxicillin first line (penicillin VK an alternative) for 3-7 days, dosed for his weight",
+     "Add clavulanate or metronidazole if there is no improvement (AAE 2017)"
     ],
     "fcites": [
-     "S07-016",
+     "S07-029",
      "S07-028"
     ]
    },

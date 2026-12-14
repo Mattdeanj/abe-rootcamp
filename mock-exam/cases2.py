@@ -113,7 +113,7 @@ def more(Q,S):
    "How does the location of a perforation change its prognosis?"),
  S(9,[Q("What is the prognosis if you find and treat the canal?",["Similar to other teeth with a lesion: initial treatment succeeds about 83-89% (Ng 2011)","Lower if the canal cannot be negotiated to length"],["S09-001","S09-004"]),
       Q("What if you treated it surgically instead?",["Endodontic microsurgery healed about 94% in a meta-analysis, against 59% for traditional surgery (Setzer 2010)","Surgery seals the apex but leaves the uncleaned canal; choose it when the canal cannot be found safely"],["S09-008"])],
-   "What does a perforation do to the prognosis?"),
+   "How does a lesion before treatment change the prognosis?"),
  S(10,[Q("How would you evaluate healing?",["Radiographs at 6 and 12 months; continue up to 4 years if healing is incomplete"],["S10-004","S10-001"]),
        Q("Would you check the neighbours?",["Yes, #7 and #9 were exposed to the same trauma"],[])],
    "How long can periapical healing take?")]})
