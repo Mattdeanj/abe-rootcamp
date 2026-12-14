@@ -1514,8 +1514,9 @@ function rfScore(c,ans){ const t=fold(ans).replace(/[^a-z0-9 ]/g,' '), words=t.s
   const hitName=names.some(n=>words.includes(n)||(n.length>=6&&words.some(w=>lev(w,n)<=(n.length>=9?2:1))));
   const hitYear=words.includes(String(c.year).slice(0,4))||(t.includes(String(c.year).slice(2,4))&&/\b(19|20)?\d\d\b/.test(t)&&words.includes(String(c.year).slice(2,4)));
   return hitName?(hitYear?2:1):0; }
-function rfStart(){ RE_SAID=''; const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n);
-  RS.run={items:pick.map(c=>({id:c.id,w:Math.random()<.35&&c.cite_when?'w':'f'})),i:0,ans:pick.map(()=>null),draft:'',t0:Date.now(),done:false}; rfSpeak(); render(); rfTick(); }
+function rfStart(){ RE_SAID=''; const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n); /* job 158: 10, 20 or 30 questions */
+  RS.run={items:pick.map(c=>({id:c.id,w:Math.random()<.35&&c.cite_when?'w':'f'})),i:0,ans:pick.map(()=>null),draft:'',t0:Date.now(),done:false}; rfSpeak(); render(); rfTick(); rfAnnounce(); }
+function rfAnnounce(){ const R=RS.run,c=rfCur(); if(!c||RS.voice&&XS.tts)return; announce('Question '+(R.i+1)+' of '+R.items.length+'. '+rfPrompt(c,R.items[R.i].w)); }
 function rfCur(){ const R=RS.run; return R&&S.data.find(c=>c.id===R.items[R.i].id); }
 /* 'which study would you cite here?' prompts: a few cite-when notes name another study or the answer's own year, which gives it away (job 104) */
 const WQ={'S01-007':'Whenever you order or defend a CBCT.','S01-017':'When a film looks normal despite symptoms, or when a lesion looks different on an angled view.','S02-004':'When asked about the limitations of pulp testing.',
@@ -1527,13 +1528,14 @@ function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.spea
 function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} const bi=$('rbari'); if(bi){ bi.style.width=Math.max(0,Math.min(100,(20000-(Date.now()-R.t0))/200))+'%'; bi.classList.toggle('low',left<=5); } if(left<=0)rfCheck(); },250); }
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
   const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
-function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();rfTick();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); } }
+function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); announce('Round done: '+pts+' of '+R.items.length*2+' points.'); } }
 /* job 128/132: a prompt over 200 characters drops to body-size type (flashcards, Listen, Rapid fire) */
 function promptP(t){ return '<p class="prompt'+(t.replace(/<[^>]+>/g,'').length>200?' long':'')+'">'+t+'</p>'; }
 function vRapid(){ const R=RS.run;
   if(!R||R.done){ let h='<p class="note" style="margin:0 0 14px;font-size:16px;max-width:760px">Examiners expect you to name the study fast. You hear or read a finding, then have 20 seconds to say the author and year. Two points for author and year, one for the author alone.</p>';
     h+='<div class="bar" style="margin-top:0"><select id="rsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===RS.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select>'+(XS.tts?'<label><input type="checkbox" id="rvoice"'+(RS.voice?' checked':'')+'> Read questions aloud</label>':'')+'</div>';
-    h+='<div class="act"><button class="btn main" data-r="start">Start 10 questions</button></div>';
+    h=h.replace('</div>','<select id="rn" aria-label="Round length">'+[10,20,30].map(k=>'<option value="'+k+'"'+(k===RS.n?' selected':'')+'>'+k+' questions (about '+Math.round(k*25/60)+' min)</option>').join('')+'</select></div>');
+    h+='<div class="act"><button class="btn main" data-r="start">Start '+RS.n+' questions</button></div>';
     const m=S.meta.rapid; if(m)h+='<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>';
     if(R&&R.done){ const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0), full=R.ans.filter(x=>x&&x.s===2).length, miss=R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>S.data.find(c=>c.id===it.id)).filter(Boolean);
       let rows='<details class="xcase" style="margin-top:14px"><summary>Question by question</summary><ol class="rres">';
@@ -1542,7 +1544,7 @@ function vRapid(){ const R=RS.run;
       // job 137: the result comes first, the setup for the next round after it
       h=roundEnd({key:'rapid',title:'Round done: '+pts+' of '+R.items.length*2+' points',stats:[[full,'named with the year'],[R.ans.filter(x=>x&&x.s===1).length,'author only'],[miss.length,'to drill']],
         miss,missLabel:'Not named in full',allRight:'Every study named with its year.',
-        buttons:[miss.length?'<button class="btn main" data-r="drill">Drill the '+miss.length+' I missed</button>':''],more:rows})+'<h3 style="margin:22px 0 8px">Next round</h3>'+(miss.length?h.replace('<button class="btn main" data-r="start">Start 10 questions</button>','<button class="btn" data-r="start">Start 10 questions</button>'):h); }
+        buttons:[miss.length?'<button class="btn main" data-r="drill">Drill the '+miss.length+' I missed</button>':''],more:rows})+'<h3 style="margin:22px 0 8px">Next round</h3>'+(miss.length?h.replace('<button class="btn main" data-r="start">','<button class="btn" data-r="start">'):h); }
     if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type instead.</p>';
     return h; }
   const c=rfCur(), it=R.items[R.i], A=R.ans[R.i];
@@ -1558,7 +1560,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-r]'); if
   else if(x==='speak')rfSpeak();
   else if(x==='drill'){ S.deck={title:'Rapid fire misses',ids:R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>it.id)}; S.cur=null;S.quiz=null;S.shown=false;S.test=null; location.hash='cards'; }
   else if(x==='mic'){ const d=XS.dict; if(!d)return; if(XS.listening){d.stop().catch(()=>{});return;} d.start().catch(err=>{ if(err&&err.code==='not_granted')XS.dict=null; XS.listening=false; render(); }); } });
-$('view').addEventListener('change',e=>{ if(e.target.id==='rsec')RS.sec=+e.target.value; if(e.target.id==='rvoice')RS.voice=e.target.checked; if(e.target.id==='shsec'){SH.sec=+e.target.value;render();} });
+$('view').addEventListener('change',e=>{ if(e.target.id==='rsec')RS.sec=+e.target.value; if(e.target.id==='rvoice')RS.voice=e.target.checked; if(e.target.id==='rn'){RS.n=+e.target.value;render();const r=document.getElementById('rn');if(r)r.focus();} if(e.target.id==='shsec'){SH.sec=+e.target.value;render();} });
 $('view').addEventListener('input',e=>{ if(e.target.id==='rans'&&RS.run)RS.run.draft=e.target.value; });
 document.addEventListener('keydown',e=>{ if(S.tab!=='rapid'||!RS.run||RS.run.done||e.key!=='Enter'||e.shiftKey)return; const R=RS.run;
   if(!R.ans[R.i]&&e.target.id==='rans'){e.preventDefault();rfCheck();} else if(R.ans[R.i]&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();rfNext();} });
@@ -1830,14 +1832,14 @@ function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms; const iv=setIn
 async function lnSay(text,R){ if(R.stop||R.skip)return;
   if(XS.tts&&!R.mute){ try{ await XS.tts.speak(text,{rate:1}); return; }catch(e){ if(R.stop||R.skip)return; if(e&&e.code==='not_granted'){ XS.tts=null; R.mute=true; } else if(e&&e.code==='rate_limited'){ await lnWait(4000,R); } } }
   await lnWait(Math.min(12000,1500+text.length*60),R); }
-async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.jump=false; R.phase='q'; lnDraw();
+async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.jump=false; R.phase='q'; lnDraw(); if(R.mute)announce((R.i+1)+' of '+R.ids.length+'. Which study? '+plainMask(c,c.finding,'blank'));
     await lnSay((R.i?'Next. ':'')+'Which study? '+plainMask(c,c.finding,'blank'),R);
     if(!R.stop&&!R.skip){ R.phase='t'; R.left=LN.gap; lnDraw(); await lnWait(LN.gap*1000,R,true); }
     if(R.jump&&!R.stop){ R.skip=false; R.jump=false; }
-    if(!R.stop&&!R.skip){ R.phase='a'; lnDraw(); await lnSay(sayName(c)+'.',R); }
+    if(!R.stop&&!R.skip){ R.phase='a'; lnDraw(); if(R.mute)announce('The answer: '+sayName(c)+'.'); await lnSay(sayName(c)+'.',R); }
     if(!R.stop&&!R.skip)await lnWait(1800,R);
     if(!R.stop)R.i+=R.back?-1:1; R.back=false; if(R.i<0)R.i=0; }
-  if(!R.stop)R.done=true; if(LN.run===R&&S.tab==='listen')render(); }
+  if(!R.stop){ R.done=true; announce('Session done: '+R.ids.length+' citations heard.'); } if(LN.run===R&&S.tab==='listen')render(); }
 function lnStart(){ const pool=lnPool().map(c=>c.id); if(!pool.length)return; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
   lnStop(); const R={ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); lnLoop(R); }
 function lnStop(){ const R=LN.run; if(R&&!R.done){ R.stop=true; if(XS.tts)try{XS.tts.stop();}catch(e){} } LN.run=null; }
