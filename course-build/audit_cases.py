@@ -24,3 +24,17 @@ for K in cs:
 print('Repeated follow-ups:'); [print(' ', ids, t) for t, ids in fu.items() if len(ids) > 1]
 print('Very short model answers:'); [print(' ', *x) for x in short]
 print('Cites with no word overlap (check by hand):', len(weak)); [print(' ', *x) for x in weak]
+
+# Job 156: a percentage in a model answer must appear in one of its cited findings (patient values like HbA1c excepted).
+PCT = re.compile(r'(\d+(?:\.\d+)?)\s*%')
+unbacked = []
+for K in cs:
+    for s in K['sections']:
+        items = [(q['key'], q['cites']) for q in s['questions']] + ([(s['fkey'], s.get('fcites', []))] if s.get('fkey') else [])
+        for keys, cites in items:
+            src = ' '.join(M[c]['finding'] + ' ' + M[c]['cite_when'] for c in cites if c in M)
+            for k in keys:
+                if re.search(r'HbA1c|mepivacaine|lidocaine|articaine|chlorhexidine|hypochlorite|EDTA', k, re.I): continue
+                for m in PCT.finditer(k):
+                    if m.group(1) not in src and str(round(float(m.group(1)))) not in src: unbacked.append((K['id'], s['n'], k[:90]))
+print('Percentages not found in the cited findings (check by hand):', len(unbacked)); [print(' ', *x) for x in unbacked]

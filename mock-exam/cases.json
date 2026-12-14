@@ -5692,7 +5692,7 @@
     ],
     "followup": "What HbA1c would make you delay elective treatment?",
     "fkey": [
-     "There is no fixed cut-off; many clinicians defer elective surgery above about 8-9%, or if glucose is out of range on the day",
+     "There is no fixed cut-off; postpone elective surgery when control is poor or the glucose reading on the day is out of range",
      "His 6.8% is acceptable",
      "Poor control lowers the odds of a lesion healing"
     ],
@@ -8222,7 +8222,7 @@
     ],
     "followup": "What HbA1c would make you delay surgery?",
     "fkey": [
-     "There is no fixed cut-off; many defer elective surgery above about 8-9%",
+     "There is no fixed cut-off; judge overall control and the glucose reading on the day",
      "His 7.4% is acceptable",
      "Check that he has eaten and taken his medication, and his glucose on the day"
     ],
@@ -13223,7 +13223,7 @@
       ]
      },
      {
-      "q": "Would you prescribe antibiotics? Why or why not?",
+      "q": "Her mother asks for antibiotics to cover the extraction. Do you prescribe them?",
       "key": [
        "Not routinely needed; localized infection removed with the tooth"
       ],
@@ -13436,7 +13436,7 @@
     ],
     "followup": "What would you tell the parents about long-term outcome?",
     "fkey": [
-     "Survival is about 97% at 10 years",
+     "Survival is about 96% at 10 years (about 97-98% at 1 and 5 years)",
      "Yearly risk of ankylosis or root resorption is about 2-3%",
      "It keeps bone for a future implant if needed"
     ],
@@ -14605,7 +14605,7 @@
       ]
      },
      {
-      "q": "Would you prescribe antibiotics? Why or why not?",
+      "q": "He has read that antibiotics settle a toothache. Would you prescribe them?",
       "key": [
        "No: irreversible pulpitis is not an indication"
       ],
@@ -14956,7 +14956,7 @@
       ]
      },
      {
-      "q": "Would you prescribe antibiotics? Why or why not?",
+      "q": "Would you give him a systemic antibiotic after this intrusion? When might you?",
       "key": [
        "Not routine for intrusion; consider for contaminated soft tissue"
       ],
@@ -15307,7 +15307,7 @@
       ]
      },
      {
-      "q": "Would you prescribe antibiotics? Why or why not?",
+      "q": "She asks for antibiotics to calm the tooth while she waits for treatment. Would you prescribe them?",
       "key": [
        "No: not indicated for pulpitis"
       ],
@@ -16001,7 +16001,7 @@
       ]
      },
      {
-      "q": "Would you prescribe antibiotics? Why or why not?",
+      "q": "His parents ask whether a course of antibiotics could clear the lesion instead of more treatment. What do you tell them?",
       "key": [
        "No systemic antibiotics for a localized chronic infection"
       ],
@@ -17052,7 +17052,7 @@
       ]
      },
      {
-      "q": "Would you prescribe antibiotics? Why or why not?",
+      "q": "Her physician suggests a course of antibiotics to clear the shadow. Do you agree?",
       "key": [
        "No: there is no spreading infection or systemic involvement",
        "Antibiotics do not treat pulpitis, apical periodontitis or a localized abscess (ADA 2019)"
