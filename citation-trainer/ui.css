@@ -301,3 +301,6 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 .rend .sessn{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
 .rend h2:focus{outline:none}
 .rend .rres{margin-top:10px}
+
+/* job 140: film citations as a list */
+.xcites{list-style:none;padding:0;margin:4px 0 12px;font-size:15px}.xcites li{padding:3px 0;line-height:1.4}.xcites .clink{min-height:24px}

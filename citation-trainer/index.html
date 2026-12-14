@@ -811,7 +811,7 @@ function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[X
   let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown,'',true)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';
   else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
-    h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="note">Cite: '+cs.map(c=>clink(c)+' ('+esc(c.topic)+')').join('; ')+'</p>';
+    h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="lbl2">Cite</p><ul class="xcites">'+cs.map(c=>'<li>'+clink(c)+' <span class="soft">· '+esc(c.topic)+'</span></li>').join('')+'</ul>'; /* job 140: one study per line, no ragged wrap on phones */
     h+='<div class="act"><button aria-pressed="'+(xm[x.id]===1)+'" class="btn'+(xm[x.id]===1?' main':'')+'" data-xr="got">I got it</button><button aria-pressed="'+(xm[x.id]===0)+'" class="btn'+(xm[x.id]===0?' main':'')+'" data-xr="miss">I missed parts</button></div>'; }
   h+='<div class="act"><button class="btn" data-xr="prev"'+(XR.i?'':' disabled')+'>Previous</button><button class="btn" data-xr="next"'+(XR.i<XR.items.length-1?'':' disabled')+'>Next film</button></div></section></div></article>';
   const count=XR.items.filter(f=>xm[f.id]===1).length;
