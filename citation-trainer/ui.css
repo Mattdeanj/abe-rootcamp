@@ -317,3 +317,8 @@ details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp
 
 /* job 149 */
 .sessck{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--panel);font-size:15px}
+
+/* job 151: section summaries grouped by topic */
+.shjump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.shjump a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--panel)}.shjump a span{color:var(--soft);font-size:13px}.shjump a:hover{border-color:var(--gp)}
+.shg{scroll-margin-top:12px}.shg h3{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px}.shl{font-size:13px;font-weight:600;color:var(--gp)}
+.shlist p b:not(.sha){font-weight:700;color:var(--ink)}

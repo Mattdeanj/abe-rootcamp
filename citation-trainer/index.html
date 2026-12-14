@@ -1559,12 +1559,23 @@ document.addEventListener('keydown',e=>{ if(S.tab!=='rapid'||!RS.run||RS.run.don
 /* ---------- one-page section summaries ---------- */
 const SH={sec:1};
 function vSheets(){ const k=SH.sec, rows=S.data.filter(c=>c.section===k);
-  const nums=rows.filter(c=>/\d+(\.\d+)?\s?%|\d+ (years|months|weeks|minutes|mm)/.test(c.finding));
+  /* job 151: grouped by the lesson that teaches each study (same-section lessons first), numbers in bold, a jump list on top */
+  const numRe=/(\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?\s?(?:%|mm|years?|months?|weeks?|days?|minutes?|hours?|mg|Gy|micrometres))/g;
+  const bnum=t=>esc(t).replace(numRe,'<b>$1</b>');
+  const Ls=(S.lessons||[]).slice().sort((a,b)=>(a.section!==k)-(b.section!==k));
+  const G=new Map(); rows.forEach(c=>{ const l=Ls.find(l=>(l.cites||[]).includes(c.id)); const key=l?l.id:''; if(!G.has(key))G.set(key,{l,items:[]}); G.get(key).items.push(c); });
+  let groups=[...G.values()], other=[]; groups=groups.filter(g=>{ if(!g.l||g.items.length<2){other.push(...g.items);return false;} return true; }).sort((a,b)=>b.items.length-a.items.length);
+  if(other.length)groups.push({l:null,items:other});
+  const hasN=c=>{numRe.lastIndex=0; return numRe.test(c.finding);};
+  const gid=(g,i)=>'shg'+i;
   let h='<div class="bar noprint" style="margin-top:0"><select id="shsec" aria-label="Section">'+Object.entries(S.secs).map(([n,v])=>'<option value="'+n+'"'+(+n===k?' selected':'')+'>'+n+'. '+esc(v)+'</option>').join('')+'</select>'+printBtn('Print this page')+'</div>';
-  h+='<article class="sheet"><h2 style="margin:0">'+k+'. '+esc(S.secs[k])+'</h2><p class="note" style="margin:4px 0 12px">ABE Rootcamp section summary · '+rows.length+' citations</p>';
-  if(nums.length){ h+='<h3>Numbers to quote</h3><ul class="shnums">'+nums.map(c=>'<li><b>'+esc(c.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(c.year)+':</b> '+esc(c.finding)+'</li>').join('')+'</ul>'; }
-  h+='<h3>Every citation, and when to use it</h3><div class="shlist">'+rows.filter(c=>!nums.includes(c)).map(c=>'<p><b>'+esc(c.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(c.year)+'</b> · '+esc(c.topic)+'. '+esc(c.finding)+' <i>Use: '+esc(c.cite_when)+'</i></p>').join('')+'</div></article>';
+  h+='<article class="sheet"><h2 style="margin:0">'+k+'. '+esc(S.secs[k])+'</h2><p class="note" style="margin:4px 0 8px">ABE Rootcamp section summary · '+rows.length+' citations, grouped by topic. Numbers worth quoting are in bold.</p>';
+  if(groups.length>1)h+='<nav class="shjump noprint" aria-label="Topics in this section">'+groups.map((g,i)=>'<a href="#'+gid(g,i)+'" data-shj="'+gid(g,i)+'">'+esc(g.l?g.l.title:'Also in this section')+' <span>'+g.items.length+'</span></a>').join('')+'</nav>';
+  groups.forEach((g,i)=>{ const items=g.items.slice().sort((a,b)=>hasN(b)-hasN(a));
+    h+='<section class="shg" id="'+gid(g,i)+'"><h3>'+esc(g.l?g.l.title:'Also in this section')+(g.l?' <a class="shl noprint" href="#lesson-'+esc(g.l.id)+'">Lesson</a>':'')+'</h3><div class="shlist">'+items.map(c=>'<p><b class="sha">'+esc(c.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(c.year)+'</b> · '+esc(c.topic)+'. '+bnum(c.finding)+(c.verification==='memory'?' <span class="flag">Reference unconfirmed</span>':'')+' <i>Use: '+esc(c.cite_when)+'</i></p>').join('')+'</div></section>'; });
+  h+='</article>';
   return h; }
+$('view').addEventListener('click',e=>{ const a=e.target.closest('[data-shj]'); if(!a)return; e.preventDefault(); const t=$(a.dataset.shj); if(t){ t.scrollIntoView({block:'start',behavior:'smooth'}); t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); } }); /* in-page jump without changing the route */
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sh]'); if(t&&t.dataset.sh==='print'){ try{window.print();}catch(err){} } else if(t&&t.dataset.sh==='save')saveCopy(); });
 
 /* ---------- shell: grouped navigation, dialog, citation details, search, settings ---------- */
