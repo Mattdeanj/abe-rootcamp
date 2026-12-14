@@ -864,8 +864,11 @@ function vCards0(){
   if(!S.cur)S.cur=pick(false);
   if(!S.cur)return sessSummary()+emptyState('cards');
   const {c,d}=S.cur,s=getS(c.id,d);
-  let h='<div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act stk">';
-  if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small>Space</small></button>';
+  /* job 149: on a long queue, a break point every 25 cards with how it went and what is left */
+  const L=(S.sess&&S.sess.day===today())?S.sess.log:[]; let h='';
+  if(L.length&&L.length%25===0&&!S.shown){ const ok=L.filter(x=>x.g>0).length, left=queue().due.length; h+='<p class="sessck" role="status"><b>'+L.length+' cards done this session</b>, '+ok+' recalled. '+(left?left+' still due. A good place for a break: anything you leave stays due and comes first next time.':'Nothing else is due.')+'</p>'; }
+  h+='<div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div><div class="act stk">';
+  if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small class="kbd">Space</small></button>';
   else ['Again','Hard','Good','Easy'].forEach((n,g)=>{const x=next(s,g),ae=afterExam(x); h+='<button class="btn grade g'+g+'" data-g="'+g+'" aria-keyshortcuts="'+(g+1)+'" title="'+esc(n+': '+(x.i?'comes back '+dueDate(x):'comes back later in this session')+(ae?', after your exam date':''))+'">'+n+' <small><span class="kn">'+(g+1)+' · </span>'+dueWhen(x)+(ae?' <b class="aex">after exam</b>':'')+'</small></button>'});
   h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy'][S.undo.g]+', '+(S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)?'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(S.pics[c.id])+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>':'')+'<div class="cardtools">'+starBtn(c.id)+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">Details</button>':'')+'</div>';
   return h+'<p class="note">Say the answer out loud before you flip, the way you would to an examiner. Tap the card to flip it.</p>';

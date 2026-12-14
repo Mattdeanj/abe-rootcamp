@@ -314,3 +314,6 @@ details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp
 
 /* job 148 */
 .toans{display:none}@media(max-width:600px){#view:has(> #xcase[open])>.toans{display:inline-flex;order:-2;margin:0 0 12px;align-self:flex-start}}
+
+/* job 149 */
+.sessck{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:10px 14px;margin:0 0 12px;background:var(--panel);font-size:15px}
