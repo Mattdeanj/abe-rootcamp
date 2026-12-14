@@ -311,3 +311,6 @@ details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp
 
 /* job 146: a citation link inside running text was a 44 px button, which opened tall gaps between lines on phones; inline text links only need 24 px (WCAG 2.5.8) */
 .clink{min-height:24px}
+
+/* job 148 */
+.toans{display:none}@media(max-width:600px){#view:has(> #xcase[open])>.toans{display:inline-flex;order:-2;margin:0 0 12px;align-self:flex-start}}

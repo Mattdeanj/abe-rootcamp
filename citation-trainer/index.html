@@ -873,7 +873,10 @@ function vCards0(){
 // phones: the section and direction controls fold into one summary button (job 104)
 document.addEventListener('focusin',e=>{ if(e.target.matches?.('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.add('typing'); });
 document.addEventListener('focusout',e=>{ if(e.target.matches?.('textarea,input'))document.body.classList.remove('typing'); });
-document.addEventListener('focusin',e=>{ if((e.target.id==='rans'||e.target.id==='xans'||e.target.id==='spans')&&innerWidth<=600){ const f=$('xq')||document.querySelector('#view .film'); if(f)setTimeout(()=>f.scrollIntoView({block:'start',behavior:'smooth'}),250); } });
+document.addEventListener('focusin',e=>{ if((e.target.id==='rans'||e.target.id==='xans'||e.target.id==='spans')&&innerWidth<=600){ const t=e.target, f=$('xq')||document.querySelector('#view .film');
+  /* job 148: with the case details open the question sits above them, far from the box; scrolling to it hid the box being typed in */
+  if($('xcase')&&$('xcase').open&&t.id==='xans'){ setTimeout(()=>t.scrollIntoView({block:'center',behavior:'smooth'}),250); return; }
+  if(f)setTimeout(()=>f.scrollIntoView({block:'start',behavior:'smooth'}),250); } });
 function fsumSet(){ const b=$('fsum'); if(!b)return; const d={f:'Finding → study',s:'Study → finding',w:'Situation → study',b:'Mixed'}[S.dir]||'Mixed', o=$('filters').classList.contains('open');
   b.innerHTML=(S.sec?'Section '+S.sec+': '+esc(S.secs[S.sec]||''):'All sections')+(S.tab==='browse'?'':' · '+d)+' <span aria-hidden="true">'+(o?'▴':'▾')+'</span>'; b.setAttribute('aria-expanded',o); }
 document.addEventListener('click',e=>{ if(e.target.closest('#fsum')){ $('filters').classList.toggle('open'); fsumSet(); } });
@@ -1144,7 +1147,7 @@ function vSprint(){
   let h='<div class="xbar"><div><b>Section sprint</b><span class="soft"> · question '+(R.i+1)+' of '+R.items.length+'</span></div><div class="xdots" role="img" aria-label="Question '+(R.i+1)+' of '+R.items.length+'">'+R.items.map((_,j)=>'<i class="'+(j<R.i?'done':j===R.i?'on':'')+'"></i>').join('')+'</div><div><span class="soft">Time </span><b id="spclock">'+mmss(Date.now()-R.start)+'</b><span class="soft"> / 15:00</span> <button class="btn sm" data-sp="quit">Stop</button></div></div>';
   h+=caseBlock(x.K,false);
   h+='<div class="film" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+esc(x.K.title)+' · '+esc(x.K.teeth)+'</p><p class="prompt">'+esc(x.q.q)+'</p></div>';
-  if(!R.shown){ h+='<label class="hide" for="spans">Your answer</label><textarea id="spans" data-af rows="5" placeholder="Answer as you would to the examiner, and name the studies you would cite.">'+esc(a&&a.text||'')+'</textarea><div class="act"><button class="btn main" data-sp="show">Show the model answer <small>Ctrl + Enter</small></button><button class="btn" data-sp="pass">Pass</button></div>'; return h; }
+  if(!R.shown){ h+='<label class="hide" for="spans">Your answer</label><textarea id="spans" data-af rows="5" placeholder="Answer as you would to the examiner, and name the studies you would cite.">'+esc(a&&a.text||'')+'</textarea><div class="act"><button class="btn main" data-sp="show">Show the model answer <small class="kbd">Ctrl + Enter</small></button><button class="btn" data-sp="pass">Pass</button></div>'; return h; }
   if(a&&a.text)h+='<div class="xyours"><span class="lbl" style="color:var(--soft)">Your answer</span><p>'+esc(a.text)+'</p></div>';
   h+='<div class="xgrade"><p><b>Key points</b></p><ul class="ok">'+x.q.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>'+citeList(x.q.cites,'Citations to quote')+'<p style="margin-top:12px"><b>Score yourself:</b></p><div class="act" style="margin-top:6px">'+SCORE.map((n,sc)=>'<button class="btn sm" data-sp="score" data-s="'+sc+'"'+(a&&a.s===sc?' aria-pressed="true"':'')+'>'+sc+' · '+n+'</button>').join('')+'</div></div>';
   return h; }
@@ -1295,8 +1298,9 @@ function vExam(){
   if(E.caseOpen&&!A)h+='<button class="btn sm phq" data-x="toq">Skip to the question ↓</button>';
   h+=caseBlock(K,E.caseOpen);
   h+='<div class="film" id="xq" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+(it.kind==='f'?'Examiner follow-up':it.kind==='p'?'Examiner probes further (not scored)':'Question '+it.n+' of '+it.of)+'</p><p class="prompt">'+esc(it.q)+'</p>'+(XS.tts?'<button class="btn sm ghost" data-x="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
+  if(!A&&E.caseOpen)h+='<button class="btn sm toans" data-x="toans">Write your answer ↓</button>'; /* job 148: phones, case details open */
   if(!A){ h+='<label class="hide" for="xans">Your answer</label><textarea id="xans" data-af rows="6" placeholder="Answer as you would to the examiner. Name the studies you would cite.">'+esc(E.draft)+'</textarea><p class="note" id="xpart" style="margin-top:4px">'+esc(XS.partial)+'</p>';
-    h+='<div class="act stk">'+(XS.dict?'<button class="btn" data-x="mic" id="xmic">'+(XS.listening?'Stop listening':'Speak my answer')+'</button>':'')+'<button class="btn main" data-x="submit">Submit answer <small>Ctrl + Enter</small></button><button class="btn" data-x="pass">Pass</button></div>';
+    h+='<div class="act stk">'+(XS.dict?'<button class="btn" data-x="mic" id="xmic">'+(XS.listening?'Stop listening':'Speak my answer')+'</button>':'')+'<button class="btn main" data-x="submit">Submit answer <small class="kbd">Ctrl + Enter</small></button><button class="btn" data-x="pass">Pass</button></div>';
     if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type here instead.</p>';
     return h; }
   h+='<div class="xyours"><span class="lbl" style="color:var(--soft)">Your answer</span><p>'+(A.text?esc(A.text):'<i>Passed</i>')+'</p></div>';
@@ -1352,11 +1356,11 @@ async function exGrade(qi){
    '\n\nCANDIDATE ANSWER (may be transcribed speech; ignore filler words and transcription errors):\n"""'+A.text.slice(0,4000)+'"""'+
    '\n\nScore 0 to 3 on this rubric. '+[3,2,1,0].map(s=>s+' = '+rubDesc(s)).join(' ')+' A statement that could harm the patient means 0 however much else is right. Credit correct points phrased differently and other correct, relevant citations not on the list. Do not credit a citation whose finding the candidate states wrongly.'+
    '\n\nReturn only JSON with these keys: "score" (integer 0-3), "hit" (key points covered, short phrases), "missed" (expected key points not covered, copied from the list above, most important first), "wrong" (incorrect or unsafe statements, may be empty), "cites_credited" (studies the candidate cited correctly, as "Author year"), "cites_missed" (ids from the citation list worth adding, e.g. "S03-018"), "feedback" (at most 50 words, second person, direct: first what earned this score, then the one change that would raise it by a point), "probe" (one short follow-up question an examiner would ask to test the weakest part of this answer, or "").';
-  try{ const v=await XS.sample.json(prompt,{modelTier:'default'});
+  try{ const v=await Promise.race([XS.sample.json(prompt,{modelTier:'default'}),new Promise((_,rj)=>setTimeout(()=>rj(Object.assign(new Error('timeout'),{code:'timeout'})),90000))]); /* job 148: a grader that never answers no longer leaves 'Grading…' forever */
     const arr=x=>Array.isArray(x)?x.filter(y=>typeof y==='string').slice(0,10):[];
     let s=parseInt(v&&v.score,10); if(!(s>=0&&s<=3))s=1; if(s===3&&arr(v.wrong).length)s=2; // an incorrect statement rules out 'excellent'
     A.grade={score:s,hit:arr(v.hit),missed:arr(v.missed),wrong:arr(v.wrong),cites_credited:arr(v.cites_credited),cites_missed:arr(v.cites_missed),feedback:typeof v.feedback==='string'?v.feedback.slice(0,600):'',probe:typeof v.probe==='string'?v.probe.slice(0,300):''};
-  }catch(e){ if(e&&e.code==='not_granted'){XS.sample=null; A.self=true;} else A.err=e&&e.code==='rate_limited'?'Grading is busy right now. Wait a moment and try again.':'Grading did not work this time.'; }
+  }catch(e){ if(e&&e.code==='not_granted'){XS.sample=null; A.self=true;} else A.err=e&&e.code==='rate_limited'?'Grading is busy right now. Wait a moment and try again.':e&&e.code==='timeout'?'Grading is taking too long. Try again, or grade it yourself.':'Grading did not work this time.'; }
   A.pending=false; exSave(); if(XS.day&&XS.day.done)dayStore(); if(S.tab==='exam')render(); }
 function exSubmit(pass){
   const E=XS.ex; if(!E||E.ans[E.qi])return; stopMic();
@@ -1400,7 +1404,7 @@ function exReport(E,K){
   h+='<div class="act"><button class="btn main" data-x="again">Try another case</button></div></article>';
   return h; }
 function stopMic(){ if(XS.dict&&XS.listening){ XS.dict.stop().catch(()=>{}); } }
-function exUpdateDraft(t){ const E=XS.ex; if(!E)return; E.draft=t; const b=$('xans'); if(b&&b.value!==t)b.value=t; }
+function exUpdateDraft(t){ const E=XS.ex; if(!E)return; E.draft=t; const b=$('xans'); if(b&&b.value!==t)b.value=t; exSave(); }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data-xm]'); if(!t)return;
   if(t.dataset.xm){XS.mode=t.dataset.xm;render();return;}
   const x=t.dataset.x, E=XS.ex;
@@ -1409,6 +1413,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
   else if(x==='resume'){ try{XS.ex=JSON.parse(LSX.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
   else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render();} else {XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render();} }
   else if(x==='again'){ XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
+  else if(x==='toans'){ const b=$('xans'); if(b){ b.focus({preventScroll:true}); b.scrollIntoView({block:'center',behavior:'smooth'}); } }
   else if(x==='toq'){ const q=$('xq'); if(q)q.scrollIntoView({block:'start',behavior:'smooth'}); }
   else if(x==='daystart')dayStart();
   else if(x==='dayresume'){ try{ XS.day=JSON.parse(LSX.getItem(LS+'-day')); const D=XS.day; XS.ex=D.exs[D.i]; if(!XS.ex){dayOpen();return;} D.exs.forEach(E=>E&&E.items.forEach((it,i)=>{const A=E.ans[i]; if(A&&A.pending){A.pending=false; const keep=XS.ex; XS.ex=E; exGrade(i); XS.ex=keep;}})); }catch(e){XS.day=null;} render(); }
@@ -1440,7 +1445,8 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
     if(XS.listening){ d.stop().catch(()=>{}); return; }
     d.start().catch(err=>{ if(err&&err.code==='not_granted'){XS.dict=null;} XS.listening=false; render(); }); }
 });
-$('view').addEventListener('input',e=>{ if(e.target.id==='xans'&&XS.ex)XS.ex.draft=e.target.value; });
+let draftT=0; $('view').addEventListener('input',e=>{ if(e.target.id==='xans'&&XS.ex){ XS.ex.draft=e.target.value; clearTimeout(draftT); draftT=setTimeout(exSave,600); } }); /* job 148: a half-typed answer survives a reload */
+addEventListener('pagehide',()=>{ if(XS.ex&&!XS.ex.done){ const b=$('xans'); if(b)XS.ex.draft=b.value; exSave(); } });
 $('view').addEventListener('change',e=>{ if(e.target.id==='xvoice')XS.voice=e.target.checked; });
 $('view').addEventListener('toggle',e=>{ if(e.target.id==='xcase'&&XS.ex)XS.ex.caseOpen=e.target.open; },true);
 document.addEventListener('keydown',e=>{ if(S.tab!=='exam'||!XS.ex||XS.ex.done)return;
