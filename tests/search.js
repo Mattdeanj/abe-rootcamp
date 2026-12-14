@@ -4,8 +4,19 @@ const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '../citation-trainer/index.html'), 'utf8');
 const line = a => { const i = html.indexOf(a); if (i < 0) throw new Error('missing ' + a); return html.slice(i, html.indexOf('\n', i)); };
 const src = line('const fold=') + '\n' + line('function wpos(') + '\n' + html.slice(html.indexOf('const SALIAS='), html.indexOf('function searchHits('));
-const { citeRank, fold } = new Function(src + ';return {citeRank,fold};')();
-const D = JSON.parse(fs.readFileSync(path.join(__dirname, '../citation-trainer/citations.json'), 'utf8'));
+const { citeRank, sRank, fold } = new Function(src + ';return {citeRank,sRank,fold};')();
+const J = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../citation-trainer/' + f), 'utf8'));
+const D = J('citations.json');
+const X = J('xray.json');
+const A = { lesson: J('lessons.json'), mock: J('exam_cases.json'), drill: J('cases.json'), film: Array.isArray(X) ? X : X.items };
+// other kinds: [query, kind, id of the first result (lessons and mocks by id, drills and films by title start)]
+const other = [
+  ['avulsion', 'lesson', 'trauma'], ['avulsion', 'mock', 'm15'], ['knocked out', 'mock', 'm03'], ['avulsion', 'drill', 'Avulsed incisor'],
+  ['cracked', 'lesson', 'endoperio'], ['cracked', 'mock', 'm11'], ['cracked', 'drill', 'Biting pain, cracked'],
+  ['resorption', 'lesson', 'resorption'], ['CBCT', 'lesson', 'cbct'], ['CBCT', 'drill', 'Is a CBCT worth'],
+  ['pulpotomy', 'lesson', 'vpt'], ['regenerative', 'lesson', 'regen'], ['sinus', 'film', 'Sinus floor'],
+  ['retreatment', 'lesson', 'retreat'], ['flare-up', 'drill', 'Will it flare up'], ['#30', 'mock', 'm01'],
+];
 const first = {
   'Kakehashi': 'S05-001', 'Ng 2011': 'S09-001', 'Sjogren': 'S06-014', 'Sjögren 1997': 'S09-026', 'Cvek': 'S06-020',
   'Andreasen 2002': 'S07-022', 'Siqueira': 'S07-020', 'Kulild': 'S07-005', 'Seltzer': 'S02-004', 'Bender': 'S01-001',
@@ -21,7 +32,12 @@ const bad = [];
 const run = q => citeRank(D, fold(q).split(/\s+/).filter(Boolean)).map(c => c.id);
 for (const [q, id] of Object.entries(first)) { const r = run(q); if (r[0] !== id) bad.push(`"${q}" first ${r[0] || 'nothing'}, want ${id}`); }
 for (const [q, id] of Object.entries(top3)) { const r = run(q); if (!r.slice(0, 3).includes(id)) bad.push(`"${q}" top 3 ${r.slice(0, 3).join(',') || 'nothing'}, want ${id}`); }
+for (const [q, k, want] of other) {
+  const r = sRank(A[k], fold(q).split(/\s+/).filter(Boolean), k), x = r[0] && r[0].x;
+  const ok = x && (x.id === want || (x.title || '').startsWith(want));
+  if (!ok) bad.push(`"${q}" ${k} first ${x ? (x.id || x.title) : 'nothing'}, want ${want}`);
+}
 const ids = new Set(D.map(c => c.id));
 for (const id of [...Object.values(first), ...Object.values(top3)]) if (!ids.has(id)) bad.push('unknown id ' + id);
 if (bad.length) { console.error('search ranking failed:\n' + bad.join('\n')); process.exit(1); }
-console.log('search ranking ok for ' + (Object.keys(first).length + Object.keys(top3).length) + ' queries');
+console.log('search ranking ok for ' + (Object.keys(first).length + Object.keys(top3).length + other.length) + ' queries');

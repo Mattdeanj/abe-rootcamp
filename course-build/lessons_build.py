@@ -210,8 +210,8 @@ lessons=[
  "lead":"Name the resorption type from where it sits and how it looks on two angled films, then match the treatment to the cause.",
  "svg":L6,"caption":"Shift the cone: internal resorption stays centred on the canal; external lesions move with the angle (Gartner 1976).",
  "points":["Resorption needs damage to the protective cementum or predentin plus a stimulus such as infection or pressure (Tronstad 1988).",
-  "External inflammatory resorption is driven by infection in the canal and stops after root canal treatment.",
-  "Replacement resorption (ankylosis) follows a dead PDL, as after long dry avulsion, and cannot be stopped.",
+  "External inflammatory resorption is driven by infection in the canal and stops after root canal treatment; in replanted dog teeth, extirpation and calcium hydroxide started within 1–2 weeks prevented it (Trope 1992).",
+  "Replacement resorption (ankylosis) follows a dead PDL and cannot be stopped; dry time over 60 minutes predicts it after avulsion (Andreasen 1995).",
   "External cervical resorption: stage it with Heithersay's classes or the 3D CBCT classification (Patel 2018); classes 1–2 respond well to TCA, curettage and restoration.",
   "For prognosis, a 2026 multi-centre study of 296 ECR teeth found 95% survival at 1 year and about 86% at 5 years. Lesions spreading over 180 degrees around the root (Patel) and internal repair did worse, while Heithersay class did not predict survival (Patel 2026).",
   "Intracoronal bleaching with 30% hydrogen peroxide can pass through cementum defects and trigger cervical resorption (Rotstein 1991)."],
@@ -220,7 +220,7 @@ lessons=[
   ["Replacement (ankylosis)","Dead PDL after trauma","Root replaced by bone, no PDL space","None stops it; monitor, plan for loss"],
   ["External cervical","Trauma, orthodontics, bleaching","Irregular; canal outline visible through it","Classes 1–3: repair; class 4: often extraction"],
   ["Internal","Inflamed pulp tissue","Smooth ballooning, centred on the canal","Root canal treatment"]]},
- "cites":["S04-014","S09-027","S05-021","S04-012","S04-013","S04-018","S06-031","S09-016","S08-016"]}
+ "cites":["S04-014","S09-027","S05-021","S06-033","S09-018","S04-012","S04-013","S04-018","S06-031","S09-016","S08-016"]}
 ]
 
 # 7 Outcomes: healed rates bar chart
@@ -300,12 +300,12 @@ lessons+=[
   ["Second retreatment","Much lower success (about 47%)","Allen 1989"]]},
  "cites":["S09-026","S09-025","S06-046","S09-004","S09-005","S09-001","S09-003","S09-010","S09-011","S09-022","S09-012","S10-003","S09-030","S09-033","S09-008","S09-006"]},
 {"id":"microsurgery","title":"Endodontic microsurgery","section":6,"minutes":6,
- "lead":"Modern microsurgery heals about 94% of cases, compared with 59% for traditional root-end surgery. The difference comes from magnification, ultrasonic preparation and calcium silicate fills.",
+ "lead":"Modern microsurgery heals about 94% of cases, compared with 59% for traditional root-end surgery (Setzer 2010). The difference comes from magnification, ultrasonic preparation and calcium silicate fills.",
  "svg":L8,"caption":"Each part of the technique has its own citation. Name it when you describe the step.",
- "points":["Resecting 3 mm removes most apical ramifications and lateral canals (Kim & Kratchman 2006).",
+ "points":["Resecting 3 mm removes about 98% of apical ramifications and 93% of lateral canals (Kim & Kratchman 2006).",
   "Ultrasonic tips make a 3 mm class I preparation along the canal with little or no bevel (Carr 1997).",
   "MTA leaked less than amalgam, IRM and Super EBA as a root-end fill (Torabinejad 1994), and magnification plus MTA predicted better outcomes (Tsesis 2013).",
-  "Judge healing with Rud's categories: complete, incomplete (scar tissue), uncertain or unsatisfactory. Most healed cases show it within a year (Rubinstein & Kim 1999).",
+  "Judge healing with Rud's categories: complete, incomplete (scar tissue), uncertain or unsatisfactory. About 97% of microsurgery cases healed within a year, most by 7 months (Rubinstein & Kim 1999), and about 92% were still healed at 5–7 years (Rubinstein & Kim 2002).",
   "Check the mandibular canal and sinus on CBCT first. About 20% of patients had temporary numbness after mandibular molar surgery and about 1% permanent (Wesson & Gale 2003).",
   "Probe before you plan surgery. In a cohort reviewed on CBCT 12–48 months after microsurgery, clinical success was 87.8%; a combined endodontic-periodontal lesion carried 8.6 times the risk of failure, and an adequate root-end filling raised the chance of success 5.3 times (Zhang 2023)."],
  "table":{"head":["Step","Traditional surgery","Microsurgery"],"rows":[
@@ -316,7 +316,7 @@ lessons+=[
   ["Root-end filling","Amalgam","MTA, Super EBA or bioceramic"],
   ["Healing","About 59%","About 94%"]]},
  "tablenote":"Healing rates are from the Setzer 2010 meta-analysis.",
- "cites":["S06-035","S09-008","S06-028","S06-029","S06-030","S09-009","S09-007","S10-009","S08-013","S09-031"]},
+ "cites":["S06-035","S09-008","S06-028","S06-029","S06-030","S09-009","S09-007","S10-009","S10-010","S08-013","S09-031"]},
 {"id":"medhx","title":"Medical history that changes treatment","section":3,"minutes":6,
  "lead":"For each condition, the examiner wants to hear what you would do, and the guideline behind your answer.",
  "svg":L9,"caption":"Quote the current guideline, not the older one: AHA 2021 for endocarditis, AAOMS 2022 for MRONJ.",
@@ -749,7 +749,7 @@ lessons+=[
   "Look for a vertical root fracture before planning anything: a narrow isolated pocket, a sinus tract near the gingival margin and a J-shaped or halo radiolucency, mostly in post-retained teeth (Tamse 1999). The root is then hopeless, and treatment is extraction or root resection (Tamse 2006).",
   "Choose nonsurgical retreatment when the cause is inside the canal and you can reach it. It healed 82% and left 94% functional, and teeth with poor initial root fillings did better than well-filled ones because the cause was correctable (de Chevigny 2008). Ng 2011 found about 80% (strict) to 86% (loose) success.",
   "Choose surgery when the root filling is already good, when coronal access is not practical, or when retreatment has already failed: a second retreatment succeeded in only about 47% (Allen 1989). Microsurgery succeeds in about 94% compared with 59% for traditional root-end surgery (Setzer 2010). The Toronto surgery cohort healed 74% with 94% functional (Barone 2010). A periodontal component lowers the odds: a combined endodontic-periodontal lesion carried 8.6 times the risk of failure after microsurgery (Zhang 2023).",
-  "Extraction is the answer for an unrestorable or fractured tooth, not for a treatable one. Restored root-filled teeth and single implants had similar survival, about 97% at 6 or more years (Torabinejad 2007; Iqbal & Kim 2007). When surgery is not feasible, intentional replantation had about 88% survival (Torabinejad 2015)."],
+  "Extraction is the answer for an unrestorable or fractured tooth, not for a treatable one. Restored root-filled teeth and single implants had similar survival, about 97% at 6 or more years (Torabinejad 2007), and an earlier review found them equivalent (Iqbal & Kim 2007). When surgery is not feasible, intentional replantation had about 88% survival (Torabinejad 2015)."],
  "table":{"head":["Option","Choose it when","Outcome to quote","Cite"],"rows":[
   ["Monitor","No symptoms and the lesion is smaller","Healing can take up to 4 years","Ørstavik 1996"],
   ["Nonsurgical retreatment","Poor root filling; cause reachable through the crown","82% healed, 94% functional","de Chevigny 2008"],

@@ -1693,12 +1693,17 @@ function sHit(q){ const qf=q.map(sforms); return t=>{ const f=salias(fold(t)); r
 /* citation hits in rank order; tests/search.js runs this same code */
 function citeRank(D,q){ const hit=sHit(q), cs=D.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>hit(c.authors+' '+c.year+' '+c.topic)?1:0, yr=c=>q.includes(String(c.year))?1:0, lead=c=>{ const f=fold(c.authors); return q.some(w=>f.indexOf(w)===0)?1:0; };
   return cs.sort((a,b)=>head(b)-head(a)||lead(b)-lead(a)||yr(b)-yr(a)); }
+/* job 167: per kind, [title, body]; title matches rank first, then the course order */
+const SBODY={lesson:[l=>l.title,l=>l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):'')],
+  mock:[K=>K.title+' '+K.teeth,K=>K.patient+' '+K.cc+' '+K.history+' '+K.exam+' '+K.images],
+  drill:[k=>k.title,k=>k.stem], film:[x=>x.title,x=>x.q+' '+x.ans.join(' ')]};
+function sRank(A,q,kind){ const hit=sHit(q), [T,B]=SBODY[kind]; return A.map((x,i)=>({x,i})).filter(o=>hit(T(o.x)+' '+B(o.x))).map(o=>(o.t=hit(T(o.x))?1:0,o)).sort((a,b)=>b.t-a.t||a.i-b.i); }
 function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
   return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),
-    lesson:S.lessons.filter(l=>hit(l.title+' '+l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):''))).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),
-    mock:XS.cases.map((K,i)=>({K,i})).filter(o=>hit(o.K.title+' '+o.K.teeth+' '+o.K.patient+' '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images)).map(o=>['mock',o.K.id,hl(o.K.title,q),'Case '+(o.i+1)+' · '+hl(o.K.teeth,q)+' · '+snip(o.K.patient+'. '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images,q,90)]),
-    drill:S.cases.map((k,i)=>({k,i})).filter(o=>hit(o.k.title+' '+o.k.stem)).map(o=>['drill',o.i,hl(o.k.title,q),snip(o.k.stem,q)]),
-    film:XR.items.map((x,i)=>({x,i})).filter(o=>hit(o.x.title+' '+o.x.q+' '+o.x.ans.join(' '))).map(o=>['film',o.i,hl(o.x.title,q),snip(o.x.q+' · '+o.x.ans.join(' · '),q)]) }; }
+    lesson:sRank(S.lessons,q,'lesson').map(o=>o.x).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),
+    mock:sRank(XS.cases,q,'mock').map(o=>({K:o.x,i:o.i})).map(o=>['mock',o.K.id,hl(o.K.title,q),'Case '+(o.i+1)+' · '+hl(o.K.teeth,q)+' · '+snip(o.K.patient+'. '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images,q,90)]),
+    drill:sRank(S.cases,q,'drill').map(o=>({k:o.x,i:o.i})).map(o=>['drill',o.i,hl(o.k.title,q),snip(o.k.stem,q)]),
+    film:sRank(XR.items,q,'film').map(o=>({x:o.x,i:o.i})).map(o=>['film',o.i,hl(o.x.title,q),snip(o.x.q+' · '+o.x.ans.join(' · '),q)]) }; }
 function searchRun(){ const box=$('sres'), kb=$('skinds'), ct=$('scount'); if(!box)return; const q=fold(SR.q).split(/\s+/).filter(Boolean);
   if(!q.length){ kb.innerHTML=''; ct.textContent='';
     const rec=srRecent(); let h='';
