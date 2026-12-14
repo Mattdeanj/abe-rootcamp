@@ -1103,7 +1103,7 @@ function focusBack(f){ const v=$('view'); let t=f.sel&&v.querySelector(f.sel);
   t.focus({preventScroll:true}); if(!KBD)return; const r=t.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0)t.scrollIntoView({block:'nearest'}); }
 let KBD=false; addEventListener('keydown',()=>{KBD=true;},true); addEventListener('pointerdown',()=>{KBD=false;},true);
 function render(){
-  const {due,fresh}=queue(); $('nDue').textContent=due.length; $('nNew').textContent=Math.min(newLeft(),fresh.length); $('nStreak').textContent=streak();
+  const {due,fresh}=queue(); $('nDue').textContent=due.length; const pile=due.length>80; $('nNew').textContent=pile?0:Math.min(newLeft(),fresh.length); $('nNew').parentNode.title=pile?'New cards wait until the due pile is down':''; /* job 161: matches the Home review card */ $('nStreak').textContent=streak();
   shell(); if(S.data.length)tabNeed().forEach(k=>{ if(!FILES[k].st)need(k); });
   $('filters').hidden=!['cards','quiz','browse'].includes(S.tab); $('dir').hidden=S.tab==='browse'; fsumSet();
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
