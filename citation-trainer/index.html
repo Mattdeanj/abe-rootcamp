@@ -429,7 +429,7 @@ function pick(ahead){ const {due,fresh}=queue();
 /* ---------- prompts ---------- */
 /* hide the answer's author names and year inside a prompt, and keep the sentence readable (job 108):
    'AAOMS 2022 update: ...' -> 'This update: ...', 'Reaffirmed by AHA 2021' -> 'Reaffirmed in 2021', '(Miller 0-3)' -> '(0-3)' */
-function maskText(c,txt){ let t=String(txt??c.finding); const words=(c.authors.match(/[A-ZÀ-Þ][A-Za-zÀ-ÿ'’-]{2,}/g)||[]).filter(w=>!/^(The|And|Joint|Position|Statement)$/.test(w)); [[/Endodontists/,'AAE'],[/European Society of Endodontology/,'ESE'],[/American Heart/,'AHA'],[/American Dental Association/,'ADA']].forEach(([re,o])=>{ if(re.test(c.authors)&&!words.includes(o)){ words.push(o); t=t.replace(new RegExp('^'+o+'[’\']s ','g'),'The ').replace(new RegExp('\\b'+o+'[’\']s ','g'),'the '); } }); /* job 113: an organisation's acronym gives it away too */
+function maskText(c,txt){ let t=String(txt??c.finding); const words=(c.authors.match(/[A-ZÀ-Þ][A-Za-zÀ-ÿ'’-]{2,}/g)||[]).filter(w=>!/^(The|And|Joint|Position|Statement|VPT)$/.test(w)); [[/Endodontists/,'AAE'],[/European Society of Endodontology/,'ESE'],[/American Heart/,'AHA'],[/American Dental Association/,'ADA']].forEach(([re,o])=>{ if(re.test(c.authors)&&!words.includes(o)){ words.push(o); t=t.replace(new RegExp('^'+o+'[’\']s ','g'),'The ').replace(new RegExp('\\b'+o+'[’\']s ','g'),'the '); } }); /* job 113: an organisation's acronym gives it away too */
   [...new Set([...words,c.year])].sort((a,b)=>b.length-a.length).forEach(w=>{t=t.split(w).join('\u0000')}); if(!t.includes('\u0000'))return t;
   t=t.replace(/\u0000(?:\s*(?:&|\/|and|,)?\s*\u0000)*/g,'\u0001');
   t=t.replace(/^(?:The |Current )?\u0001\s*:/,'This guidance:').replace(/^(?:The |Current )?\u0001\s+(update|guideline|guidelines|statement|scientific|protocol)\b/i,(m,w)=>(/s$/i.test(w)?'These ':'This ')+w.toLowerCase())
@@ -442,7 +442,7 @@ function badge(c){ const t=VER[c.verification]||''; const inner=c.verification==
 function front(c,d){
   const tag='<span class="tag">Section '+c.section+' · '+esc(S.secs[c.section])+'</span>';
   const pl=promptP; /* job 128: long findings drop to body-size type instead of 9 lines of heading */
-  if(d==='f')return tag+'<p class="kind">Which study? '+esc(c.topic)+'</p>'+pl(masked(c));
+  if(d==='f')return tag+'<p class="kind">Which study? '+esc(topicHint(c))+'</p>'+pl(masked(c));
   if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p>'+pl(masked(c,wText(c)));
   return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>';
 }
@@ -1491,8 +1491,8 @@ function vPics(){ const all=pqAll(); if(!all.length)return FILES.pics.st==='ok'?
     buttons:R.miss.length?['<button class="btn main" data-pq="redo">Try the '+R.miss.length+' missed again</button>','<button class="btn" data-pq="deck">Drill them as flashcards</button>','<button class="btn" data-pq="start">Start all '+all.length+'</button>']:['<button class="btn main" data-pq="start">Go again</button>']})+'</div>'; }
   const id=R.ids[R.i], c=S.data.find(x=>x.id===id);
   let h='<div class="pq"><div class="xbar" style="margin:0 0 8px"><div><b>Picture '+(R.i+1)+'</b><span class="soft"> of '+R.ids.length+'</span></div><div class="testbar" style="margin:0;flex:1 1 160px"><span class="meter" aria-hidden="true"><i style="width:'+(100*R.i/R.ids.length)+'%"></i></span></div></div><div class="pqimg'+(R.shown?' full':'')+'"><img src="'+picSrc(id)+'" width="900" height="900" alt="'+(R.shown?esc(S.pics[id]):'Memory picture with the name hidden')+'"></div>';
-  if(!R.shown)h+='<p>Which study is this? Say the author, year and finding.</p>'+(R.hint?'<p class="note pqhint" role="status">Hint: '+secName(c.section)+' · '+esc(c.topic)+'</p>':'')+'<div class="act"><button class="btn main" data-pq="show">Show answer <small>Space</small></button>'+(R.hint?'':'<button class="btn" data-pq="hint">Hint <small>H</small></button>')+'</div>';
-  else h+='<p style="margin-bottom:4px">'+clink(c)+' · '+esc(c.topic)+'</p><p>'+esc(c.finding)+'</p><div class="act"><button class="btn grade g0" data-pq="miss">Missed it <small>1</small></button><button class="btn grade g2" data-pq="got">Got it <small>2</small></button></div>';
+  if(!R.shown)h+='<p>Which study is this? Say the author, year and finding.</p>'+(R.hint?'<p class="note pqhint" role="status">Hint: '+secName(c.section)+' · '+esc(topicHint(c))+'</p>':'')+'<div class="act"><button class="btn main" data-pq="show">Show answer <small>Space</small></button>'+(R.hint?'':'<button class="btn" data-pq="hint">Hint <small>H</small></button>')+'</div>';
+  else h+='<p style="margin-bottom:4px">'+clink(c)+' · '+esc(c.topic)+'</p><p>'+esc(c.finding)+'</p>'+(S.pics[id]?'<p class="note pqcap"><b>In the picture:</b> '+esc(String(S.pics[id]).replace(/^[^:]{2,60}:\s*/,''))+'</p>':'')+'<div class="act"><button class="btn grade g0" data-pq="miss">Missed it <small>1</small></button><button class="btn grade g2" data-pq="got">Got it <small>2</small></button></div>';
   return h+'</div>'; }
 function pqAct(a){ const R=PQ.run; if(a==='start'){pqStart();} else if(a==='startmiss'){ pqStart(((S.meta.picq||{}).miss||[]).filter(id=>pqAll().includes(id))); } else if(a==='redo'){ pqStart(R.miss); } else if(a==='hint'){ if(R&&!R.shown)R.hint=true; } else if(a==='deck'){ goDeck('Missed pictures',R.miss,'cards'); PQ.run=null; return; } else if(!R||R.done)return; else if(a==='show')R.shown=true; else if(R.shown){ if(a==='miss')R.miss.push(R.ids[R.i]); if(R.i<R.ids.length-1){R.i++;R.shown=false;R.hint=false;pqPre(R);} else { R.done=true; const got=R.ids.length-R.miss.length, p=S.meta.picq||{}, full=R.ids.length===pqAll().length; S.meta.picq=full?{best:Math.max(p.of===R.ids.length?p.best||0:0,got),of:R.ids.length,last:got,miss:R.miss.slice()}:Object.assign({},p,{miss:((p.miss||[]).filter(id=>!R.ids.includes(id))).concat(R.miss)}); put('meta',S.meta); } }
   render(); }
@@ -1622,6 +1622,8 @@ function toggleStar(id){ const m=Object.assign({},S.meta.star); if(m[id])delete 
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.800 19.700l1-5.900L3.500 9.700l5.900-.8z"/></svg>';
 const starBtn=id=>'<button class="btn sm star'+(starred(id)?' on':'')+'" data-star="'+esc(id)+'" aria-pressed="'+starred(id)+'">'+STAR+(starred(id)?'Starred':'Star')+'</button>';
 const clink=c=>'<button class="clink" data-cite="'+esc(c.id)+'">'+study(c)+'</button>';
+/* job 154: a topic shown before the answer must not name the authors or the year */
+function topicHint(c){ return maskText(c,c.topic).replace(/\s*\(\s*\)/g,'').trim()||c.topic; }
 function plainMask(c,txt){ return maskText(c,txt); }
 let toastT=null;
 function toast(t){ let el=$('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); } el.textContent=t; el.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{el.hidden=true;},3200); }
