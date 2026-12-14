@@ -233,5 +233,5 @@ def more6(Q,S):
    "Which outcome matters most: healing or root development?"),
  S(10,[Q("How do you follow it up?",["3, 6 and 12 months, then yearly","Radiographs for healing, root length and wall thickness"],["S06-044"]),
        Q("What counts as success?",["Primary: no symptoms and lesion healed","Secondary: thicker walls and longer root; tertiary: positive pulp tests"],["S06-044"])],
-   "What are the AAE's primary, secondary and tertiary goals?")]})
+   "At 2 years the lesion has healed but the walls have not thickened. Is that a failure?")]})
  return C

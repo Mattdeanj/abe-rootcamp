@@ -13117,14 +13117,15 @@
       ]
      }
     ],
-    "followup": "What are the AAE's primary, secondary and tertiary goals?",
+    "followup": "At 2 years the lesion has healed but the walls have not thickened. Is that a failure?",
     "fkey": [
-     "Primary: healing of the lesion and no symptoms",
-     "Secondary: more root thickening and length",
-     "Tertiary: a positive response to pulp tests"
+     "No: the primary goal, healing with no symptoms, has been met",
+     "Thicker walls and a longer root are secondary goals and less predictable",
+     "Keep reviewing yearly; it needs no further treatment while it stays healed"
     ],
     "fcites": [
-     "S06-044"
+     "S06-044",
+     "S09-028"
     ]
    }
   ]

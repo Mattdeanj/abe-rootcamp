@@ -1129,9 +1129,9 @@ G = {
  9: (["Healing is the first goal",
       "Root development is a bonus",
       "Even without root development, the tooth may survive"], ["S06-044", "S09-028"]),
- 10: (["Primary: healing of the lesion and no symptoms",
-      "Secondary: more root thickening and length",
-      "Tertiary: a positive response to pulp tests"], ["S06-044"]),
+ 10: (["No: the primary goal, healing with no symptoms, has been met",
+      "Thicker walls and a longer root are secondary goals and less predictable",
+      "Keep reviewing yearly; it needs no further treatment while it stays healed"], ["S06-044", "S09-028"]),
 },
 "m37": {
  1: (["A donor with incomplete root formation and an open apex",
