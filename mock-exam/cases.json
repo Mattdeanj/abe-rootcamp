@@ -8919,12 +8919,13 @@
       ]
      },
      {
-      "q": "Would any medical history change your plan?",
+      "q": "Does he need antibiotics, as prophylaxis or as treatment?",
       "key": [
-       "Not here; for example, bisphosphonates would favour non-surgical treatment"
+       "No: prophylaxis is only for the highest-risk cardiac patients, and he is healthy (AHA 2021)",
+       "Antibiotics play no part in treating internal resorption; removing the pulp tissue stops it"
       ],
       "cites": [
-       "S03-007"
+       "S03-018"
       ]
      }
     ],
@@ -12027,15 +12028,13 @@
       ]
      }
     ],
-    "followup": "How would you record the incident?",
+    "followup": "At review she says her lip and cheek still feel numb. What do you do?",
     "fkey": [
-     "Write down what happened, the irrigant, the concentration and volume, and what you did",
-     "Record what you told the patient and the follow-up plan",
-     "Inform her and follow up until it resolves"
+     "Map and record the numb area and test sensation at each visit, so you can see whether it is shrinking",
+     "Explain that sodium hypochlorite can injure nerve branches and that recovery is usually gradual",
+     "Refer to an oral surgeon or neurologist if it is not improving or is painful"
     ],
-    "fcites": [
-     "S08-012"
-    ]
+    "fcites": []
    }
   ]
  },
@@ -12728,15 +12727,16 @@
       ]
      }
     ],
-    "followup": "How would you follow a pulpotomy?",
+    "followup": "How does the restoration over the pulpotomy affect the outcome?",
     "fkey": [
-     "Check symptoms and pulp tests at review",
-     "Take a radiograph to look for a periapical lesion",
-     "Review at 6 months, 1 year and then yearly"
+     "A leaking restoration lets bacteria reach the remaining pulp, so place a well-sealed definitive restoration promptly",
+     "Coronal restoration quality was a key factor for success after root canal treatment (Ng 2011) and for periapical health (Ray & Trope 1995)",
+     "Plan cuspal coverage for a molar that has lost marginal ridges"
     ],
     "fcites": [
-     "S09-032",
-     "S10-004"
+     "S09-001",
+     "S06-016",
+     "S06-017"
     ]
    },
    {

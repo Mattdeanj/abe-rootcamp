@@ -116,7 +116,7 @@ def more6(Q,S):
    "When might the tooth's prognosis be affected?"),
  S(10,[Q("When do you see her again?",["Next day, then within a week, until resolved"],["S08-012"]),
        Q("And the tooth?",["Review at 6 and 12 months after completion"],["S10-004"])],
-   "How would you record the incident?")]})
+   "At review she says her lip and cheek still feel numb. What do you do?")]})
 
  C.append({"id":"m34","title":"Lower molar split in two","teeth":"#19",
 "patient":"61-year-old woman",
@@ -191,7 +191,7 @@ def more6(Q,S):
    "How would you manage persistent numbness after the visit?"),
  S(9,[Q("What is the prognosis?",["Good for the tooth with pulpotomy or RCT"],["S09-032","S09-001"]),
       Q("What does the pulpotomy evidence show long-term?",["About 83% success at 5 years in mature molars"],["S09-032"])],
-   "How would you follow a pulpotomy?"),
+   "How does the restoration over the pulpotomy affect the outcome?"),
  S(10,[Q("How do you follow it up?",["Review symptoms at 1 week; radiograph at 6 and 12 months"],["S10-004"]),
        Q("What shows success after pulpotomy?",["No symptoms, normal tests on neighbours, no lesion"],["S10-003"])],
    "When would you convert the pulpotomy to RCT?")]})

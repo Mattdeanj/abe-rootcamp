@@ -16,7 +16,7 @@ def more5(Q,S):
       Q("What else do you ask about?",["Past trauma, orthodontics, pulp treatment","Any pink colour of the crown or symptoms"],["S05-021"])],
    "Why can a tooth with active internal resorption be completely painless?"),
  S(3,[Q("Does anything in the medical history change your treatment?",["Healthy; none affect treatment"],["S03-017"]),
-      Q("Would any medical history change your plan?",["Not here; for example, bisphosphonates would favour non-surgical treatment"],["S03-007"])],
+      Q("Does he need antibiotics, as prophylaxis or as treatment?",["No: prophylaxis is only for the highest-risk cardiac patients, and he is healthy (AHA 2021)","Antibiotics play no part in treating internal resorption; removing the pulp tissue stops it"],["S03-018"])],
    "What would you ask a patient on IV bisphosphonates before treating this tooth?"),
  S(4,[Q("What is your diagnosis?",["Internal (inflammatory) root resorption, #8","Pulp: symptomatic or asymptomatic irreversible pulpitis by AAE terms (vital, diseased pulp); normal apical tissues"],["S04-014","S04-001"]),
       Q("What else could it be?",["External cervical or external inflammatory resorption","A radiographic overlap (canal bifurcation)"],["S04-012","S04-014"])],
