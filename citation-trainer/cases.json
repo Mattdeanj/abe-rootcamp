@@ -554,16 +554,19 @@
  },
  {
   "id": "c38",
-  "title": "Localized swelling: does he need antibiotics?",
-  "stem": "A healthy patient has a fluctuant swelling over a necrotic #29, no fever, no trismus. You drain it through the tooth and incise. He asks for a course of antibiotics 'to be safe'.",
-  "ask": "Which evidence supports saying no?",
+  "title": "Hip replacement and a localized swelling",
+  "stem": "A healthy 68-year-old with a hip replacement 3 years ago has a fluctuant swelling over a necrotic #29, no fever and no trismus. You drain it through the tooth and incise. He asks for antibiotics 'to be safe', because of his hip.",
+  "ask": "Which sources support your answer about the hip and about the abscess?",
   "ans": [
+   "S03-002",
    "S07-017",
    "S07-016"
   ],
-  "why": "Penicillin added nothing to debridement and drainage for a localized acute apical abscess (Fouad 1996). The ADA 2019 guideline advises against antibiotics for pulpitis, apical periodontitis or a localized abscess, reserving them for spreading or systemic infection (Lockhart 2019).",
+  "why": "Antibiotic prophylaxis is generally not recommended before dental procedures for patients with prosthetic joints (Sollecito 2015, ADA). For the abscess itself, penicillin added nothing to debridement and drainage of a localized acute apical abscess (Fouad 1996), and the ADA 2019 guideline reserves antibiotics for spreading or systemic infection (Lockhart 2019).",
   "alt": [
-   "S07-018"
+   "S07-018",
+   "S07-028",
+   "S07-029"
   ]
  },
  {
@@ -711,22 +714,21 @@
  },
  {
   "id": "c48",
-  "title": "Shadow still there after surgery",
-  "stem": "A year after apical microsurgery on #8, the patient is symptom-free with no sinus tract, but a small radiolucency with an irregular outline remains at the apex.",
-  "ask": "Which sources do you use to classify the finding and decide what to do next?",
+  "title": "Surgery that did not heal",
+  "stem": "A year after apical microsurgery on #8 the tooth is tender to biting. A rounded radiolucency centred on the resected root end is about the size it was before surgery.",
+  "ask": "Which sources do you use to classify the result and plan what comes next?",
   "ans": [
    "S10-009",
-   "S10-014",
-   "S10-004"
-  ],
-  "why": "Rud, Andreasen and Jensen classified healing after apical surgery as complete, incomplete (scar), uncertain or unsatisfactory (Rud 1972). In re-operated teeth, 42% of persisting radiolucencies were scar tissue with no inflammation on histology, while CBCT called every case non-healed (Kruse 2017). With no symptoms, keep reviewing: the ESE recommends review at least at 1 year and up to 4 years if healing is incomplete (ESE 2006).",
-  "alt": [
-   "S10-002",
-   "S10-005",
-   "S10-007",
    "S10-010",
+   "S06-034"
+  ],
+  "why": "A rounded lesion centred on the root end and unchanged in size is unsatisfactory healing in the Rud, Andreasen and Jensen classification, not a scar (Rud 1972). With the microscope about 97% of surgical cases healed within a year (Rubinstein & Kim 1999), so no change by now plus symptoms means failure. Look for the cause (root-end seal, a missed canal, a crack); intentional replantation, with about 88% survival, is an option when repeat surgery is not feasible (Torabinejad 2015), otherwise extraction.",
+  "alt": [
+   "S09-008",
    "S10-001",
-   "S10-003"
+   "S10-004",
+   "S10-002",
+   "S10-007"
   ]
  }
 ]
