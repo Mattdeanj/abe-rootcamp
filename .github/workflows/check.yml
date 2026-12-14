@@ -31,3 +31,5 @@ jobs:
           node tests/smoke.js
       - name: Lesson figure contrast, light and dark
         run: node tests/figure_contrast.js
+      - name: No give-aways before an answer
+        run: node tests/leaks.js

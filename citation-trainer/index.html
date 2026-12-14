@@ -588,7 +588,7 @@ function cotdRun(){ const m=S.meta.cotd; if(!m||!m.d)return 0; const y=new Date(
   return m.d===today()||m.d===yk?m.run||0:0; }
 function cotd(){ if(!S.data.length)return ''; const c=cotdPick(), m=S.meta.cotd||{}, done=m.d===today(), run=cotdRun();
   let h='<section class="cotd" aria-labelledby="cotdh"><div class="cotdtop"><h2 id="cotdh">Citation of the day</h2><span class="soft">'+(run?run+(run===1?' day':' days')+' in a row':'Name the study, then check')+'</span></div>';
-  h+='<p class="kind">Section '+c.section+' · '+esc(c.topic)+'</p><p class="cq">'+masked(c)+'</p>';
+  h+='<p class="kind">Section '+c.section+' · '+esc(topicHint(c))+'</p><p class="cq">'+masked(c)+'</p>';
   if(!CT.shown&&!done)return h+'<div class="act" style="margin-top:10px"><button class="btn main" data-ct="show">Show the study</button></div></section>';
   h+='<p class="ca"><b>'+study(c)+'</b> · <span class="soft">cite when</span> '+esc(c.cite_when)+'</p>';
   if(done)return h+'<p class="soft" style="margin:8px 0 0">'+(m.k?'You knew it today.':'Marked to review today.')+' A new one comes tomorrow. <button class="linkb" data-cite="'+esc(c.id)+'">Details</button></p></section>';
@@ -898,7 +898,7 @@ function vQuiz0(){
   const {c,d,ch,a}=S.quiz;
   let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?(d==='s'?back(c,d).replace('<p>'+esc(c.finding)+'</p>','<p class="soft">The right finding is marked below.</p>'):back(c,d)):'')+'</div><div class="opts">'; /* job 128: the finding was printed twice, in the card and in the right option */
   ch.forEach((x,i)=>{ let cl='opt'; if(a!==null){ if(x===c)cl+=' right'; else if(i===a)cl+=' wrong'; }
-    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':i===0?' data-af':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='s'?esc(x.finding):study(x))+'</span></button>'; });
+    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':i===0?' data-af':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='s'?(a!==null?esc(x.finding):masked(x)):study(x))+'</span></button>'; });
   h+='</div>';
   if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+esc(w.finding))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act stk"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small class="kbd">Enter</small></button></div>';
   return h;

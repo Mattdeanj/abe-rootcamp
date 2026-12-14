@@ -324,3 +324,5 @@ details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp
 .shlist p b:not(.sha){font-weight:700;color:var(--ink)}
 /* job 152: welcome back after a break */
 .wback{margin:0 0 12px;padding:10px 14px;border-radius:12px;border-left:4px solid var(--accent,#0b6e4f);background:color-mix(in srgb,var(--accent,#0b6e4f) 8%,transparent);line-height:1.45}
+/* job 155: a study-to-finding card holds only the name, so it does not need the tall card */
+.film:has(> .prompt.who):not(:has(.ans)){min-height:0;padding-bottom:28px}
