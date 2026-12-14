@@ -348,11 +348,16 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const DIRS=['f','s','w'];
 const VER={memory:'Reference unconfirmed',web:'Verified online',blicher:'In Blicher bibliography',blicher_text:'In Blicher text'};
 
+/* job 142: if the browser blocks storage (private mode, blocked cookies), keep everything in memory for this visit
+   instead of throwing; LSX._mem tells the page to say so */
+const LSX=(()=>{ try{ const s=window.localStorage; s.setItem('__abe_t','1'); s.removeItem('__abe_t'); return s; }catch(e){ return null; } })()||(()=>{ const m={};
+  return {_mem:true,getItem:k=>Object.prototype.hasOwnProperty.call(m,k)?m[k]:null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];},key:i=>Object.keys(m)[i]??null,get length(){return Object.keys(m).length;}}; })();
+const LOCALMSG=LSX._mem?'This browser is blocking storage, so progress lasts only until you close this tab. Save a copy from Progress before you leave.':'Progress is saved in this browser.';
 /* ---------- storage: per-person db, localStorage fallback ---------- */
 const LS='endo-trainer-v1';
 let db=null,uid=null,mode='local';
-const lsLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.st=j.st||{};if(j.meta)S.meta=Object.assign(S.meta,j.meta)}catch(e){}};
-const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({st:S.st,meta:S.meta}))}catch(e){}};
+const lsLoad=()=>{try{const j=JSON.parse(LSX.getItem(LS)||'{}');S.st=j.st||{};if(j.meta)S.meta=Object.assign(S.meta,j.meta)}catch(e){}};
+const lsSave=()=>{try{LSX.setItem(LS,JSON.stringify({st:S.st,meta:S.meta}))}catch(e){}};
 const pend={},busy={};
 function put(k,v){ lsSave(); if(mode!=='db')return; pend[k]=v; flush(k); }
 async function flush(k){ if(busy[k]||!(k in pend))return; busy[k]=true; const v=pend[k]; delete pend[k];
@@ -361,7 +366,7 @@ async function flush(k){ if(busy[k]||!(k in pend))return; busy[k]=true; const v=
 const setStore=t=>$('store').textContent=t;
 async function initDb(){
   lsLoad();
-  setStore('Progress is saved in this browser.');
+  setStore(LOCALMSG);
   try{
     const c=window.claude; if(!c||!c.use)return;
     const timer=new Promise(r=>setTimeout(()=>r(null),10000));
@@ -381,7 +386,7 @@ async function initDb(){
     put('meta',S.meta);
     setStore('Progress is saved to your Claude account, so it follows you across devices.');
     render();
-  }catch(e){ setStore('Progress is saved in this browser.'); }
+  }catch(e){ setStore(LOCALMSG); }
 }
 
 /* ---------- scheduling (SM-2 style) ---------- */
@@ -449,14 +454,15 @@ function back(c,d){
 
 /* ---------- home ---------- */
 function contBar(){ // one-tap way back into unfinished work
-  const J=k=>{ try{return JSON.parse(localStorage.getItem(LS+k)||'null');}catch(e){return null;} };
+  const J=k=>{ try{return JSON.parse(LSX.getItem(LS+k)||'null');}catch(e){return null;} };
   const bar=(t,href,b,soft)=>'<div class="deckbar cont'+(soft?' quiet':'')+'"><span>'+t+'</span><a class="btn'+(soft?' sm':' main')+'" href="#'+href+'">'+b+'</a></div>'; /* job 126: unfinished work stands out; the last lesson is a quiet link */
   const d=J('-day'); if(d&&!d.done&&d.cids)return bar('<b>Exam day in progress:</b> session '+(d.i+1)+' of 3.','exam','Resume exam day');
   const e=J('-exam'); if(e&&!e.done&&e.items){ const K=(XS.cases||[]).find(k=>k.id===e.cid); return bar('<b>Unfinished mock case'+(K?':</b> '+esc(K.title):'.</b>')+' · question '+(Math.min(e.items.length,(e.ans||[]).filter(Boolean).length+1))+' of '+e.items.length+'.','exam','Resume the case'); }
   const r=J('-sprint'); if(r&&!r.done&&r.items)return bar('<b>Section sprint in progress.</b>','sprint','Resume the sprint');
   const l=J('-last'); if(l&&l.h&&Date.now()-l.at<7*DAY)return bar('<b>Last lesson you opened:</b> '+esc(l.t)+'.',l.h,'Go back to it',true);
   return ''; }
-function vHome(){
+function vHome(){ return (LSX._mem?'<div class="deckbar memwarn" role="note"><span><b>Progress will not be kept.</b> This browser is blocking storage (often a private window or blocked cookies), so what you do here lasts only until you close the tab.</span><a class="btn" href="#progress">Save a copy</a></div>':'')+vHome0(); } /* job 142 */
+function vHome0(){
   const {due,fresh}=queue(), nl=Math.min(newLeft(),fresh.length);
   const L=S.lessons, read=S.meta.lessons||{}, nRead=L.filter(l=>read[l.id]).length;
   const ex=S.meta.exams||{}, tried=XS.cases.filter(k=>ex[k.id]);
@@ -470,7 +476,7 @@ function vHome(){
   const nextC=(wkC&&hits(wkC)>0?wkC:null)||fresh1[0]||XS.cases.slice().sort((a,b)=>ex[a.id].best-ex[b.id].best)[0];
   const forWk=wk?'For your weakest section, '+wk+'. '+esc(S.secs[wk])+' · ':'';
   const cs=S.meta.cases||{}, cd=Object.keys(cs).length;
-  const fresh0=!(nRead&&seen&&cd)&&!tried.length&&localStorage.getItem(LS+'-intro')!=='done', okm=d=>d?' <span class="readmark">Done</span>':'';
+  const fresh0=!(nRead&&seen&&cd)&&!tried.length&&LSX.getItem(LS+'-intro')!=='done', okm=d=>d?' <span class="readmark">Done</span>':'';
   let h=fresh0?'<section class="starthere" aria-labelledby="shh"><h2 id="shh">Start here</h2><p>New to ABE Rootcamp? These three steps take about 25 minutes and show you how every part works.</p><div class="shsteps">'
     +'<a href="#lesson-diagnosis"><span class="n">1</span><b>Read one lesson</b><em class="tm">6 min</em>'+okm(nRead)+'<span class="s">Diagnostic terminology, 6 min. Every lesson ends with the studies to quote.</span></a>'
     +'<a href="#cards"><span class="n">2</span><b>Learn your first cards</b><em class="tm">10 min</em>'+okm(seen)+'<span class="s">10 min. Say the study out loud, then flip and grade yourself honestly.</span></a>'
@@ -566,12 +572,12 @@ function vLessons(){
 
 /* ---------- citation of the day (job 57) ---------- */
 const CT={shown:false};
-function cotdPick(){ const t=today(); let st=null; try{st=JSON.parse(localStorage.getItem(LS+'-cotd')||'null');}catch(e){}
+function cotdPick(){ const t=today(); let st=null; try{st=JSON.parse(LSX.getItem(LS+'-cotd')||'null');}catch(e){}
   if(st&&st.d===t&&S.data.some(c=>c.id===st.id))return S.data.find(c=>c.id===st.id);
   // prefer a study you have met but not mastered; otherwise any study
   const met=S.data.filter(c=>DIRS.some(d=>getS(c.id,d))&&!DIRS.every(d=>status(getS(c.id,d))==='mastered'));
   const pool=met.length>=5?met:S.data; let h=7; for(const ch of t)h=(h*31+ch.charCodeAt(0))%2147483647;
-  const c=pool[h%pool.length]; try{localStorage.setItem(LS+'-cotd',JSON.stringify({d:t,id:c.id}));}catch(e){} return c; }
+  const c=pool[h%pool.length]; try{LSX.setItem(LS+'-cotd',JSON.stringify({d:t,id:c.id}));}catch(e){} return c; }
 function cotdRun(){ const m=S.meta.cotd; if(!m||!m.d)return 0; const y=new Date(Date.now()-DAY), yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
   return m.d===today()||m.d===yk?m.run||0:0; }
 function cotd(){ if(!S.data.length)return ''; const c=cotdPick(), m=S.meta.cotd||{}, done=m.d===today(), run=cotdRun();
@@ -596,7 +602,7 @@ function coach(skipL){ if(!S.data.length)return ''; const by={};
   if(k===1&&XR.items.length)h+='<li><a href="#xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
   h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li>'+(rk.mock!=null?'<li><a href="#sprint">A section sprint on your weakest sections</a> (15 min)</li>':'')+'</ol></div>';
   return h; }
-$('view').addEventListener('click',e=>{ if(e.target.id!=='introdone')return; localStorage.setItem(LS+'-intro','done'); render(); const f=document.querySelector('#view .hero a, #view .hero button'); if(f)f.focus(); toast('Hidden. “How to use it” stays at the bottom of Home.'); });
+$('view').addEventListener('click',e=>{ if(e.target.id!=='introdone')return; LSX.setItem(LS+'-intro','done'); render(); const f=document.querySelector('#view .hero a, #view .hero button'); if(f)f.focus(); toast('Hidden. “How to use it” stays at the bottom of Home.'); });
 $('view').addEventListener('click',e=>{ const a=e.target.closest('[data-xcase]'); if(a){ XS.focus=a.dataset.xcase; } }); /* job 124: Progress link highlights that case on the Mock exam list */
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-coach]'); if(!t)return; const k=+t.dataset.k;
   if(t.dataset.coach==='rapid'){ RS.sec=k; RS.run=null; location.hash='rapid'; }
@@ -1065,7 +1071,7 @@ function vProgress(){
     h+='<h2>Mock cases you have repeated</h2><p class="note" style="margin:0 0 8px">Score of each run, out of 3, oldest to newest. Most recent first.</p><ul class="pts reps">'+sh.map(K=>{ const H=ex[K.id].hist, d=H[H.length-1].m-H[0].m;
       return '<li><a href="#exam" data-xcase="'+esc(K.id)+'"><b>'+esc(K.title)+'</b></a><br><span class="num">'+H.map(x=>x.m.toFixed(1)).join(' → ')+'</span> '+(Math.abs(d)<0.05?'<span class="soft">same as the first run</span>':'<span class="'+(d>0?'up':'down')+'">'+(d>0?'▲&nbsp;+':'▼&nbsp;')+d.toFixed(1)+'</span>')+'</li>'; }).join('')+'</ul>'+(rs.length>6?'<p class="note">And '+(rs.length-6)+' more on the <a href="#exam">Mock exam page</a>.</p>':''); }
   const ncards=Object.values(S.st).reduce((n,v)=>n+Object.keys(v||{}).length,0);
-  h+='<h2>Keep your progress safe</h2><p class="note" style="margin:0 0 4px">'+(mode==='db'?'Your progress is saved to your Claude account, so it follows you across devices.':'Your progress is saved in this browser only. Clearing your browser data would erase it, so save a copy now and then.')+' You have '+ncards+' card review'+(ncards===1?'':'s')+' on record.</p>';
+  h+='<h2>Keep your progress safe</h2><p class="note" style="margin:0 0 4px">'+(mode==='db'?'Your progress is saved to your Claude account, so it follows you across devices.':LSX._mem?'<b>This browser is blocking storage</b> (often a private window or blocked cookies), so your progress lasts only until you close this tab. Save a copy before you leave, and load it next time.':'Your progress is saved in this browser only. Clearing your browser data would erase it, so save a copy now and then.')+' You have '+ncards+' card review'+(ncards===1?'':'s')+' on record.</p>';
   h+='<p class="note" style="margin:0 0 8px">A saved copy is a small file you can load on another device or after a reset. Loading one adds to what is here: for each card the newer review wins, and best mock scores are kept.</p>';
   h+='<div class="act" id="resetBox"><button class="btn" id="pexp">Save a copy of my progress</button><label class="btn" for="pimp">Load a saved copy</label><input type="file" id="pimp" accept=".json,application/json" class="vh"><button class="btn danger" id="reset">Reset my progress</button></div>';
   return h;
@@ -1093,15 +1099,15 @@ function render(){
   if(fsig)focusBack(fsig);
   if(S.tab==='exam'&&XS.focus){ const el=document.querySelector('#view [data-cid="'+XS.focus+'"]'); XS.focus=null; if(el){ el.classList.add('focus'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } }
   $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.'}[S.tab]||'';
-  if(S.tab==='lessons'&&S.lesson){ const L0=S.lessons.find(l=>l.id===S.lesson); if(L0)try{localStorage.setItem(LS+'-last',JSON.stringify({h:'lesson-'+L0.id,t:L0.title,at:Date.now()}));}catch(e){} }
+  if(S.tab==='lessons'&&S.lesson){ const L0=S.lessons.find(l=>l.id===S.lesson); if(L0)try{LSX.setItem(LS+'-last',JSON.stringify({h:'lesson-'+L0.id,t:L0.title,at:Date.now()}));}catch(e){} }
   if(keepQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
   const E=XS.ex; if(S.tab==='exam'&&E&&E.day&&!E.done&&XS.tts&&XS.voice&&!E.ans[E.qi]){ const k=E.cid+':'+E.qi; if(XS.spoke!==k){ XS.spoke=k; const K0=XS.cases.find(c=>c.id===E.cid); XS.tts.speak((E.qi===0&&K0?dayIntro(E,K0)+' ':'')+E.items[E.qi].q).catch(()=>{}); } }
 }
 
 /* ---------- section sprint: short mixed practice on the weakest exam sections ---------- */
 const SP={pick:null,run:null};
-function spLoad(){ if(SP.run!==null)return; try{SP.run=JSON.parse(localStorage.getItem(LS+'-sprint')||'null');}catch(e){SP.run=null;} }
-function spSave(){ try{ if(SP.run)localStorage.setItem(LS+'-sprint',JSON.stringify(SP.run)); else localStorage.removeItem(LS+'-sprint'); }catch(e){} }
+function spLoad(){ if(SP.run!==null)return; try{SP.run=JSON.parse(LSX.getItem(LS+'-sprint')||'null');}catch(e){SP.run=null;} }
+function spSave(){ try{ if(SP.run)LSX.setItem(LS+'-sprint',JSON.stringify(SP.run)); else LSX.removeItem(LS+'-sprint'); }catch(e){} }
 function spRank(){ // lowest first: mock section average where there is one, else citation-card progress scaled to 0-3
   const ex=S.meta.exams||{}, by={}; Object.values(ex).forEach(v=>{ if(v&&v.secs)Object.keys(v.secs).forEach(k=>{ const b=by[k]||(by[k]={t:0,n:0}); b.t+=v.secs[k]; b.n++; }); });
   const card={}; S.data.forEach(c=>{ const b=card[c.section]||(card[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
@@ -1158,7 +1164,7 @@ function vCaseSheet(){
   if(!XS.cases.length)return loadMsg('exam');
   const parts=location.hash.slice(1).split('/'), cid=parts[1]||XS.cases[0].id, mode=parts[2]==='examiner'?'examiner':'sheet';
   const K=XS.cases.find(c=>c.id===cid)||XS.cases[0], n=XS.cases.indexOf(K)+1;
-  if(CSH.cid!==K.id){CSH.cid=K.id; try{CSH.sc=JSON.parse(localStorage.getItem(LS+'-csh-'+K.id)||'{}');}catch(e){CSH.sc={};}}
+  if(CSH.cid!==K.id){CSH.cid=K.id; try{CSH.sc=JSON.parse(LSX.getItem(LS+'-csh-'+K.id)||'{}');}catch(e){CSH.sc={};}}
   const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
   let h='<div class="bar noprint" style="margin-top:0;flex-wrap:wrap;gap:8px"><a class="btn sm" href="#exam">← Mock exam</a><select id="cshcase" aria-label="Case">'+XS.cases.map((c,i)=>'<option value="'+esc(c.id)+'"'+(c===K?' selected':'')+'>Case '+(i+1)+': '+esc(c.title)+'</option>').join('')+'</select><span class="seg" role="group" aria-label="View"><button data-cshm="" aria-pressed="'+(mode==='sheet')+'">Answer sheet</button><button data-cshm="/examiner" aria-pressed="'+(mode==='examiner')+'">Examiner mode</button></span></div>';
   h+='<article class="sheet"><p class="kicker">Case '+n+' · '+esc(K.teeth)+'</p><h2 style="margin:0">'+esc(K.title)+'</h2><p class="note" style="margin:4px 0 12px">'+(mode==='sheet'?'ABE Rootcamp answer sheet: every question with its key points and the citations to quote.':'Examiner mode: read each question aloud, listen for the key points, and score the section 0 to 3. Do not show this screen to the candidate.')+'</p>';
@@ -1177,7 +1183,7 @@ function vCaseSheet(){
   if(mode==='examiner') h+='<div class="deckbar noprint" style="margin-top:16px"><span><b>Score so far:</b> '+(cnt?(tot/cnt).toFixed(1)+' of 3 over '+cnt+' of 10 sections':'no sections scored yet')+'. Aim for 2 or more on every section.</span><button class="btn sm" data-csh="reset">Clear scores</button></div>';
   else h+='<div class="act noprint">'+printBtn('Print this answer sheet')+'</div>';
   return h+'</article>'; }
-$('view').addEventListener('click',e=>{ const m=e.target.closest('[data-cshm]'); if(m&&S.tab==='casesheet'){ location.hash='casesheet/'+CSH.cid+m.dataset.cshm; return; } const t=e.target.closest('[data-csh]'); if(!t||S.tab!=='casesheet')return; if(t.dataset.csh==='reset')CSH.sc={}; else { const k=+t.dataset.csh, v=+t.dataset.s; CSH.sc[k]=CSH.sc[k]===v?undefined:v; if(CSH.sc[k]===undefined)delete CSH.sc[k]; } try{localStorage.setItem(LS+'-csh-'+CSH.cid,JSON.stringify(CSH.sc));}catch(e){} const y=window.scrollY; render(); window.scrollTo(0,y); });
+$('view').addEventListener('click',e=>{ const m=e.target.closest('[data-cshm]'); if(m&&S.tab==='casesheet'){ location.hash='casesheet/'+CSH.cid+m.dataset.cshm; return; } const t=e.target.closest('[data-csh]'); if(!t||S.tab!=='casesheet')return; if(t.dataset.csh==='reset')CSH.sc={}; else { const k=+t.dataset.csh, v=+t.dataset.s; CSH.sc[k]=CSH.sc[k]===v?undefined:v; if(CSH.sc[k]===undefined)delete CSH.sc[k]; } try{LSX.setItem(LS+'-csh-'+CSH.cid,JSON.stringify(CSH.sc));}catch(e){} const y=window.scrollY; render(); window.scrollTo(0,y); });
 $('view').addEventListener('click',e=>{ const g=e.target.closest('[data-cshgo]'); if(!g||S.tab!=='casesheet')return; e.preventDefault(); const h3=$('csec'+g.dataset.cshgo); if(h3)h3.scrollIntoView({behavior:'smooth',block:'start'}); });
 $('view').addEventListener('change',e=>{ if(e.target.id==='cshcase'){ const m=location.hash.endsWith('/examiner'); location.hash='casesheet/'+e.target.value+(m?'/examiner':''); } });
 
@@ -1196,8 +1202,8 @@ function spokenTts(t){ return new Proxy(t,{get(o,k){ const v=o[k]; if(k==='speak
 const XS={dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
 const SCORE=['Unsafe or not answered','Borderline','Competent','Excellent'];
 function citeLabel(id){const c=S.data.find(x=>x.id===id);return c?c.authors+' ('+c.year+')':id;}
-function exSave(){ const E=XS.ex; if(E){ try{localStorage.setItem(LS+'-exam',JSON.stringify(E));}catch(e){} } daySave(); }
-function daySave(){ try{ if(XS.day)localStorage.setItem(LS+'-day',JSON.stringify(XS.day)); else localStorage.removeItem(LS+'-day'); }catch(e){} }
+function exSave(){ const E=XS.ex; if(E){ try{LSX.setItem(LS+'-exam',JSON.stringify(E));}catch(e){} } daySave(); }
+function daySave(){ try{ if(XS.day)LSX.setItem(LS+'-day',JSON.stringify(XS.day)); else LSX.removeItem(LS+'-day'); }catch(e){} }
 function dayStart(){ const pool=XS.cases.slice(); for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   const pick=[]; pool.forEach(K=>{ if(pick.length<3&&!pick.some(P=>P.teeth===K.teeth))pick.push(K); }); pool.forEach(K=>{ if(pick.length<3&&!pick.includes(K))pick.push(K); });
   XS.day={cids:pick.map(K=>K.id),i:0,exs:[],start:Date.now(),done:false}; dayOpen(); }
@@ -1278,8 +1284,8 @@ function vExam(){
       h+='<button class="lcard" data-x="start" data-cid="'+esc(K.id)+'">'+caseThumb(K)+'<p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Case '+(i+1)+' · '+(/ and |-#/.test(K.teeth)?'Teeth ':'Tooth ')+esc(K.teeth)+'</p><h3>'+esc(K.title)+'</h3><p>'+esc(K.patient)+'. '+esc(K.history.split(/\.\s/)[0])+'.</p><p class="attempt '+(b?'scored':'')+'">'+(b?'✓ Best '+b.best.toFixed(1)+' of 3 · last '+esc(b.at):'Not tried yet')+'</p></button>'; });
     h+='</div>';
     if(R){ h+='<details class="xcase" style="margin-top:22px"><summary>How answers are scored</summary><div class="scroll"><table class="stack"><thead><tr><th>Score</th><th>Level</th><th>What it looks like</th></tr></thead><tbody>'+R.scale.map(x=>'<tr><td data-l="Score"><b>'+x.score+'</b></td><td data-l="Level">'+esc(x.label)+'</td><td data-l="What it looks like">'+esc(x.desc)+'</td></tr>').join('')+'</tbody></table></div><ul class="pts">'+R.criteria.map(c=>'<li><b>'+esc(c.name)+':</b> '+esc(c.desc)+'</li>').join('')+'</ul><p class="note">'+esc(R.format)+' '+esc(R.selfcheck)+'</p></details>'; }
-    try{const od=JSON.parse(localStorage.getItem(LS+'-day')||'null'); if(od&&!od.done&&od.cids) return '<div class="deckbar"><span>You are in the middle of an exam day (session '+(od.i+1)+' of 3). Pick up where you left off?</span><button class="btn main" data-x="dayresume">Resume exam day</button><button class="btn" data-x="dayabandon">Abandon it</button></div>'+h;}catch(e){}
-    try{const old=JSON.parse(localStorage.getItem(LS+'-exam')||'null'); if(old&&!old.done&&old.items) h='<div class="deckbar"><span>You have an unfinished case. Pick up where you left off?</span><button class="btn" data-x="resume">Resume the case</button></div>'+h;}catch(e){}
+    try{const od=JSON.parse(LSX.getItem(LS+'-day')||'null'); if(od&&!od.done&&od.cids) return '<div class="deckbar"><span>You are in the middle of an exam day (session '+(od.i+1)+' of 3). Pick up where you left off?</span><button class="btn main" data-x="dayresume">Resume exam day</button><button class="btn" data-x="dayabandon">Abandon it</button></div>'+h;}catch(e){}
+    try{const old=JSON.parse(LSX.getItem(LS+'-exam')||'null'); if(old&&!old.done&&old.items) h='<div class="deckbar"><span>You have an unfinished case. Pick up where you left off?</span><button class="btn" data-x="resume">Resume the case</button></div>'+h;}catch(e){}
     return h; }
   const K=exCase(); if(E.done)return exReport(E,K);
   const it=E.items[E.qi], A=E.ans[E.qi];
@@ -1400,18 +1406,18 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
   const x=t.dataset.x, E=XS.ex;
   if(x==='revall'){ const ds=[...document.querySelectorAll('#view details.xcase')], open=!ds.every(d=>d.open); ds.forEach(d=>d.open=open); t.textContent=open?'Close every answer':'Open every answer'; return; }
   if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); }
-  else if(x==='resume'){ try{XS.ex=JSON.parse(localStorage.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
-  else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render();} else {XS.ex=null; try{localStorage.removeItem(LS+'-exam')}catch(e){} render();} }
-  else if(x==='again'){ XS.ex=null; try{localStorage.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
+  else if(x==='resume'){ try{XS.ex=JSON.parse(LSX.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
+  else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render();} else {XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render();} }
+  else if(x==='again'){ XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
   else if(x==='toq'){ const q=$('xq'); if(q)q.scrollIntoView({block:'start',behavior:'smooth'}); }
   else if(x==='daystart')dayStart();
-  else if(x==='dayresume'){ try{ XS.day=JSON.parse(localStorage.getItem(LS+'-day')); const D=XS.day; XS.ex=D.exs[D.i]; if(!XS.ex){dayOpen();return;} D.exs.forEach(E=>E&&E.items.forEach((it,i)=>{const A=E.ans[i]; if(A&&A.pending){A.pending=false; const keep=XS.ex; XS.ex=E; exGrade(i); XS.ex=keep;}})); }catch(e){XS.day=null;} render(); }
-  else if(x==='dayabandon'){ XS.day=null; XS.ex=null; try{localStorage.removeItem(LS+'-day');localStorage.removeItem(LS+'-exam');}catch(e){} render(); }
-  else if(x==='daynext'){ const D=XS.day; if(D.i<2){D.i++; dayOpen();} else { D.done=true; D.end=Date.now(); D.view=null; XS.ex=null; try{localStorage.removeItem(LS+'-exam')}catch(e){} dayStore(); daySave(); render(); window.scrollTo(0,0);} }
+  else if(x==='dayresume'){ try{ XS.day=JSON.parse(LSX.getItem(LS+'-day')); const D=XS.day; XS.ex=D.exs[D.i]; if(!XS.ex){dayOpen();return;} D.exs.forEach(E=>E&&E.items.forEach((it,i)=>{const A=E.ans[i]; if(A&&A.pending){A.pending=false; const keep=XS.ex; XS.ex=E; exGrade(i); XS.ex=keep;}})); }catch(e){XS.day=null;} render(); }
+  else if(x==='dayabandon'){ XS.day=null; XS.ex=null; try{LSX.removeItem(LS+'-day');LSX.removeItem(LS+'-exam');}catch(e){} render(); }
+  else if(x==='daynext'){ const D=XS.day; if(D.i<2){D.i++; dayOpen();} else { D.done=true; D.end=Date.now(); D.view=null; XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} dayStore(); daySave(); render(); window.scrollTo(0,0);} }
   else if(x==='dayweak'){ goDeck('Exam day: weakest sections',t.dataset.ids.split(','),'cards'); }
   else if(x==='dayview'){ const D=XS.day; D.view=+t.dataset.i; XS.ex=D.exs[D.view]; render(); window.scrollTo(0,0); }
   else if(x==='dayback'){ XS.day.view=null; XS.ex=null; render(); window.scrollTo(0,0); }
-  else if(x==='dayend'){ XS.day=null; XS.ex=null; daySave(); try{localStorage.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
+  else if(x==='dayend'){ XS.day=null; XS.ex=null; daySave(); try{LSX.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
   else if(x==='submit')exSubmit(false);
   else if(x==='pass')exSubmit(true);
   else if(x==='next')exNext();
@@ -1462,7 +1468,7 @@ const PQ_HOLD=['S01-001'];
 function pqAll(){ return Object.keys(S.pics||{}).filter(id=>!PQ_HOLD.includes(id)&&S.data.some(c=>c.id===id)); }
 function pqPre(R){ const n=R&&R.ids[R.i+1]; if(n){ const im=new Image(); im.src=picSrc(n); } }
 function pqStart(ids){ RE_SAID=''; const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,hint:false,miss:[],done:false}; pqPre(PQ.run); }
-function vPics(){ const all=pqAll(); if(!all.length)return '<p class="note">No memory pictures are loaded yet.</p>';
+function vPics(){ const all=pqAll(); if(!all.length)return FILES.pics.st==='ok'?'<p class="note">No memory pictures yet.</p>':loadMsg('pics');
   const R=PQ.run, m=S.meta.picq, lm=(m&&m.miss||[]).filter(id=>all.includes(id));
   if(!R){ return '<div class="pq"><h2 style="font-size:22px;margin-top:0">Picture quiz</h2><div class="previews">'+all.slice(0,6).map((id,i)=>art({src:'img/thumb/'+id+'.webp',w:240,h:240,alt:'Cropped memory picture '+(i+1)})).join('')+'</div><p>'+all.length+' memory pictures with the name hidden. Say the author, the year and the finding out loud, then check yourself.</p>'+(m&&m.of?'<p class="note">Your best: '+m.best+' of '+m.of+' · last: '+m.last+'</p>':'')+'<div class="act"><button class="btn main" data-pq="start">Start all '+all.length+'</button>'+(lm.length?'<button class="btn" data-pq="startmiss">Just the '+lm.length+' I missed last time</button>':'')+'</div></div>'; }
   if(R.done){ const got=R.ids.length-R.miss.length; return '<div class="pq">'+roundEnd({key:'pq',title:'Picture quiz done: '+got+' of '+R.ids.length+' named',stats:[[got,'named'],[R.miss.length,'missed'],[Math.round(100*got/R.ids.length)+'%','of the round']],
@@ -1628,8 +1634,8 @@ function openCite(id){ const c=S.data.find(x=>x.id===id); if(!c)return; DL.kind=
 function goDeck(title,ids,tab){ S.deck={title,ids}; S.cur=null;S.quiz=null;S.shown=false;S.test=null;S.undo=null; closeDlg(); if(location.hash==='#'+(tab||'cards'))render(); else location.hash=tab||'cards'; }
 const SR={q:'',k:'all'};
 const SKINDS=[['all','All'],['cite','Citations'],['lesson','Lessons'],['mock','Mock cases'],['drill','Case drills'],['film','Films']];
-function srRecent(){ try{ return JSON.parse(localStorage.getItem(LS+'-recent')||'[]'); }catch(e){ return []; } }
-function srRemember(q){ q=q.trim(); if(q.length<2)return; const r=[q,...srRecent().filter(x=>fold(x)!==fold(q))].slice(0,6); try{ localStorage.setItem(LS+'-recent',JSON.stringify(r)); }catch(e){} }
+function srRecent(){ try{ return JSON.parse(LSX.getItem(LS+'-recent')||'[]'); }catch(e){ return []; } }
+function srRemember(q){ q=q.trim(); if(q.length<2)return; const r=[q,...srRecent().filter(x=>fold(x)!==fold(q))].slice(0,6); try{ LSX.setItem(LS+'-recent',JSON.stringify(r)); }catch(e){} }
 function openSearch(back){ DL.kind='search'; DL.back=null; openDlg('Search the course','<div class="sqbar"><input type="search" id="sq" placeholder="Author, year, topic, tooth or keyword" aria-label="Search the course" aria-describedby="scount" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div class="seg skinds" id="skinds" role="group" aria-label="Show"></div><p class="note" id="scount" role="status"></p></div><div id="sres"></div>'); const i=$('sq'); i.value=SR.q; searchRun();
   const r=back&&SR.last?[...dlg.querySelectorAll('.sres')].find(b=>b.dataset.k+':'+b.dataset.id===SR.last):null; if(r){ r.focus(); r.scrollIntoView({block:'center'}); } else { i.focus(); i.select(); } }
 /* search words match at the start of a word: 'ng' finds Ng, not during */
@@ -1685,7 +1691,7 @@ function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
   else if(kind==='mock'){ XS.focus=v; XS.filter='all'; if(location.hash==='#exam')render(); else location.hash='exam'; }
   else if(kind==='film'){ XR.i=+v; XR.shown=false; if(location.hash==='#xray')render(); else location.hash='xray'; } }
 const root=document.documentElement, hostTheme=root.dataset.theme||'';
-function themePref(){ try{ return localStorage.getItem(LS+'-theme')||'auto'; }catch(e){ return 'auto'; } }
+function themePref(){ try{ return LSX.getItem(LS+'-theme')||'auto'; }catch(e){ return 'auto'; } }
 function applyTheme(first){ const t=themePref(); if(t==='auto'){ if(!first){ if(hostTheme)root.dataset.theme=hostTheme; else delete root.dataset.theme; } } else root.dataset.theme=t; }
 function setEffect(){ const s=sett(), n=npd(); let unseen=0; S.data.forEach(c=>DIRS.forEach(d=>{ if(!getS(c.id,d))unseen++; }));
   const fmt=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}), days=unseen?Math.ceil(unseen/n):0, end=new Date(Date.now()+Math.max(0,days-1)*DAY);
@@ -1709,12 +1715,12 @@ dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e
   else if(x==='res'){ srRemember(SR.q); SR.last=t.dataset.k+':'+t.dataset.id; if(t.dataset.k==='cite')DL.back='search'; goto(t.dataset.k,t.dataset.id); }
   else if(x==='sback'){ DL.back=null; openSearch(true); }
   else if(x==='sq'){ SR.q=t.dataset.q; SR.k='all'; $('sq').value=SR.q; searchRun(); $('sq').focus(); }
-  else if(x==='sqclear'){ try{localStorage.removeItem(LS+'-recent');}catch(e){} searchRun(); $('sq').focus(); }
+  else if(x==='sqclear'){ try{LSX.removeItem(LS+'-recent');}catch(e){} searchRun(); $('sq').focus(); }
   else if(x==='sk'){ SR.k=t.dataset.k; searchRun(); const b=dlg.querySelector('#skinds [aria-pressed=true]'); if(b)b.focus(); $('dbody').scrollTop=0; }
   else if(x==='goc')goto('drill',t.dataset.i); else if(x==='gom')goto('mock',t.dataset.cid); else if(x==='gof')goto('film',t.dataset.i);
   else if(x==='drill1'){ const c=S.data.find(k=>k.id===DL.id); if(c)goDeck(c.authors+' '+c.year,[c.id]); }
   else if(x==='npd'){ setSet('npd',+t.dataset.n); render(); const y=$('dbody').scrollTop; openSettings('[data-d="npd"][data-n="'+t.dataset.n+'"]'); $('dbody').scrollTop=y; }
-  else if(x==='theme'){ try{localStorage.setItem(LS+'-theme',t.dataset.t)}catch(err){} applyTheme(false); const y=$('dbody').scrollTop; openSettings('[data-d="theme"][data-t="'+t.dataset.t+'"]'); $('dbody').scrollTop=y; }
+  else if(x==='theme'){ try{LSX.setItem(LS+'-theme',t.dataset.t)}catch(err){} applyTheme(false); const y=$('dbody').scrollTop; openSettings('[data-d="theme"][data-t="'+t.dataset.t+'"]'); $('dbody').scrollTop=y; }
   else if(x==='nodate'){ setSet('exam',''); render(); openSettings('#sdate'); } });
 dlg.addEventListener('input',e=>{ if(e.target.id==='sq'){ SR.q=e.target.value; SR.k='all'; searchRun(); } });
 dlg.addEventListener('change',e=>{ if(e.target.id==='sdate'){ setSet('exam',/^\d{4}-\d\d-\d\d$/.test(e.target.value)?e.target.value:''); render(); const E=setEffect(), el=$('sdateeff'), pe=$('snpdeff'); if(el){ el.textContent=E.date; el.className=E.date?'note seteff':'vh'; } if(pe)pe.textContent=E.pace; if(!$('dbody').querySelector('[data-d="nodate"]')&&sett().exam)openSettings('#sdate'); } });
@@ -1849,7 +1855,7 @@ async function saveCopy(){ const art=document.querySelector('#view article'); if
   catch(e){ const code=e&&e.code; if(code==='declined')return; if(code==='rate_limited'){toast('Wait a moment, then try again.');return;} XS.dl=null; toast('Saving files is not available here.'); render(); } }
 
 /* ---------- progress copy: export to a file and merge one back in (job 77) ---------- */
-function progData(){ const local={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(LS+'-csh-'))local[k.slice(LS.length)]=localStorage.getItem(k); } }catch(e){}
+function progData(){ const local={}; try{ for(let i=0;i<LSX.length;i++){ const k=LSX.key(i); if(k&&k.startsWith(LS+'-csh-'))local[k.slice(LS.length)]=LSX.getItem(k); } }catch(e){}
   return JSON.stringify({app:'abe-rootcamp',v:1,saved:new Date().toISOString(),st:S.st,meta:S.meta,local}); }
 async function progExport(){ const data=progData(), filename='abe-rootcamp-progress-'+today()+'.json';
   if(XS.dl){ try{ await XS.dl.save({filename,data}); toast('Saved '+filename+'. Keep it somewhere safe.'); return; }
@@ -1867,11 +1873,11 @@ function progMerge(j){ if(!j||j.app!=='abe-rootcamp'||typeof j.st!=='object'||!j
   me.star=Object.assign({},M.star||{},me.star||{});
   ['lessons','cases','lchk','xray','picq','rapid','sprint','cotd'].forEach(k=>{ if(M[k]!=null&&me[k]==null)me[k]=M[k]; });
   put('meta',me);
-  try{ Object.keys(j.local||{}).forEach(k=>{ if(/^-csh-[a-z0-9]+$/.test(k)&&!localStorage.getItem(LS+k))localStorage.setItem(LS+k,String(j.local[k])); }); }catch(e){}
+  try{ Object.keys(j.local||{}).forEach(k=>{ if(/^-csh-[a-z0-9]+$/.test(k)&&!LSX.getItem(LS+k))LSX.setItem(LS+k,String(j.local[k])); }); }catch(e){}
   return n; }
 $('view').addEventListener('change',e=>{ if(e.target.id!=='pimp')return; const f=e.target.files&&e.target.files[0]; if(!f)return;
   if(f.size>5e6){ toast('That file is too large to be a progress copy.'); return; }
-  f.text().then(t=>{ const n=progMerge(JSON.parse(t)); S.cur=null; S.quiz=null; render(); toast('Loaded. '+n+' citation'+(n===1?'':'s')+' updated with newer reviews.'); })
+  f.text().then(t=>{ const n=progMerge(JSON.parse(t)); S.cur=null; S.quiz=null; render(); toast(n?'Loaded. '+n+' citation'+(n===1?'':'s')+' updated with newer reviews.':'Loaded. Nothing in it was newer than what is here.'); })
    .catch(()=>toast('That file is not an ABE Rootcamp progress copy.')); });
 
 /* ---------- events ---------- */
@@ -1917,7 +1923,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!
 });
 $('view').addEventListener('input',e=>{ if(e.target.id==='q'){S.q=e.target.value;render();} else if(e.target.id==='unc'){S.onlyUnc=e.target.checked;render();} else if(e.target.id==='ost'){S.onlyStar=e.target.checked;render();} else if(e.target.id==='opi'){S.onlyPic=e.target.checked;render();} });
 $('sec').addEventListener('change',e=>{S.sec=+e.target.value;S.cur=null;S.quiz=null;S.shown=false;render();});
-$('dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dir=b.dataset.v;S.cur=null;S.quiz=null;S.shown=false;try{localStorage.setItem(LS+'-dir',S.dir)}catch(x){}render();});
+$('dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dir=b.dataset.v;S.cur=null;S.quiz=null;S.shown=false;try{LSX.setItem(LS+'-dir',S.dir)}catch(x){}render();});
 document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
   if(dlg.open)return;
   if(S.tab==='cards'){ if(e.key===' '&&!S.shown&&S.cur){e.preventDefault();S.shown=true;render();} else if(S.shown&&/^[1-4]$/.test(e.key))grade(+e.key-1); else if(e.key==='z'||e.key==='Z')undo(); else if((e.key==='s'||e.key==='S')&&S.cur){toggleStar(S.cur.c.id);render();} }
@@ -1951,16 +1957,18 @@ function loadMsg(key){ const F=FILES[key]; if(F&&F.st==='err')return '<div class
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-retry]'); if(!t)return; const F=FILES[t.dataset.retry]; if(F){F.st=null; F.p=null; need(t.dataset.retry); render();} });
 /* ---------- boot ---------- */
 for(let k=1;k<=10;k++){const o=document.createElement('option');o.value=k;o.textContent=k+'. '+S.secs[k];$('sec').appendChild(o);}
-try{const d=localStorage.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
+try{const d=LSX.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
 applyTheme(true);
 lsLoad();
 const bootT=setTimeout(()=>{ const b=$('boot'); if(b)b.textContent='Still loading the course. On a slow connection the first visit takes a little while; after that it opens faster.'; },6000);
-fetch('citations.json').then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(d=>{ S.data=d; clearTimeout(bootT); tabNeed().forEach(need);
+function boot(){ fetch('citations.json').then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(d=>{ S.data=d; clearTimeout(bootT); tabNeed().forEach(need);
   const unc=d.filter(c=>c.verification==='memory').length;
   $('sub').textContent=d.length+' citations across the 10 oral exam sections, with visual lessons and mock oral cases.'+(unc?' '+unc+' references are still unconfirmed and are marked where they appear.':'');
   route(); initDb();
   initExamCaps(); loadAll(); })
- .catch(()=>{ $('sub').textContent='The citation list did not load. Check your connection and reload the page.'; $('view').innerHTML='<div class="empty" role="alert"><p class="big">The course did not load.</p><p>Check your connection, then reload the page.</p></div>'; });
+ .catch(()=>{ $('sub').textContent='The course could not be loaded just now.'; setStore(LOCALMSG); $('view').innerHTML='<div class="empty" role="alert"><p class="big">The course did not load.</p><p>The list of citations could not be fetched. Check your connection, then try again.</p><div class="act"><button class="btn main" data-boot>Try again</button></div></div>'; }); }
+boot();
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-boot]'))return; $('view').innerHTML='<p class="note" role="status">Loading the course…</p>'; boot(); }); /* job 142 */
 }
 </script>
 </body>

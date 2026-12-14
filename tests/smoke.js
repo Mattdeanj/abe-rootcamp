@@ -77,6 +77,18 @@ const MOCK = () => {
       check(await p.locator('[data-retry]').count() === 1, name + ' no retry button after a failed load');
       fail = false; await p.click('[data-retry]'); await p.waitForTimeout(500);
       check(await p.locator('.lcard').count() >= 40, name + ' retry did not load the mock cases'); await p.unroute('**/exam_cases.json'); }
+    // job 142: the citation list failing shows Try again, which loads the course; blocked storage still works and says so
+    { let fail = true; await p.route('**/citations.json', r => fail ? r.abort() : r.continue());
+      await p.goto(base + '#cards'); await p.reload(); await p.waitForTimeout(800);
+      check(await p.locator('[data-boot]').count() === 1, name + ' no Try again when the citation list fails');
+      fail = false; await p.click('[data-boot]'); await p.waitForSelector('#view .card, #view .cardbox, #view [data-g]', { timeout: 5000 }).catch(() => {});
+      check(!(await p.locator('[data-boot]').count()), name + ' Try again did not load the course'); await p.unroute('**/citations.json'); }
+    { const c2 = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
+      await c2.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }); });
+      const p2 = await c2.newPage(); const e2 = []; p2.on('pageerror', e => e2.push(e.message));
+      await p2.goto(base + '#home'); await p2.waitForSelector('.memwarn', { timeout: 5000 }).catch(() => {});
+      check(await p2.locator('.memwarn').count() === 1 && !e2.length, name + ' blocked storage: no warning or a page error ' + e2.join(' | '));
+      await c2.close(); }
     // citation of the day: reveal, mark known, counts for today
     await p.goto(base + '#home'); await p.waitForTimeout(300);
     check(await p.locator('.cotd').count() === 1, name + ' no citation of the day on Home');
