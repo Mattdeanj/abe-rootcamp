@@ -328,3 +328,6 @@ details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp
 .film:has(> .prompt.who):not(:has(.ans)){min-height:0;padding-bottom:28px}
 /* job 163: Course activity tiles two across on phones, so Progress is shorter */
 @media (max-width:560px){.parts{grid-template-columns:1fr 1fr;gap:8px}.parts .part{padding:12px}.parts .part h3{font-size:15px}.parts .part p{font-size:13px}}
+/* job 164: a closed case summary still shows the complaint and history at a glance */
+.xcgl{display:none;font:400 14px/1.45 inherit;color:var(--soft);margin-top:4px}
+details.xcase:not([open]) .xcgl{display:block}

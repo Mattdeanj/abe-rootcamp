@@ -1257,7 +1257,7 @@ function exCase(){ return XS.cases.find(k=>k.id===XS.ex.cid); }
 function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
 function caseBlock(K,open){
   const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
-  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'</summary><div class="caseLayout"><div>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</div>'+caseFilm(K)+'</div></details>'; }
+  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'<span class="xcgl">'+esc(clip(K.cc.replace(/^[^"“]*["“]/,'').replace(/["”]\s*$/,''),90))+'<br><b>History:</b> '+esc(clip(K.history,90))+'</span></summary><div class="caseLayout"><div>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</div>'+caseFilm(K)+'</div></details>'; }
 /* visual-upgrade: retain the original schematic in printable sheets and saved copies */
 function caseFilm(K){
   const f=XS.films&&XS.films[K.id],item=visuals.cases?.[K.id];
