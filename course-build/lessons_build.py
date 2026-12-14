@@ -163,8 +163,9 @@ lessons=[
   "MTA forms a more predictable dentin bridge with less inflammation than calcium hydroxide (Nair 2008).",
   "Full pulpotomy in molars with irreversible pulpitis matched root canal treatment at 5 years (Asgary 2015), and the AAE 2021 position statement supports it. Pooled pulpotomy success in irreversible pulpitis is about 86%, higher with open apices (Ather 2022; Cushley 2019).",
   "In a 2023 RCT of 60 molars with irreversible pulpitis, Biodentine full pulpotomy and RCT both succeeded in 93% at 1 year, and pulpotomy patients had less day-1 pain and higher satisfaction (Taha 2023).",
-  "Cvek's partial pulpotomy for traumatic exposures succeeds regardless of exposure size or time since injury.",
+  "A 2024 meta-analysis of pulpotomy in mature teeth with irreversible pulpitis found 92.9% clinical and 78.5% radiographic success beyond 2 years, with no significant difference from root canal treatment or between full and partial pulpotomy (Li 2024).",
   "The result lasts beyond the first year. Five years after an RCT of complete versus partial pulpotomy for symptomatic irreversible pulpitis, overall success was 83% with no significant difference between the two, and secondary caries predicted failure (Ramani & Sangwan 2025).",
+  "Partial pulpotomy of traumatic exposures succeeded in about 96% of teeth, regardless of exposure size or time since injury (Cvek 1978).",
   "Protect the pulp while you prepare the tooth: a 5.5 °C rise in intrapulpal temperature caused irreversible damage in some monkey pulps (Zach & Cohen 1965)."],
  "table":{"head":["Procedure","Indication","Evidence"],"rows":[
   ["Selective caries removal","Deep caries, reversible pulpitis, no exposure","ESE 2019; ESE S3 2023"],
@@ -280,7 +281,7 @@ L10=svg(720,322,b,'Landmark studies showing bacteria cause apical periodontitis,
 
 lessons+=[
 {"id":"outcomes","title":"Outcomes and prognosis","section":9,"minutes":7,
- "lead":"Quote numbers with their source: initial treatment heals about 85% of the time, and about 95% of root-filled teeth stay in function.",
+ "lead":"Quote numbers with their source: initial treatment heals about 83-86% of the time, and about 95% of root-filled teeth stay in function (Ng 2011; de Chevigny 2008).",
  "svg":L7,"caption":"Healed means no lesion and no symptoms. Functional means the tooth is retained and without symptoms, even if a lesion remains.",
  "points":["Use Friedman and Mor's terms: healed, healing, diseased, and functional, instead of success and failure.",
   "A pre-operative lesion is the main factor that lowers healing (Toronto, Ng 2011). Other factors are patency to the terminus, extent of fill and a good coronal restoration.",
