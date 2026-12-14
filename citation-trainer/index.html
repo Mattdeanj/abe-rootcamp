@@ -1075,8 +1075,8 @@ function vProgress(){
   h+=part('#cases','Case drill',cd?cd+' of '+S.cases.length+' tried · '+cf+' perfect':'Not started');
   h+=part('#exam','Mock oral cases',tried.length?tried.length+' of '+XS.cases.length+' tried · average best '+(tried.reduce((a,K)=>a+ex[K.id].best,0)/tried.length).toFixed(1):'Not started');
   h+=part('#exam','Full exam day',ed?'Best '+ed.best.toFixed(1)+' of 3 · last '+esc(niceDay(ed.at)):'Not sat yet');
-  if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last '+esc(niceDay(S.meta.picq.last)):'Not started');
-  h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last '+esc(niceDay(rp.last)):'Not started');
+  if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last round '+S.meta.picq.last:'Not started');
+  h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last round '+rp.last+' ('+esc(niceDay(rp.at))+')':'Not started');
   h+=part('#browse','Starred citations',nst?nst+' starred':'None yet');
   h+='</div>';
   const runs=tried.filter(K=>ex[K.id].hist&&ex[K.id].hist.length>1);
