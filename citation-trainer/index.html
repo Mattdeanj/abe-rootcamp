@@ -417,7 +417,8 @@ const inSec=c=>S.deck?S.deck.ids.includes(c.id):(!S.sec||c.section===S.sec);
 function newLeft(){ return Math.max(0,npd()-(S.meta.newDay===today()?S.meta.newN:0)); }
 function queue(){ const now=Date.now(),due=[],fresh=[];
   S.data.filter(inSec).forEach(c=>dirs().forEach(d=>{const s=getS(c.id,d); if(!s)fresh.push({c,d}); else if(s.d<=now)due.push({c,d,s});}));
-  due.sort((a,b)=>a.s.d-b.s.d); fresh.forEach((x,i)=>x.o=i+(x.d==='s'?9:x.d==='w'?18:0)); fresh.sort((a,b)=>a.o-b.o); return {due,fresh}; }
+  /* job 152: with a big backlog, the cards most at risk (overdue by the most intervals) come first */
+  if(due.length>80){const r=x=>(now-x.s.d)/DAY/Math.max(1,x.s.i||1); due.sort((a,b)=>r(b)-r(a)||a.s.d-b.s.d);} else due.sort((a,b)=>a.s.d-b.s.d); fresh.forEach((x,i)=>x.o=i+(x.d==='s'?9:x.d==='w'?18:0)); fresh.sort((a,b)=>a.o-b.o); return {due,fresh}; }
 function pick(ahead){ const {due,fresh}=queue();
   if(due.length)return due[0];
   if(fresh.length&&(S.deck||newLeft()>0)){ // interleave directions, keep section order
@@ -489,7 +490,11 @@ function vHome0(){
   if(returning)h='';
   // returning users see today's work first; the exam plan and the rest follow (job 84)
   h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">'; /* job 126: unfinished work first, above Today */
-  h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(due.length&&nl?'Plus '+nl+' new cards. ':'')+(seen||due.length?'Spaced repetition keeps the citations you have learned from slipping.':'Read a finding, say the study out loud, then flip. About 10 minutes.')+'</span></a>';
+  /* job 152: after a break, a pile of due cards gets a daily target instead of one big number, and new cards wait */
+  const dk=Object.keys(S.meta.days||{}).filter(k=>S.meta.days[k]&&S.meta.days[k].n).sort(), last=dk[dk.length-1], gap=last?Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/DAY):0, pile=due.length>80;
+  const per=Math.max(60,Math.ceil(due.length/7)), ndays=Math.ceil(due.length/per);
+  if(gap>=7&&seen)h+='<p class="wback" role="status"><b>Welcome back.</b> Your last review was '+(gap>=14?Math.round(gap/7)+' weeks':gap+' days')+' ago. Nothing is lost: cards you knew well come back quickly, and the ones you were still learning come first.</p>';
+  h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(pile?'About '+per+' cards today':due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(pile?due.length+' are due. At about '+per+' a day (roughly '+Math.round(per/4)+' minutes) you are caught up in '+ndays+' day'+(ndays>1?'s':'')+'. New cards wait until the pile is down. ':(due.length&&nl?'Plus '+nl+' new cards. ':''))+(pile?'':seen||due.length?'Spaced repetition keeps the citations you have learned from slipping.':'Read a finding, say the study out loud, then flip. About 10 minutes.')+'</span></a>';
   h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
   h+='</div>'+intro+examPlan()+cotd()+coach(nextL===wkL&&wkL?wkL.id:null);
