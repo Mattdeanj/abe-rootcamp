@@ -178,7 +178,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 162. [x] Guide doc refresh: update 'How to use ABE Rootcamp' for features added since Dec 12 (welcome back and daily target, exam pace, Rapid fire length, picture quiz captions, study sheets by lesson, give-away masking) and check every count in it.
 163. [x] Progress page for a mid-course user at 390 px light/dark (seed like /tmp/j161/h.js): readiness by section, review chart, Study next and course activity; cut what repeats Home, make the first screen answer 'where am I weak and what do I do next'.
 164. [x] Mock case screen on a phone: the case header (patient, history, exam, tests, images) while answering section after section; check scanning, a compact case summary to refer back to, and that the answer box and film stay reachable.
-165. [ ] Lesson read-through: read 6 lessons end to end at 390 px (diagnosis, vpt, trauma, outcomes, regen, lookalikes) for wording, figure caption vs figure, table overflow and the order of points; fix in lessons_build.py.
+165. [x] Lesson read-through: read 6 lessons end to end at 390 px (diagnosis, vpt, trauma, outcomes, regen, lookalikes) for wording, figure caption vs figure, table overflow and the order of points; fix in lessons_build.py.
 166. [ ] Search quality: 30 typical queries (MB2, cracked, Kakehashi, hypochlorite accident, ECR, warfarin, scar, C-shaped...) with the expected first results; add tests/search.js to check_all and CI, then tune ranking where it misses.
 
 ## Log
