@@ -304,3 +304,7 @@ button.linkb{min-height:24px;min-width:0;text-align:left}
 
 /* job 140: film citations as a list */
 .xcites{list-style:none;padding:0;margin:4px 0 12px;font-size:15px}.xcites li{padding:3px 0;line-height:1.4}.xcites .clink{min-height:24px}
+
+/* job 141: long-history Progress */
+.rchead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.rchead h2{margin:0}.rctog{display:flex;gap:6px}.rctog .chip.on{background:var(--gp-soft);border-color:var(--gp);color:var(--ink);font-weight:700}
+details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp);font-weight:600;min-height:32px;display:flex;align-items:center}

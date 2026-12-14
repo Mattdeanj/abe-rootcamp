@@ -989,20 +989,29 @@ function vBrowse(){
 function spot(k){return art(visuals.brand?.[k],'spot','');}
 const niceDay=k=>{ if(!k||!/^\d{4}-\d\d-\d\d$/.test(k))return k||''; const p=k.split('-').map(Number), d=new Date(p[0],p[1]-1,p[2]), t=new Date(); t.setHours(0,0,0,0); const n=Math.round((t-d)/DAY);
   return n===0?'today':n===1?'yesterday':d.toLocaleDateString(undefined,{day:'numeric',month:'short'}); }; /* job 124: friendly dates instead of 2026-12-07 */
+const RC={w:false}; /* job 141: 14 days or 12 weeks, memory only */
+const dkey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 function reviewChart(days){
-  const data=Array.from({length:14},(_,i)=>{
-    const d=new Date();d.setDate(d.getDate()-13+i);
-    const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-    return {key,d,n:Number(days[key]?.n)||0};
+  const old=Object.keys(days).some(k=>{ const p=k.split('-').map(Number); return (Date.now()-new Date(p[0],p[1]-1,p[2]))/DAY>14; });
+  const wk=RC.w&&old, N=wk?12:14;
+  const data=Array.from({length:N},(_,i)=>{
+    if(!wk){ const d=new Date();d.setDate(d.getDate()-13+i); const key=dkey(d); return {key,d,n:Number(days[key]?.n)||0,a:days[key]?.n?1:0}; }
+    const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-7*(11-i)-6); let n=0,a=0; for(let j=0;j<7;j++){ const e=new Date(d); e.setDate(d.getDate()+j); const v=Number(days[dkey(e)]?.n)||0; n+=v; if(v)a++; }
+    return {key:dkey(d),d,n,a};
   });
-  const max=Math.max(1,...data.map(d=>d.n)), tot=data.reduce((s,d)=>s+d.n,0), on=data.filter(d=>d.n).length, best=data.reduce((a,b)=>b.n>a.n?b:a,data[0]);
-  const long=d=>d.d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+  const max=Math.max(1,...data.map(d=>d.n)), tot=data.reduce((s,d)=>s+d.n,0), on=data.reduce((s,d)=>s+d.a,0), best=data.reduce((a,b)=>b.n>a.n?b:a,data[0]);
+  const long=x=>wk?'Week of '+x.d.toLocaleDateString(undefined,{day:'numeric',month:'short'}):x.d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
   /* job 124: narrower drawing so labels stay ~12 px on a 390 px phone; zero days show a stub, not a "0"; month named where it starts; today marked */
-  const bars=data.map((x,i)=>{ const {n,d}=x, h=n?Math.max(3,92*n/max):2, bx=3+i*24, last=i===13, mo=d.getDate()===1||(i===0&&!data.slice(1,4).some(y=>y.d.getDate()===1));
-    return '<g><title>'+long(x)+': '+n+' review'+(n===1?'':'s')+'</title><rect x="'+bx+'" y="'+(112-h)+'" width="18" height="'+h+'" rx="3" fill="var(--gp)"'+(n?'':' opacity=".35"')+'/>'+(n?'<text x="'+(bx+9)+'" y="'+(106-h)+'" class="v">'+n+'</text>':'')+'<text x="'+(bx+9)+'" y="128"'+(last?' class="td"':'')+'>'+d.getDate()+'</text>'+(mo?'<text x="'+(bx+9)+'" y="143" class="mo">'+d.toLocaleDateString(undefined,{month:'short'})+'</text>':'')+'</g>';
+  const step=wk?28:24, bw=wk?22:18;
+  const bars=data.map((x,i)=>{ const {n,d}=x, h=n?Math.max(3,92*n/max):2, bx=3+i*step, last=i===N-1, prev=data[i-1], mo=wk?(i===0||prev.d.getMonth()!==d.getMonth()):(d.getDate()===1||(i===0&&!data.slice(1,4).some(y=>y.d.getDate()===1)));
+    return '<g><title>'+long(x)+': '+n+' review'+(n===1?'':'s')+'</title><rect x="'+bx+'" y="'+(112-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="var(--gp)"'+(n?'':' opacity=".35"')+'/>'+(n?'<text x="'+(bx+bw/2)+'" y="'+(106-h)+'" class="v">'+n+'</text>':'')+'<text x="'+(bx+bw/2)+'" y="128"'+(last&&!wk?' class="td"':'')+'>'+d.getDate()+'</text>'+(mo?'<text x="'+(bx+bw/2)+'" y="143" class="mo">'+d.toLocaleDateString(undefined,{month:'short'})+'</text>':'')+'</g>';
   }).join('');
-  return '<section class="chart"><h2>Reviews per day</h2><p>'+(tot?tot+' card reviews in the last 14 days, on '+on+' of 14 days. Busiest: '+best.n+' on '+niceDay(best.key)+'.':'No card reviews in the last 14 days.')+'</p><svg viewBox="0 0 336 148" role="img" aria-label="Card reviews per day, last 14 days: '+data.map(x=>long(x)+' '+x.n).join(', ')+'">'+bars+'<line x1="0" x2="336" y1="112.5" y2="112.5" stroke="var(--line)"/></svg></section>';
+  const tog=old?'<div class="rctog" role="group" aria-label="Chart range"><button class="chip'+(wk?'':' on')+'" data-rc="d" aria-pressed="'+!wk+'">14 days</button><button class="chip'+(wk?' on':'')+'" data-rc="w" aria-pressed="'+wk+'">12 weeks</button></div>':'';
+  const txt=wk?(tot?tot+' card reviews in the last 12 weeks, on '+on+' days. Busiest week: '+best.n+', the week of '+best.d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.':'No card reviews in the last 12 weeks.')
+    :(tot?tot+' card reviews in the last 14 days, on '+on+' of 14 days. Busiest: '+best.n+' on '+niceDay(best.key)+'.':'No card reviews in the last 14 days.');
+  return '<section class="chart" id="rchart"><div class="rchead"><h2>'+(wk?'Reviews per week':'Reviews per day')+'</h2>'+tog+'</div><p>'+txt+'</p><svg viewBox="0 0 336 148" role="img" aria-label="Card reviews per '+(wk?'week, last 12 weeks':'day, last 14 days')+': '+data.map(x=>long(x)+' '+x.n).join(', ')+'">'+bars+'<line x1="0" x2="336" y1="112.5" y2="112.5" stroke="var(--line)"/></svg></section>';
 }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-rc]'); if(!b)return; RC.w=b.dataset.rc==='w'; const c=document.getElementById('rchart'); if(!c)return; c.outerHTML=reviewChart(S.meta.days||{}); const n=document.querySelector('#rchart [data-rc="'+b.dataset.rc+'"]'); n&&n.focus(); announce(RC.w?'Showing reviews per week, last 12 weeks':'Showing reviews per day, last 14 days'); });
 function vProgress(){
   const all=[];S.data.forEach(c=>DIRS.forEach(d=>all.push({c,d,s:getS(c.id,d)})));
   const cnt=a=>({m:a.filter(x=>status(x.s)==='mastered').length,l:a.filter(x=>status(x.s)==='learning').length,n:a.length});
@@ -1034,9 +1043,10 @@ function vProgress(){
     h+='<tr><td><b>'+k+'. '+esc(S.secs[k])+'</b></td><td><div class="track" role="img" aria-label="'+x.m+' mastered, '+x.l+' in progress of '+x.n+'"><i class="m" style="width:'+(100*x.m/x.n)+'%"></i><i class="l" style="width:'+(100*x.l/x.n)+'%"></i></div></td><td class="num" data-l="Cards">'+(x.m+x.l)+' of '+x.n+' started'+(x.m?' <span class="soft">· '+x.m+' mastered</span>':'')+'</td><td class="num" data-l="Lessons">'+(ls.length?lr+' / '+ls.length:'–')+'</td><td class="num" data-l="Mock score">'+(ms==null?'<span class="soft">no runs yet</span>':'<span class="pill p'+(ms>=2?2:ms>=1?1:0)+'">'+ms.toFixed(1)+'</span> <span class="soft">'+b.n+' case'+(b.n>1?'s':'')+'</span>'+trend(k))+'</td><td><button class="linkb" data-coach="quiz" data-k="'+k+'">Quiz</button></td></tr>'; }
   h+='</tbody></table></div><div class="act"><a class="btn" href="#sprint">Section sprint <small>about 8 questions on your weakest sections</small></a></div>';
   }
+  const lli=c=>'<li>'+clink(c)+' · '+esc(c.topic)+'</li>';
   const leech=[...new Set(all.filter(x=>x.s&&x.s.l>=3).sort((a,b)=>b.s.l-a.s.l).map(x=>x.c.id))].map(id=>S.data.find(c=>c.id===id));
   if(showReadiness)h+='<h2>Cards you keep missing</h2>';
-  if(leech.length){ h+='<p class="note" style="margin:0 0 8px">Missed three times or more. Open one to see where it comes up, or drill them together.</p><ul class="pts">'+leech.slice(0,12).map(c=>'<li>'+clink(c)+' · '+esc(c.topic)+'</li>').join('')+'</ul>'+(leech.length>12?'<p class="note">And '+(leech.length-12)+' more.</p>':'')+'<div class="act"><button class="btn" id="drillleech">Drill these '+leech.length+'</button></div>'; }
+  if(leech.length){ h+='<p class="note" style="margin:0 0 8px">Missed three times or more. Open one to see where it comes up, or drill them together.</p><ul class="pts">'+leech.slice(0,8).map(lli).join('')+'</ul>'+(leech.length>8?'<details class="lmore"><summary>Show '+(leech.length-8)+' more</summary><ul class="pts">'+leech.slice(8).map(lli).join('')+'</ul></details>':'') /* job 141: long histories folded, most missed first */+'<div class="act"><button class="btn" id="drillleech">Drill these '+leech.length+'</button></div>'; }
   else if(showReadiness)h+='<p class="soft">None yet. A card lands here once you have pressed Again on it three times.</p>';
   const cs=S.meta.cases||{}, cd=Object.keys(cs).length, cf=Object.values(cs).filter(v=>v===1).length, tried=XS.cases.filter(K=>ex[K.id]), xm=S.meta.xray||{}, ed=S.meta.examday, rp=S.meta.rapid, nst=S.data.filter(c=>starred(c.id)).length;
   h+='<h2>Course activity</h2><div class="parts">';
@@ -1053,7 +1063,7 @@ function vProgress(){
   const runs=tried.filter(K=>ex[K.id].hist&&ex[K.id].hist.length>1);
   if(runs.length){ const lastT=K=>ex[K.id].hist[ex[K.id].hist.length-1].t||0, rs=runs.slice().sort((a,b)=>lastT(b)-lastT(a)), sh=rs.slice(0,6); /* job 124: newest first, capped, with the change */
     h+='<h2>Mock cases you have repeated</h2><p class="note" style="margin:0 0 8px">Score of each run, out of 3, oldest to newest. Most recent first.</p><ul class="pts reps">'+sh.map(K=>{ const H=ex[K.id].hist, d=H[H.length-1].m-H[0].m;
-      return '<li><a href="#exam" data-xcase="'+esc(K.id)+'"><b>'+esc(K.title)+'</b></a> <span class="num">'+H.map(x=>x.m.toFixed(1)).join(' → ')+'</span> '+(Math.abs(d)<0.05?'<span class="soft">same as the first run</span>':'<span class="'+(d>0?'up':'down')+'">'+(d>0?'▲&nbsp;+':'▼&nbsp;')+d.toFixed(1)+'</span>')+'</li>'; }).join('')+'</ul>'+(rs.length>6?'<p class="note">And '+(rs.length-6)+' more on the Mock exam page.</p>':''); }
+      return '<li><a href="#exam" data-xcase="'+esc(K.id)+'"><b>'+esc(K.title)+'</b></a><br><span class="num">'+H.map(x=>x.m.toFixed(1)).join(' → ')+'</span> '+(Math.abs(d)<0.05?'<span class="soft">same as the first run</span>':'<span class="'+(d>0?'up':'down')+'">'+(d>0?'▲&nbsp;+':'▼&nbsp;')+d.toFixed(1)+'</span>')+'</li>'; }).join('')+'</ul>'+(rs.length>6?'<p class="note">And '+(rs.length-6)+' more on the <a href="#exam">Mock exam page</a>.</p>':''); }
   const ncards=Object.values(S.st).reduce((n,v)=>n+Object.keys(v||{}).length,0);
   h+='<h2>Keep your progress safe</h2><p class="note" style="margin:0 0 4px">'+(mode==='db'?'Your progress is saved to your Claude account, so it follows you across devices.':'Your progress is saved in this browser only. Clearing your browser data would erase it, so save a copy now and then.')+' You have '+ncards+' card review'+(ncards===1?'':'s')+' on record.</p>';
   h+='<p class="note" style="margin:0 0 8px">A saved copy is a small file you can load on another device or after a reset. Loading one adds to what is here: for each card the newer review wins, and best mock scores are kept.</p>';
@@ -1851,7 +1861,7 @@ function progMerge(j){ if(!j||j.app!=='abe-rootcamp'||typeof j.st!=='object'||!j
     DIRS.forEach(k=>{ const x=a[k]; if(x&&typeof x.t==='number'&&(!b[k]||x.t>b[k].t)){m[k]=x;ch=true;} }); if(ch){ S.st[id]=m; put(id,m); n++; } });
   const M=j.meta||{}, me=S.meta;
   me.days=Object.assign({},M.days||{},me.days||{}); Object.keys(M.days||{}).forEach(d=>{ const x=M.days[d],y=(S.meta.days||{})[d]; if(y&&x&&x.n>y.n)me.days[d]=x; });
-  const ex=Object.assign({},me.exams||{}); Object.keys(M.exams||{}).forEach(id=>{ const x=M.exams[id],y=ex[id]; if(!x)return; const H={}; ((y&&y.hist)||[]).concat(x.hist||[]).forEach(r=>{ if(r&&r.t)H[r.t]=r; }); const hist=Object.values(H).sort((p,q)=>p.t-q.t).slice(-20);
+  const ex=Object.assign({},me.exams||{}); Object.keys(M.exams||{}).forEach(id=>{ const x=M.exams[id],y=ex[id]; if(!x)return; const H={}; ((y&&y.hist)||[]).concat(x.hist||[]).forEach(r=>{ if(r&&r.t)H[r.t]=r; }); const hist=Object.values(H).sort((p,q)=>p.t-q.t).slice(-6); /* job 141: same cap as a live save */
     ex[id]=Object.assign({},(!y||x.best>y.best)?x:y,{hist}); }); me.exams=ex;
   if(M.examday&&(!me.examday||M.examday.best>me.examday.best))me.examday=M.examday;
   me.star=Object.assign({},M.star||{},me.star||{});
