@@ -436,16 +436,22 @@ lessons+=[
  "points":["An inferior alveolar nerve block often fails in irreversible pulpitis. After a failed block, articaine buccal infiltration worked most often, at about 84% (Kanaa 2012). In a network meta-analysis of 28 RCTs, a supplemental injection after a failed block (RR 2.02) and an extra injection given with the block from the start (RR 1.86) both improved success over the block alone, with no significant difference between them (Rujirawan 2025).",
   "Taking ibuprofen before treatment (Parirokh 2010) or using nitrous oxide (Stanley 2012) raised block success in irreversible pulpitis. So did a systemic corticosteroid given before treatment (RR 1.66; Alajlan 2024).",
   "Ibuprofen 600 mg with acetaminophen 1000 mg relieved pain better than ibuprofen alone (Menhinick 2004). The ADA 2024 pain guideline makes NSAIDs, with or without acetaminophen, first line and keeps opioids for when these fail or NSAIDs are contraindicated (Carrasco-Labra 2024).",
+  "Know the doses and the maximum. The ADA 2024 guideline uses ibuprofen 400 mg or naproxen sodium 440 mg, with or without acetaminophen 500 mg, or acetaminophen 1000 mg alone when NSAIDs are contraindicated. Maximum daily dose: ibuprofen 2400 mg, naproxen sodium 1100 mg, acetaminophen 4000 mg (Carrasco-Labra 2024). Ask about NSAID cautions: GI, kidney and heart disease (Aminoshariae 2016).",
+  "Know how they work. NSAIDs block cyclooxygenase, so less prostaglandin is made where the tissue is inflamed. Acetaminophen is a very weak COX inhibitor with little anti-inflammatory effect; it works mainly in the brain and spinal cord, through its metabolite AM404 at TRPV1 and cannabinoid CB1 receptors, helped by descending serotonin pathways (Ohashi & Kohno 2020). That is why the two add together.",
+  "Nitrous oxide relieves pain by releasing the body's own opioids, which switch on descending noradrenaline pathways to the spinal cord. It calms anxiety through the benzodiazepine site of GABA-A receptors, and its anaesthetic effect likely involves NMDA blockade (Emmanouil & Quock 2007).",
   "The ADA 2019 guideline advises against antibiotics for pulpitis, apical periodontitis or a localized abscess. Penicillin added nothing to drainage of a localized abscess (Fouad 1996). The ESE position statement agrees (Segura-Egea 2018).",
-  "When antibiotics are indicated, amoxicillin is first line. Abscess isolates were nearly all covered by amoxicillin-clavulanate or clindamycin, but fewer by metronidazole alone (Baumgartner & Xia 2003). The AAE 2017 guidance: amoxicillin 500 mg three times daily for 3-7 days, adding clavulanate if there is no improvement, and clindamycin or azithromycin for penicillin allergy.",
+  "When antibiotics are indicated, amoxicillin is first line. Abscess isolates were nearly all covered by amoxicillin-clavulanate or clindamycin, but fewer by metronidazole alone (Baumgartner & Xia 2003). The AAE 2017 guidance: amoxicillin 500 mg three times daily for 3-7 days, adding clavulanate if there is no improvement. For penicillin allergy, the ADA 2019 chairside guide gives cephalexin when there is no history of anaphylaxis, angioedema or hives, otherwise azithromycin or clindamycin (Lockhart 2019).",
   "Tell patients pain usually drops a lot within a day and is minimal by a week after treatment (Pak & White 2011 systematic review). About 40% report some pain after obturation, rarely severe, and it is more likely with pre-operative pain and in women (Ng 2004)."],
  "table":{"head":["Situation","Do this","Cite"],"rows":[
   ["Block fails in a hot tooth","Articaine buccal infiltration, then intraosseous","Kanaa 2012"],
   ["Moderate to severe post-op pain","Ibuprofen + acetaminophen","Menhinick 2004"],
   ["Localized swelling","Incise and drain or open the tooth; no antibiotic","ADA 2019; Fouad 1996"],
   ["Fever, spreading cellulitis, trismus","Drainage plus antibiotics; escalate if the airway is at risk","ADA 2019"],
-  ["Pulpitis pain","Pulpotomy or pulpectomy, not antibiotics","Nagle 2000"]]},
- "cites":["S07-029","S08-019","S07-027","S07-028","S07-008","S07-009","S07-010","S07-011","S07-013","S07-014","S07-016","S07-017","S07-018","S07-019","S07-030","S07-031","S08-004"]}
+  ["Pulpitis pain","Pulpotomy or pulpectomy, not antibiotics","Nagle 2000"],
+  ["Maximum daily dose","Ibuprofen 2400 mg; acetaminophen 4000 mg","Carrasco-Labra 2024"],
+  ["How does acetaminophen work?","Mainly central: AM404 at TRPV1 and CB1; weak COX block","Ohashi & Kohno 2020"],
+  ["How does nitrous oxide work?","Opioid release, descending noradrenaline; GABA-A for anxiety","Emmanouil & Quock 2007"]]},
+ "cites":["S07-029","S08-019","S07-027","S07-028","S07-008","S07-009","S07-010","S07-011","S07-013","S07-014","S07-016","S07-017","S07-018","S07-019","S07-030","S07-031","S08-004","S07-034","S07-035","S03-014"]}
 ]
 
 # 14 Vertucci types
@@ -681,13 +687,13 @@ lessons+=[
   "Laser Doppler and pulse oximetry measure blood flow and were the most accurate tests in a meta-analysis, but are rarely used clinically (Mainkar & Kim 2018; Gazelius 1986).",
   "Clinical diagnosis matched histology in about 96% of normal or reversible cases and 84% of irreversible pulpitis (Ricucci 2014), better than the older view (Seltzer 1963).",
   "Immature teeth often do not respond to EPT (Fuss 1986). Traumatized teeth may not respond while still vital (Bhaskar & Rappaport 1973).",
-  "Ibuprofen before the exam blunted cold, percussion and palpation responses (Read 2014): ask what the patient took."],
+  "Ask what the patient took, and know both sides. Ibuprofen before the exam masked responses in vital teeth with pulpitis: palpation in 40%, percussion in 25% and cold in 25% (Read 2014). Acetaminophen 1000 mg with hydrocodone 10 mg did not change cold responses over 60 minutes in irreversible pulpitis (Fowler 2014, Reader's group at Ohio State)."],
  "table":{"head":["Test","Measures","Watch out for"],"rows":[
   ["Cold (refrigerant)","Nerve response (A-delta)","Calcified or immature teeth"],
   ["EPT","Nerve response (A-delta)","Immature teeth; full crowns"],
   ["Heat","Nerve response (C fibres too)","Least accurate; use to reproduce heat pain"],
   ["Laser Doppler / pulse oximetry","Blood flow","Availability; trauma cases benefit most"]]},
- "cites":["S02-001","S02-002","S02-003","S02-004","S02-005","S02-006","S02-007","S02-008","S02-009","S02-010","S02-012","S02-013"]}]
+ "cites":["S02-001","S02-002","S02-003","S02-004","S02-005","S02-006","S02-007","S02-008","S02-009","S02-010","S02-012","S02-013","S02-020"]}]
 
 # 22 Retreatment decision flow
 b=''
@@ -893,7 +899,8 @@ lessons+=[
   "The operator can injure the pulp too. Remaining dentin thickness is the key factor for pulp survival after cavity preparation, and odontoblast injury rises below 0.5 mm (Murray 2003).",
   "The pulp does not strangle itself. Raised tissue pressure stays localized (Van Hassel 1971), because arteriovenous shunts and collateral circulation limit pressure to the inflamed area (Kim 1985). This is the biological basis for removing only the inflamed tissue in a partial or full pulpotomy.",
   "An intact tooth can still become infected. Bacteria can enter cracked enamel and dentin of traumatized teeth without caries (Love 1996), which explains a necrotic, lesion-bearing incisor with no restoration.",
-  "Know how your materials work. Calcium hydroxide kills bacteria through hydroxyl ions that damage membranes, proteins and DNA (Siqueira & Lopes 1999). MTA is a calcium silicate cement that forms calcium hydroxide as it sets, is biocompatible and induces hard tissue (Parirokh & Torabinejad 2010)."],
+  "Know how your materials work. Calcium hydroxide kills bacteria through hydroxyl ions that damage membranes, proteins and DNA (Siqueira & Lopes 1999). MTA is a calcium silicate cement that forms calcium hydroxide as it sets, is biocompatible and induces hard tissue (Parirokh & Torabinejad 2010).",
+  "Calcium hydroxide also stops inflammatory root resorption. Its hydroxyl ions diffuse through the dentinal tubules and raise the pH at the root surface, and the alkaline pH is thought to stop osteoclast activity (Tronstad 1981). It removes the bacteria that drive the resorption too (Trope 1992)."],
  "table":{"head":["Examiner asks","Answer to give","Cite"],"rows":[
   ["Why does cold hurt?","Fluid movement in tubules fires A-delta fibres","Brännström 1986"],
   ["When does pulpitis become irreversible?","Bacteria within about 0.5 mm of the pulp","Reeves & Stanley 1966"],
@@ -901,9 +908,10 @@ lessons+=[
   ["Does inflammation spread through the whole pulp?","No, pressure stays local","Van Hassel 1971; Kim 1985"],
   ["Why is an intact traumatized tooth necrotic and infected?","Bacteria enter through cracks","Love 1996"],
   ["How does calcium hydroxide work?","Hydroxyl ions damage bacterial membranes, proteins and DNA","Siqueira & Lopes 1999"],
-  ["Why does MTA induce hard tissue?","Calcium silicate that releases calcium hydroxide","Parirokh & Torabinejad 2010"]]},
+  ["Why does MTA induce hard tissue?","Calcium silicate that releases calcium hydroxide","Parirokh & Torabinejad 2010"],
+  ["How does calcium hydroxide stop resorption?","Raises pH at the root surface, which stops osteoclasts","Tronstad 1981"]]},
  "tablenote":"Pair Kakehashi with Sundqvist 1976 and Möller 1981 when asked what causes apical periodontitis: see the Microbiology lesson.",
- "cites":["S05-001","S05-014","S05-011","S05-018","S05-012","S05-013","S05-020","S07-020","S07-023"]},
+ "cites":["S05-001","S05-014","S05-011","S05-018","S05-012","S05-013","S05-020","S07-020","S07-023","S07-036","S06-033"]},
 {"id":"lookalikes","title":"Look-alikes and the limits of imaging","section":4,"minutes":5,
  "lead":"Not every shadow at the apex is endodontic, and not every crack shows on a scan. Test the pulp before you name a lesion, and say what the image cannot tell you.",
  "svg":L27,"caption":"Both flows turn on a clinical test, not on the image.",

@@ -76,11 +76,13 @@
      {
       "q": "He took ibuprofen this morning. Does it matter for testing?",
       "key": [
-       "Pre-op ibuprofen can mask responses to cold and percussion",
+       "Ibuprofen masked palpation in 40% and percussion and cold in 25% of vital teeth with pulpitis",
+       "Acetaminophen with hydrocodone did not change cold responses in irreversible pulpitis",
        "Ask about analgesic timing and interpret results with caution"
       ],
       "cites": [
-       "S02-006"
+       "S02-006",
+       "S02-020"
       ]
      }
     ],
@@ -286,15 +288,17 @@
     ],
     "followup": "How would you manage his pain after treatment?",
     "fkey": [
-     "Ibuprofen 400-600 mg plus acetaminophen 1000 mg first; opioids only if that fails",
+     "Ibuprofen 400-600 mg plus acetaminophen first; opioids only if that fails. Maximum daily dose: ibuprofen 2400 mg, acetaminophen 4000 mg",
      "Check his kidneys and blood pressure: NSAIDs can raise BP and interact with lisinopril, so keep the course short",
+     "Acetaminophen acts mainly centrally with little anti-inflammatory effect, so it adds to the NSAID",
      "Long-acting local anaesthetic and occlusal adjustment if tender to biting"
     ],
     "fcites": [
      "S07-027",
      "S07-014",
      "S07-013",
-     "S03-014"
+     "S03-014",
+     "S07-034"
     ]
    },
    {
@@ -11385,10 +11389,12 @@
      {
       "q": "Does the ibuprofen affect testing?",
       "key": [
-       "Yes: pre-test analgesics can blunt responses to cold and percussion"
+       "Yes: ibuprofen masked palpation, percussion and cold responses in a quarter or more of vital teeth with pulpitis",
+       "Acetaminophen with hydrocodone did not change cold responses"
       ],
       "cites": [
-       "S02-006"
+       "S02-006",
+       "S02-020"
       ]
      },
      {
@@ -12474,10 +12480,12 @@
      {
       "q": "Did the ibuprofen affect testing?",
       "key": [
-       "It can blunt the response, but the cold response is still lingering"
+       "It can blunt the response, but the cold response is still lingering",
+       "Ibuprofen masked cold in 25% of vital teeth with pulpitis; acetaminophen with hydrocodone did not change cold responses"
       ],
       "cites": [
-       "S02-006"
+       "S02-006",
+       "S02-020"
       ]
      },
      {
@@ -12658,6 +12666,18 @@
       ],
       "cites": [
        "S07-030"
+      ]
+     },
+     {
+      "q": "She is anxious. You give nitrous oxide. How does it work, and does it help the block?",
+      "key": [
+       "Analgesia: releases endogenous opioids that activate descending noradrenergic pathways",
+       "Anxiolysis: benzodiazepine site of GABA-A receptors",
+       "Nitrous oxide raised block success in irreversible pulpitis, about 50% vs 28%"
+      ],
+      "cites": [
+       "S07-035",
+       "S07-011"
       ]
      }
     ],
@@ -15093,6 +15113,18 @@
       ],
       "cites": [
        "S07-020"
+      ]
+     },
+     {
+      "q": "How does calcium hydroxide stop the resorption itself?",
+      "key": [
+       "Hydroxyl ions diffuse through the tubules and raise the pH at the root surface",
+       "The alkaline pH is thought to stop osteoclast activity",
+       "It also removes the canal bacteria that drive the resorption"
+      ],
+      "cites": [
+       "S07-036",
+       "S06-033"
       ]
      }
     ],

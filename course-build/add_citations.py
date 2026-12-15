@@ -41,7 +41,7 @@ d['citations'].sort(key=lambda x: (x['section'], x['id']))
 json.dump(d, open(P, 'w'), ensure_ascii=False, indent=1)
 cols = 'id,section,section_name,topic,authors,year,finding,cite_when,source_label,reference,verification_label,verification_url'.split(',')
 with open(P.replace('.json', '.csv'), 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(cols)
+    w = csv.writer(f, lineterminator='\n'); w.writerow(cols)
     for x in d['citations']: w.writerow([x.get(k, '') for k in cols])
 keys = 'id section topic authors year finding cite_when reference verification verification_url'.split()
 json.dump([{k: x[k] for k in keys} for x in d['citations']], open(T, 'w'), ensure_ascii=False)
