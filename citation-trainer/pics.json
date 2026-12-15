@@ -1049,14 +1049,184 @@
   "alt": "A syringe of icy saline with snowflakes rinses a canal; a small pain bar goes down at 6 h and 24 h.",
   "f": "mn"
  },
+ "S09-001": {
+  "t": "FOUR GEARS of success: initial RCT succeeded about 83% (strict) to 89% (loose); the gears are pre-op lesion, patency, extent of fill and coronal restoration.",
+  "alt": "Four meshing gears labelled lesion, patency, fill and crown; a badge reads 83 to 89%.",
+  "f": "mn"
+ },
+ "S09-002": {
+  "t": "AGAIN works: retreatment succeeded about 80% (strict) to 86% (loose) on the same criteria.",
+  "alt": "A tooth inside a circular recycle arrow, labelled 80 to 86%.",
+  "f": "mn"
+ },
+ "S09-003": {
+  "t": "STAY 95: four-year survival after primary or secondary RCT was about 95%; loss came with pre-op pain, cracks, no contacts on both sides, and no crown.",
+  "alt": "A tooth standing proud with 95%, next to a list of four risks: pain, crack, no contacts, no crown.",
+  "f": "mn"
+ },
+ "S09-004": {
+  "t": "The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots, mid-treatment complications and lateral compaction.",
+  "alt": "A car carrying a tooth, with gauges 86% healed and 95% functional.",
+  "f": "mn"
+ },
+ "S09-005": {
+  "t": "FIXABLE: Toronto retreatment healed 82%, functional 94%; poorly filled teeth did better because the cause could be fixed.",
+  "alt": "A car on a lift with a wrench; notes say 82% healed, 94% functional, poor fill does better.",
+  "f": "mn"
+ },
+ "S09-006": {
+  "t": "The BARON's surgery: apical surgery healed 74%, functional 94%; better over age 45, with a smaller crypt and an inadequate prior root filling.",
+  "alt": "A man in a top hat and monocle beside badges 74% healed and 94% functional.",
+  "f": "mn"
+ },
+ "S09-007": {
+  "t": "A RUBY that lasts: about 92% of microsurgery cases healed at 5–7 years, and early healed cases stayed healed.",
+  "alt": "A red gem labelled 92% on a long ribbon marked 5 to 7 years.",
+  "f": "mn"
+ },
+ "S09-008": {
+  "t": "The SETTER points at the scope: microsurgery about 94% vs 59% for traditional root-end surgery (meta-analysis).",
+  "alt": "Two bars, microsurgery 94% and traditional 59%, with a pointing dog arrow towards the taller bar.",
+  "f": "mn"
+ },
+ "S09-009": {
+  "t": "MAG + MTA: magnification and an MTA root-end filling went with better surgical outcomes (meta-analysis).",
+  "alt": "A magnifying glass and a mint MTA root-end filling, joined by a plus sign, with a check.",
+  "f": "mn"
+ },
+ "S09-010": {
+  "t": "MEGA SALE count: of 1.46 million root-filled teeth, about 97% were still there at 8 years; most extractions were teeth without crowns.",
+  "alt": "A big crowd of small teeth with a sale tag 97% at 8 years; the few lost ones have no crowns.",
+  "f": "mn"
+ },
  "S09-011": {
   "t": "SHOW-GREEN light: stop 0 to 2 mm short and the lesion heals best; overfills and fills more than 2 mm short heal less often.",
   "alt": "A root with a ruler at its tip: the zone just short of the apex is green, beyond the apex and far short are red. A traffic light glows green.",
   "f": "mn"
  },
+ "S09-012": {
+  "t": "A TIE: restored single implants and restored root-filled teeth survived equally.",
+  "alt": "A tooth and an implant shake hands under a banner reading tie.",
+  "f": "mn"
+ },
+ "S09-013": {
+  "t": "SMOKE hurts both: implants and endodontic restorations failed at similar rates (about 6%); smoking raised failure for both.",
+  "alt": "A tooth and an implant side by side, each with 6%, and a cigarette sending smoke over both.",
+  "f": "mn"
+ },
+ "S09-014": {
+  "t": "A TAN that lasts 2 years: about 85% of cracked teeth with pulpitis survived 2 years after RCT; terminal tooth, several cracks and deep pockets lowered it.",
+  "alt": "A cracked molar wearing sunglasses under a sun; badge 85% at 2 years.",
+  "f": "mn"
+ },
+ "S09-015": {
+  "t": "1 IN 5: about 21% of cracked teeth with reversible pulpitis needed RCT within 6 months of crowning.",
+  "alt": "Five crowned cracked teeth; one of them glows red and needs a root canal.",
+  "f": "mn"
+ },
+ "S09-016": {
+  "t": "HEAT SCALE of invasive resorption: success 100% for class 1–2, about 78% class 3, about 12.5% class 4 at 3 years.",
+  "alt": "Bars falling from 100% for classes 1 and 2 to 78% for class 3 and 12.5% for class 4.",
+  "f": "mn"
+ },
+ "S09-017": {
+  "t": "INTRUSION is worst: pulp necrosis risk climbs with injury severity, from concussion (lowest) to intrusion (highest), and is higher in mature teeth.",
+  "alt": "A thermometer-like scale from concussion at the bottom to intrusion at the top.",
+  "f": "mn"
+ },
+ "S09-018": {
+  "t": "60 MIN DRY: after avulsion, PDL healing depends on dry time and storage; over 60 minutes dry predicts replacement resorption.",
+  "alt": "A clock at 60 minutes beside a dried-out tooth turning to bone.",
+  "f": "mn"
+ },
+ "S09-019": {
+  "t": "FOUR ways to heal a root fracture: hard tissue, PDL, bone with PDL, or non-healing; depends on root development, displacement and splinting.",
+  "alt": "A root with a horizontal fracture line and four small labels around it: hard tissue, PDL, bone + PDL, none.",
+  "f": "mn"
+ },
+ "S09-020": {
+  "t": "PACE keeps up: MTA apexification healed in about 94% of immature teeth at 10 years.",
+  "alt": "A running shoe beside an open-apex tooth with an MTA plug; badge 94% at 10 years.",
+  "f": "mn"
+ },
+ "S09-021": {
+  "t": "HOPELESS root: a vertical root fracture means extraction or root resection.",
+  "alt": "A root split top to bottom with forceps beside it.",
+  "f": "mn"
+ },
+ "S09-022": {
+  "t": "GILLS need both: good root filling and good coronal restoration each help; both good gives the best periapical health.",
+  "alt": "A fish with two gills, one labelled root filling and one crown, both checked.",
+  "f": "mn"
+ },
+ "S09-023": {
+  "t": "A COIN FLIP on the third try: teeth needing a second retreatment succeeded only about 47%.",
+  "alt": "A coin in the air with heads and tails, labelled 47%.",
+  "f": "mn"
+ },
+ "S09-024": {
+  "t": "The LION survives: root-filled cracked teeth had 84% survival at 5 years; possibly worse with probing over 3 mm and terminal abutments.",
+  "alt": "A lion-maned molar with 84% at 5 years.",
+  "f": "mn"
+ },
+ "S09-025": {
+  "t": "The BRIDGE LAGS: at 6+ years restored root-filled teeth and single implants survived about 97% each, fixed partial dentures about 82%.",
+  "alt": "Three bars: RCT 97, implant 97, bridge 82.",
+  "f": "mn"
+ },
+ "S09-026": {
+  "t": "CLEAN CULTURE pays: teeth with apical periodontitis healed 94% when the canal culture was negative at filling, only 68% when bacteria remained.",
+  "alt": "Two petri dishes: an empty one over a tall 94% bar and one with bugs over a 68% bar.",
+  "f": "mn"
+ },
+ "S09-027": {
+  "t": "ECR PATROL, 2026: survival 95% at 1 year, about 86% at 5; internal repair and lesions over 180° did worse.",
+  "alt": "A line falling from 95% at year 1 to 86% at year 5, with a warning on lesions over 180 degrees.",
+  "f": "mn"
+ },
+ "S09-028": {
+  "t": "Stay VITAL: regeneration healed over 81% whatever the pre-operative factor in a 20-study meta-analysis.",
+  "alt": "An immature tooth with a growing root and a badge over 81%.",
+  "f": "mn"
+ },
+ "S09-029": {
+  "t": "KEEP IT VITAL: cracked teeth kept vital had 92.8–97.8% tooth survival at 1–6 years and 85.6–90.4% pulp survival at 1–3 years.",
+  "alt": "A cracked molar with a healthy pink pulp and a heart; two bars for tooth and pulp survival ranges.",
+  "f": "mn"
+ },
+ "S09-030": {
+  "t": "LONG HAUL: root-filled posterior teeth survived 91% at 4–7 years and 87% at 8–20 years; remaining tooth structure matters.",
+  "alt": "A long road with two milestones: 91% at 4 to 7 years and 87% at 8 to 20 years.",
+  "f": "mn"
+ },
+ "S09-031": {
+  "t": "CBCT PIE: after microsurgery, 59.5% complete and 28.4% limited healing on CBCT, a clinical success of 87.8%.",
+  "alt": "A pie chart: 59.5% complete, 28.4% limited, the rest unhealed.",
+  "f": "mn"
+ },
+ "S09-032": {
+  "t": "A RAMEN bowl at 5 years: complete and partial pulpotomy in molars with symptomatic irreversible pulpitis succeeded 83% overall, no real difference.",
+  "alt": "A noodle bowl with two chopsticks labelled complete and partial; 83% at 5 years.",
+  "f": "mn"
+ },
  "S09-033": {
   "t": "TOWER of evidence: of 306 outcome studies only 6 were high-quality randomized trials; most were case series.",
   "alt": "A tall pyramid tower: a tiny gold tip labelled 6 RCTs, and a wide base labelled case series. A small flag reads 306 studies.",
+  "f": "mn"
+ },
+ "S09-034": {
+  "t": "TRANSPLANT 97: autotransplanted teeth with incomplete roots survived 97.4% at 1 year, 97.8% at 5 and 96.3% at 10.",
+  "alt": "Three nearly equal bars for survival at 1, 5 and 10 years.",
+  "f": "mn"
+ },
+ "S09-035": {
+  "t": "The GAP CLOSES: bioceramic single-cone beat traditional obturation early (88.7 vs 76.4% at 6 months) but by 18 months it was 92.0 vs 90.7%.",
+  "alt": "Two pairs of bars: at 6 months single-cone is clearly taller; at 18 months the bars are nearly equal.",
+  "f": "mn"
+ },
+ "S09-036": {
+  "t": "BIO WINS the redo: in single-visit retreatment, 1-year success was 94.7% with a calcium silicate sealer vs 82.9% with AH Plus.",
+  "alt": "Two bars: calcium silicate sealer 94.7% and epoxy sealer 82.9%.",
   "f": "mn"
  },
  "S10-009": {
