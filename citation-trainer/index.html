@@ -960,7 +960,7 @@ function vCases(){
   h+='<div class="chk">';
   opts.forEach(c=>{ const on=sel.includes(c.id), ok=K.ans.includes(c.id); let cl='';
     if(done)cl=on&&ok?'right':on&&!ok?'wrong':ok?'miss':'';
-    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span><b>'+study(c)+'</b> · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&(ok||on)?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
+    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span>'+(done?clink(c):'<b>'+study(c)+'</b>')+' · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&(ok||on)?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
   h+='</div>';
   if(!done)h+='<div class="act stk"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
