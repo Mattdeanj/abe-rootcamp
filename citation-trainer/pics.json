@@ -504,6 +504,11 @@
   "alt": "A fish sits in the centre of a four-ring target labelled infection, contamination, irritation and stimulation from inside out.",
   "f": "mn"
  },
+ "S06-001": {
+  "t": "SCHILDER'S SHIELD of five: continuous taper, narrower apically, keep the canal path, keep the foramen where it is, keep it small.",
+  "alt": "A shield shaped like a tapering canal, with five numbered goals around it.",
+  "f": "mn"
+ },
  "S06-002": {
   "t": "ROW the file, balanced: clockwise to cut, counterclockwise with pressure keeps it centred.",
   "alt": "A file stands in a curved canal like an oar, with a curved arrow each way and a balance scale on top.",
@@ -512,6 +517,116 @@
  "S06-003": {
   "t": "Over the WALL: nickel-titanium files flex 2 to 3 times more than stainless steel and resist twisting better.",
   "alt": "A brick wall. A bendy NiTi file curves easily over it while a straight steel file hits it with a clang.",
+  "f": "mn"
+ },
+ "S06-004": {
+  "t": "PETER's PET left a third untouched: on micro-CT every technique left about 35% or more of the canal walls unprepared.",
+  "alt": "A dog walks through a root canal leaving paw prints on most of the wall, but about a third of the wall is clean and untouched.",
+  "f": "mn"
+ },
+ "S06-005": {
+  "t": "SAT ON A PAN and it snapped: rotary NiTi breaks two ways, torsion (tip locked and twisted) or cyclic fatigue (bending round a curve).",
+  "alt": "Two snapped files: one twisted like a corkscrew with its tip stuck, one bent round a curve with fatigue lines; a frying pan sits behind them.",
+  "f": "mn"
+ },
+ "S06-006": {
+  "t": "PATÍN means skate: a hand glide path first, then rotary NiTi glides with fewer separations and aberrations.",
+  "alt": "A roller skate glides down a smooth curved canal path made by a small hand file.",
+  "f": "mn"
+ },
+ "S06-007": {
+  "t": "SHA-BANG on the apex: the electronic apex locator hit the foramen within 0.5 mm in about 96% of canals.",
+  "alt": "A target with its bullseye on the root tip; a file hits the centre, labelled 0.5 mm, 96%.",
+  "f": "mn"
+ },
+ "S06-008": {
+  "t": "A KEG of 6%: 6% sodium hypochlorite was the only irrigant that both killed and removed the biofilm.",
+  "alt": "A keg labelled 6% sprays onto a slimy biofilm; the bugs wash away while other bottles only kill some.",
+  "f": "mn"
+ },
+ "S06-009": {
+  "t": "STOVE it up: hypochlorite dissolves more tissue when it is stronger, warmer, agitated and has a surfactant.",
+  "alt": "A pot of bleach on a stove: a flame for heat, a stirring spoon, a percent sign and soap bubbles, dissolving a piece of tissue.",
+  "f": "mn"
+ },
+ "S06-010": {
+  "t": "TEN-DER the bar: hypochlorite is the main irrigant, EDTA lifts the smear layer, chlorhexidine adds substantivity; know how they react.",
+  "alt": "A bartender stands behind three bottles labelled NaOCl, EDTA and CHX, mixing a canal drink.",
+  "f": "mn"
+ },
+ "S06-011": {
+  "t": "YA MOPPED A smear: a final flush of EDTA followed by hypochlorite removed the smear layer.",
+  "alt": "A mop cleans a dentin wall: first an EDTA bucket, then a hypochlorite bucket; the tubules open up.",
+  "f": "mn"
+ },
+ "S06-012": {
+  "t": "BROWN RAIN: mixing hypochlorite and chlorhexidine forms a brown precipitate (para-chloroaniline) that can plug tubules.",
+  "alt": "Two bottles pour into one canal; a brown cloud rains brown drops that block the tubules.",
+  "f": "mn"
+ },
+ "S06-013": {
+  "t": "SLUICE it with ultrasound: passive ultrasonic irrigation cleared more debris from canal irregularities than syringe alone.",
+  "alt": "A sluice gate opens and water rushes into a canal side branch; sound waves ripple from a thin tip.",
+  "f": "mn"
+ },
+ "S06-014": {
+  "t": "SHOW GREEN after 7 days: a week of calcium hydroxide killed bacteria that survived instrumentation; 10 minutes did not.",
+  "alt": "A calendar showing 7 days with a green check beside a clock showing 10 minutes with a red cross.",
+  "f": "mn"
+ },
+ "S06-015": {
+  "t": "NOT CHILLED: warm vertical compaction heats gutta-percha and packs it down to fill canal irregularities in 3D.",
+  "alt": "A hot plugger with steam lines pushes softened pink gutta-percha down a canal into its side branches.",
+  "f": "mn"
+ },
+ "S06-016": {
+  "t": "A RAY OF hope on a ROPE: in a radiographic survey coronal restoration quality mattered as much as the root filling (91, 68, 44, 18% healthy).",
+  "alt": "Four bars for root filling and restoration quality, tallest when both are good; a sun ray shines on the tooth with the good crown.",
+  "f": "mn"
+ },
+ "S06-017": {
+  "t": "CAP it: root-filled teeth without crowns were lost about six times more often than crowned ones.",
+  "alt": "A tooth wearing a cap stands tall; an uncapped tooth falls over, with 6x beside it.",
+  "f": "mn"
+ },
+ "S06-018": {
+  "t": "A JEWEL ring: a 1.5–2 mm circumferential ferrule raises fracture resistance of the restored root-filled tooth.",
+  "alt": "A gold band like a ring wraps the neck of a prepared tooth under its crown, labelled 1.5 to 2 mm.",
+  "f": "mn"
+ },
+ "S06-019": {
+  "t": "A BOW on the cap: MTA direct pulp caps of carious exposures in young teeth were favourable in about 98% for up to 9 years.",
+  "alt": "A molar with a grey MTA cap over a pink pulp exposure, tied with a bow; a badge says 98%.",
+  "f": "mn"
+ },
+ "S06-020": {
+  "t": "CHECK it: partial pulpotomy of traumatic exposures worked in about 96%, whatever the exposure size or delay.",
+  "alt": "A front tooth with the top 2 mm of pulp removed and capped, next to a big green check and 96%.",
+  "f": "mn"
+ },
+ "S06-021": {
+  "t": "NOT NARROW: MTA made thicker, more even dentin bridges with less inflammation than calcium hydroxide.",
+  "alt": "Two bridges over a pulp river: a thick sturdy MTA bridge and a thin wobbly calcium hydroxide bridge.",
+  "f": "mn"
+ },
+ "S06-022": {
+  "t": "KEEP IT ALIVE: vital pulp therapy, even full pulpotomy with calcium silicate, is an option in mature teeth with irreversible pulpitis.",
+  "alt": "A molar with its pulp chamber capped and the root pulps still pink and alive, with a heart above.",
+  "f": "mn"
+ },
+ "S06-023": {
+  "t": "AS GARY said, EQUAL: pulpotomy with CEM cement was non-inferior to root canal treatment for irreversible pulpitis in molars at 5 years.",
+  "alt": "A level balance: a pulpotomy molar on one pan and a root-filled molar on the other, 5 years.",
+  "f": "mn"
+ },
+ "S06-024": {
+  "t": "MINT PLUG: an MTA apical barrier in open-apex teeth healed in about 90%.",
+  "alt": "A wide-open root tip sealed with a mint-green plug; badge 90%.",
+  "f": "mn"
+ },
+ "S06-025": {
+  "t": "GIRAFFE neck roots: regenerative treatment gave more root length and width than MTA or calcium hydroxide apexification.",
+  "alt": "A giraffe beside two roots: a long, thick regenerated root and a short, thin apexified one.",
   "f": "mn"
  },
  "S06-048": {
