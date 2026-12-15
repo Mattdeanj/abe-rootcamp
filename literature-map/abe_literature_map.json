@@ -1692,6 +1692,22 @@
    "verification_label": "From memory - needs checking"
   },
   {
+   "id": "S05-026",
+   "section": 5,
+   "topic": "How surface resorption turns inflammatory",
+   "authors": "Andreasen JO",
+   "year": "1981",
+   "finding": "In replanted monkey incisors, injury to the root surface caused surface resorption. Where those cavities went through cementum and exposed dentinal tubules and the pulp was necrotic and infected, bacteria and their toxins passed through the tubules, kept the PDL inflamed and turned surface resorption into progressive inflammatory resorption, which can start within about 2 weeks.",
+   "cite_when": "When asked why an avulsed or luxated mature tooth needs pulp extirpation early, or what drives inflammatory root resorption.",
+   "source": "LIT",
+   "reference": "Andreasen JO. Relationship between surface and inflammatory resorption and changes in the pulp after replantation of permanent incisors in monkeys. J Endod 1981;7(7):294-301.",
+   "verification": "web",
+   "verification_url": "https://scielo.br/j/bor/a/qJN6pqvcr9zy5wZjjvrkqYG/?lang=en",
+   "section_name": "Etiology and Pathogenesis",
+   "source_label": "Added from published literature",
+   "verification_label": "Title/authors confirmed by web search"
+  },
+  {
    "id": "S06-001",
    "section": 6,
    "topic": "Cleaning & shaping principles",
@@ -4007,6 +4023,22 @@
    "reference": "Pažin B, Lauc T, Kapetanović Petričević G, Gabrić D, Bago I. Periapical lesion healing after retreatment and root canal filling with a bioceramic-based sealer: a randomized clinical study with 1-year follow-up. J Clin Med 2025;14:8267.",
    "verification": "web",
    "verification_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12693194/",
+   "section_name": "Prognosis",
+   "source_label": "Added from published literature",
+   "verification_label": "Title/authors confirmed by web search"
+  },
+  {
+   "id": "S09-037",
+   "section": 9,
+   "topic": "Foramen size and pulp survival after luxation",
+   "authors": "Andreasen FM, Yu & Thomsen",
+   "year": "1986",
+   "finding": "In 226 extruded, intruded or laterally luxated maxillary incisors followed up to 10 years, the width of the apical foramen predicted pulp survival. In intruded teeth a foramen of 1.2 mm or more (immature root) did much better than one of 0.7 mm or less; in extruded and laterally luxated teeth the pulp was more likely to die the narrower the foramen.",
+   "cite_when": "When asked why an immature, open-apex tooth has a better pulp prognosis after a luxation injury than a mature one.",
+   "source": "LIT",
+   "reference": "Andreasen FM, Yu Z, Thomsen BL. Relationship between pulp dimensions and development of pulp necrosis after luxation injuries in the permanent dentition. Endod Dent Traumatol 1986;2(3):90-98. doi:10.1111/j.1600-9657.1986.tb00133.x",
+   "verification": "web",
+   "verification_url": "https://scilit.com/publications/817d88b70585d2971a18e644b8b043bf",
    "section_name": "Prognosis",
    "source_label": "Added from published literature",
    "verification_label": "Title/authors confirmed by web search"

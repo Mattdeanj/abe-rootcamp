@@ -99,7 +99,7 @@ def more5(Q,S):
  S(4,[Q("What is your diagnosis?",["Lateral luxation of #9 with a mature root","Concussion or subluxation of #8 and #10"],["S06-038"]),
       Q("What is the pulp diagnosis today?",["Cannot be made yet: record as not responding","Reassess at follow-up; start RCT only with a radiolucency, sinus tract or abscess"],["S02-008","S10-011"])],
    "How would you tell lateral luxation from extrusion?"),
- S(5,[Q("What happens to the pulp after a lateral luxation?",["The apical vessels are stretched or torn","Mature teeth are at high risk of pulp necrosis"],["S09-017"]),
+ S(5,[Q("What happens to the pulp after a lateral luxation?",["The apical vessels are stretched or torn","Mature teeth are at high risk of pulp necrosis; a wider apical foramen protects the pulp"],["S09-017","S09-037"]),
       Q("What can damage the root surface?",["Crushing of the PDL causes inflammatory or replacement resorption"],["S05-021","S10-012"])],
    "Why is necrosis more likely in a mature tooth than an immature one?"),
  S(6,[Q("How do you treat it?",["Local anaesthetic; free the apex from its bony lock, then reposition with finger pressure","Flexible splint for 4 weeks","Confirm position on a radiograph; suture the gingiva"],["S06-038"]),

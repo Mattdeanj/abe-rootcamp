@@ -270,7 +270,10 @@
    "S09-017",
    "S10-011"
   ],
-  "why": "After trauma a vital tooth can fail to respond because nerve conduction is lost before the blood supply (Bhaskar & Rappaport 1973), so a negative test alone is not necrosis. Necrosis risk rises with injury severity and is higher in mature teeth (Andreasen & Pedersen 1985); follow the IADT recall schedule (Bourguignon 2020)."
+  "why": "After trauma a vital tooth can fail to respond because nerve conduction is lost before the blood supply (Bhaskar & Rappaport 1973), so a negative test alone is not necrosis. Necrosis risk rises with injury severity and is higher in mature teeth (Andreasen & Pedersen 1985); follow the IADT recall schedule (Bourguignon 2020).",
+  "alt": [
+   "S09-037"
+  ]
  },
  {
   "id": "c19",

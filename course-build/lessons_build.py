@@ -196,7 +196,8 @@ lessons=[
   "Store an avulsed tooth in milk, saline, saliva or a balanced salt solution, never water, and replant as soon as possible.",
   "Closed-apex avulsed teeth: start root canal treatment within about 2 weeks of replantation to prevent inflammatory resorption (Trope 1992).",
   "Open-apex teeth can revascularize, so monitor them and treat only on signs of necrosis.",
-  "A negative pulp test soon after trauma is not proof of necrosis: treat the tooth as vital and wait unless a periapical radiolucency, a sinus tract or an abscess appears (Bhaskar & Rappaport 1973). Necrosis risk depends on the injury and root development (Andreasen & Pedersen 1985)."],
+  "A negative pulp test soon after trauma is not proof of necrosis: treat the tooth as vital and wait unless a periapical radiolucency, a sinus tract or an abscess appears (Bhaskar & Rappaport 1973). Necrosis risk depends on the injury and root development (Andreasen & Pedersen 1985).",
+  "A wide apical foramen protects the pulp: after intrusion, teeth with a foramen of 1.2 mm or more kept their pulps far more often than those of 0.7 mm or less, and after extrusion or lateral luxation the narrower the foramen, the higher the necrosis risk (Andreasen 1986)."],
  "table":{"head":["Injury","Splint","Pulp management"],"rows":[
   ["Subluxation","Up to 2 weeks, only for comfort","Monitor"],
   ["Extrusion","2 weeks","Mature: RCT if necrosis; immature: monitor"],
@@ -206,11 +207,12 @@ lessons=[
   ["Avulsion, open apex","2 weeks","Monitor for revascularization"],
   ["Root fracture","4 weeks (up to 4 months if cervical)","Treat the coronal segment only if it becomes necrotic"]]},
  "tablenote":"From IADT 2020. Check splint times and recall intervals against the AAE 2026 guidelines before relying on them.",
- "cites":["S06-042","S06-038","S06-032","S09-018","S06-033","S09-017","S02-008","S09-019","S10-011"]},
+ "cites":["S06-042","S06-038","S06-032","S09-018","S06-033","S05-026","S09-017","S09-037","S02-008","S09-019","S10-011"]},
 {"id":"resorption","title":"Root resorption","section":4,"minutes":6,
  "lead":"Name the resorption type from where it sits and how it looks on two angled films, then match the treatment to the cause.",
  "svg":L6,"caption":"Shift the cone: internal resorption stays centred on the canal; external lesions move with the angle (Gartner 1976).",
  "points":["Resorption needs damage to the protective cementum or predentin plus a stimulus such as infection or pressure (Tronstad 1988).",
+  "After replantation, injury to the root surface first causes surface resorption. If those cavities expose dentinal tubules and the pulp is necrotic and infected, bacteria reach the PDL through the tubules and the resorption turns inflammatory (Andreasen 1981).",
   "External inflammatory resorption is driven by infection in the canal and stops after root canal treatment; in replanted dog teeth, extirpation and calcium hydroxide started within 1–2 weeks prevented it (Trope 1992).",
   "Replacement resorption (ankylosis) follows a dead PDL and cannot be stopped; dry time over 60 minutes predicts it after avulsion (Andreasen 1995).",
   "External cervical resorption: stage it with Heithersay's classes or the 3D CBCT classification (Patel 2018); classes 1–2 respond well to TCA, curettage and restoration.",
@@ -221,7 +223,7 @@ lessons=[
   ["Replacement (ankylosis)","Dead PDL after trauma","Root replaced by bone, no PDL space","None stops it; monitor, plan for loss"],
   ["External cervical","Trauma, orthodontics, bleaching","Irregular; canal outline visible through it","Classes 1–3: repair; class 4: often extraction"],
   ["Internal","Inflamed pulp tissue","Smooth ballooning, centred on the canal","Root canal treatment"]]},
- "cites":["S04-014","S09-027","S05-021","S06-033","S09-018","S04-012","S04-013","S04-018","S06-031","S09-016","S08-016"]}
+ "cites":["S04-014","S09-027","S05-021","S05-026","S06-033","S09-018","S04-012","S04-013","S04-018","S06-031","S09-016","S08-016"]}
 ]
 
 # 7 Outcomes: healed rates bar chart

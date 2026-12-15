@@ -100,7 +100,7 @@ def more3(Q,S):
       Q("Why does the 60-minute dry time matter?",["After about 60 minutes dry the PDL cells are non-viable","Healing will be by replacement resorption (ankylosis)"],["S09-018"])],
    "What is the longest dry time compatible with PDL survival?"),
  S(5,[Q("Why does replacement resorption happen?",["Dead PDL lets bone contact the root","The root is remodelled into bone over time"],["S05-021","S09-018"]),
-      Q("What drives inflammatory resorption, and how do you prevent it?",["Bacteria in the necrotic pulp stimulate resorption through exposed dentin tubules","Start RCT within 2 weeks"],["S05-021","S06-033"])],
+      Q("What drives inflammatory resorption, and how do you prevent it?",["Bacteria in the necrotic pulp stimulate resorption through exposed dentin tubules","Start RCT within 2 weeks"],["S05-026","S05-021","S06-033"])],
    "Why is replacement resorption faster in children?"),
  S(6,[Q("How do you replant this tooth?",["Remove non-viable PDL with gauze, rinse with saline","Optional: RCT outside the mouth before replanting is acceptable for a closed apex with a long dry time","Optional: soak in 2% sodium fluoride for 20 minutes","Irrigate the socket, replant, check position radiographically","Flexible splint for 2 weeks (4 weeks with an alveolar fracture)"],["S06-032","S07-026","S06-038"]),
       Q("When do you start RCT if it is not done outside the mouth?",["Within 2 weeks of replantation","Calcium hydroxide or a corticosteroid-antibiotic paste as the intracanal medicament"],["S06-033","S06-032","S06-042"])],

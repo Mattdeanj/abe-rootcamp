@@ -519,6 +519,11 @@
   "alt": "A fish sits in the centre of a four-ring target labelled infection, contamination, irritation and stimulation from inside out.",
   "f": "mn"
  },
+ "S05-026": {
+  "t": "It GOES DEEP: after replantation, surface resorption that exposes dentinal tubules lets bacteria from a necrotic, infected pulp reach the PDL, and the resorption turns inflammatory.",
+  "alt": "A root in cross-section: the cementum has a small bite; tubules run from the infected pulp with bugs to the bite, which grows into a large inflamed crater.",
+  "f": "mn"
+ },
  "S06-001": {
   "t": "SCHILDER'S SHIELD of five: continuous taper, narrower apically, keep the canal path, keep the foramen where it is, keep it small.",
   "alt": "A shield shaped like a tapering canal, with five numbered goals around it.",
@@ -1242,6 +1247,11 @@
  "S09-036": {
   "t": "BIO WINS the redo: in single-visit retreatment, 1-year success was 94.7% with a calcium silicate sealer vs 82.9% with AH Plus.",
   "alt": "Two bars: calcium silicate sealer 94.7% and epoxy sealer 82.9%.",
+  "f": "mn"
+ },
+ "S09-037": {
+  "t": "A WIDE DOOR keeps the pulp alive: after intrusion, a foramen of 1.2 mm or more kept the pulp far more often than 0.7 mm or less; after extrusion or lateral luxation, the narrower the foramen, the worse.",
+  "alt": "Two roots: one with a wide-open apex like a big doorway and a smiling pink pulp, one with a narrow apex and a grey dead pulp.",
   "f": "mn"
  },
  "S10-009": {

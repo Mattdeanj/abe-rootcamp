@@ -1103,6 +1103,7 @@
       ],
       "cites": [
        "S06-033",
+       "S05-026",
        "S10-012"
       ]
      },
@@ -1140,7 +1141,8 @@
       ],
       "cites": [
        "S09-018",
-       "S09-017"
+       "S09-017",
+       "S09-037"
       ]
      },
      {
@@ -5384,6 +5386,7 @@
        "Start RCT within 2 weeks"
       ],
       "cites": [
+       "S05-026",
        "S05-021",
        "S06-033"
       ]
@@ -9707,10 +9710,11 @@
       "q": "What happens to the pulp after a lateral luxation?",
       "key": [
        "The apical vessels are stretched or torn",
-       "Mature teeth are at high risk of pulp necrosis"
+       "Mature teeth are at high risk of pulp necrosis; a wider apical foramen protects the pulp"
       ],
       "cites": [
-       "S09-017"
+       "S09-017",
+       "S09-037"
       ]
      },
      {
