@@ -197,7 +197,7 @@ lessons=[
   "Closed-apex avulsed teeth: start root canal treatment within about 2 weeks of replantation to prevent inflammatory resorption (Trope 1992).",
   "Open-apex teeth can revascularize, so monitor them and treat only on signs of necrosis.",
   "A negative pulp test soon after trauma is not proof of necrosis: treat the tooth as vital and wait unless a periapical radiolucency, a sinus tract or an abscess appears (Bhaskar & Rappaport 1973). Necrosis risk depends on the injury and root development (Andreasen & Pedersen 1985).",
-  "A wide apical foramen protects the pulp: after intrusion, teeth with a foramen of 1.2 mm or more kept their pulps far more often than those of 0.7 mm or less, and after extrusion or lateral luxation the narrower the foramen, the higher the necrosis risk (Andreasen 1986)."],
+  "A wide apical foramen protects the pulp: after intrusion, teeth with a foramen of 1.2 mm or more kept their pulps far more often than those of 0.7 mm or less, after extrusion pulps did better with a foramen over about 1.5 mm, and after extrusion or lateral luxation the narrower the foramen, the higher the necrosis risk (Andreasen 1986)."],
  "table":{"head":["Injury","Splint","Pulp management"],"rows":[
   ["Subluxation","Up to 2 weeks, only for comfort","Monitor"],
   ["Extrusion","2 weeks","Mature: RCT if necrosis; immature: monitor"],
