@@ -5,7 +5,7 @@ F = {
 "m01": {
  1: (["No: a lesion confined to cancellous bone is often invisible until it erodes the cortex or the cortical-cancellous junction",
       "Bone loss must reach the cortical plate to show, so a normal film does not rule out apical periodontitis",
-      "Interpret with the clinical tests; CBCT shows more lesions but is only justified if it would change treatment"], ["S01-001", "S01-017", "S01-008"]),
+      "Interpret with the clinical tests; CBCT shows more lesions (about 48% of roots vs 20% on periapicals) but is only justified if it would change treatment"], ["S01-001", "S01-017", "S01-008", "S01-019"]),
  2: (["Cold is the most accurate single test (about 86% accuracy), EPT a little less, heat least",
       "Sensibility tests show nerve response, not blood supply; clinical signs match histology poorly in older studies"], ["S02-001", "S02-004"]),
  3: (["Studies show an association between apical periodontitis and cardiovascular disease and diabetes, not cause and effect",
@@ -879,7 +879,7 @@ F = {
 "m29": {
  1: (["CBCT removes overlap of the thick anterior cortex and shows the lesion in three planes",
       "It shows the true size, cortical perforation and relation to the roots and mental foramen",
-      "Periapical films miss lesions confined to cancellous bone"], ["S01-008", "S01-009", "S01-017"]),
+      "Periapical films miss lesions confined to cancellous bone"], ["S01-008", "S01-009", "S01-017", "S01-019"]),
  2: (["A negative EPT is fairly reliable for necrosis but has false negatives after trauma or with calcified canals",
       "Cold and EPT together are more accurate than either alone",
       "After trauma, teeth can be vital without responding"], ["S02-001", "S02-008"]),

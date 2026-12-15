@@ -126,7 +126,7 @@ def more3(Q,S):
 "tests":"#19: previously treated. Percussion: mildly tender. Palpation: normal. #18 and #20: normal cold responses.",
 "images":"Periapical radiograph: root fillings in the mesial and distal canals, about 3 mm short in the mesial root with voids. A 4 mm radiolucency at the mesial apex. Limited CBCT: an untreated middle mesial canal (MM) joining the MB at the apical third; no root fracture or perforation; mesial cortical plate intact.",
 "sections":[
- S(1,[Q("What does the CBCT add here?",["Shows the untreated canal and the lesion size","Rules out a fracture or perforation","Supported for retreatment planning by the AAE/AAOMR statement"],["S01-007","S01-010"]),
+ S(1,[Q("What does the CBCT add here?",["Shows the untreated canal and the lesion size","Rules out a fracture or perforation","Supported for retreatment planning by the AAE/AAOMR statement; adding CBCT changes the plan in about half of cases"],["S01-007","S01-010","S01-021"]),
       Q("What would make you suspect a vertical root fracture?",["J-shaped or halo radiolucency","Isolated deep narrow pocket","Post in the root"],["S01-011","S02-016"])],
    "Why might a periapical film miss a lesion in the mandible?"),
  S(2,[Q("What clinical findings would change your plan?",["A deep narrow pocket suggesting fracture","Poor crown margins or caries","Mobility or periodontal disease"],["S02-016"]),

@@ -383,3 +383,4 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 - 2026-12-15 10:55 UTC job 197: 27 memory pictures for the rest of section 7 (batch9.py). Section 7 complete; 193 of 260 have pictures. check_all passed.
 - 2026-12-15 11:55 UTC job 198: 20 memory pictures for section 8 (batch10.py). 213 of 260 have pictures. check_all passed.
 - 2026-12-15 12:58 UTC job 199: 34 memory pictures for section 9 (batch11.py). 247 of 260 have pictures. check_all passed.
+- 2026-12-15 13:10 UTC Matt's CBCT list: added S01-019 Patel 2012 Part 1 (PA 20% vs CBCT 48% of roots), S01-020 Edlund 2011 (VRF sens 88/spec 75), S01-021 Chogle 2020 (diagnosis/plan changes 19/30/55/49%); S01-011 Hassan and S01-010 Ee findings now carry exact numbers; cbct lesson, mock m-cases (build_bank, cases3/4/6, followups), drill alts c04/c06/c44, TWINS pairs, memory pictures (batch12.py). 263 citations. 58 µSv for a 5x5 FOV not traced to a source: asked Matt.

@@ -906,7 +906,7 @@ function vQuiz0(){
 }
 /* Twins: citations whose findings say the same thing (course-build/audit_twins.py, job 91). Asked which study showed
    one of them, the other is just as right, so neither is ever offered as the wrong option for the other. */
-const TWINS=[['S01-001','S01-017'],['S07-016','S07-028','S07-029'],['S02-004','S02-005'],['S10-001','S10-007','S10-002','S10-004'],['S10-008','S01-014'],['S09-012','S09-025'],['S08-002','S08-005'],['S03-001','S03-018'],['S10-011','S10-013']];
+const TWINS=[['S01-001','S01-017'],['S07-016','S07-028','S07-029'],['S02-004','S02-005'],['S10-001','S10-007','S10-002','S10-004'],['S10-008','S01-014'],['S09-012','S09-025'],['S08-002','S08-005'],['S03-001','S03-018'],['S10-011','S10-013'],['S01-011','S01-020'],['S01-010','S01-021']];
 const twinOf=id=>{ const g=TWINS.find(t=>t.includes(id)); return g?g.filter(x=>x!==id):[]; };
 const QSTOP=new Set('with that this from were have more than after when which their there into also only about over less after before being both other between these those would could should without within study studies teeth tooth patients cases rate rates found showed'.split(' '));
 const qWords=t=>new Set((t||'').toLowerCase().match(/[a-z][a-z-]{3,}/g)?.filter(w=>!QSTOP.has(w))||[]);

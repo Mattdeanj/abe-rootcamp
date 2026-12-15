@@ -49,7 +49,7 @@ def more6(Q,S):
 "images":"Periapical radiograph: fused, conical roots with a single wide canal shadow; PDL widened apically. Limited-field CBCT: a C-shaped canal running from mesial to distal on the lingual side, continuous in the coronal third and split into two canals apically.",
 "sections":[
  S(1,[Q("What makes you suspect a C-shaped canal on the film?",["Fused conical roots and a wide, single canal outline"],["S07-006"]),
-      Q("Is CBCT justified?",["Yes, limited field: complex anatomy affects the plan"],["S01-007","S01-010"])],
+      Q("Is CBCT justified?",["Yes, limited field: complex anatomy affects the plan","CBCT changes the plan in about half to two-thirds of cases"],["S01-007","S01-010","S01-021"])],
    "How does the C-shape change from the orifice to the apex?"),
  S(2,[Q("Does the ibuprofen affect testing?",["Yes: ibuprofen masked palpation, percussion and cold responses in a quarter or more of vital teeth with pulpitis","Acetaminophen with hydrocodone did not change cold responses"],["S02-006","S02-020"]),
       Q("What do the tests tell you?",["Lingering cold pain: symptomatic irreversible pulpitis","Percussion pain: symptomatic apical periodontitis"],["S04-001"])],

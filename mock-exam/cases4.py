@@ -166,7 +166,7 @@ def more4(Q,S):
 "images":"Periapical radiograph: long, wide cast post; a J-shaped radiolucency running down the mesial root surface to the apex. Gutta-percha in the sinus tract points to mid-root. Limited CBCT: buccal bone dehiscence over the root; root filling artefacts make the root image unclear.",
 "sections":[
  S(1,[Q("What do the radiographs suggest?",["J-shaped / halo radiolucency along the root","Tract leads to mid-root, not the apex","Pattern typical of vertical root fracture"],["S02-016","S01-011"]),
-      Q("How reliable is CBCT for VRF in this tooth?",["Better than periapicals, but post and root filling artefacts lower specificity","Bone loss pattern is often more telling than the fracture line"],["S01-011","S01-007"])],
+      Q("How reliable is CBCT for VRF in this tooth?",["Better than periapicals (accuracy about 0.86 vs 0.66; in patients 88% sensitivity, 75% specificity), but post and root filling artefacts lower specificity","Bone loss pattern is often more telling than the fracture line"],["S01-011","S01-020","S01-007"])],
    "Why does a VRF often not show on the radiograph?"),
  S(2,[Q("What clinical signs point to a VRF?",["Narrow isolated deep pocket","Sinus tract near the gingival margin","Post-retained tooth"],["S02-016","S02-017"]),
       Q("How would you confirm it?",["Exploratory flap to see the fracture","Transillumination and staining"],["S04-016","S02-015"])],

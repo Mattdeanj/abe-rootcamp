@@ -89,6 +89,21 @@
   "alt": "Three dose bars for small, medium and large fields of view, the large one tallest, under a volume knob.",
   "f": "mn"
  },
+ "S01-019": {
+  "t": "PATEL's PAIR: before treatment periapicals showed lesions in about 20% of roots, CBCT in about 48%.",
+  "alt": "A flat film and a CBCT scanner side by side over two bars: 20% for the film and 48% for CBCT.",
+  "f": "mn"
+ },
+ "S01-020": {
+  "t": "ED in the LAND of real patients: in 32 root-filled teeth CBCT found vertical root fractures with 88% sensitivity and 75% specificity.",
+  "alt": "A patient in a CBCT scanner beside a split root; badges 88% sensitivity and 75% specificity.",
+  "f": "mn"
+ },
+ "S01-021": {
+  "t": "CBCT GOGGLES change the view: with CBCT added the pulpal diagnosis changed in 19%, apical in 30%, etiology in 55% and the treatment plan in 49%.",
+  "alt": "A pair of goggles above four bars: pulp 19, apical 30, cause 55, plan 49.",
+  "f": "mn"
+ },
  "S02-001": {
   "t": "PET podium: cold was about 86% accurate, EPT 81% and heat 71%; a negative cold or EPT is the more reliable sign of necrosis.",
   "alt": "A podium: cold on top at 86%, EPT second at 81%, heat third at 71%, with a dog sitting on top.",

@@ -154,7 +154,7 @@ cases.append({"id":"m04","title":"Deep isolated pocket on a root-filled molar","
 "images":"Periapical radiograph: well-condensed root filling. A 'J-shaped' radiolucency runs along the mesial surface of the mesial root from the apex up toward the crest. Limited-field CBCT: bone loss along the buccal of the mesial root; no fracture line clearly seen.",
 "sections":[
  S(1,[Q("What does the radiolucency pattern suggest?",["A J-shaped or halo pattern along one root suggests a vertical root fracture","Bone loss on the buccal plate along the root"],["S02-016"]),
-      Q("The CBCT does not show a fracture line. Does that rule it out?",["No: artifacts from root filling and posts lower CBCT's accuracy for fractures","Bone loss patterns are more useful than seeing the line itself"],["S01-011"])],
+      Q("The CBCT does not show a fracture line. Does that rule it out?",["No: artifacts from root filling and posts lower CBCT's accuracy for fractures (specificity about 75% in patients)","Bone loss patterns are more useful than seeing the line itself"],["S01-011","S01-020"])],
    "When is a fracture line most visible on a radiograph?"),
  S(2,[Q("What clinical signs point to a vertical root fracture?",["Narrow, isolated deep pocket","Sinus tract near the gingival margin","Post-retained tooth with a previous root canal treatment"],["S02-016","S02-017"]),
       Q("How can you confirm it?",["Exploratory flap to see the fracture directly","Magnification and staining"],["S04-016"])],

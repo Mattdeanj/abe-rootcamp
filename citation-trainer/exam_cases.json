@@ -41,12 +41,13 @@
     "fkey": [
      "No: a lesion confined to cancellous bone is often invisible until it erodes the cortex or the cortical-cancellous junction",
      "Bone loss must reach the cortical plate to show, so a normal film does not rule out apical periodontitis",
-     "Interpret with the clinical tests; CBCT shows more lesions but is only justified if it would change treatment"
+     "Interpret with the clinical tests; CBCT shows more lesions (about 48% of roots vs 20% on periapicals) but is only justified if it would change treatment"
     ],
     "fcites": [
      "S01-001",
      "S01-017",
-     "S01-008"
+     "S01-008",
+     "S01-019"
     ]
    },
    {
@@ -1229,11 +1230,12 @@
      {
       "q": "The CBCT does not show a fracture line. Does that rule it out?",
       "key": [
-       "No: artifacts from root filling and posts lower CBCT's accuracy for fractures",
+       "No: artifacts from root filling and posts lower CBCT's accuracy for fractures (specificity about 75% in patients)",
        "Bone loss patterns are more useful than seeing the line itself"
       ],
       "cites": [
-       "S01-011"
+       "S01-011",
+       "S01-020"
       ]
      }
     ],
@@ -5601,11 +5603,12 @@
       "key": [
        "Shows the untreated canal and the lesion size",
        "Rules out a fracture or perforation",
-       "Supported for retreatment planning by the AAE/AAOMR statement"
+       "Supported for retreatment planning by the AAE/AAOMR statement; adding CBCT changes the plan in about half of cases"
       ],
       "cites": [
        "S01-007",
-       "S01-010"
+       "S01-010",
+       "S01-021"
       ]
      },
      {
@@ -8142,11 +8145,12 @@
      {
       "q": "How reliable is CBCT for VRF in this tooth?",
       "key": [
-       "Better than periapicals, but post and root filling artefacts lower specificity",
+       "Better than periapicals (accuracy about 0.86 vs 0.66; in patients 88% sensitivity, 75% specificity), but post and root filling artefacts lower specificity",
        "Bone loss pattern is often more telling than the fracture line"
       ],
       "cites": [
        "S01-011",
+       "S01-020",
        "S01-007"
       ]
      }
@@ -10305,7 +10309,8 @@
     "fcites": [
      "S01-008",
      "S01-009",
-     "S01-017"
+     "S01-017",
+     "S01-019"
     ]
    },
    {
@@ -11364,11 +11369,13 @@
      {
       "q": "Is CBCT justified?",
       "key": [
-       "Yes, limited field: complex anatomy affects the plan"
+       "Yes, limited field: complex anatomy affects the plan",
+       "CBCT changes the plan in about half to two-thirds of cases"
       ],
       "cites": [
        "S01-007",
-       "S01-010"
+       "S01-010",
+       "S01-021"
       ]
      }
     ],
