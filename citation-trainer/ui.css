@@ -331,3 +331,12 @@ details.lmore{margin:0 0 8px}details.lmore>summary{cursor:pointer;color:var(--gp
 /* job 164: a closed case summary still shows the complaint and history at a glance */
 .xcgl{display:none;font:400 14px/1.45 inherit;color:var(--soft);margin-top:4px}
 details.xcase:not([open]) .xcgl{display:block}
+/* job 211: mock exam on a phone. The clock and question show above the answer box while typing; after an answer, the feedback comes before the open case details. */
+.xmini{display:none}
+@media screen and (max-width:600px){
+.typing .xmini{display:flex;gap:4px 10px;align-items:baseline;justify-content:space-between;margin:0 0 6px;font-size:14px;color:var(--soft)}
+.xmini .xmq{display:none;color:var(--ink);font-weight:600;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 0;min-width:0}
+#view:has(> #xcase[open]) .xmini .xmq{display:-webkit-box}
+.xmini .xmt{white-space:nowrap;margin-left:auto}.xmini b{color:var(--ink);font-variant-numeric:tabular-nums}
+#view:has(> #xcase[open])>:is(.xyours,.xyours~.xgrade,.xyours~.act,.xyours~p.note){order:-1}
+}

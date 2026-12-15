@@ -7,6 +7,8 @@
 <meta name="claude:search" content="ABE Rootcamp: an endodontic board prep course for the ABE oral exam. Visual lessons with diagrams for each exam section, flashcards and multiple choice on the key literature with spaced repetition, a hands-free listen mode, case drills that ask which citations to quote, and mock oral exam cases answered by voice or text and graded by Claude. Search across the course, an exam date countdown with a daily pace check, and readiness by exam section.">
 <link rel="preload" href="citations.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>/* job 212: start fetching the open tab's data while the page itself downloads */(function(){var h=location.hash.slice(1).split('/')[0],m={lessons:['lessons'],xray:['xray'],exam:['exam_cases','case_films'],casesheet:['exam_cases','case_films'],sprint:['exam_cases'],cases:['cases'],pics:['pics'],cards:['pics']},k=/^lesson/.test(h)?'lessons':(h||'home');(m[k]||[]).forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href=f+'.json';document.head.appendChild(l);});})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm and exact, for residents drilling before an oral board
@@ -1313,7 +1315,8 @@ function vExam(){
   h+=caseBlock(K,E.caseOpen);
   h+='<div class="film" id="xq" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+(it.kind==='f'?'Examiner follow-up':it.kind==='p'?'Examiner probes further (not scored)':'Question '+it.n+' of '+it.of)+'</p><p class="prompt">'+esc(it.q)+'</p>'+(XS.tts?'<button class="btn sm ghost" data-x="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
   if(!A&&E.caseOpen)h+='<button class="btn sm toans" data-x="toans">Write your answer ↓</button>'; /* job 148: phones, case details open */
-  if(!A){ h+='<label class="hide" for="xans">Your answer</label><textarea id="xans" data-af rows="6" placeholder="Answer as you would to the examiner. Name the studies you would cite.">'+esc(E.draft)+'</textarea><p class="note" id="xpart" style="margin-top:4px">'+esc(XS.partial)+'</p>';
+  if(!A){ h+='<p class="xmini" aria-hidden="true"><span class="xmq">'+esc(it.q)+'</span><span class="xmt">Section '+it.sec+' · '+(E.day?'left ':'')+'<b class="xclk">'+(E.day?mmss(30*60000-(Date.now()-E.start)):mmss(Date.now()-E.start))+'</b></span></p>'; /* job 211: phones, keyboard open: the clock and the question stay beside the box */
+    h+='<label class="hide" for="xans">Your answer</label><textarea id="xans" data-af rows="6" placeholder="Answer as you would to the examiner. Name the studies you would cite.">'+esc(E.draft)+'</textarea><p class="note" id="xpart" style="margin-top:4px">'+esc(XS.partial)+'</p>';
     h+='<div class="act stk">'+(XS.dict?'<button class="btn" data-x="mic" id="xmic">'+(XS.listening?'Stop listening':'Speak my answer')+'</button>':'')+'<button class="btn main" data-x="submit">Submit answer <small class="kbd">Ctrl + Enter</small></button><button class="btn" data-x="pass">Pass</button></div>';
     if(!XS.dict)h+='<p class="note">Voice answers work in Chrome or the Claude desktop app. You can type here instead.</p>';
     return h; }
@@ -1469,6 +1472,7 @@ document.addEventListener('keydown',e=>{ if(S.tab!=='exam'||!XS.ex||XS.ex.done)r
   else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key==='Enter'&&XS.ex.ans[XS.ex.qi]){e.preventDefault();exNext();} });
 setInterval(()=>{const sc=$('spclock'); if(sc&&SP.run&&!SP.run.done){const el=Date.now()-SP.run.start; sc.textContent=mmss(el); if(el>15*60000)sc.style.color='var(--gp)';}},1000);
 setInterval(()=>{const c=$('xclock'), E=XS.ex; if(!E||E.done)return; const el=Date.now()-E.start;
+  const m=document.querySelector('#view .xclk'); if(m)m.textContent=mmss(E.day?30*60000-el:el);
   if(E.day){ if(c){c.textContent=mmss(30*60000-el); if(el>25*60000)c.style.color='var(--gp)';} if(el>=30*60000&&S.tab==='exam'){ stopMic(); const b=$('xans'); if(b&&b.value.trim()&&!E.ans[E.qi]){ E.ans[E.qi]={text:b.value.trim()}; E.draft=''; exGrade(E.qi); } exFinish(); exSave(); render(); window.scrollTo(0,0); } return; }
   if(c){c.textContent=mmss(el); if(el>30*60000)c.style.color='var(--gp)';}},1000);
 async function initExamCaps(){ try{ const c=window.claude; if(!c||!c.use)return;
@@ -2031,7 +2035,7 @@ for(const tab of ['home','lessons','xray','progress','exam','casesheet','sprint'
 function need(key){ const F=FILES[key]; if(!F)return Promise.resolve(); if(F.p&&(F.st!=='err'||key==='visuals'))return F.p; F.st='busy';
   return F.p=fetch(F.f).then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); }).then(k=>{ F.set(k); F.st='ok'; if(S.data.length&&F.tabs.includes(S.tab))render(); })
    .catch(()=>{ F.st='err'; if(S.data.length&&F.tabs.includes(S.tab))render(); }); }
-function tabNeed(){ const h=location.hash.slice(1).split('/')[0]; return TABNEED[h.startsWith('lesson')?'lessons':h]||TABNEED[S.tab]||[]; }
+function tabNeed(){ const h=location.hash.slice(1).split('/')[0]; return TABNEED[h.startsWith('lesson')?'lessons':(h||'home')]||[]; } /* job 212: no hash is Home (it fell back to the flashcards' files before the first route) */
 function loadAll(){ Promise.allSettled(tabNeed().map(need)).then(()=>setTimeout(()=>Object.keys(FILES).forEach(need),300)); }
 function loadMsg(key){ const F=FILES[key]; if(F&&F.st==='err')return '<div class="empty" role="alert"><p class="big">The '+F.label+' did not load.</p><p>Check your connection, then try again.</p><div class="act"><button class="btn main" data-retry="'+key+'">Try again</button></div></div>';
   if(F&&!F.st&&S.data.length)need(key); return '<p class="note" role="status">Loading the '+(F?F.label:'content')+'…</p>'; }
