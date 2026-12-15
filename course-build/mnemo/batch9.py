@@ -114,7 +114,7 @@ add('S07-025','SAY LIME: systemic tetracycline cut inflammatory resorption in re
 
 add('S07-026','A COCOA SOAK: fluoride soaking of delayed-replant roots slowed replacement resorption.',
  'A tooth soaks in a mug of cocoa labelled NaF.',
- R(140,150,180,150,CORAL,20)+P('M320 180 Q380 190 380 230 Q380 270 320 270','none',10)+R(150,160,160,20,'#8a5a3c',8,3)+t(230,250,'NaF',24,WHITE)
+ R(140,150,180,150,CORAL,20)+P('M320 180 Q380 190 380 230 Q380 270 320 270','none',10)+R(150,160,160,20,'#8a5a3c',8,3)+t(230,250,'NaF',24)
  +root1(230,40,0.7,WHITE,None)+''.join(P(f'M{x} 120 Q{x-10} 100 {x} 80','none',3) for x in (170,300))+tag(390,60,'COCOA',26))
 
 add('S07-028','SECURE the rules: antibiotics are not for pulpitis, apical periodontitis or localised abscess; only as an adjunct for spreading infection, systemic signs, avulsion or the immunocompromised.',

@@ -63,7 +63,7 @@ add('S08-011','MINT PATCH: MTA perforation repairs healed in about 86%.',
 add('S08-012','BLEACH BURST: hypochlorite extrusion gives sudden severe pain, swelling and bruising; support, analgesics, cold then warm compresses, antibiotics if infection risk.',
  'A swollen bruised cheek with a lightning bolt; an ice pack, then a warm pack, shown with an arrow.',
  person(140,90,2.0,TEAL,PINK,'frown')+C(176,126,22,'#b07bb8',3)+bolt(210,90,0.9,SUN)
- +R(300,100,110,60,SKY,14)+t(355,138,'cold',16)+arrow(355,170,355,210)+R(300,220,110,60,CORAL,14)+t(355,258,'warm',16,WHITE)+tag(380,50,'BLEACH BURST',20))
+ +R(300,100,110,60,SKY,14)+t(355,138,'cold',16)+arrow(355,170,355,210)+R(300,220,110,60,PINK,14)+t(355,258,'warm',16)+tag(380,50,'BLEACH BURST',20))
 
 add('S08-013','A GALE of numbness: about 20% had temporary lip numbness after mandibular molar surgery, about 1% permanent.',
  'A gust of wind blows over a lower lip; tags say 20% temporary, 1% permanent.',

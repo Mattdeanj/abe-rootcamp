@@ -376,7 +376,7 @@
     ],
     "followup": "How does survival of a root-filled tooth compare with a single implant?",
     "fkey": [
-     "Restored root-filled teeth and single implants have similar long-term survival (about 95-97%)",
+     "Restored root-filled teeth and single implants have similar long-term survival (about 97% at 6 years or more)",
      "Implants have more post-placement complications and cost; keeping the natural tooth is usually first choice if restorable"
     ],
     "fcites": [
@@ -575,7 +575,7 @@
     ],
     "followup": "What share of periapical lesions are true cysts?",
     "fkey": [
-     "About 15% of periapical lesions were cysts; fewer than 10% were true cysts",
+     "About 15% of lesions were cysts, roughly 9% true and 6% pocket cysts (Nair); Bhaskar's older biopsy series, without serial sections, called 42% cysts",
      "Pocket cysts open into the canal and can heal after root canal treatment; true cysts may need surgery",
      "You cannot tell a cyst from a granuloma on a radiograph"
     ],
@@ -933,8 +933,7 @@
     "followup": "Is his tetanus status relevant?",
     "fkey": [
      "Yes: soil contamination of an avulsion needs tetanus cover",
-     "His tetanus is up to date, so no booster is needed; if it were not, refer him to his physician",
-     "Systemic antibiotics after replantation are also considered (doxycycline is not given to young children; use penicillin or amoxicillin)"
+     "His tetanus is up to date, so no booster is needed; if it were not, refer him to his physician"
     ],
     "fcites": [
      "S06-032"
@@ -1319,7 +1318,7 @@
     "followup": "Would you recommend a drug holiday?",
     "fkey": [
      "No: drug holidays have little evidence of benefit with oral bisphosphonates and are a decision for her physician",
-     "Her risk of MRONJ on oral alendronate is low, but higher after 4 or more years"
+     "Her MRONJ risk on oral alendronate is low (AAOMS 2022); record how long she has taken it and tell her physician before any surgery"
     ],
     "fcites": [
      "S03-007"
@@ -1356,7 +1355,7 @@
     "fkey": [
      "A draining apical lesion usually probes as a narrow defect that heals after RCT",
      "A fracture pocket is narrow, isolated and often next to a root-filled tooth with a post",
-     "Sensibility tests: an untreated necrotic tooth with a sinus tract points to an endodontic origin"
+     "Here the tooth is root filled, so pulp tests cannot help; a well-condensed filling with a J-shaped lesion and an isolated pocket points to fracture"
     ],
     "fcites": [
      "S02-016",
@@ -1708,7 +1707,7 @@
      {
       "q": "Classify it using the 3D system.",
       "key": [
-       "Height 2 (coronal third of the root, or as found)",
+       "Height 2: into the coronal third of the root, below the bone crest",
        "Circumferential spread: B means more than 90° and up to 180°",
        "Proximity to the canal: d means confined to dentin",
        "Example: 2Bd in the Patel 3D system"
@@ -2121,7 +2120,8 @@
     "followup": "Which antibiotics cover endodontic abscess bacteria best?",
     "fkey": [
      "Amoxicillin with clavulanate covered nearly all isolates",
-     "For his penicillin allergy, azithromycin, or metronidazole added for anaerobes"
+     "Clindamycin also covered nearly all; metronidazole alone covered fewer, so it is added to another drug rather than used alone",
+     "With his allergy: azithromycin, or clindamycin with its C. difficile risk explained"
     ],
     "fcites": [
      "S05-010",
@@ -2245,7 +2245,7 @@
       "key": [
        "Good for the tooth if the infection resolves and MB2 is treated",
        "Initial treatment with a lesion heals less often than without",
-       "Smoking may lower healing"
+       "Smoking has not clearly been shown to lower healing after RCT, but it raises periodontal and implant risk"
       ],
       "cites": [
        "S09-001",
@@ -4543,7 +4543,7 @@
     "followup": "How would you examine the palatal margin to find the portal?",
     "fkey": [
      "Probe carefully along the palatal gingival margin for a bleeding defect",
-     "A pink spot and a hard edge under the gingiva",
+     "A hard, irregular edge that bleeds heavily; a pink spot only shows through thin labial tooth structure, so do not expect one on the palate",
      "The portal of entry is usually at the cervical margin"
     ],
     "fcites": [
@@ -5301,7 +5301,7 @@
       "q": "Does he need antibiotics or a tetanus booster?",
       "key": [
        "Systemic antibiotics are recommended after replantation: doxycycline for age 12+ or amoxicillin",
-       "Tetanus booster if over 5 years since the last or if contaminated; his was 3 years ago"
+       "A contaminated wound needs a tetanus booster if the last was over 5 years ago; his was 3 years ago, so none is needed"
       ],
       "cites": [
        "S06-032",
@@ -5337,7 +5337,7 @@
       "q": "What is your diagnosis?",
       "key": [
        "Avulsion of #9 with a closed apex and an extra-oral dry time over 60 minutes",
-       "Concussion or subluxation of #8"
+       "Concussion of #8: tender to percussion, not mobile, normal tests"
       ],
       "cites": [
        "S06-032"
@@ -5395,7 +5395,7 @@
     "followup": "Why is replacement resorption faster in children?",
     "fkey": [
      "Bone turnover is faster in growing patients, so ankylosed roots are replaced by bone faster",
-     "In children an ankylosed tooth can be lost in 3 to 7 years",
+     "In children the root is replaced by bone faster than in adults, so the tooth is lost sooner",
      "Infraocclusion also appears as the jaw grows"
     ],
     "fcites": [
@@ -5410,7 +5410,7 @@
       "key": [
        "Remove non-viable PDL with gauze, rinse with saline",
        "Optional: RCT outside the mouth before replanting is acceptable for a closed apex with a long dry time",
-       "Optional: soak in 2% sodium fluoride for 20 minutes",
+       "Optional: a sodium fluoride soak, which slowed replacement resorption in an older study",
        "Irrigate the socket, replant, check position radiographically",
        "Flexible splint for 2 weeks (4 weeks with an alveolar fracture)"
       ],
@@ -6645,7 +6645,8 @@
      "Resecting 3 mm of root end removes an apical fragment; microsurgery succeeds in about 94%"
     ],
     "fcites": [
-     "S09-008"
+     "S09-008",
+     "S06-028"
     ]
    },
    {

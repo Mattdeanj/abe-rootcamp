@@ -340,3 +340,6 @@ details.xcase:not([open]) .xcgl{display:block}
 .xmini .xmt{white-space:nowrap;margin-left:auto}.xmini b{color:var(--ink);font-variant-numeric:tabular-nums}
 #view:has(> #xcase[open])>:is(.xyours,.xyours~.xgrade,.xyours~.act,.xyours~p.note){order:-1}
 }
+/* job 214: memory pictures keep their own cream card; in dark mode dim it a little so it does not glare */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img[src*="img/mn/"]{filter:brightness(.9)}}
+:root[data-theme=dark] img[src*="img/mn/"]{filter:brightness(.9)}

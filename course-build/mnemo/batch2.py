@@ -6,7 +6,7 @@ def ring(x,y,r,fill): return C(x,y,r,fill,3)
 add('S09-011','SHOW-GREEN light: stop 0 to 2 mm short and the lesion heals best; overfills and fills more than 2 mm short heal less often.',
  'A root with a ruler at its tip: the zone just short of the apex is green, beyond the apex and far short are red. A traffic light glows green.',
  root1(200,40,1.35,WHITE,None)+P('M194 60 L206 60 L203 238 L197 238 Z',CORAL,3)
- +R(270,190,70,22,TEAL,6,3)+t(305,206,'0–2 mm',13,WHITE)+R(270,212,70,22,CORAL,6,3)+t(305,228,'> 2 mm',13,WHITE)+R(270,262,70,22,CORAL,6,3)+t(305,278,'over',13,WHITE)
+ +R(270,190,70,22,'#21786e',6,3)+t(305,206,'0–2 mm',13,WHITE)+R(270,212,70,22,'#c2452a',6,3)+t(305,228,'> 2 mm',13,WHITE)+R(270,262,70,22,'#c2452a',6,3)+t(305,278,'over',13,WHITE)
  +L(170,250,240,250,3,INK,'5 5')+t(140,254,'apex',14,w=600)
  +R(380,60,56,140,DARK,14)+C(408,88,16,GREY,3)+C(408,130,16,GREY,3)+C(408,172,16,TEAL,3)
  +tag(110,80,'GREEN',28))

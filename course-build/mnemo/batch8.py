@@ -74,7 +74,7 @@ add('S06-035','MICRO SET: microsurgery with a microscope and ultrasonic tips hea
 add('S06-036','DUNK the S3: the first GRADE-based S3 endodontic guideline grades recommendations from diagnosis to surgery, including pulpotomy for symptomatic vital teeth.',
  'A book labelled S3 is dunked through a basketball hoop; graded stars appear beside it.',
  R(260,70,140,10,CORAL,4,3)+''.join(L(270+k*24,80,280+k*20,150,3) for k in range(6))+R(300,30,10,40,GREY,2,3)
- +book(260,140,110,140,TEAL,'S3')+''.join(t(100,130+k*50,'★'*(3-k),28,SUN) for k in range(3))+tag(110,320,'DUNK',28,rot=0))
+ +book(260,140,110,140,'#21786e','S3')+''.join(t(100,130+k*50,'★'*(3-k),28,SUN) for k in range(3))+tag(110,320,'DUNK',28,rot=0))
 
 add('S06-037','DUNK only the soft stuff: in deep caries remove caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate, mature teeth too.',
  'A molar with a deep cavity: the leathery caries next to the pulp is left in place under a grey calcium silicate layer.',

@@ -11,6 +11,7 @@ def svg(body, title):
             f'<rect x="4" y="4" width="{W-8}" height="{H-8}" rx="28" fill="{BG}" stroke="{INK}" stroke-width="4"/>'
             f'<g stroke-linejoin="round" stroke-linecap="round" font-family="Sora,Verdana,sans-serif">{body}</g></svg>')
 def t(x,y,s,size=20,fill=INK,w=700,anchor='middle',rot=0):
+    fill={CORAL:'#c2452a',TEAL:'#21786e'}.get(fill,fill)  # job 214: coral and teal text darkened to 4.5:1 on the cream ground
     if size: size=max(size,MINFS)  # job 201: pictures show at about 0.7x on a phone, so no text under 14
     r=f' transform="rotate({rot} {x} {y})"' if rot else ''
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}" stroke="none"{r}>{esc(s)}</text>'

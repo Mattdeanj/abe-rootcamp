@@ -88,7 +88,7 @@ add('S03-016','STAY INSIDE the canal: bacteraemia was rare within the canal but 
 
 add('S03-017','The LITTLE book: the standard reference for managing medically compromised patients, ASA status, interactions and emergencies.',
  'A small thick book with a stethoscope draped over it and an ASA ladder beside it.',
- book(140,110,140,180,TEAL,'LITTLE')+P('M160 110 Q120 60 200 70 Q260 80 240 120','none',5)+C(240,124,10,GREY,3)
+ book(140,110,140,180,'#21786e','LITTLE')+P('M160 110 Q120 60 200 70 Q260 80 240 120','none',5)+C(240,124,10,GREY,3)
  +''.join(R(330,270-k*45,90,36,[MINT,SUN,PINK,CORAL][k],6,3)+t(375,295-k*45,'ASA '+['I','II','III','IV'][k],14) for k in range(4)))
 
 add('S03-018','BRUSH beats PILLS: AHA 2021 kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.',
@@ -110,7 +110,7 @@ add('S04-002','NEAR half granuloma: about half the lesions were granulomas, a th
 add('S04-004','ROOT DAMAGE? The 2017 workshop sorts endo-perio lesions by root damage first, then periodontitis status.',
  'A signpost forks into root damage yes and root damage no, each with a small tooth.',
  L(240,120,240,320,8)+P('M240 130 L120 100 L110 125 L240 160 Z',CORAL)+P('M240 170 L370 140 L380 165 L240 200 Z',MINT)
- +t(160,124,'damage',14,WHITE)+t(320,170,'no damage',14)+molar(90,200,0.5)+L(85,220,95,260,3,CORAL)+molar(400,200,0.5)
+ +t(160,124,'damage',14)+t(320,170,'no damage',14)+molar(90,200,0.5)+L(85,220,95,260,3,CORAL)+molar(400,200,0.5)
  +tag(240,62,'ROOT DAMAGE?',24))
 
 add('S04-005','IT SHRINKS: most condensing osteitis partly or fully regresses after root canal treatment.',
