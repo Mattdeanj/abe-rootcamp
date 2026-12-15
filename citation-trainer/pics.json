@@ -779,9 +779,59 @@
   "alt": "A root tip with a pair of scissors closing at the narrowest point, just short of a side exit.",
   "f": "mn"
  },
+ "S07-003": {
+  "t": "RANK the LAWS of the chamber: centrality, concentricity, the CEJ and symmetry tell you where the access and orifices are.",
+  "alt": "A cross-section of a molar at the CEJ: the pulp chamber sits in the centre with concentric rings, a symmetry line, and orifices at the corners.",
+  "f": "mn"
+ },
+ "S07-004": {
+  "t": "A WELL between canals: isthmuses join most mesial roots of molars, especially 3–5 mm from the apex.",
+  "alt": "Two canals in a root joined by a band of water like a well channel, 3 to 5 mm above the root tip.",
+  "f": "mn"
+ },
+ "S07-005": {
+  "t": "COOL KID with a second canal: on sectioning about 95% of maxillary first molars had two mesiobuccal canals.",
+  "alt": "A molar wearing sunglasses whose mesiobuccal root shows two canals; 95% badge.",
+  "f": "mn"
+ },
+ "S07-006": {
+  "t": "A FAN of shapes: extra distolingual roots and C-shaped canals are most common in East Asian and Indigenous patients.",
+  "alt": "A folding fan shaped like a C beside a lower molar with an extra third root.",
+  "f": "mn"
+ },
+ "S07-007": {
+  "t": "The HULL folds in: dens invaginatus, graded by how deep the fold goes (Oehlers type I, II, III).",
+  "alt": "Three front teeth with an enamel fold going deeper each time, labelled I, II and III.",
+  "f": "mn"
+ },
+ "S07-008": {
+  "t": "HOT TOOTH, cold block: the inferior alveolar block often fails in irreversible pulpitis (roughly 20–60% success), so plan supplemental injections.",
+  "alt": "A red hot molar with flames; a syringe beside it and a gauge showing only 20 to 60 percent.",
+  "f": "mn"
+ },
+ "S07-009": {
+  "t": "YES WE CAN: after a failed block, articaine buccal infiltration worked most often (~84%), ahead of intraosseous, PDL and repeat block.",
+  "alt": "A tin can labelled articaine beside a lower molar with a buccal infiltration needle; 84% badge.",
+  "f": "mn"
+ },
+ "S07-010": {
+  "t": "The PARROT pre-medicates: ibuprofen or indomethacin an hour before treatment improved block success in irreversible pulpitis.",
+  "alt": "A parrot holding an ibuprofen pill; a clock shows one hour before the appointment.",
+  "f": "mn"
+ },
  "S07-011": {
   "t": "The STANLEY CUP of nitrous: block success rose from 28% to 50% in irreversible pulpitis.",
   "alt": "A trophy cup holding a nose hood marked N2O, next to two bars at 28 and 50 percent.",
+  "f": "mn"
+ },
+ "S07-012": {
+  "t": "A HILL of pins and needles: nerve injury after blocks was over-represented with 4% articaine.",
+  "alt": "A nerve runs over a hill and gets zapped with lightning near a cartridge labelled 4%.",
+  "f": "mn"
+ },
+ "S07-013": {
+  "t": "The pain LADDER: NSAID first, add acetaminophen next, opioid only for severe pain.",
+  "alt": "A ladder with three rungs: NSAID at the bottom, plus acetaminophen in the middle, opioid at the top.",
   "f": "mn"
  },
  "S07-014": {
@@ -789,14 +839,99 @@
   "alt": "Two smiling pills high-five: IBU 600 and APAP 1000. Sparks fly from their hands.",
   "f": "mn"
  },
+ "S07-015": {
+  "t": "The MARSHAL holds back inflammation: systemic corticosteroids cut post-op pain by blocking arachidonic acid release.",
+  "alt": "A sheriff star badge stands in front of a fire of inflammation and blocks the arachidonic acid arrow.",
+  "f": "mn"
+ },
+ "S07-016": {
+  "t": "LOCKED cabinet: antibiotics are not for pulpitis, apical periodontitis or a localised abscess; keep them for spreading or systemic infection.",
+  "alt": "A cabinet with antibiotic bottles locked with a padlock; a key labelled spreading or systemic.",
+  "f": "mn"
+ },
+ "S07-017": {
+  "t": "DRAIN IT, no pill needed: penicillin added nothing to debridement and drainage of a localised acute apical abscess.",
+  "alt": "A swollen abscess drains through an open canal; a penicillin pill beside it is crossed out.",
+  "f": "mn"
+ },
+ "S07-018": {
+  "t": "STILL NAGS: penicillin did not reduce pain in untreated irreversible pulpitis.",
+  "alt": "A tooth with a nagging speech bubble that says ow ow ow, ignoring a pill.",
+  "f": "mn"
+ },
+ "S07-019": {
+  "t": "TREE GARDENER's hoses: amoxicillin with clavulanate and clindamycin covered nearly all abscess bacteria; metronidazole alone covered fewer.",
+  "alt": "Three hoses water a garden of bugs: two cover everything, the third covers only part.",
+  "f": "mn"
+ },
+ "S07-020": {
+  "t": "OH- SEEKERS: calcium hydroxide releases hydroxyl ions that damage bacterial membranes, proteins and DNA.",
+  "alt": "Hydroxyl ion missiles labelled OH- fly at a bug, hitting its membrane, proteins and DNA.",
+  "f": "mn"
+ },
+ "S07-021": {
+  "t": "A STAR with three points: hypochlorite works by saponification, amino-acid neutralisation and chloramination.",
+  "alt": "A three-pointed star with each point labelled: soap, neutralise, chloramine.",
+  "f": "mn"
+ },
+ "S07-022": {
+  "t": "BRITTLE with time: long-term calcium hydroxide in immature teeth lowered dentin fracture strength.",
+  "alt": "A thin-walled immature root packed with calcium hydroxide develops a crack; a calendar shows months.",
+  "f": "mn"
+ },
+ "S07-023": {
+  "t": "SET and HEAL: MTA is a calcium silicate that forms calcium hydroxide on setting, is biocompatible and induces hard tissue.",
+  "alt": "A grey cement block releases calcium hydroxide bubbles; a new hard tissue bridge grows beneath it.",
+  "f": "mn"
+ },
+ "S07-024": {
+  "t": "EAGLE GEL: enamel matrix derivative improved PDL healing and reduced replacement resorption after delayed replantation (dogs).",
+  "alt": "An eagle squeezes a tube of gel onto the root of a knocked-out tooth before replanting it.",
+  "f": "mn"
+ },
+ "S07-025": {
+  "t": "SAY LIME: systemic tetracycline cut inflammatory resorption in replanted teeth; a doxycycline soak helps revascularisation.",
+  "alt": "A knocked-out tooth bathes in a lime-green doxycycline soak; a capsule sits beside it.",
+  "f": "mn"
+ },
+ "S07-026": {
+  "t": "A COCOA SOAK: fluoride soaking of delayed-replant roots slowed replacement resorption.",
+  "alt": "A tooth soaks in a mug of cocoa labelled NaF.",
+  "f": "mn"
+ },
  "S07-027": {
   "t": "The CAR has a speed limit: ibuprofen 2400 mg, acetaminophen 4000 mg a day. NSAIDs first; opioids ride in the back only if needed.",
   "alt": "A small car between two speed-limit signs: IBU MAX 2400 and APAP MAX 4000. An opioid bottle sits in the back seat.",
   "f": "mn"
  },
+ "S07-028": {
+  "t": "SECURE the rules: antibiotics are not for pulpitis, apical periodontitis or localised abscess; only as an adjunct for spreading infection, systemic signs, avulsion or the immunocompromised.",
+  "alt": "A shield guards an antibiotic bottle; a short list beside it: spreading, systemic, avulsion, immune.",
+  "f": "mn"
+ },
+ "S07-029": {
+  "t": "AMOX FIRST, and only when it spreads: no antibiotics for pulpitis, symptomatic apical periodontitis or a drained localised abscess; first line amoxicillin.",
+  "alt": "A podium with amoxicillin on the top step; a spreading-swelling face beside it.",
+  "f": "mn"
+ },
+ "S07-030": {
+  "t": "DOUBLE UP: after a failed block a supplemental injection doubled the chance of success (RR 2.02) in a 28-trial network meta-analysis.",
+  "alt": "Two syringes side by side with ×2 between them, aimed at a lower molar.",
+  "f": "mn"
+ },
+ "S07-031": {
+  "t": "STEROID BOOST: a corticosteroid before treatment raised block success in irreversible pulpitis (RR 1.66, moderate certainty).",
+  "alt": "A steroid pill launches a rocket-style boost under a syringe pointing at a lower molar.",
+  "f": "mn"
+ },
  "S07-032": {
   "t": "WINE for two: more than half of upper first molar mesiobuccal roots held two canals (MB2).",
   "alt": "Two wine glasses stand inside the outline of a mesiobuccal root. A label reads more than half.",
+  "f": "mn"
+ },
+ "S07-033": {
+  "t": "MOVING HOUSE: autotransplanted premolars usually showed PDL healing by 8 weeks; resorption, when it came, mostly showed within 6 months.",
+  "alt": "A premolar moves along an arrow from one socket to a new one; calendars say 8 weeks heal and 6 months watch.",
   "f": "mn"
  },
  "S07-034": {
