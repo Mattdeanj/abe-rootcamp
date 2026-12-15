@@ -135,8 +135,11 @@ const MOCK = () => {
     // quiz: four distinct options; a wrong pick explains what that option was
     await p.goto(base + '#quiz'); await p.waitForTimeout(300);
     const qn = await p.locator('.opts .opt').count(); check(qn === 4, name + ' quiz shows ' + qn + ' options');
-    for (let k = 0; k < 8; k++) { await p.click('.opts .opt >> nth=0'); await p.waitForTimeout(150);
+    // wait for each answer to render: slow CI runners missed it on Dec 15 (run 49544210230)
+    for (let k = 0; k < 12; k++) { await p.waitForSelector('.opts .opt', { timeout: 10000 }); await p.click('.opts .opt >> nth=0');
+      await p.waitForSelector('.opts .opt.wrong, .opts .opt.right, #nextq', { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(150);
       if (await p.locator('.opts .opt.wrong').count()) break; await p.click('#nextq'); await p.waitForTimeout(150); }
+    await p.waitForSelector('.qwhy', { timeout: 5000 }).catch(() => {});
     check(await p.locator('.qwhy').count() === 1, name + ' quiz gave no explanation for a wrong pick'); await shot('quiz_wrong');
     // flashcards: reveal, grade, undo, star
     await p.goto(base + '#cards'); await p.waitForTimeout(300); await p.click('.film.flip'); await p.waitForTimeout(150);
@@ -146,9 +149,10 @@ const MOCK = () => {
     await p.focus('#reveal'); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
     check((await p.locator('.grade').allInnerTexts()).some(t => /back (tomorrow|in \d+ days)/.test(t)), name + ' grade buttons do not say when the card comes back');
     check(await p.evaluate(() => document.activeElement.classList.contains('grade')), name + ' focus lost after showing a flashcard answer with the keyboard');
+    await p.waitForSelector('[data-g="2"]', { timeout: 10000 }).catch(() => {});
     await p.click('[data-g="2"]');
     // wait for the re-render instead of checking at once: a slow CI runner failed here on Dec 12 (run 48981730153)
-    await p.waitForSelector('#undo', { timeout: 5000 }).catch(() => {});
+    await p.waitForSelector('#undo', { timeout: 15000 }).catch(() => {});
     check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');
     check(/Good/.test(await p.locator('#undo').innerText()) && /^Last card: .+, Good, back /.test(await p.locator('.lastg').innerText()), name + ' last-grade line or undo label wrong');
     await p.click('#undo'); await p.waitForSelector('[data-g="2"]', { timeout: 5000 }).catch(() => {}); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
