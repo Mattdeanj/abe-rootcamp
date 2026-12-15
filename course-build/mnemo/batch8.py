@@ -83,10 +83,10 @@ add('S06-037','DUNK only the soft stuff: in deep caries remove caries selectivel
  +tag(100,60,'DUNK',28))
 
 add('S06-038','NEW PLAYBOOK, 2026: revised trauma guidelines adapt the 2020 international protocols for endodontists, with longer follow-up and CBCT when indicated.',
- 'An open playbook with a tooth, a calendar and a CBCT scanner drawn on its pages, labelled 2026.',
+ 'An open playbook with a tooth, a calendar and a CBCT scanner drawn on its pages, labelled revised.',
  P('M60 90 L240 110 L240 300 L60 280 Z',WHITE)+P('M420 90 L240 110 L240 300 L420 280 Z',WHITE)
  +root1(150,140,0.6,WHITE,PINK)+R(300,140,70,60,WHITE,6,3)+R(300,140,70,18,CORAL,6,3)+cbct(330,240,0.5)
- +label(240,330,'2026',16,SUN)+tag(240,50,'NEW PLAYBOOK',22,rot=0))
+ +label(240,330,'revised',16,SUN)+tag(240,50,'NEW PLAYBOOK',22,rot=0))
 
 add('S06-039','ONE CONE: single-cone obturation with bioceramic sealer succeeded in about 91%, like warm vertical; sealer puffs did not lower success.',
  'An ice cream cone of gutta-percha sits in a canal with a small puff of sealer at the apex, labelled 91%.',

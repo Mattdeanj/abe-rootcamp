@@ -65,8 +65,8 @@ add('S10-012','A METAL RING: replacement resorption is often heard (high percuss
  +film(320,120,110,120)+root1(375,135,0.5,'#9aa5b1',None)+t(375,270,'film: normal',13)+tag(110,320,'METAL RING',22,rot=0))
 
 add('S10-013','LONGER WATCH, 2026: the newest trauma guidelines expand injury-specific follow-up, building on the 2020 recall schedule.',
- 'A pair of binoculars over a longer timeline labelled 2026.',
- C(190,140,44,SKY)+C(290,140,44,SKY)+R(225,120,30,30,DARK,6,3)+timeline(270,[(80,'2020'),(420,'2026 +')],SUN)+tag(240,50,'LONGER WATCH',22,rot=0))
+ 'A pair of binoculars over a longer timeline running from 2020 to now.',
+ C(190,140,44,SKY)+C(290,140,44,SKY)+R(225,120,30,30,DARK,6,3)+timeline(270,[(80,'2020'),(420,'now +')],SUN)+tag(240,50,'LONGER WATCH',22,rot=0))
 
 add('S10-014','SCAR or not? After apical surgery, 42% of persisting radiolucencies were scar tissue on histology, yet CBCT called every one non-healed.',
  'A CBCT scanner points at a radiolucency with a question mark; under the microscope it is a stitched scar.',
