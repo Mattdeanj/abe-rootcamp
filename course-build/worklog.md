@@ -210,7 +210,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 193. [x] Section 3 and 4 pictures (about 30).
 194. [x] Section 5 pictures (rest of 25).
 195. [x] Section 6 pictures, first half.
-196. [ ] Section 6 pictures, second half.
+196. [x] Section 6 pictures, second half.
 197. [ ] Section 7 pictures (rest of 36).
 198. [ ] Section 8 pictures (20).
 199. [ ] Section 9 pictures (36).
@@ -379,3 +379,4 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 - 2026-12-15 07:00 UTC job 193: 35 memory pictures for sections 3-4 (batch5.py; new parts heart, nosign, gauze, pie, book). 99 of 260 have pictures. check_all passed.
 - 2026-12-15 08:00 UTC job 194: 20 memory pictures for section 5 (batch6.py). 119 of 260 have pictures. check_all passed.
 - 2026-12-15 08:55 UTC job 195: 22 memory pictures for section 6, S06-001 to S06-025 (batch7.py). 141 of 260 have pictures. check_all passed.
+- 2026-12-15 09:55 UTC job 196: 25 memory pictures for the rest of section 6 (batch8.py). Section 6 complete; 166 of 260 have pictures. check_all passed.

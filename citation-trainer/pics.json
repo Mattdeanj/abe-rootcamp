@@ -629,6 +629,116 @@
   "alt": "A giraffe beside two roots: a long, thick regenerated root and a short, thin apexified one.",
   "f": "mn"
  },
+ "S06-026": {
+  "t": "A MILD MARTINI for stem cells: 1.5% hypochlorite then 17% EDTA keeps the apical papilla stem cells alive.",
+  "alt": "A martini glass labelled 1.5% toasts a group of smiling stem cells at an open root tip; a strong bottle is crossed out.",
+  "f": "mn"
+ },
+ "S06-027": {
+  "t": "PETRI-NO epi: at the second regenerative visit use an anaesthetic without vasoconstrictor so the canal will bleed.",
+  "alt": "A syringe with a crossed-out epi bottle beside it, and a red blood drop filling an open root canal.",
+  "f": "mn"
+ },
+ "S06-028": {
+  "t": "CUT 3 with KIM: resecting 3 mm of root end removes about 98% of apical ramifications and 93% of lateral canals.",
+  "alt": "A root tip with many little branches; a dashed line 3 mm up and scissors cut off the branchy end.",
+  "f": "mn"
+ },
+ "S06-029": {
+  "t": "A CAR down the canal: ultrasonic tips cut a 3 mm class I root-end preparation parallel to the canal, with little bevel.",
+  "alt": "A small car drives straight up into a root end from below, following the canal; sound waves trail behind.",
+  "f": "mn"
+ },
+ "S06-030": {
+  "t": "TIGHT LID: as a root-end filling, MTA leaked less dye than amalgam, IRM and Super EBA.",
+  "alt": "Four root-end fillings under dye: amalgam, IRM and EBA let blue dye seep in; MTA stays clean.",
+  "f": "mn"
+ },
+ "S06-031": {
+  "t": "HIGHER class, lower success: topical trichloroacetic acid, curettage and glass ionomer worked for class 1–2 invasive resorption, less for 3, rarely 4.",
+  "alt": "A staircase of four steps going down from class 1 to class 4, with a smiling tooth at the top and a sad tooth at the bottom.",
+  "f": "mn"
+ },
+ "S06-032": {
+  "t": "GOT MILK? Avulsion: replant at once, else store in HBSS, milk or saline; flexible splint 2 weeks; start RCT within 2 weeks in mature teeth.",
+  "alt": "A milk carton next to a knocked-out tooth, a flexible splint wire, and a calendar showing 2 weeks.",
+  "f": "mn"
+ },
+ "S06-033": {
+  "t": "EARLY TROOPS: in replanted teeth, pulp extirpation and calcium hydroxide within 1–2 weeks prevented inflammatory resorption.",
+  "alt": "Two replanted teeth: one gets calcium hydroxide early and stays smooth; the untreated one has a root eaten away.",
+  "f": "mn"
+ },
+ "S06-034": {
+  "t": "BOOMERANG tooth: intentional replantation, out and straight back, survived about 88%; an option when surgery is not feasible.",
+  "alt": "A tooth thrown like a boomerang in a curved arrow from the socket and back into it, labelled 88%.",
+  "f": "mn"
+ },
+ "S06-035": {
+  "t": "MICRO SET: microsurgery with a microscope and ultrasonic tips healed about 94%, against about 59% for traditional root-end surgery.",
+  "alt": "A microscope next to two bars: tall for microsurgery, shorter for traditional surgery.",
+  "f": "mn"
+ },
+ "S06-036": {
+  "t": "DUNK the S3: the first GRADE-based S3 endodontic guideline grades recommendations from diagnosis to surgery, including pulpotomy for symptomatic vital teeth.",
+  "alt": "A book labelled S3 is dunked through a basketball hoop; graded stars appear beside it.",
+  "f": "mn"
+ },
+ "S06-037": {
+  "t": "DUNK only the soft stuff: in deep caries remove caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate, mature teeth too.",
+  "alt": "A molar with a deep cavity: the leathery caries next to the pulp is left in place under a grey calcium silicate layer.",
+  "f": "mn"
+ },
+ "S06-038": {
+  "t": "NEW PLAYBOOK, 2026: revised trauma guidelines adapt the 2020 international protocols for endodontists, with longer follow-up and CBCT when indicated.",
+  "alt": "An open playbook with a tooth, a calendar and a CBCT scanner drawn on its pages, labelled 2026.",
+  "f": "mn"
+ },
+ "S06-039": {
+  "t": "ONE CONE: single-cone obturation with bioceramic sealer succeeded in about 91%, like warm vertical; sealer puffs did not lower success.",
+  "alt": "An ice cream cone of gutta-percha sits in a canal with a small puff of sealer at the apex, labelled 91%.",
+  "f": "mn"
+ },
+ "S06-040": {
+  "t": "CUSHY result, soft evidence: coronal pulpotomy in mature teeth with irreversible pulpitis succeeded over 90% at 12 months, but evidence quality was low.",
+  "alt": "A molar resting on a soft cushion with >90% above it, and a wobbly, low-quality evidence block beside it.",
+  "f": "mn"
+ },
+ "S06-041": {
+  "t": "FEATHER-light differences: pooled pulpotomy success 86% in irreversible pulpitis (84% symptomatic vs 91% not; 83% closed vs 96% open apex).",
+  "alt": "A feather above four bars: symptomatic 84, asymptomatic 91, closed apex 83, open apex 96; pooled 86%.",
+  "f": "mn"
+ },
+ "S06-042": {
+  "t": "A CASTLE consensus: expert position on endodontic care of traumatised permanent teeth, pulp preservation and when to start RCT; builds on the 2020 guidelines.",
+  "alt": "A castle made of a front tooth, with a flag, guarding a living pink pulp inside.",
+  "f": "mn"
+ },
+ "S06-043": {
+  "t": "CONNECT the dots: a printed guide template found calcified canals faster and with less tooth loss than freehand access, whatever the operator.",
+  "alt": "A 3D-printed template with a sleeve sits on a front tooth; a dotted line connects the sleeve straight to a hidden canal.",
+  "f": "mn"
+ },
+ "S06-044": {
+  "t": "THE RECIPE for regeneration: visit 1, gentle 1.5% hypochlorite and a low-dose paste or calcium hydroxide for 1–4 weeks; visit 2, EDTA, bleeding, a collagen matrix and a calcium silicate cap.",
+  "alt": "A recipe card with two steps: visit 1 bottle and paste; visit 2 blood drop and cap.",
+  "f": "mn"
+ },
+ "S06-045": {
+  "t": "TA-DA, both 93%: Biodentine full pulpotomy matched RCT at one year in molars with irreversible pulpitis, with less pain and happier patients.",
+  "alt": "Two molars both labelled 93%: the pulpotomy one smiling with a magic wand and sparkles, the RCT one calm.",
+  "f": "mn"
+ },
+ "S06-046": {
+  "t": "ONE OR TWO visits, same healing: in a meta-analysis single-visit healed about 6% more often, not a significant difference.",
+  "alt": "A calendar page with one visit and another with two visits sit level on a balance; an approximately-equal sign between them.",
+  "f": "mn"
+ },
+ "S06-047": {
+  "t": "TWO WAYS up: regeneration and apexification both succeeded over 85%; regeneration grew more root thickness and length.",
+  "alt": "Two paths up a hill both reach a flag at 85%+; one path passes a root getting thicker and longer.",
+  "f": "mn"
+ },
  "S06-048": {
   "t": "Do not WHINE about the ZIP: every technique straightened curved canals, leaving a narrow elbow and a teardrop apical zip.",
   "alt": "A curved canal drawn as a zipper ends in a teardrop flare. A narrow pinch higher up is labelled elbow. A sad file whines.",
@@ -642,6 +752,21 @@
  "S06-050": {
   "t": "A HAND that waters it down: diluting 5.25% hypochlorite cut its kill, and blood or protein weakened it too.",
   "alt": "A hand pours water into a bleach bottle; the bottle flexes a tired arm. A blood drop sits beside it.",
+  "f": "mn"
+ },
+ "S06-051": {
+  "t": "LEAF and root: in a 2024 meta-analysis pulpotomy for irreversible pulpitis had 92.9% clinical but 78.5% radiographic success beyond 24 months.",
+  "alt": "Two leaves on a stem: a big green leaf labelled clinical 93 and a smaller one labelled X-ray 79.",
+  "f": "mn"
+ },
+ "S06-052": {
+  "t": "A GENTLE WAVE, but no control: 97.4% healed or healing at 6 months in a single-arm study; it cannot show superiority.",
+  "alt": "A gentle ocean wave washes a tooth; a sign beside it reads no control group.",
+  "f": "mn"
+ },
+ "S06-053": {
+  "t": "DOG fetch race: CBCT lesion shrinkage was 87% with laser activation, 85% PUI, 80% manual agitation, 75% syringe alone.",
+  "alt": "A dog beside four bars: laser 86.9, PUI 85.4, manual 80.4, syringe 74.5.",
   "f": "mn"
  },
  "S07-001": {
