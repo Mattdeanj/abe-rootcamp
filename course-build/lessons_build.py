@@ -683,7 +683,7 @@ lessons+=[
 {"id":"pulptests","title":"Pulp testing and its limits","section":2,"minutes":5,
  "lead":"Cold is the single most accurate sensibility test, but no test reads histology: combine tests, compare with controls and know when they mislead.",
  "svg":L21,"caption":"A negative cold or EPT result is a more reliable sign of necrosis than a positive result is of health.",
- "points":["Cold was about 86% accurate, EPT 81% and heat 71% (Petersson 1999). Refrigerant spray works better than ice (Jones 2002).",
+ "points":["Cold was about 86% accurate, EPT 81% and heat 71% (Petersson 1999). Refrigerant spray works better than ice (Jones 2002). Spray it onto a large #2 cotton pellet: in a lab test it cooled the tooth more than a smaller pellet, a cotton swab or a cotton roll (Jones 1999).",
   "Laser Doppler and pulse oximetry measure blood flow and were the most accurate tests in a meta-analysis, but are rarely used clinically (Mainkar & Kim 2018; Gazelius 1986).",
   "Clinical diagnosis matched histology in about 96% of normal or reversible cases and 84% of irreversible pulpitis (Ricucci 2014), better than the older view (Seltzer 1963).",
   "Immature teeth often do not respond to EPT (Fuss 1986). Traumatized teeth may not respond while still vital (Bhaskar & Rappaport 1973).",
@@ -693,7 +693,7 @@ lessons+=[
   ["EPT","Nerve response (A-delta)","Immature teeth; full crowns"],
   ["Heat","Nerve response (C fibres too)","Least accurate; use to reproduce heat pain"],
   ["Laser Doppler / pulse oximetry","Blood flow","Availability; trauma cases benefit most"]]},
- "cites":["S02-001","S02-002","S02-003","S02-004","S02-005","S02-006","S02-007","S02-008","S02-009","S02-010","S02-012","S02-013","S02-020"]}]
+ "cites":["S02-001","S02-002","S02-003","S02-004","S02-005","S02-006","S02-007","S02-008","S02-009","S02-010","S02-012","S02-013","S02-020","S02-021"]}]
 
 # 22 Retreatment decision flow
 b=''

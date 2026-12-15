@@ -636,6 +636,22 @@
    "verification_label": "Title/authors confirmed by web search"
   },
   {
+   "id": "S02-021",
+   "section": 2,
+   "topic": "Cold test carrier: big pellet",
+   "authors": "Jones",
+   "year": "1999",
+   "finding": "On an extracted tooth fitted with a thermocouple, dichlorodifluoromethane applied with a large #2 cotton pellet cooled the tooth more than a smaller #4 pellet, a cotton swab or a cotton roll.",
+   "cite_when": "When asked how you deliver the cold test, or why a cold test may give a false negative.",
+   "source": "LIT",
+   "reference": "Jones DM. Effect of the type carrier used on the results of dichlorodifluoromethane application to teeth. J Endod 1999;25(10):692-694. doi:10.1016/S0099-2399(99)80358-6",
+   "verification": "web",
+   "verification_url": "https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=13649&context=etd",
+   "section_name": "Subjective and Objective Examination",
+   "source_label": "Added from published literature",
+   "verification_label": "Title/authors confirmed by web search"
+  },
+  {
    "id": "S03-001",
    "section": 3,
    "topic": "Infective endocarditis prophylaxis",
