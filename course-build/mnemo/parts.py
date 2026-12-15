@@ -81,3 +81,21 @@ def bubble(x,y,s,size=17,w=None,fill=WHITE):
 def sign(x,y,top,big,fill=WHITE):
     """speed-limit style sign"""
     return L(x,y+70,x,y+150,6)+R(x-48,y-10,96,92,fill,10)+R(x-42,y-4,84,80,'none',8,2)+t(x,y+18,top,14)+t(x,y+58,big,32,w=800)
+def magnifier(x,y,r=30,fill=SKY): return C(x,y,r,fill,5)+L(x+r*0.7,y+r*0.7,x+r*1.6,y+r*1.6,9)
+def clipboard(x,y,w,h,lines=4,checks=True):
+    o=R(x,y,w,h,WHITE,10)+R(x+w/2-24,y-10,48,20,GREY,6,3)
+    for k in range(lines):
+        yy=y+30+k*(h-40)/max(lines,1)
+        if checks: o+=R(x+14,yy-10,16,16,MINT,3,2)+P(f'M{x+16} {yy-2} L{x+21} {yy+3} L{x+28} {yy-7}','none',3)
+        o+=L(x+40,yy-2,x+w-16,yy-2,3,GREY)
+    return o
+def cbct(x,y,s=1):
+    return g(P('M-50 60 L-50 -10 Q-50 -60 0 -60 Q50 -60 50 -10 L50 60','none',14)+R(-60,56,120,20,GREY,6,3)+C(0,-10,18,SKY,3),x,y,s)
+def lesion(x,y,r=14,fill=DARK): return C(x,y,r,fill,3)
+def crack(x1,y1,x2,y2,col=CORAL): return f'<path d="M{x1} {y1} L{(x1+x2)/2+6} {(y1+y2)/2-10} L{(x1+x2)/2-6} {(y1+y2)/2+10} L{x2} {y2}" fill="none" stroke="{col}" stroke-width="5"/>'
+def podium(x,y,vals,labels,cols):
+    o=''
+    for i,(v,lb,c) in enumerate(zip(vals,labels,cols)):
+        h=[110,80,55][i]; xx=x+[1,0,2][i]*90
+        o+=R(xx,y-h,86,h,c,6)+t(xx+43,y-h+30,f'{v}%',20)+t(xx+43,y+22,lb,15,w=700)
+    return o
