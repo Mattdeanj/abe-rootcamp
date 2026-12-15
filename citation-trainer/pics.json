@@ -1254,9 +1254,74 @@
   "alt": "Two roots: one with a wide-open apex like a big doorway and a smiling pink pulp, one with a narrow apex and a grey dead pulp.",
   "f": "mn"
  },
+ "S10-001": {
+  "t": "OAR-STAVE: row on to 4 years. Most lesions show healing by 1 year, but some take up to 4 years to heal completely.",
+  "alt": "A rowing boat with two oars moves along a timeline from 1 year to 4 years; a lesion shrinks along the way.",
+  "f": "mn"
+ },
+ "S10-002": {
+  "t": "A STRING on the finger: the classic outcome criteria say keep recalling until healing is complete, up to 4 years.",
+  "alt": "A finger with a string tied in a bow, beside a calendar showing 4 years.",
+  "f": "mn"
+ },
+ "S10-003": {
+  "t": "NEW WORDS: say healed, healing, disease or functional instead of success or failure.",
+  "alt": "Four labels, healed, healing, disease and functional, replace the crossed-out words success and failure.",
+  "f": "mn"
+ },
+ "S10-004": {
+  "t": "1 THEN 4: review clinically and radiographically at 1 year at least, and keep going up to 4 years if healing is incomplete.",
+  "alt": "A timeline with a big checkpoint at 1 year and a second one at 4 years.",
+  "f": "mn"
+ },
+ "S10-005": {
+  "t": "LOOKS FINE on film, not under the microscope: histology often showed inflammation where the radiograph looked normal.",
+  "alt": "A clean-looking radiograph next to a microscope view full of red inflammatory cells.",
+  "f": "mn"
+ },
+ "S10-006": {
+  "t": "GREEN LIGHT: in cadaver teeth, radiographs and histology agreed better than the older study suggested.",
+  "alt": "A traffic light showing green between a film and a microscope icon, with a handshake line.",
+  "f": "mn"
+ },
+ "S10-007": {
+  "t": "MURPHY's slow law: periapical healing often takes more than 1 year, so do not judge too early.",
+  "alt": "A snail carries a shrinking lesion past the 1-year mark on a timeline.",
+  "f": "mn"
+ },
+ "S10-008": {
+  "t": "The BORDER moves with CBCT: teeth judged healed on periapicals were often non-healed on CBCT (about 88% vs 77%).",
+  "alt": "Two bars: 88% healed on periapicals and 77% on CBCT.",
+  "f": "mn"
+ },
  "S10-009": {
   "t": "RUD-E report card: healing after apical surgery is graded complete, incomplete (scar), uncertain or unsatisfactory.",
   "alt": "A report card with four boxes, each with a root tip: a fully healed one, one with a scar, one uncertain and one with a lesion.",
+  "f": "mn"
+ },
+ "S10-010": {
+  "t": "RUBY FAST: with a microscope and Super-EBA root-end fills about 97% of surgical cases healed within 1 year, most by 7 months.",
+  "alt": "A red gem beside a timeline: most healed by 7 months, 97% by 1 year.",
+  "f": "mn"
+ },
+ "S10-011": {
+  "t": "The RECALL TRAIN after trauma: injury-specific checks at about 2 weeks, 4 weeks, 6–8 weeks, 4 months, 6 months, 1 year, then yearly up to 5 years.",
+  "alt": "A train track with stations labelled 2 wk, 4 wk, 6-8 wk, 4 mo, 6 mo, 1 yr and yearly to 5 yrs.",
+  "f": "mn"
+ },
+ "S10-012": {
+  "t": "A METAL RING: replacement resorption is often heard (high percussion tone) before it shows on film; inflammatory resorption shows within weeks to months.",
+  "alt": "A mirror handle taps a tooth that rings like a bell, with sound lines; a film beside it still looks normal.",
+  "f": "mn"
+ },
+ "S10-013": {
+  "t": "LONGER WATCH, 2026: the newest trauma guidelines expand injury-specific follow-up, building on the 2020 recall schedule.",
+  "alt": "A pair of binoculars over a longer timeline labelled 2026.",
+  "f": "mn"
+ },
+ "S10-014": {
+  "t": "SCAR or not? After apical surgery, 42% of persisting radiolucencies were scar tissue on histology, yet CBCT called every one non-healed.",
+  "alt": "A CBCT scanner points at a radiolucency with a question mark; under the microscope it is a stitched scar.",
   "f": "mn"
  }
 }

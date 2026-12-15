@@ -100,6 +100,7 @@ for i in pics:
             try: xml.dom.minidom.parse(os.path.join(A, 'img', 'mn', i + '.svg'))
             except Exception as e: err(f'img/mn/{i}.svg is not valid XML: {e}')
     elif not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
+for i in sorted(set(ids) - set(pics)): err(f'{i} has no memory picture (job 200: every citation needs one; see course-build/mnemo)')
 html = open(os.path.join(A, 'index.html'), encoding='utf-8').read()
 for const in ('TWINS', 'PQ_HOLD'):  # citation ids written into the app code (jobs 88, 91)
     m = re.search(r'const ' + const + r'=(\[.*?\]);', html)
