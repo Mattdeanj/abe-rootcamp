@@ -14293,15 +14293,15 @@
       ]
      }
     ],
-    "followup": "When would he also need a course of antibiotics?",
+    "followup": "Which other heart conditions would need prophylaxis, and which would not?",
     "fkey": [
-     "When the infection is spreading or he is systemically unwell",
-     "Antibiotics are not a substitute for drainage",
-     "Use them as an adjunct"
+     "Prophylaxis only for the highest-risk groups: prosthetic valves, prior endocarditis, certain congenital defects, cardiac transplant with valvulopathy",
+     "Not for most other conditions, such as a pacemaker or coronary stents",
+     "The AHA 2021 statement kept the 2007 list and stressed daily oral hygiene"
     ],
     "fcites": [
-     "S07-016",
-     "S07-029"
+     "S03-001",
+     "S03-018"
     ]
    },
    {
@@ -14614,15 +14614,15 @@
       ]
      }
     ],
-    "followup": "What would you say if he asked for antibiotics?",
+    "followup": "He is nervous about injections after a block failed before. How would you help?",
     "fkey": [
-     "Antibiotics don't relieve pulpitis pain",
-     "They are not indicated here",
-     "Treat the pulp instead"
+     "Acknowledge the fear and explain that a hot tooth is harder to numb, so you will check before starting",
+     "Give a buccal articaine infiltration or other supplemental injection rather than repeating the block",
+     "Nitrous oxide sedation raised block success in irreversible pulpitis (about 50% vs 28%)"
     ],
     "fcites": [
-     "S07-018",
-     "S07-016"
+     "S07-009",
+     "S07-011"
     ]
    },
    {
@@ -14964,15 +14964,13 @@
       ]
      }
     ],
-    "followup": "When are antibiotics indicated in dental trauma?",
+    "followup": "What signs would make you send him for a head injury check before dental care?",
     "fkey": [
-     "For avulsion and replantation",
-     "Not for most luxation injuries",
-     "Use them when there is spreading infection"
+     "Loss of consciousness, vomiting, confusion or memory loss",
+     "Severe headache, drowsiness or unequal pupils",
+     "Clear fluid from the nose or ears: refer to the emergency department before dental treatment"
     ],
-    "fcites": [
-     "S07-028"
-    ]
+    "fcites": []
    },
    {
     "n": 4,
@@ -16111,16 +16109,13 @@
       ]
      }
     ],
-    "followup": "Why not leave calcium hydroxide for months to form a barrier?",
+    "followup": "How would you remove the MTA left from the regenerative treatment?",
     "fkey": [
-     "It weakens dentin over time",
-     "Fracture risk rises",
-     "An MTA plug is faster"
+     "Under the microscope, with ultrasonic tips and irrigation, working only on the material, not the thin walls",
+     "Check with radiographs as you go",
+     "If it cannot be removed safely, consider surgery or monitoring rather than risking a perforation"
     ],
-    "fcites": [
-     "S07-022",
-     "S06-024"
-    ]
+    "fcites": []
    },
    {
     "n": 7,

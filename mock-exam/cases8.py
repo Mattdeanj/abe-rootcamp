@@ -104,7 +104,7 @@ def more8(Q,S):
    "What would you change if you tried regeneration again?"),
  S(6,[Q("How do you do apexification?",["Remove the MTA and medicament, disinfect with sodium hypochlorite, calcium hydroxide dressing","Place a 3-5 mm MTA apical plug, then backfill and seal"],["S06-024","S06-014"]),
       Q("How do you treat the discoloration?",["Remove the staining material from the crown; internal bleaching later if needed"],["S06-044"])],
-   "Why not leave calcium hydroxide for months to form a barrier?"),
+   "How would you remove the MTA left from the regenerative treatment?"),
  S(7,[Q("Why avoid long-term calcium hydroxide?",["It weakens dentin in immature teeth and raises fracture risk"],["S07-022"]),
       Q("How does calcium hydroxide kill bacteria?",["Hydroxyl ions damage membranes, proteins and DNA"],["S07-020"])],
    "How long would you leave the dressing before the plug?"),
