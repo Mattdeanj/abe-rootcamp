@@ -196,7 +196,7 @@ lessons=[
   "Store an avulsed tooth in milk, saline, saliva or a balanced salt solution, never water, and replant as soon as possible.",
   "Closed-apex avulsed teeth: start root canal treatment within about 2 weeks of replantation to prevent inflammatory resorption (Trope 1992).",
   "Open-apex teeth can revascularize, so monitor them and treat only on signs of necrosis.",
-  "A negative pulp test soon after trauma is not proof of necrosis (Bhaskar & Rappaport); necrosis risk depends on the injury and root development (Andreasen & Pedersen 1985)."],
+  "A negative pulp test soon after trauma is not proof of necrosis: treat the tooth as vital and wait unless a periapical radiolucency, a sinus tract or an abscess appears (Bhaskar & Rappaport 1973). Necrosis risk depends on the injury and root development (Andreasen & Pedersen 1985)."],
  "table":{"head":["Injury","Splint","Pulp management"],"rows":[
   ["Subluxation","Up to 2 weeks, only for comfort","Monitor"],
   ["Extrusion","2 weeks","Mature: RCT if necrosis; immature: monitor"],
@@ -687,7 +687,7 @@ lessons+=[
  "points":["Cold was about 86% accurate, EPT 81% and heat 71% (Petersson 1999). Refrigerant spray works better than ice (Jones 2002). Spray it onto a large #2 cotton pellet: in a lab test it cooled the tooth more than a smaller pellet, a cotton swab or a cotton roll (Jones 1999).",
   "Laser Doppler and pulse oximetry measure blood flow and were the most accurate tests in a meta-analysis, but are rarely used clinically (Mainkar & Kim 2018; Gazelius 1986).",
   "Clinical diagnosis matched histology in about 96% of normal or reversible cases and 84% of irreversible pulpitis (Ricucci 2014), better than the older view (Seltzer 1963).",
-  "Immature teeth often do not respond to EPT (Fuss 1986). Traumatized teeth may not respond while still vital (Bhaskar & Rappaport 1973).",
+  "Immature teeth often do not respond to EPT (Fuss 1986). Traumatized teeth may not respond while still vital; start RCT only with a periapical radiolucency, sinus tract or abscess (Bhaskar & Rappaport 1973).",
   "Ask what the patient took, and know both sides. Ibuprofen before the exam masked responses in vital teeth with pulpitis: palpation in 40%, percussion in 25% and cold in 25% (Read 2014). Acetaminophen 1000 mg with hydrocodone 10 mg did not change cold responses over 60 minutes in irreversible pulpitis (Fowler 2014, Reader's group at Ohio State)."],
  "table":{"head":["Test","Measures","Watch out for"],"rows":[
   ["Cold (refrigerant)","Nerve response (A-delta)","Calcified or immature teeth"],

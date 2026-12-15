@@ -208,7 +208,7 @@ def more7(Q,S):
       Q("Why take more than one film?",["Different angles improve detection of fractures and displacement"],["S01-002","S01-012"])],
    "When would you take a CBCT after trauma?"),
  S(2,[Q("Why the metallic sound?",["The tooth is locked into bone"],["S10-012"]),
-      Q("Does no response to cold mean the pulp is dead?",["Not right after trauma: nerve conduction can be disrupted while the pulp is still vital"],["S02-008"])],
+      Q("Does no response to cold mean the pulp is dead?",["Not right after trauma: nerve conduction can be disrupted while the pulp is still vital","Treat as vital until a radiolucency, sinus tract or abscess appears"],["S02-008"])],
    "How would you test the pulp over the next months?"),
  S(3,[Q("Does anything in the medical history change your treatment?",["Check tetanus and head injury"],["S06-042"]),
       Q("Would you give him a systemic antibiotic after this intrusion? When might you?",["Not routine for intrusion; consider for contaminated soft tissue"],["S07-028"])],

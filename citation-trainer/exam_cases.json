@@ -881,6 +881,7 @@
       "q": "A tooth tests negative right after trauma. Is the pulp necrotic?",
       "key": [
        "No: a temporary loss of response is common after trauma",
+       "Treat it as vital until a periapical radiolucency, sinus tract or abscess appears",
        "Immature teeth respond less reliably to EPT"
       ],
       "cites": [
@@ -5285,7 +5286,7 @@
     "fkey": [
      "Teeth often stop responding after trauma while still vital, because nerve conduction is disturbed",
      "Response can return over weeks to months",
-     "Do not diagnose necrosis on a negative test alone; look for other signs"
+     "Do not diagnose necrosis on a negative test alone; wait for a periapical radiolucency, sinus tract or abscess"
     ],
     "fcites": [
      "S02-008"
@@ -9681,7 +9682,7 @@
       "q": "What is the pulp diagnosis today?",
       "key": [
        "Cannot be made yet: record as not responding",
-       "Reassess at follow-up"
+       "Reassess at follow-up; start RCT only with a radiolucency, sinus tract or abscess"
       ],
       "cites": [
        "S02-008",
@@ -14952,7 +14953,8 @@
      {
       "q": "Does no response to cold mean the pulp is dead?",
       "key": [
-       "Not right after trauma: nerve conduction can be disrupted while the pulp is still vital"
+       "Not right after trauma: nerve conduction can be disrupted while the pulp is still vital",
+       "Treat as vital until a radiolucency, sinus tract or abscess appears"
       ],
       "cites": [
        "S02-008"

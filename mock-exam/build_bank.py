@@ -117,7 +117,7 @@ cases.append({"id":"m03","title":"Child with a knocked-out front tooth","teeth":
       Q("Is CBCT indicated?",["Not routinely for a simple avulsion","Consider if a fracture is suspected but unclear on 2D films"],["S01-007"])],
    "How would you image the soft tissue of the lip?"),
  S(2,[Q("Why test #7 and #9 today?",["Record a baseline","Neighbouring teeth may have a concussion or subluxation"],[]),
-      Q("A tooth tests negative right after trauma. Is the pulp necrotic?",["No: a temporary loss of response is common after trauma","Immature teeth respond less reliably to EPT"],["S02-008","S02-007"])],
+      Q("A tooth tests negative right after trauma. Is the pulp necrotic?",["No: a temporary loss of response is common after trauma","Treat it as vital until a periapical radiolucency, sinus tract or abscess appears","Immature teeth respond less reliably to EPT"],["S02-008","S02-007"])],
    "What tests can measure pulp blood flow rather than nerve response?"),
  S(3,[Q("How does his ADHD medication affect treatment?",["Methylphenidate is a sympathomimetic","Use epinephrine carefully and monitor heart rate and blood pressure","Behaviour management: short, structured visits"],["S03-015"]),
       Q("Does he need systemic antibiotics, and which one?",["Systemic antibiotics are commonly given after avulsion","Amoxicillin or penicillin in a child under 12","Tetracycline is avoided under 12 because of tooth discolouration"],["S06-032","S07-025","S07-028"])],

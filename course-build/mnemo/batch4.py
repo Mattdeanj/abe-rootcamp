@@ -115,7 +115,7 @@ add('S02-007','FUSSY young tooth: immature teeth often ignore EPT because A-delt
  +C(225,120,4,INK,0)+C(255,120,4,INK,0)+P('M228 140 Q240 134 252 140','none',3)
  +bolt(110,150,0.9)+t(110,210,'EPT: …',15)+snow(380,150,20)+t(380,210,'cold: brr!',15)+tag(240,320,'FUSSY',26,rot=0))
 
-add('S02-008','LINES DOWN, pipes open: after trauma a vital tooth may not respond, because nerve conduction fails before blood flow.',
+add('S02-008','LINES DOWN, pipes open: after trauma a vital tooth may not respond, because nerve conduction fails before blood flow. Call it vital until a radiolucency, sinus tract or abscess shows.',
  'A tooth with a cut telephone wire on one side and a flowing red pipe on the other.',
  root1(240,70,1.1,WHITE,None)+P('M226 90 L226 260','none',6,' stroke-dasharray="10 8"')+P('M256 90 L256 260','none',8)+L(256,90,256,260,6,CORAL)
  +P('M120 150 Q170 130 190 150','none',4)+P('M120 170 L150 180 M150 160 L170 175','none',4)+label(110,210,'nerve: no reply',14,PINK)+label(380,200,'blood: flowing',14,MINT)

@@ -97,7 +97,7 @@ def more5(Q,S):
       Q("Does he need antibiotics?",["Not routinely for a luxation"],["S06-038","S07-016"])],
    "When would you give systemic antibiotics after dental trauma?"),
  S(4,[Q("What is your diagnosis?",["Lateral luxation of #9 with a mature root","Concussion or subluxation of #8 and #10"],["S06-038"]),
-      Q("What is the pulp diagnosis today?",["Cannot be made yet: record as not responding","Reassess at follow-up"],["S02-008","S10-011"])],
+      Q("What is the pulp diagnosis today?",["Cannot be made yet: record as not responding","Reassess at follow-up; start RCT only with a radiolucency, sinus tract or abscess"],["S02-008","S10-011"])],
    "How would you tell lateral luxation from extrusion?"),
  S(5,[Q("What happens to the pulp after a lateral luxation?",["The apical vessels are stretched or torn","Mature teeth are at high risk of pulp necrosis"],["S09-017"]),
       Q("What can damage the root surface?",["Crushing of the PDL causes inflammatory or replacement resorption"],["S05-021","S10-012"])],

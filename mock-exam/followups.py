@@ -443,7 +443,7 @@ F = {
       "Fragments left in the lip cause infection and scarring"], ["S06-032"]),
  2: (["Teeth often stop responding after trauma while still vital, because nerve conduction is disturbed",
       "Response can return over weeks to months",
-      "Do not diagnose necrosis on a negative test alone; look for other signs"], ["S02-008"]),
+      "Do not diagnose necrosis on a negative test alone; wait for a periapical radiolucency, sinus tract or abscess"], ["S02-008"]),
  3: (["Doxycycline reduces inflammatory resorption after replantation in animal studies",
       "It has anti-inflammatory and anti-collagenase effects as well as antibacterial ones",
       "Tetracyclines stain developing teeth, so avoid them under about 12 years; he is 15"], ["S07-025", "S06-032"]),
