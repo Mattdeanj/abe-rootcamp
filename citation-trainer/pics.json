@@ -194,9 +194,184 @@
   "alt": "A big fluffy cotton pellet frosted with snowflakes sits on a tooth next to a deep-blue thermometer; a small swab beside a second tooth barely cools its thermometer.",
   "f": "mn"
  },
+ "S03-001": {
+  "t": "The castaway VOLLEYBALL guards only the highest risk: AHA 2007 keeps prophylaxis for prosthetic valves, prior IE, some congenital defects and transplant valvulopathy.",
+  "alt": "A volleyball with a face sits beside a heart with a metal valve under a shield; ordinary hearts outside the shield get no pill.",
+  "f": "mn"
+ },
+ "S03-002": {
+  "t": "SOLO joint, no pill: the ADA 2015 guideline does not generally recommend antibiotics before dental work for prosthetic joints.",
+  "alt": "A hip replacement standing alone with a crossed-out pill beside it.",
+  "f": "mn"
+ },
+ "S03-003": {
+  "t": "FOE + SUGAR: diabetic patients with a preoperative lesion had lower odds of a successful outcome.",
+  "alt": "A sugar cube with a scowl stands on a root tip lesion; a success meter dips.",
+  "f": "mn"
+ },
+ "S03-004": {
+  "t": "SUGAR takes its toll: diabetes went with a greater risk of losing root-filled teeth.",
+  "alt": "A sugar bowl on one side; a root-filled tooth walks out the door on the other.",
+  "f": "mn"
+ },
+ "S03-005": {
+  "t": "AMINO, maybe: diabetes and some systemic diseases may mean poorer outcomes, but the evidence is limited.",
+  "alt": "A balance scale tipping slightly toward a sugar cube, with a large question mark above.",
+  "f": "mn"
+ },
+ "S03-006": {
+  "t": "LINK, not cause: an umbrella review tied apical periodontitis to cardiovascular disease without proving causation.",
+  "alt": "A heart and a tooth with a lesion joined by a dotted chain; a sign reads not proven cause.",
+  "f": "mn"
+ },
+ "S03-007": {
+  "t": "RUG over the bone: AAOMS 2022 says MRONJ risk is low at osteoporosis doses, higher at cancer doses; choose root canal over extraction.",
+  "alt": "A bone with a patch exposed; a tooth gets a root canal file while forceps are crossed out. Two pill bottles read low dose and high dose.",
+  "f": "mn"
+ },
+ "S03-008": {
+  "t": "The CAT guards the tooth: case reports of jaw necrosis in bisphosphonate patients favour root canal therapy over extraction.",
+  "alt": "A cat stands in front of a tooth, hissing at an approaching pair of forceps.",
+  "f": "mn"
+ },
+ "S03-009": {
+  "t": "SICKLE moon over a quiet tooth: sickle cell anaemia patients had more pulp necrosis in intact teeth.",
+  "alt": "A crescent sickle moon above an intact tooth with a grey dead pulp.",
+  "f": "mn"
+ },
+ "S03-010": {
+  "t": "Let it NAP: do not routinely stop aspirin or clopidogrel before dental surgery; bleeding is handled locally.",
+  "alt": "An aspirin pill sleeps on a pillow while gauze and a suture sit ready beside it.",
+  "f": "mn"
+ },
+ "S03-011": {
+  "t": "CAPLET stays put: most dental work goes ahead without stopping anticoagulants, with local haemostatic measures.",
+  "alt": "A blood-thinner caplet with a keep sign beside gauze and a cold pack.",
+  "f": "mn"
+ },
+ "S03-012": {
+  "t": "PACE is fine: apex locators and pulp testers did not upset pacemakers or defibrillators in the patients tested.",
+  "alt": "A heart with a pacemaker box gives a thumbs up to an apex locator.",
+  "f": "mn"
+ },
+ "S03-013": {
+  "t": "CRY-ner from the HEART: cardiac ischaemia can feel like jaw or tooth pain, and local anaesthetic does not relieve it.",
+  "alt": "A heart shoots a lightning bolt up to the jaw; an anaesthetic syringe beside it has no effect.",
+  "f": "mn"
+ },
+ "S03-014": {
+  "t": "Three CAUTION signs: short NSAID courses are fairly safe, but watch the gut, kidneys and heart.",
+  "alt": "Three yellow warning triangles over a stomach, a kidney and a heart; an ibuprofen pill in front.",
+  "f": "mn"
+ },
+ "S03-015": {
+  "t": "HAZ-ard check on anaesthetics: articaine and prilocaine paresthesia, methaemoglobinaemia with prilocaine or benzocaine, lower doses in liver disease.",
+  "alt": "Local anaesthetic cartridges under a hazard sign, with a small liver and a blue-tinged face.",
+  "f": "mn"
+ },
+ "S03-016": {
+  "t": "STAY INSIDE the canal: bacteraemia was rare within the canal but appeared when necrotic canals were over-instrumented.",
+  "alt": "A file pokes through the root tip and bugs slip into a red blood vessel below.",
+  "f": "mn"
+ },
+ "S03-017": {
+  "t": "The LITTLE book: the standard reference for managing medically compromised patients, ASA status, interactions and emergencies.",
+  "alt": "A small thick book with a stethoscope draped over it and an ASA ladder beside it.",
+  "f": "mn"
+ },
+ "S03-018": {
+  "t": "BRUSH beats PILLS: AHA 2021 kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.",
+  "alt": "A toothbrush stands tall beside a pill marked CLINDA that is crossed out.",
+  "f": "mn"
+ },
+ "S04-001": {
+  "t": "The DICTIONARY: the 2009 AAE consensus set the pulpal and periapical terms used on the exam.",
+  "alt": "An open dictionary with entries reading normal, reversible, irreversible and necrosis.",
+  "f": "mn"
+ },
+ "S04-002": {
+  "t": "NEAR half granuloma: about half the lesions were granulomas, a third abscesses and 15% cysts (about 9% true, 6% pocket).",
+  "alt": "A pie chart: half teal granuloma, a third coral abscess, a small blue slice cyst.",
+  "f": "mn"
+ },
  "S04-003": {
   "t": "SIMON SAYS five endo-perio types: primary endo, primary perio, endo then perio, perio then endo, and true combined.",
   "alt": "A figure points to five small teeth labelled endo, perio, E then P, P then E and true combined.",
+  "f": "mn"
+ },
+ "S04-004": {
+  "t": "ROOT DAMAGE? The 2017 workshop sorts endo-perio lesions by root damage first, then periodontitis status.",
+  "alt": "A signpost forks into root damage yes and root damage no, each with a small tooth.",
+  "f": "mn"
+ },
+ "S04-005": {
+  "t": "IT SHRINKS: most condensing osteitis partly or fully regresses after root canal treatment.",
+  "alt": "A root tip with a big white sclerotic cloud, an arrow, then the same root with a small cloud.",
+  "f": "mn"
+ },
+ "S04-006": {
+  "t": "VITAL? Then WATCH: cemento-osseous dysplasia looks like apical periodontitis but the teeth test vital; monitor only.",
+  "alt": "Three lower incisors with round shadows at their tips respond to cold with smiles; a pair of binoculars sits beside them.",
+  "f": "mn"
+ },
+ "S04-007": {
+  "t": "IMPOSTER lesions: of 1,521 biopsies treated as periapical, a small but important share were not endodontic.",
+  "alt": "A lesion at a root tip wears a disguise with glasses and a moustache.",
+  "f": "mn"
+ },
+ "S04-008": {
+  "t": "SINUS MAIL: CBCT often shows sinus mucosal thickening with apical periodontitis on upper back teeth.",
+  "alt": "An upper molar root pokes into a sinus shaped like a mailbox whose floor lining is thickened.",
+  "f": "mn"
+ },
+ "S04-009": {
+  "t": "NIX the pain? About 5% of teeth still hurt 6 months or more after treatment, and about half of that is not from the tooth.",
+  "alt": "Twenty small teeth in a grid; one has a lightning bolt. A split badge reads half non-odontogenic.",
+  "f": "mn"
+ },
+ "S04-010": {
+  "t": "The RIGHT trigger: masseter trigger points refer pain to teeth, especially lower molars.",
+  "alt": "A face profile with a red trigger dot in the jaw muscle and an arrow to a lower molar.",
+  "f": "mn"
+ },
+ "S04-011": {
+  "t": "CALCIFIED? Watch: canal obliteration follows many luxations, only about 1 in 10-20 become necrotic, so treat only with disease.",
+  "alt": "A front tooth with a nearly closed canal, a yellow crown, and binoculars; a small badge reads 1 in 10-20.",
+  "f": "mn"
+ },
+ "S04-012": {
+  "t": "HEIGHT-SAY 1 to 4: invasive cervical resorption is classed by how deep it invades; ortho, trauma and bleaching predispose.",
+  "alt": "Four teeth with a resorption bite growing deeper at the neck, numbered 1 to 4.",
+  "f": "mn"
+ },
+ "S04-013": {
+  "t": "3D CUBE: the ESE classifies external cervical resorption on CBCT by height, spread around the root and pulp proximity.",
+  "alt": "A cube with three labelled axes: height, circumference and pulp proximity.",
+  "f": "mn"
+ },
+ "S04-014": {
+  "t": "The SHIFT test: internal resorption is an even oval that stays centred on angled films; external resorption moves with the angle.",
+  "alt": "Two pairs of root films: in one the oval stays on the canal, in the other the defect slides sideways between views.",
+  "f": "mn"
+ },
+ "S04-015": {
+  "t": "SEE-O who cracks: older patients, lower molars and teeth with non-bonded restorations.",
+  "alt": "An older person with glasses chews; a lower molar with a silver filling shows a crack.",
+  "f": "mn"
+ },
+ "S04-016": {
+  "t": "50 µm gap: CBCT detected fractures better once the separation was over about 50 micrometres.",
+  "alt": "A root split by a crack whose gap is measured with calipers reading 50 µm.",
+  "f": "mn"
+ },
+ "S04-017": {
+  "t": "WOLF grades the pulpitis: initial, mild, moderate or severe, each matched to a vital pulp therapy instead of automatic RCT.",
+  "alt": "A four-step ladder from initial to severe; small icons for capping, partial and full pulpotomy and root canal sit on each step.",
+  "f": "mn"
+ },
+ "S04-018": {
+  "t": "ECR: four roads: classify on CBCT, then external repair, internal repair, monitoring or extraction.",
+  "alt": "A crossroads with four signposts: external repair, internal repair, monitor and extract.",
   "f": "mn"
  },
  "S04-019": {

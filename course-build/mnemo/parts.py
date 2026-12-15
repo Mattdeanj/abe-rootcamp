@@ -99,3 +99,13 @@ def podium(x,y,vals,labels,cols):
         h=[110,80,55][i]; xx=x+[1,0,2][i]*90
         o+=R(xx,y-h,86,h,c,6)+t(xx+43,y-h+30,f'{v}%',20)+t(xx+43,y+22,lb,15,w=700)
     return o
+def heart(x,y,s=1,fill=CORAL): return g(P('M0 30 C-50 0 -40 -40 0 -18 C40 -40 50 0 0 30 Z',fill),x,y,s)
+def nosign(x,y,r=30): return C(x,y,r,'none',6).replace(INK,CORAL)+L(x-r*0.7,y+r*0.7,x+r*0.7,y-r*0.7,6,CORAL)
+def gauze(x,y): return R(x-26,y-18,52,36,WHITE,4,3)+L(x-26,y-6,x+26,y-6,2,GREY)+L(x-26,y+6,x+26,y+6,2,GREY)
+def pie(x,y,r,parts):
+    import math; o=''; a0=-math.pi/2
+    for frac,col in parts:
+        a1=a0+frac*2*math.pi; large=1 if frac>0.5 else 0
+        o+=f'<path d="M{x} {y} L{x+r*math.cos(a0):.1f} {y+r*math.sin(a0):.1f} A{r} {r} 0 {large} 1 {x+r*math.cos(a1):.1f} {y+r*math.sin(a1):.1f} Z" fill="{col}" stroke="{INK}" stroke-width="3"/>'; a0=a1
+    return o
+def book(x,y,w,h,fill=TEAL,title=''): return R(x,y,w,h,fill,8)+R(x+8,y+8,w-16,h-16,'none',4,2)+(t(x+w/2,y+h/2+6,title,16,WHITE) if title else '')
