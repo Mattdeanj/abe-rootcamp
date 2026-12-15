@@ -1,23 +1,87 @@
 {
- "S01-001": "Bender and Seltzer: lesions in cancellous bone that do not show on the film until cortex is involved",
- "S05-001": "Kakehashi: germ-free rats with exposed pulps stay healthy, conventional rats develop necrosis and lesions",
- "S07-002": "Kuttler: the apical constriction sits short of the foramen, which is off the root tip",
- "S01-003": "Goldman: several examiners disagree over the same radiograph",
- "S06-002": "Roane: balanced force keeps the file centred in a curved canal",
- "S05-014": "Brännström: fluid moving in dentinal tubules under cold and heat triggers the nerve",
- "S09-011": "Sjögren: fills ending 0 to 2 mm short win; short and overextended fills do worse",
- "S05-003": "Möller: sterile necrotic pulp in monkeys causes no lesion, infected pulp does",
- "S10-009": "Rud: healing classes after apical surgery",
+ "S01-001": {
+  "t": "BENDER: the lesion hides in spongy bone; the film shows it only once it bends into the cortex.",
+  "alt": "Two jaw slices. On the left a lesion inside spongy bone and a blank film with a question mark; on the right the lesion touches the cortex and the film shows a dark spot.",
+  "f": "mn"
+ },
+ "S01-003": {
+  "t": "GOLD MEN disagree: several examiners read the same film differently.",
+  "alt": "Three small figures with gold crowns look at one film. Their bubbles say lesion, normal and not sure.",
+  "f": "mn"
+ },
+ "S01-017": "Bender 1982: the same lesion looks different with cortical involvement and beam angle",
+ "S02-006": {
+  "t": "READ the mask: ibuprofen hid palpation in 40% and cold and percussion in 25% of vital teeth.",
+  "alt": "An ibuprofen pill wearing a party mask stands in front of a tooth, hiding a snowflake and a hammer. A tag says READ.",
+  "f": "mn"
+ },
+ "S02-020": {
+  "t": "A FOWL with ice: the cold test still bites after acetaminophen with hydrocodone.",
+  "alt": "A chicken holds an ice cube against a tooth that shouts OUCH, while a capsule with a crossed-out mask stands by.",
+  "f": "mn"
+ },
  "S04-003": "Simon: the classes of endo-perio lesion",
- "S07-001": "Vertucci: canal configuration types I to VIII",
+ "S04-019": "Bhaskar: histology of periapical lesions behind one radiolucency",
+ "S05-001": {
+  "t": "A CAKE for the germ-free rat: no bacteria, no lesion; ordinary rats with exposed pulps got necrosis.",
+  "alt": "A rat inside a clear bubble eats cake beside a healthy tooth; outside, a tooth covered in bugs has a dark lesion.",
+  "f": "mn"
+ },
+ "S05-003": "Möller: sterile necrotic pulp in monkeys causes no lesion, infected pulp does",
+ "S05-014": {
+  "t": "BRAIN-STORM in the tubules: cold or heat moves the dentin fluid, which fires the nerve.",
+  "alt": "A storm cloud drops snow onto a long tube. Arrows show fluid moving inside, and a lightning bolt strikes a nerve at the end.",
+  "f": "mn"
+ },
+ "S05-024": "Torneck: sterile hollow tubes in rat tissue heal, contaminated tubes inflame",
+ "S05-025": "Fish: concentric zones of infection, contamination, irritation and stimulation",
+ "S06-002": {
+  "t": "ROW the file, balanced: clockwise to cut, counterclockwise with pressure keeps it centred.",
+  "alt": "A file stands in a curved canal like an oar, with a curved arrow each way and a balance scale on top.",
+  "f": "mn"
+ },
  "S06-003": "Walia: nickel-titanium files flex far more than stainless steel",
- "S07-032": "Weine 1969: two canals in the mesiobuccal root of the upper first molar in more than half",
  "S06-048": "Weine 1975: canal straightening with an elbow and apical zip",
  "S06-049": "Walton: no preparation technique cleans every canal wall",
- "S09-033": "Torabinejad: evidence pyramid with few high-level outcome studies at the top",
- "S01-017": "Bender 1982: the same lesion looks different with cortical involvement and beam angle",
- "S05-024": "Torneck: sterile hollow tubes in rat tissue heal, contaminated tubes inflame",
  "S06-050": "Harrison and Hand: dilution and organic matter weaken sodium hypochlorite",
- "S04-019": "Bhaskar: histology of periapical lesions behind one radiolucency",
- "S05-025": "Fish: concentric zones of infection, contamination, irritation and stimulation"
+ "S07-001": "Vertucci: canal configuration types I to VIII",
+ "S07-002": {
+  "t": "KUTTLER cuts short: the apical constriction sits short of the foramen, and the foramen is off the root tip.",
+  "alt": "A root tip with a pair of scissors closing at the narrowest point, just short of a side exit.",
+  "f": "mn"
+ },
+ "S07-011": {
+  "t": "The STANLEY CUP of nitrous: block success rose from 28% to 50% in irreversible pulpitis.",
+  "alt": "A trophy cup holding a nose hood marked N2O, next to two bars at 28 and 50 percent.",
+  "f": "mn"
+ },
+ "S07-014": {
+  "t": "MEN HIgh-five: ibuprofen 600 plus acetaminophen 1000 beat ibuprofen alone after treatment.",
+  "alt": "Two smiling pills high-five: IBU 600 and APAP 1000. Sparks fly from their hands.",
+  "f": "mn"
+ },
+ "S07-027": {
+  "t": "The CAR has a speed limit: ibuprofen 2400 mg, acetaminophen 4000 mg a day. NSAIDs first; opioids ride in the back only if needed.",
+  "alt": "A small car between two speed-limit signs: IBU MAX 2400 and APAP MAX 4000. An opioid bottle sits in the back seat.",
+  "f": "mn"
+ },
+ "S07-032": "Weine 1969: two canals in the mesiobuccal root of the upper first molar in more than half",
+ "S07-034": {
+  "t": "OH, it is in the HEAD: acetaminophen barely touches COX; it works in the brain and cord (AM404 at TRPV1 and CB1).",
+  "alt": "A head in profile with a capsule glowing inside the brain. Outside, a small COX sign is only lightly crossed.",
+  "f": "mn"
+ },
+ "S07-035": {
+  "t": "QUACK goes the laughing gas: N2O releases your own opioids, which switch on descending noradrenaline; GABA-A calms.",
+  "alt": "A laughing duck breathes from a nose hood marked N2O. An arrow runs down its spine to a calm tooth.",
+  "f": "mn"
+ },
+ "S07-036": {
+  "t": "TRONSTAD sits on a THRONE of high pH: hydroxyl ions reach the root surface and the osteoclasts stop.",
+  "alt": "A root wrapped in blue alkaline glow sits on a throne. A round osteoclast beside it sleeps, zzz. A meter reads pH high.",
+  "f": "mn"
+ },
+ "S09-011": "Sjögren: fills ending 0 to 2 mm short win; short and overextended fills do worse",
+ "S09-033": "Torabinejad: evidence pyramid with few high-level outcome studies at the top",
+ "S10-009": "Rud: healing classes after apical surgery"
 }

@@ -91,7 +91,11 @@ print(f'{len(cit)} citations ({len(known - used)} not used outside the cards), {
 pics = load('citation-trainer', 'pics.json')
 for i in pics:
     if i not in ids: err(f'pics.json: unknown citation {i}')
-    if not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
+    v = pics[i]
+    if isinstance(v, dict):  # job 190: SVG memory picture {t, alt, f:'mn'}
+        if not (v.get('t') and v.get('alt')): err(f'pics.json: {i} needs t and alt')
+        if not os.path.exists(os.path.join(A, 'img', 'mn', i + '.svg')): err(f'pics.json: missing image img/mn/{i}.svg')
+    elif not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
 html = open(os.path.join(A, 'index.html'), encoding='utf-8').read()
 for const in ('TWINS', 'PQ_HOLD'):  # citation ids written into the app code (jobs 88, 91)
     m = re.search(r'const ' + const + r'=(\[.*?\]);', html)
