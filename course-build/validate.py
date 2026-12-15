@@ -100,6 +100,18 @@ for i in pics:
             try: xml.dom.minidom.parse(os.path.join(A, 'img', 'mn', i + '.svg'))
             except Exception as e: err(f'img/mn/{i}.svg is not valid XML: {e}')
     elif not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
+import html as _h  # job 201: numbers in a memory picture or its hook must come from the citation (small counts and rounding allowed)
+_num = lambda x: set(re.findall(r'\d+(?:\.\d+)?', x))
+_C = {c['id']: c for c in cit}
+_ROUND = {'S06-053': {'75', '80', '85', '87'}, 'S09-034': {'97'}, 'S09-015': {'5'}, 'S05-007': {'5'}, 'S06-001': {'5'}, 'S06-017': {'6'}, 'S08-007': {'7'}, 'S07-014': {'5'}}
+for i, v in pics.items():
+    if not isinstance(v, dict) or i not in _C: continue
+    c = _C[i]; ok = _num(' '.join(str(c.get(k, '')) for k in ('finding', 'cite_when', 'topic', 'authors', 'year', 'reference'))) | {'0', '1', '2', '3', '4', '10'} | _ROUND.get(i, set())
+    f = os.path.join(A, 'img', 'mn', i + '.svg')
+    txt = ' '.join(_h.unescape(x) for x in re.findall(r'<text[^>]*>([^<]*)</text>', open(f, encoding='utf-8').read())) if os.path.exists(f) else ''
+    for where, x in (('hook', v.get('t', '')), ('picture', txt)):
+        extra = sorted(_num(x) - ok)
+        if extra: err(f'pics.json {i}: {where} has numbers not in the finding: {extra}')
 for i in sorted(set(ids) - set(pics)): err(f'{i} has no memory picture (job 200: every citation needs one; see course-build/mnemo)')
 html = open(os.path.join(A, 'index.html'), encoding='utf-8').read()
 for const in ('TWINS', 'PQ_HOLD'):  # citation ids written into the app code (jobs 88, 91)

@@ -23,7 +23,7 @@ add('S09-002','AGAIN works: retreatment succeeded about 80% (strict) to 86% (loo
 add('S09-003','STAY 95: four-year survival after primary or secondary RCT was about 95%; loss came with pre-op pain, cracks, no contacts on both sides, and no crown.',
  'A tooth standing proud with 95%, next to a list of four risks: pain, crack, no contacts, no crown.',
  molar(130,100,1.3,face='happy')+note(130,310,'~95% at 4 yrs',15,MINT)
- +clipboard(260,80,180,220,4,False)+t(350,114,'pre-op pain',13)+t(350,163,'crack',13)+t(350,212,'no contacts',13)+t(350,261,'no crown',13)+tag(380,40,'STAY',26))
+ +clipboard(260,80,180,220,4,False)+t(350,104,'pre-op pain',14)+t(350,149,'crack',14)+t(350,194,'no contacts',14)+t(350,239,'no crown',14)+tag(380,40,'STAY',26))
 
 add('S09-004','The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots, mid-treatment complications and lateral compaction.',
  'A car carrying a tooth, with gauges 86% healed and 95% functional.',

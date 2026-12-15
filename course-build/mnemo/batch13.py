@@ -11,7 +11,7 @@ add('S09-037','A WIDE DOOR keeps the pulp alive: after intrusion, a foramen of 1
 add('S05-026','It GOES DEEP: after replantation, surface resorption that exposes dentinal tubules lets bacteria from a necrotic, infected pulp reach the PDL, and the resorption turns inflammatory.',
  'A root in cross-section: the cementum has a small bite; tubules run from the infected pulp with bugs to the bite, which grows into a large inflamed crater.',
  R(60,80,360,200,'#fbe9d1',20)+R(60,80,360,26,SUN,0,3)+t(240,99,'cementum',13)
- +R(200,220,80,60,DARK,10,3)+t(240,256,'necrotic pulp',12,WHITE)
+ +R(170,214,140,66,DARK,10,3)+t(240,270,'necrotic pulp',14,WHITE)
  +''.join(L(210+k*20,220,210+k*20,110,3,GREY) for k in range(4))
- +P('M180 80 Q240 150 300 80 Z',CORAL)+bug(220,240,8)+bug(262,240,8)+arrow(130,200,200,120,CORAL,5)
+ +P('M180 80 Q240 150 300 80 Z',CORAL)+bug(222,236,7)+bug(258,236,7)+arrow(130,200,200,120,CORAL,5)
  +label(110,320,'surface',14,SKY)+arrow(170,320,280,320)+label(370,320,'inflammatory',14,PINK)+tag(380,46,'GOES DEEP',20))

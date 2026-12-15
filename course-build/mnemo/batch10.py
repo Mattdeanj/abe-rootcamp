@@ -18,7 +18,7 @@ add('S08-002','TSETSE fly count: pooled flare-up incidence about 8%; single and 
 
 add('S08-003','RISK LIST for emergencies between visits: female sex, pre-op pain, allergies and retreatment.',
  'A clipboard with four checked risks: female, pre-op pain, allergies, retreatment.',
- clipboard(130,70,220,240,4)+t(260,104,'female',15)+t(260,154,'pre-op pain',15)+t(260,204,'allergies',15)+t(260,254,'retreatment',15)
+ clipboard(130,70,220,240,4)+t(260,94,'female',15)+t(260,144,'pre-op pain',15)+t(260,194,'allergies',15)+t(260,244,'retreatment',15)
  +bolt(410,180,1.4,SUN)+tag(110,330,'RISK LIST',22,rot=0))
 
 add('S08-004','40% OUCH-ING: about 40% feel some pain after obturation, rarely severe; pre-op pain and female sex raise the risk.',

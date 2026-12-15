@@ -5,11 +5,13 @@ import math
 INK='#1f2d3d'; BG='#fff6e8'; TEAL='#2a9d8f'; CORAL='#e76f51'; SUN='#f4c95d'; SKY='#9fd3e6'; PINK='#f6b7a8'; WHITE='#ffffff'; MINT='#bfe6d5'; GREY='#c9d1d9'; DARK='#3b4a5a'
 W,H=480,360
 def esc(s): return str(s).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+MINFS=14
 def svg(body, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><title>{esc(title)}</title>'
             f'<rect x="4" y="4" width="{W-8}" height="{H-8}" rx="28" fill="{BG}" stroke="{INK}" stroke-width="4"/>'
             f'<g stroke-linejoin="round" stroke-linecap="round" font-family="Sora,Verdana,sans-serif">{body}</g></svg>')
 def t(x,y,s,size=20,fill=INK,w=700,anchor='middle',rot=0):
+    if size: size=max(size,MINFS)  # job 201: pictures show at about 0.7x on a phone, so no text under 14
     r=f' transform="rotate({rot} {x} {y})"' if rot else ''
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}" stroke="none"{r}>{esc(s)}</text>'
 def tag(x,y,s,size=26,fill=SUN,rot=-4):
@@ -18,6 +20,7 @@ def tag(x,y,s,size=26,fill=SUN,rot=-4):
     return (f'<g transform="rotate({rot} {x} {y})"><rect x="{x-w/2}" y="{y-size*0.95}" width="{w}" height="{size*1.45}" rx="10" fill="{fill}" stroke="{INK}" stroke-width="4"/>'
             + t(x,y+size*0.05,s,size) + '</g>')
 def label(x,y,s,size=15,fill=WHITE):
+    size=max(size,MINFS)
     w=len(s)*size*0.62+16
     return f'<rect x="{x-w/2}" y="{y-size}" width="{w}" height="{size*1.5}" rx="7" fill="{fill}" stroke="{INK}" stroke-width="3"/>'+t(x,y+1,s,size,w=600)
 def P(d,fill=WHITE,sw=4,extra=''): return f'<path d="{d}" fill="{fill}" stroke="{INK}" stroke-width="{sw}"{extra}/>'
@@ -58,7 +61,7 @@ def bug(x,y,r=12,fill=CORAL):
     return C(x,y,r,fill,3)+C(x-r*0.35,y-r*0.2,r*0.18,INK,0)+C(x+r*0.35,y-r*0.2,r*0.18,INK,0)+L(x-r,y+r*0.6,x-r*1.5,y+r*1.1,3)+L(x+r,y+r*0.6,x+r*1.5,y+r*1.1,3)
 def pill(x,y,s=1,a=CORAL,b=WHITE,rot=-30,txt=''):
     body=f'<path d="M-40 -16 H0 V16 H-40 A16 16 0 0 1 -40 -16 Z" fill="{a}" stroke="{INK}" stroke-width="4"/><path d="M0 -16 H40 A16 16 0 0 1 40 16 H0 Z" fill="{b}" stroke="{INK}" stroke-width="4"/>'
-    if txt: body+=t(0,6,txt,15)
+    if txt: body=f'<rect x="-56" y="-16" width="112" height="32" rx="16" fill="{a}" stroke="{INK}" stroke-width="4"/>'+t(0,6,txt,15)  # job 201: no split line through the text
     return g(body,x,y,s,rot)
 def snow(x,y,r=16,col=TEAL):
     o=''

@@ -39,11 +39,11 @@ add('S01-009','STEIN = stone, the lower jaw: in mandibular molars CBCT found mor
  R(80,160,320,150,'#d9d4cc',24)+molar(240,90,0.9)+lesion(222,228,12)+lesion(262,228,12)+P('M90 280 Q240 300 390 280','none',10,' opacity="0.7"')
  +label(400,320,'canal',14)+tag(110,70,'STONE',28))
 
-add('S01-010','EE! New plan: adding a CBCT changed the treatment plan in about 60% of cases.',
- 'A startled face next to a plan card with its first choice crossed out and a new one circled, and a 60% badge.',
+add('S01-010','EE! New plan: adding a CBCT changed the treatment plan in about 62% of cases.',
+ 'A startled face next to a plan card with its first choice crossed out and a new one circled, and a 62% badge.',
  C(110,170,50,PINK)+C(92,160,6,INK,0)+C(128,160,6,INK,0)+C(110,190,10,INK,0)+t(110,90,'EE!',30,CORAL)
  +clipboard(220,80,180,200,4,False)+L(256,114,370,114,4,CORAL)+P('M250 160 Q310 140 380 160 Q310 182 250 160 Z','none',4)
- +label(310,320,'~60% changed',16,SUN))
+ +label(310,320,'~62% changed',16,SUN))
 
 add('S01-011','SLICE it: CBCT found vertical root fractures better than periapicals, axial slices best; root filling lowers specificity.',
  'A loaf of bread with axial slices; one slice shows a root with a crack line.',

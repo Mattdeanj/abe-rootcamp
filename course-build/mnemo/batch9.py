@@ -67,7 +67,7 @@ add('S07-015','The MARSHAL holds back inflammation: systemic corticosteroids cut
 add('S07-016','LOCKED cabinet: antibiotics are not for pulpitis, apical periodontitis or a localised abscess; keep them for spreading or systemic infection.',
  'A cabinet with antibiotic bottles locked with a padlock; a key labelled spreading or systemic.',
  R(110,80,200,220,'#b98b5c',10)+bottle(170,170,'abx')+bottle(250,170,'abx')+R(190,140,40,36,SUN,6,3)+P('M198 140 Q198 116 210 116 Q222 116 222 140','none',5)
- +g(C(0,0,16,SUN,3)+L(16,0,70,0,6)+L(56,0,56,14,5),340,220)+label(380,280,'spreading / systemic',13,PINK)+tag(380,60,'LOCKED',24))
+ +g(C(0,0,16,SUN,3)+L(16,0,70,0,6)+L(56,0,56,14,5),340,220)+label(360,322,'spreading / systemic',14,PINK)+tag(380,60,'LOCKED',24))
 
 add('S07-017','DRAIN IT, no pill needed: penicillin added nothing to debridement and drainage of a localised acute apical abscess.',
  'A swollen abscess drains through an open canal; a penicillin pill beside it is crossed out.',
@@ -75,7 +75,7 @@ add('S07-017','DRAIN IT, no pill needed: penicillin added nothing to debridement
 
 add('S07-018','STILL NAGS: penicillin did not reduce pain in untreated irreversible pulpitis.',
  'A tooth with a nagging speech bubble that says ow ow ow, ignoring a pill.',
- molar(180,110,1.4,face='ouch')+bubble(370,110,1,16,140)+t(370,116,'ow ow ow',16)+pill(380,250,0.9,CORAL)+t(380,300,'no help',14)+tag(120,50,'STILL NAGS',22))
+ molar(180,110,1.4,face='ouch')+bubble(370,110,'ow ow ow',16,140)+pill(380,250,0.9,CORAL)+t(380,300,'no help',14)+tag(120,50,'STILL NAGS',22))
 
 add('S07-019','TREE GARDENER\'s hoses: amoxicillin with clavulanate and clindamycin covered nearly all abscess bacteria; metronidazole alone covered fewer.',
  'Three hoses water a garden of bugs: two cover everything, the third covers only part.',
@@ -120,7 +120,7 @@ add('S07-026','A COCOA SOAK: fluoride soaking of delayed-replant roots slowed re
 add('S07-028','SECURE the rules: antibiotics are not for pulpitis, apical periodontitis or localised abscess; only as an adjunct for spreading infection, systemic signs, avulsion or the immunocompromised.',
  'A shield guards an antibiotic bottle; a short list beside it: spreading, systemic, avulsion, immune.',
  P('M120 70 L230 90 L230 190 Q230 270 175 300 Q120 270 120 190 Z',SKY)+bottle(175,150,'abx',WHITE)
- +clipboard(270,90,170,200,4)+t(355,124,'spreading',12)+t(355,164,'systemic',12)+t(355,204,'avulsion',12)+t(355,244,'immune ↓',12)
+ +clipboard(270,90,170,200,4)+t(355,114,'spreading',14)+t(355,154,'systemic',14)+t(355,194,'avulsion',14)+t(355,234,'immune ↓',14)
  +tag(110,330,'SECURE',24,rot=0))
 
 add('S07-029','AMOX FIRST, and only when it spreads: no antibiotics for pulpitis, symptomatic apical periodontitis or a drained localised abscess; first line amoxicillin.',
