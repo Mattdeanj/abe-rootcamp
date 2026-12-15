@@ -949,6 +949,106 @@
   "alt": "A root wrapped in blue alkaline glow sits on a throne. A round osteoclast beside it sleeps, zzz. A meter reads pH high.",
   "f": "mn"
  },
+ "S08-001": {
+  "t": "FIREWALL: flare-ups hit only about 3% of cases, more with pre-op pain or swelling and in necrotic teeth with lesions.",
+  "alt": "A brick wall stops most of a fire; one small flame labelled 3% gets over.",
+  "f": "mn"
+ },
+ "S08-002": {
+  "t": "TSETSE fly count: pooled flare-up incidence about 8%; single and multiple visits did not differ.",
+  "alt": "A small fly hovers over two calendars, one visit and two visits, with an equals sign and 8%.",
+  "f": "mn"
+ },
+ "S08-003": {
+  "t": "RISK LIST for emergencies between visits: female sex, pre-op pain, allergies and retreatment.",
+  "alt": "A clipboard with four checked risks: female, pre-op pain, allergies, retreatment.",
+  "f": "mn"
+ },
+ "S08-004": {
+  "t": "40% OUCH-ING: about 40% feel some pain after obturation, rarely severe; pre-op pain and female sex raise the risk.",
+  "alt": "A pie chart with 40% shaded beside a tooth wincing a little.",
+  "f": "mn"
+ },
+ "S08-005": {
+  "t": "SAME THORN either way: single and multiple visits gave no real difference in post-op pain or flare-ups.",
+  "alt": "Two calendars, 1 visit and 2 visits, each with the same small thorn; an equals sign between.",
+  "f": "mn"
+ },
+ "S08-006": {
+  "t": "SPILLED but fine: a retained instrument fragment did not lower healing much; the pre-op lesion mattered more.",
+  "alt": "A root with a small broken file tip left in the apical part; the tooth smiles; a lesion icon is circled as the real factor.",
+  "f": "mn"
+ },
+ "S08-007": {
+  "t": "7× SNAP: rotary NiTi separated about seven times more often than hand files, mostly in the apical third of molars.",
+  "alt": "A rotary file snapped in the apical third of a molar root, with a big 7x; a hand file next to it is intact.",
+  "f": "mn"
+ },
+ "S08-008": {
+  "t": "THREE DOORS for a broken file: retrieve it, bypass it, or leave and monitor; choose by location, pulp status and risk.",
+  "alt": "Three doors labelled retrieve, bypass and leave and watch.",
+  "f": "mn"
+ },
+ "S08-009": {
+  "t": "SEE IT, remove it: fragments visible under the microscope were removed or bypassed far more often (85% vs 48%).",
+  "alt": "An eye looks through a microscope; bars show 85% when visible and 48% when hidden.",
+  "f": "mn"
+ },
+ "S08-010": {
+  "t": "Don't FUSS late: perforation prognosis depends on time to repair, size, and location; the crestal zone is the worst.",
+  "alt": "A root with three zones: coronal, crestal (red) and apical; a clock, a ruler and a pin show time, size and location.",
+  "f": "mn"
+ },
+ "S08-011": {
+  "t": "MINT PATCH: MTA perforation repairs healed in about 86%.",
+  "alt": "A molar floor with a hole patched by a mint-green plug; 86% badge.",
+  "f": "mn"
+ },
+ "S08-012": {
+  "t": "BLEACH BURST: hypochlorite extrusion gives sudden severe pain, swelling and bruising; support, analgesics, cold then warm compresses, antibiotics if infection risk.",
+  "alt": "A swollen bruised cheek with a lightning bolt; an ice pack, then a warm pack, shown with an arrow.",
+  "f": "mn"
+ },
+ "S08-013": {
+  "t": "A GALE of numbness: about 20% had temporary lip numbness after mandibular molar surgery, about 1% permanent.",
+  "alt": "A gust of wind blows over a lower lip; tags say 20% temporary, 1% permanent.",
+  "f": "mn"
+ },
+ "S08-014": {
+  "t": "SINUS SEALS itself: in dogs, surgical openings into the maxillary sinus healed without lasting problems.",
+  "alt": "A sinus cavity above a molar root has a small opening that is closing with a green check; a dog face beside it.",
+  "f": "mn"
+ },
+ "S08-015": {
+  "t": "7 KG and it cracks: lateral compaction spreader forces above about 7 kg could fracture roots; go gentle.",
+  "alt": "A heavy weight labelled 7 kg presses on a spreader in a root, which cracks.",
+  "f": "mn"
+ },
+ "S08-016": {
+  "t": "BLEACH LEAK: hydrogen peroxide can diffuse through cervical dentin to the PDL and trigger external cervical resorption, worse with heat.",
+  "alt": "Bleach drips from a dark front tooth down through its neck and nibbles the outside of the root.",
+  "f": "mn"
+ },
+ "S08-017": {
+  "t": "NIX it? Not always: persistent pain after endodontic procedures happens in about 5% of cases.",
+  "alt": "A tooth with a small cloud of lingering pain; a badge says 5%.",
+  "f": "mn"
+ },
+ "S08-018": {
+  "t": "HOSE IT OUT: leftover calcium hydroxide changes how sealer sets and thickens its film.",
+  "alt": "A garden hose washes white calcium hydroxide out of a canal before the sealer goes in.",
+  "f": "mn"
+ },
+ "S08-019": {
+  "t": "PACK it in a week: pain before RCT drops moderately by day 1 and to minimal by day 7.",
+  "alt": "A line falling from high pain on day 0 to near zero by day 7.",
+  "f": "mn"
+ },
+ "S08-020": {
+  "t": "COLD RINSE: a final cold saline irrigation lowered post-op pain at 6 and 24 hours, with a small effect at 48 hours.",
+  "alt": "A syringe of icy saline with snowflakes rinses a canal; a small pain bar goes down at 6 h and 24 h.",
+  "f": "mn"
+ },
  "S09-011": {
   "t": "SHOW-GREEN light: stop 0 to 2 mm short and the lesion heals best; overfills and fills more than 2 mm short heal less often.",
   "alt": "A root with a ruler at its tip: the zone just short of the apex is green, beyond the apex and far short are red. A traffic light glows green.",

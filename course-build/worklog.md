@@ -212,7 +212,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 195. [x] Section 6 pictures, first half.
 196. [x] Section 6 pictures, second half.
 197. [x] Section 7 pictures (rest of 36).
-198. [ ] Section 8 pictures (20).
+198. [x] Section 8 pictures (20).
 199. [ ] Section 9 pictures (36).
 200. [ ] Section 10 pictures (14) + a check that every citation has one (validate.py: warn until 259/259, then make it an error); picture quiz now covers all; guide doc text.
 
@@ -381,3 +381,4 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 - 2026-12-15 08:55 UTC job 195: 22 memory pictures for section 6, S06-001 to S06-025 (batch7.py). 141 of 260 have pictures. check_all passed.
 - 2026-12-15 09:55 UTC job 196: 25 memory pictures for the rest of section 6 (batch8.py). Section 6 complete; 166 of 260 have pictures. check_all passed.
 - 2026-12-15 10:55 UTC job 197: 27 memory pictures for the rest of section 7 (batch9.py). Section 7 complete; 193 of 260 have pictures. check_all passed.
+- 2026-12-15 11:55 UTC job 198: 20 memory pictures for section 8 (batch10.py). 213 of 260 have pictures. check_all passed.
