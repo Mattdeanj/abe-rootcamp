@@ -384,14 +384,114 @@
   "alt": "A rat inside a clear bubble eats cake beside a healthy tooth; outside, a tooth covered in bugs has a dark lesion.",
   "f": "mn"
  },
+ "S05-002": {
+  "t": "SUNDAY QUEST: traumatized necrotic teeth with lesions held bacteria, mostly anaerobes; those without lesions were sterile.",
+  "alt": "A sun shines over two dead front teeth: the one with a lesion is full of bugs, the one without is clean.",
+  "f": "mn"
+ },
  "S05-003": {
   "t": "MÖLLER sounds like MOLAR: in monkeys a sterile necrotic pulp caused no lesion; an infected one did.",
   "alt": "Two monkey molars. The left has a dead but clean pulp and healthy bone. The right has bugs in the pulp and a dark lesion at the root. A banana sits between them.",
   "f": "mn"
  },
+ "S05-004": {
+  "t": "FABRIC shift: over time canal flora moves from facultative to obligate anaerobes, most of all near the apex.",
+  "alt": "A striped fabric strip changes colour from left to right along a timeline, from facultative to anaerobe bugs.",
+  "f": "mn"
+ },
+ "S05-005": {
+  "t": "FIG DOOR: primary infections are mixed and anaerobic; persistent ones after treatment have fewer species, mostly Gram-positive like E. faecalis.",
+  "alt": "A door with a fig on it: before treatment a crowd of bugs, after treatment one tough purple bug.",
+  "f": "mn"
+ },
+ "S05-006": {
+  "t": "BIOFILM CITY inside the root: intraradicular biofilms in most roots with apical periodontitis, extraradicular only about 6%.",
+  "alt": "A root canal filled with tiny bug buildings like a city; outside the root tip only one small cluster.",
+  "f": "mn"
+ },
+ "S05-007": {
+  "t": "NEAR the cause of persistence: mostly bugs inside the canal; also extraradicular infection, true cysts, foreign bodies and cholesterol crystals.",
+  "alt": "A root tip lesion ringed by five small icons: bugs in the canal, a star-shaped actinomyces colony, a cyst balloon, a splinter and a crystal.",
+  "f": "mn"
+ },
+ "S05-008": {
+  "t": "EVEN starving, E. faecalis survives: it invades tubules, pumps out protons against high pH and forms biofilms.",
+  "alt": "A muscular purple bug with a shield labelled pH sits in a dentinal tubule, ignoring an empty plate.",
+  "f": "mn"
+ },
+ "S05-009": {
+  "t": "GRIEF from the black bugs: black-pigmented anaerobes went with pain, swelling, sinus tracts and foul odour.",
+  "alt": "Black bugs gather at a swollen, crying tooth with stink lines.",
+  "f": "mn"
+ },
+ "S05-010": {
+  "t": "MIXED BAG abscess: endodontic abscesses are polymicrobial, mostly anaerobes, with variable antibiotic susceptibility.",
+  "alt": "A drawstring bag spills many different-coloured bugs; a pill with a question mark sits beside it.",
+  "f": "mn"
+ },
+ "S05-011": {
+  "t": "0.5 mm REEF: inflammation turned severe and irreversible once bacteria were within about 0.5 mm of the pulp.",
+  "alt": "A cavity of bugs reaches toward a pulp chamber; a ruler marks the last 0.5 mm.",
+  "f": "mn"
+ },
+ "S05-012": {
+  "t": "LOCAL HASSLE: raised pulp pressure stays local; the pulp does not strangle itself.",
+  "alt": "A pulp chamber with one red, swollen horn and a pressure gauge on it; the rest of the pulp is calm.",
+  "f": "mn"
+ },
+ "S05-013": {
+  "t": "SHUNT: arteriovenous shunts and collateral circulation let the pulp keep pressure rises to the inflamed area.",
+  "alt": "A road with a detour bypass around a red traffic jam.",
+  "f": "mn"
+ },
  "S05-014": {
   "t": "BRAIN-STORM in the tubules: cold or heat moves the dentin fluid, which fires the nerve.",
   "alt": "A storm cloud drops snow onto a long tube. Arrows show fluid moving inside, and a lightning bolt strikes a nerve at the end.",
+  "f": "mn"
+ },
+ "S05-015": {
+  "t": "SPROUTS: inflammation makes CGRP and substance P nerve fibres sprout, widening the painful field.",
+  "alt": "A nerve trunk sprouts many new branches near an inflamed spot, like a plant growing.",
+  "f": "mn"
+ },
+ "S05-016": {
+  "t": "STASH of cytokines: IL-1 and TNF drive periapical bone loss.",
+  "alt": "Two bulldozers labelled IL-1 and TNF push away bone at a root tip.",
+  "f": "mn"
+ },
+ "S05-017": {
+  "t": "STERN T-cells: lymphocytes dominate periapical lesions, more T than B cells.",
+  "alt": "A strict T-shaped officer stands taller than a B-shaped one in front of a lesion.",
+  "f": "mn"
+ },
+ "S05-018": {
+  "t": "Leave DENTIN: remaining dentin thickness decides pulp survival after cavity prep; under 0.5 mm odontoblast injury rises.",
+  "alt": "A cavity floor with a thin dentin layer over the pulp; a ruler marks 0.5 mm and odontoblasts look worried.",
+  "f": "mn"
+ },
+ "S05-019": {
+  "t": "+5.5 °C: a 5.5 degree rise inside the pulp damaged some monkey pulps irreversibly; bigger rises killed more.",
+  "alt": "A thermometer reading plus 5.5 degrees next to a tooth fanned by flames.",
+  "f": "mn"
+ },
+ "S05-020": {
+  "t": "LOVE crack: bacteria can enter the cracked enamel and dentin of intact traumatized teeth, so a pulp can be infected without caries.",
+  "alt": "An intact front tooth with a heart-shaped crack; bugs slip in through it.",
+  "f": "mn"
+ },
+ "S05-021": {
+  "t": "TWO KEYS to resorb a root: loss of the protective precementum or predentin, plus a stimulus such as infection or pressure.",
+  "alt": "A padlocked root needs two keys: one labelled lost layer, one labelled stimulus.",
+  "f": "mn"
+ },
+ "S05-022": {
+  "t": "NO DELIVERY: bloodborne bacteria did not settle in unfilled canals in an animal model, doubting anachoresis.",
+  "alt": "A delivery van of bugs drives along a blood vessel past a tooth with an open canal; a sign reads no delivery.",
+  "f": "mn"
+ },
+ "S05-023": {
+  "t": "PRICE too high: the focal infection theory led to mass extractions; later evidence does not support it.",
+  "alt": "A big price tag hangs on a heap of extracted teeth.",
   "f": "mn"
  },
  "S05-024": {

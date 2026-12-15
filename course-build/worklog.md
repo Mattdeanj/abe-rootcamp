@@ -208,7 +208,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 191. [x] Replace the other 15 old webp pictures (S09-011, S05-003, S10-009, S04-003, S07-001, S06-003, S07-032, S06-048, S06-049, S09-033, S01-017, S05-024, S06-050, S04-019, S05-025) in the new style, then delete the old img/<id>.webp and img/thumb files and the webp branch of picSrc once none are left. PQ_HOLD S01-001 can go (new picture is fine).
 192. [x] Section 1 and 2 pictures (about 30).
 193. [x] Section 3 and 4 pictures (about 30).
-194. [ ] Section 5 pictures (rest of 25).
+194. [x] Section 5 pictures (rest of 25).
 195. [ ] Section 6 pictures, first half.
 196. [ ] Section 6 pictures, second half.
 197. [ ] Section 7 pictures (rest of 36).
@@ -377,3 +377,4 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 - 2026-12-15 05:15 UTC Matt's article: added S02-021 Jones DM 1999 (cold test carrier, #2 pellet best; abstract not online, finding from a 2025 WVU thesis summary, no temperatures quoted). Pulp testing lesson point + cites, memory picture batch3.py. 260 citations. Published 1797311704-62fd.
 - 2026-12-15 06:00 UTC job 192: 34 memory pictures for sections 1-2 (batch4.py; new parts magnifier, clipboard, cbct, crack, podium). 64 of 260 have pictures. check_all passed.
 - 2026-12-15 07:00 UTC job 193: 35 memory pictures for sections 3-4 (batch5.py; new parts heart, nosign, gauze, pie, book). 99 of 260 have pictures. check_all passed.
+- 2026-12-15 08:00 UTC job 194: 20 memory pictures for section 5 (batch6.py). 119 of 260 have pictures. check_all passed.
