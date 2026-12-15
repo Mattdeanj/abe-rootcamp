@@ -95,6 +95,10 @@ for i in pics:
     if isinstance(v, dict):  # job 190: SVG memory picture {t, alt, f:'mn'}
         if not (v.get('t') and v.get('alt')): err(f'pics.json: {i} needs t and alt')
         if not os.path.exists(os.path.join(A, 'img', 'mn', i + '.svg')): err(f'pics.json: missing image img/mn/{i}.svg')
+        else:
+            import xml.dom.minidom
+            try: xml.dom.minidom.parse(os.path.join(A, 'img', 'mn', i + '.svg'))
+            except Exception as e: err(f'img/mn/{i}.svg is not valid XML: {e}')
     elif not os.path.exists(os.path.join(A, 'img', i + '.webp')): err(f'pics.json: missing image img/{i}.webp')
 html = open(os.path.join(A, 'index.html'), encoding='utf-8').read()
 for const in ('TWINS', 'PQ_HOLD'):  # citation ids written into the app code (jobs 88, 91)

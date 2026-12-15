@@ -1480,7 +1480,7 @@ async function initExamCaps(){ try{ const c=window.claude; if(!c||!c.use)return;
 /* ---------- picture quiz ---------- */
 const PQ={run:null};
 // Pictures held out of the quiz: the S01-001 picture shows culture results racing to a finish, not the cancellous-bone finding it is filed under (asked Matt, Dec 12).
-const PQ_HOLD=['S01-001'];
+const PQ_HOLD=[]; /* job 191: the new S01-001 picture no longer misleads */
 function pqAll(){ return Object.keys(S.pics||{}).filter(id=>!PQ_HOLD.includes(id)&&S.data.some(c=>c.id===id)); }
 function pqPre(R){ const n=R&&R.ids[R.i+1]; if(n){ const im=new Image(); im.src=picSrc(n); } }
 function pqStart(ids){ RE_SAID=''; const a=(ids||pqAll()).slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} PQ.run={ids:a,i:0,shown:false,hint:false,miss:[],done:false}; pqPre(PQ.run); }

@@ -6,7 +6,7 @@ INK='#1f2d3d'; BG='#fff6e8'; TEAL='#2a9d8f'; CORAL='#e76f51'; SUN='#f4c95d'; SKY
 W,H=480,360
 def esc(s): return str(s).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def svg(body, title):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img"><title>{esc(title)}</title>'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img"><title>{esc(title)}</title>'
             f'<rect x="4" y="4" width="{W-8}" height="{H-8}" rx="28" fill="{BG}" stroke="{INK}" stroke-width="4"/>'
             f'<g stroke-linejoin="round" stroke-linecap="round" font-family="Sora,Verdana,sans-serif">{body}</g></svg>')
 def t(x,y,s,size=20,fill=INK,w=700,anchor='middle',rot=0):

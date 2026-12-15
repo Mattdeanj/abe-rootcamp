@@ -9,7 +9,11 @@
   "alt": "Three small figures with gold crowns look at one film. Their bubbles say lesion, normal and not sure.",
   "f": "mn"
  },
- "S01-017": "Bender 1982: the same lesion looks different with cortical involvement and beam angle",
+ "S01-017": {
+  "t": "BENDER bends the beam: a lesion shows only when cortex is lost, the film understates its size, and it changes with angulation.",
+  "alt": "Two X-ray cones aimed at the same jaw from different angles; one film shows a small faint spot, the other a different shape.",
+  "f": "mn"
+ },
  "S02-006": {
   "t": "READ the mask: ibuprofen hid palpation in 40% and cold and percussion in 25% of vital teeth.",
   "alt": "An ibuprofen pill wearing a party mask stands in front of a tooth, hiding a snowflake and a hammer. A tag says READ.",
@@ -20,31 +24,71 @@
   "alt": "A chicken holds an ice cube against a tooth that shouts OUCH, while a capsule with a crossed-out mask stands by.",
   "f": "mn"
  },
- "S04-003": "Simon: the classes of endo-perio lesion",
- "S04-019": "Bhaskar: histology of periapical lesions behind one radiolucency",
+ "S04-003": {
+  "t": "SIMON SAYS five endo-perio types: primary endo, primary perio, endo then perio, perio then endo, and true combined.",
+  "alt": "A figure points to five small teeth labelled endo, perio, E then P, P then E and true combined.",
+  "f": "mn"
+ },
+ "S04-019": {
+  "t": "BASKET of lesions: of 2,308 periapical lesions about 48% were granulomas and 42% radicular cysts.",
+  "alt": "A woven basket holds a bunch of grapes labelled granuloma 48% and balloons labelled cyst 42%.",
+  "f": "mn"
+ },
  "S05-001": {
   "t": "A CAKE for the germ-free rat: no bacteria, no lesion; ordinary rats with exposed pulps got necrosis.",
   "alt": "A rat inside a clear bubble eats cake beside a healthy tooth; outside, a tooth covered in bugs has a dark lesion.",
   "f": "mn"
  },
- "S05-003": "Möller: sterile necrotic pulp in monkeys causes no lesion, infected pulp does",
+ "S05-003": {
+  "t": "MÖLLER sounds like MOLAR: in monkeys a sterile necrotic pulp caused no lesion; an infected one did.",
+  "alt": "Two monkey molars. The left has a dead but clean pulp and healthy bone. The right has bugs in the pulp and a dark lesion at the root. A banana sits between them.",
+  "f": "mn"
+ },
  "S05-014": {
   "t": "BRAIN-STORM in the tubules: cold or heat moves the dentin fluid, which fires the nerve.",
   "alt": "A storm cloud drops snow onto a long tube. Arrows show fluid moving inside, and a lightning bolt strikes a nerve at the end.",
   "f": "mn"
  },
- "S05-024": "Torneck: sterile hollow tubes in rat tissue heal, contaminated tubes inflame",
- "S05-025": "Fish: concentric zones of infection, contamination, irritation and stimulation",
+ "S05-024": {
+  "t": "TORN NECK tubes: sterile empty tubes in rat tissue barely inflamed and tissue grew in; contaminated tubes inflamed.",
+  "alt": "A bottle with a torn neck lies in pink tissue that grows calmly into its open end; a second tube with bugs is ringed in red.",
+  "f": "mn"
+ },
+ "S05-025": {
+  "t": "FISH in the target: four zones around a focus of infection, infection, contamination, irritation and stimulation.",
+  "alt": "A fish sits in the centre of a four-ring target labelled infection, contamination, irritation and stimulation from inside out.",
+  "f": "mn"
+ },
  "S06-002": {
   "t": "ROW the file, balanced: clockwise to cut, counterclockwise with pressure keeps it centred.",
   "alt": "A file stands in a curved canal like an oar, with a curved arrow each way and a balance scale on top.",
   "f": "mn"
  },
- "S06-003": "Walia: nickel-titanium files flex far more than stainless steel",
- "S06-048": "Weine 1975: canal straightening with an elbow and apical zip",
- "S06-049": "Walton: no preparation technique cleans every canal wall",
- "S06-050": "Harrison and Hand: dilution and organic matter weaken sodium hypochlorite",
- "S07-001": "Vertucci: canal configuration types I to VIII",
+ "S06-003": {
+  "t": "Over the WALL: nickel-titanium files flex 2 to 3 times more than stainless steel and resist twisting better.",
+  "alt": "A brick wall. A bendy NiTi file curves easily over it while a straight steel file hits it with a clang.",
+  "f": "mn"
+ },
+ "S06-048": {
+  "t": "Do not WHINE about the ZIP: every technique straightened curved canals, leaving a narrow elbow and a teardrop apical zip.",
+  "alt": "A curved canal drawn as a zipper ends in a teardrop flare. A narrow pinch higher up is labelled elbow. A sad file whines.",
+  "f": "mn"
+ },
+ "S06-049": {
+  "t": "WALL-TON mopping: step-back filing cleaned walls best, yet no technique planed every wall, and curves fared worse.",
+  "alt": "A mop scrubs inside a canal; most of the wall is clean but dark patches remain, more on the curved side.",
+  "f": "mn"
+ },
+ "S06-050": {
+  "t": "A HAND that waters it down: diluting 5.25% hypochlorite cut its kill, and blood or protein weakened it too.",
+  "alt": "A hand pours water into a bleach bottle; the bottle flexes a tired arm. A blood drop sits beside it.",
+  "f": "mn"
+ },
+ "S07-001": {
+  "t": "VERTUCCI goes VERTICAL: eight canal types, I to VIII, from cleared teeth.",
+  "alt": "Eight root outlines in a row, numbered one to eight, each with a different canal pattern.",
+  "f": "mn"
+ },
  "S07-002": {
   "t": "KUTTLER cuts short: the apical constriction sits short of the foramen, and the foramen is off the root tip.",
   "alt": "A root tip with a pair of scissors closing at the narrowest point, just short of a side exit.",
@@ -65,7 +109,11 @@
   "alt": "A small car between two speed-limit signs: IBU MAX 2400 and APAP MAX 4000. An opioid bottle sits in the back seat.",
   "f": "mn"
  },
- "S07-032": "Weine 1969: two canals in the mesiobuccal root of the upper first molar in more than half",
+ "S07-032": {
+  "t": "WINE for two: more than half of upper first molar mesiobuccal roots held two canals (MB2).",
+  "alt": "Two wine glasses stand inside the outline of a mesiobuccal root. A label reads more than half.",
+  "f": "mn"
+ },
  "S07-034": {
   "t": "OH, it is in the HEAD: acetaminophen barely touches COX; it works in the brain and cord (AM404 at TRPV1 and CB1).",
   "alt": "A head in profile with a capsule glowing inside the brain. Outside, a small COX sign is only lightly crossed.",
@@ -81,7 +129,19 @@
   "alt": "A root wrapped in blue alkaline glow sits on a throne. A round osteoclast beside it sleeps, zzz. A meter reads pH high.",
   "f": "mn"
  },
- "S09-011": "Sjögren: fills ending 0 to 2 mm short win; short and overextended fills do worse",
- "S09-033": "Torabinejad: evidence pyramid with few high-level outcome studies at the top",
- "S10-009": "Rud: healing classes after apical surgery"
+ "S09-011": {
+  "t": "SHOW-GREEN light: stop 0 to 2 mm short and the lesion heals best; overfills and fills more than 2 mm short heal less often.",
+  "alt": "A root with a ruler at its tip: the zone just short of the apex is green, beyond the apex and far short are red. A traffic light glows green.",
+  "f": "mn"
+ },
+ "S09-033": {
+  "t": "TOWER of evidence: of 306 outcome studies only 6 were high-quality randomized trials; most were case series.",
+  "alt": "A tall pyramid tower: a tiny gold tip labelled 6 RCTs, and a wide base labelled case series. A small flag reads 306 studies.",
+  "f": "mn"
+ },
+ "S10-009": {
+  "t": "RUD-E report card: healing after apical surgery is graded complete, incomplete (scar), uncertain or unsatisfactory.",
+  "alt": "A report card with four boxes, each with a root tip: a fully healed one, one with a scar, one uncertain and one with a lesion.",
+  "f": "mn"
+ }
 }
