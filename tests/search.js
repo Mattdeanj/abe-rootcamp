@@ -8,14 +8,14 @@ const { citeRank, sRank, fold } = new Function(src + ';return {citeRank,sRank,fo
 const J = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../citation-trainer/' + f), 'utf8'));
 const D = J('citations.json');
 const X = J('xray.json');
-const A = { lesson: J('lessons.json'), mock: J('exam_cases.json'), drill: J('cases.json'), film: Array.isArray(X) ? X : X.items };
+const A = { lesson: J('lessons.json').sort((a, b) => a.section - b.section), /* the app sorts lessons by section */ mock: J('exam_cases.json'), drill: J('cases.json'), film: Array.isArray(X) ? X : X.items };
 // other kinds: [query, kind, id of the first result (lessons and mocks by id, drills and films by title start)]
 const other = [
   ['avulsion', 'lesson', 'trauma'], ['avulsion', 'mock', 'm15'], ['knocked out', 'mock', 'm03'], ['avulsion', 'drill', 'Avulsed incisor'],
-  ['cracked', 'lesson', 'endoperio'], ['cracked', 'mock', 'm11'], ['cracked', 'drill', 'Biting pain, cracked'],
+  ['cracked', 'lesson', 'endoperio'], ['cracked', 'mock', 'm11'], ['cracked', 'drill', 'Cracked molar needing'],
   ['resorption', 'lesson', 'resorption'], ['CBCT', 'lesson', 'cbct'], ['CBCT', 'drill', 'Is a CBCT worth'],
   ['pulpotomy', 'lesson', 'vpt'], ['regenerative', 'lesson', 'regen'], ['sinus', 'film', 'Sinus floor'],
-  ['retreatment', 'lesson', 'retreat'], ['flare-up', 'drill', 'Will it flare up'], ['#30', 'mock', 'm01'],
+  ['retreatment', 'lesson', 'retreat'], ['flare-up', 'drill', 'Will it flare up'], ['#30', 'mock', 'm37'],
 ];
 const first = {
   'Kakehashi': 'S05-001', 'Ng 2011': 'S09-001', 'Sjogren': 'S06-014', 'Sjögren 1997': 'S09-026', 'Cvek': 'S06-020',

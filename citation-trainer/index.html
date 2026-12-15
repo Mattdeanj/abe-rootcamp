@@ -1697,7 +1697,9 @@ function citeRank(D,q){ const hit=sHit(q), cs=D.filter(c=>hit(c.authors+' '+c.ye
 const SBODY={lesson:[l=>l.title,l=>l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):'')],
   mock:[K=>K.title+' '+K.teeth,K=>K.patient+' '+K.cc+' '+K.history+' '+K.exam+' '+K.images],
   drill:[k=>k.title,k=>k.stem], film:[x=>x.title,x=>x.q+' '+x.ans.join(' ')]};
-function sRank(A,q,kind){ const hit=sHit(q), [T,B]=SBODY[kind]; return A.map((x,i)=>({x,i})).filter(o=>hit(T(o.x)+' '+B(o.x))).map(o=>(o.t=hit(T(o.x))?1:0,o)).sort((a,b)=>b.t-a.t||a.i-b.i); }
+/* job 185: after title matches, the item that mentions the words most often comes first (avulsion: trauma lesson before resorption) */
+function sCount(t,q){ const f=salias(fold(t)); let n=0; q.map(sforms).forEach(v=>v.forEach(w=>{ let k=wpos(f,w); while(k>=0){ n++; k=wpos(f,w,k+w.length); } })); return n; }
+function sRank(A,q,kind){ const hit=sHit(q), [T,B]=SBODY[kind]; return A.map((x,i)=>({x,i})).filter(o=>hit(T(o.x)+' '+B(o.x))).map(o=>(o.t=hit(T(o.x))?1:0,o.n=sCount(T(o.x)+' '+B(o.x),q),o)).sort((a,b)=>b.t-a.t||b.n-a.n||a.i-b.i); }
 function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
   return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),
     lesson:sRank(S.lessons,q,'lesson').map(o=>o.x).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),
