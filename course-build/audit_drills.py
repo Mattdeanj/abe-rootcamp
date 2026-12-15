@@ -52,3 +52,30 @@ if __name__ == '__main__':
             if c['id'] in K['ans']: continue
             w = words(c['topic'] + ' ' + c['cite_when']); sc = len(w & ctx) / max(1, len(w))
             if sc >= th: print(f"{K['id']} {K['title'][:40]:40} | {c['id']} {c['authors'][:22]} {c['year']} | {c['topic'][:50]} | {sc:.2f} | {' '.join(sorted(w & ctx))}")
+
+M = by
+# Job 176: a percentage, fold or 'N times' figure in a drill's 'why' must appear in a finding it can lean on
+# (its answer and alt citations, or any citation the text names). Irrigant strengths are skipped.
+NUM = re.compile(r'(\d+(?:\.\d+)?)\s*(?:%|-fold| times)')
+unbacked = []
+for K in D:
+    ids = list(K['ans']) + list(K.get('alt', []))
+    src = ' '.join(M[c]['finding'] + ' ' + M[c]['cite_when'] for c in ids if c in M)
+    allsrc = ' '.join(c['finding'] for c in M.values())
+    for m in NUM.finditer(K['why']):
+        ctx = K['why'][max(0, m.start() - 40):m.end()]
+        if re.search(r'hypochlorite|NaOCl|EDTA|chlorhexidine|CHX', ctx, re.I): continue
+        n = m.group(1)
+        if n not in src: unbacked.append((K['id'], n, 'elsewhere in map' if n in allsrc else 'NOT IN MAP', ctx.strip()))
+print('Drill numbers not in their cited findings (check by hand):', len(unbacked)); [print(' ', *x) for x in unbacked]
+
+# Job 177: the same check for the films (question and answer lines against the film's cites).
+X = json.load(open(os.path.join(ROOT, 'citation-trainer', 'xray.json')))
+XI = X['items'] if isinstance(X, dict) else X
+fu = []
+for x in XI:
+    src = ' '.join(M[c]['finding'] + ' ' + M[c]['cite_when'] for c in x.get('cites', []) if c in M)
+    t = x['q'] + ' ' + ' '.join(x['ans'])
+    for m in NUM.finditer(t):
+        if m.group(1) not in src: fu.append((x['id'], m.group(1), t[max(0, m.start() - 50):m.end()]))
+print('Film numbers not in their cited findings (check by hand):', len(fu)); [print(' ', *x) for x in fu]
