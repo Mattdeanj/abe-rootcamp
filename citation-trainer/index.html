@@ -336,7 +336,7 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 <main id="view" tabindex="-1" style="outline:0"><p class="note" role="status" id="boot">Loading the course…</p></main>
 <dialog id="dlg" aria-labelledby="dtitle"><div class="dhead"><h2 id="dtitle"></h2><button class="icon" data-d="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="dbody" id="dbody"></div></dialog>
 <div role="contentinfo"><p class="note keys" id="keys"></p>
-<p class="note" id="store">Checking where your progress is saved…</p></div>
+<p class="note" id="store">Checking where your progress is saved…</p><p class="note"><button class="linkb" data-open="report">Report a problem with this page</button></p></div>
 <div id="sr" class="vh" role="status" aria-live="polite"></div>
 </div>
 
@@ -1716,8 +1716,41 @@ function openCite(id){ const c=S.data.find(x=>x.id===id); if(!c)return; DL.kind=
     if(U.mocks.length>6)h+='<li class="more"><details><summary>'+(U.mocks.length-4)+' more mock cases</summary><ul class="uses">'+U.mocks.slice(4).map(mk).join('')+'</ul></details></li>';
     U.films.forEach(o=>{h+=li('Film '+(o.i+1),'<button class="linkb" data-d="gof" data-i="'+o.i+'">'+esc(o.x.title)+'</button>');});
     h+='</ul>'; }
-  h+='<div class="act"><button class="btn main" data-d="drill1">Drill this citation <small>3 flashcards</small></button>'+starBtn(id)+'</div>';
+  h+='<div class="act"><button class="btn main" data-d="drill1">Drill this citation <small>3 flashcards</small></button>'+starBtn(id)+'</div><p class="note"><button class="linkb" data-d="report">Something wrong with this study?</button></p>';
   openDlg(study(c),h); }
+/* report a problem: a co-resident flags a wrong answer or a bug; it goes to reports/<their id> in the shared db (owner and editors read all; see README) */
+const RP={cite:null,page:''};
+function rpPage(){ const h=location.hash.replace(/^#/,'')||'home'; return h.slice(0,80); }
+function openReport(cid){ RP.cite=cid||null; RP.page=rpPage(); DL.kind='report'; const c=cid?S.data.find(x=>x.id===cid):null;
+  let h='<p>'+(c?'About <b>'+study(c)+'</b>. ':'About the page you were on ('+esc(RP.page)+'). ')+'Say what looks wrong and, if you know it, what it should say. Matt reads these and fixes the course.</p>';
+  h+='<label for="rptext"><b>What\'s wrong?</b></label><textarea id="rptext" rows="5" maxlength="1000" style="width:100%;margin:6px 0 4px" aria-describedby="rpnote"></textarea>';
+  h+='<p class="note" id="rpnote">'+(mode==='db'?'Your report is saved with your Claude account, so Matt can see who sent it.':'Reports can only be sent from the published course. Here you can copy the text and send it to Matt yourself.')+'</p>';
+  h+='<div class="act"><button class="btn main" data-d="rsend">'+(mode==='db'?'Send the report':'Copy the report')+'</button></div><p class="note" id="rpdone" role="status"></p>';
+  openDlg(c?'Report a problem with this study':'Report a problem',h); const t=$('rptext'); if(t)t.focus(); }
+async function sendReport(){ const t=$('rptext'), done=$('rpdone'); const text=(t&&t.value||'').trim();
+  if(!text){ done.textContent='Write a sentence about the problem first.'; t.focus(); return; }
+  const item={t:Date.now(),page:RP.page,cite:RP.cite||'',text:text.slice(0,1000)};
+  if(mode==='db'&&db&&uid){
+    try{ const ref=db.doc('reports/'+uid); const snap=await ref.get(); const old=snap&&snap.exists?((snap.data()||{}).items||[]):[];
+      await ref.set({items:[...old,item].slice(-50)}); done.textContent='Sent. Thank you: Matt will see it.'; t.value=''; announce('Report sent'); return; }
+    catch(e){ done.textContent='Could not send it just now. Copy the text below and send it to Matt.'; } }
+  const line=(item.cite?item.cite+' ':'')+'['+item.page+'] '+item.text;
+  try{ await navigator.clipboard.writeText(line); done.textContent='Copied. Paste it into a message to Matt.'; }
+  catch(e){ done.textContent='Copy this and send it to Matt: '+line; }
+  announce(done.textContent); }
+async function loadReports(){ const el=$('rplist'); if(!el||mode!=='db'||!db)return;
+  try{ const snap=await Promise.race([db.collection('reports').get(),new Promise(r=>setTimeout(()=>r(null),10000))]); if(!snap||!$('rplist'))return;
+    const all=[]; snap.docs.forEach(d=>((d.data()||{}).items||[]).forEach(x=>all.push(Object.assign({who:d.id},x))));
+    all.sort((a,b)=>b.t-a.t); const box=$('rplist'); box.textContent='';
+    const h3=document.createElement('h3'); h3.textContent='Problem reports ('+all.length+')'; box.appendChild(h3);
+    if(!all.length){ const p=document.createElement('p'); p.className='note'; p.textContent='No reports yet.'; box.appendChild(p); return; }
+    const ul=document.createElement('ul'); ul.className='uses';
+    all.slice(0,30).forEach(x=>{ const li=document.createElement('li'); const a=document.createElement('span'); a.className='ul';
+      a.textContent=new Date(x.t).toLocaleDateString(undefined,{day:'numeric',month:'short'})+(x.cite?' · '+x.cite:'')+' · '+x.page;
+      const b=document.createElement('span'); b.textContent=String(x.text||''); li.append(a,b); ul.appendChild(li); });
+    box.appendChild(ul); }
+  catch(e){ /* only the owner and editors can read all reports; everyone else sees nothing here */ } }
+
 function goDeck(title,ids,tab){ S.deck={title,ids}; S.cur=null;S.quiz=null;S.shown=false;S.test=null;S.undo=null; closeDlg(); if(location.hash==='#'+(tab||'cards'))render(); else location.hash=tab||'cards'; }
 const SR={q:'',k:'all'};
 const SKINDS=[['all','All'],['cite','Citations'],['lesson','Lessons'],['mock','Mock cases'],['drill','Case drills'],['film','Films']];
@@ -1806,11 +1839,12 @@ function openSettings(focusSel){ DL.kind='set'; const s=sett(), th=themePref(), 
   h+='<h3 id="sthh">Appearance</h3><div class="seg" role="group" aria-labelledby="sthh">'+[['auto','Match my device'],['light','Light'],['dark','Dark']].map(([k,t])=>'<button data-d="theme" data-t="'+k+'" aria-pressed="'+(th===k)+'">'+t+'</button>').join('')+'</div><p class="note" style="margin-top:6px">Dark is easier on the eyes for late-night reviews. Lesson figures and films follow it too.</p>';
   h+='<h3 id="spich">Memory pictures on flashcards</h3><div class="seg" role="group" aria-labelledby="spich">'+[['on','Show'],['off','Hide']].map(([k,t])=>'<button data-d="pic" data-v="'+k+'" aria-pressed="'+((s.pic||'on')===k)+'">'+t+'</button>').join('')+'</div><p class="note" style="margin-top:6px">The picture appears under the answer. Hiding it keeps cards text-only; pictures still show in study details, lessons and the picture quiz.</p>'; /* job 203 */
   h+='<div class="kbdset"><h3>Keyboard</h3><table class="kt"><tbody>'+[['/','Search the course'],['Space','Show the answer (flashcards, films); pause or resume Listen'],['1 – 4','Grade a flashcard, or pick a multiple-choice answer'],['Z','Undo the last flashcard grade'],['S','Star the current flashcard'],['Enter','Next question or case'],['Ctrl + Enter','Submit a mock exam answer'],['A / M','Listen: show the answer now / mark “I missed it”'],['← →','Listen: previous and next citation'],['Esc','Close this window']].map(r=>'<tr><td><kbd>'+r[0]+'</kbd></td><td>'+r[1]+'</td></tr>').join('')+'</tbody></table></div>'; /* job 228: hidden on touch phones, where there is no keyboard */
+  h+='<div id="rplist"></div>';
   h+='<h3>Your progress</h3><p class="note" style="margin:0">'+esc($('store').textContent)+' To save a copy of your progress, load one, or start over, go to the <a href="#progress">Progress</a> page.</p>';
-  openDlg('Settings',h); if(focusSel){ const f=dlg.querySelector(focusSel); if(f)f.focus(); } }
+  openDlg('Settings',h); loadReports(); if(focusSel){ const f=dlg.querySelector(focusSel); if(f)f.focus(); } }
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-cite]'); if(c){ e.preventDefault(); openCite(c.dataset.cite); return; }
   const st=e.target.closest('[data-star]'); if(st){ toggleStar(st.dataset.star); render(); if(DL.kind==='cite')openCite(DL.id); return; }
-  const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else openSearch(); return; } });
+  const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else if(op.dataset.open==='report')openReport(); else openSearch(); return; } });
 dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e.target.classList&&e.target.classList.contains('dpic')){ e.target.classList.toggle('zoom'); return; } const t=e.target.closest('[data-d]'); if(!t){ if(e.target.closest('a[href^="#"]'))closeDlg(); return; } const x=t.dataset.d;
   if(x==='close')closeDlg();
   else if(x==='res'){ srRemember(SR.q); SR.last=t.dataset.k+':'+t.dataset.id; if(t.dataset.k==='cite')DL.back='search'; goto(t.dataset.k,t.dataset.id); }
@@ -1819,6 +1853,8 @@ dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e
   else if(x==='sqclear'){ try{LSX.removeItem(LS+'-recent');}catch(e){} searchRun(); $('sq').focus(); }
   else if(x==='sk'){ SR.k=t.dataset.k; searchRun(); const b=dlg.querySelector('#skinds [aria-pressed=true]'); if(b)b.focus(); $('dbody').scrollTop=0; }
   else if(x==='goc')goto('drill',t.dataset.i); else if(x==='gom')goto('mock',t.dataset.cid); else if(x==='gof')goto('film',t.dataset.i);
+  else if(x==='report')openReport(DL.kind==='cite'?DL.id:null);
+  else if(x==='rsend')sendReport();
   else if(x==='drill1'){ const c=S.data.find(k=>k.id===DL.id); if(c)goDeck(c.authors+' '+c.year,[c.id]); }
   else if(x==='pic'){ setSet('pic',t.dataset.v==='off'?'off':'on'); render(); const y=$('dbody').scrollTop; openSettings('[data-d="pic"][data-v="'+t.dataset.v+'"]'); $('dbody').scrollTop=y; }
   else if(x==='npd'){ setSet('npd',+t.dataset.n); render(); const y=$('dbody').scrollTop; openSettings('[data-d="npd"][data-n="'+t.dataset.n+'"]'); $('dbody').scrollTop=y; }

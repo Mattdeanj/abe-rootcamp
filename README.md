@@ -18,6 +18,7 @@ ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral 
 - **Summaries:** one-page summaries for each section, to print or save.
 - **Search and citation details:** search every citation, lesson, case and film (press `/`). Any study name opens its details and a list of where it comes up.
 - **Exam date and pace:** set the exam date in Settings; Home counts down and checks the daily new-card pace against it.
+- **Report a problem:** a link at the foot of every page, and one in each study's details, lets a co-resident say what looks wrong. Reports are saved with their Claude account; Matt (and editors) see the list in Settings. Outside the published course the report is copied for sending by hand.
 - **Progress:** readiness by exam section (cards, lessons read, mock scores), cards you keep missing, and activity.
 
 ## Repository layout
@@ -40,6 +41,13 @@ The same checks run on GitHub for every push (`.github/workflows/check.yml`).
 
 ## Running it
 The app is written for Claude Artifacts, which provide its database (progress per person), sign-in, Claude grading, dictation, text-to-speech and file saving. The published copy is the "ABE Rootcamp" artifact. To try it locally, serve the folder (`python3 -m http.server -d citation-trainer`) and open the page: progress then stays in the browser's localStorage, grading falls back to self-marking, and Listen runs on a timer without the voice.
+
+## Problem reports
+Reports are stored in the artifact database at `reports/<user id>` (an `items` list, newest last, at most 50 per person). Before publishing a version that has the report button, add these rules to the artifact's `db` declaration, next to the existing per-person progress, so that everyone can write their own report and only the owner and editors can read them all:
+```
+db: { rules: [ { path: "reports", read: "admin", write: "owner" }, { path: "reports/{self}", read: "view", write: "interact" } ] }
+```
+The `user` capability (already declared) supplies the id.
 
 ## Adding an article
 1. Check whether it's already there: `python3 course-build/add_citations.py check "<surname>" <year> <title word>`.
