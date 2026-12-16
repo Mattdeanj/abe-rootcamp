@@ -246,6 +246,14 @@ const MOCK = () => {
     await p.keyboard.press('Enter'); await p.waitForSelector('[data-d="sback"]');
     await p.keyboard.press('Escape'); await p.keyboard.press('/'); await p.waitForTimeout(200); await p.fill('#sq', ''); await p.waitForTimeout(150);
     check(/kakehashi/i.test(await p.locator('#sres').innerText()), name + ' recent search not kept'); await p.keyboard.press('Escape');
+    // Quizlet export: one card a line, a tab between study and finding, matching the citations shown
+    await p.goto(base + '#browse'); await p.waitForTimeout(400); await p.click('#qzopen'); await p.waitForTimeout(150);
+    { const t = await p.locator('#qztext').inputValue(), lines = t.split('\n'), shown = await p.evaluate(() => document.querySelectorAll('#view tbody tr').length);
+      check(lines.length === shown && lines.every(l => l.split('\t').length === 2 && l.split('\t').every(x => x.trim())), name + ' Quizlet text is not one card a line with a tab: ' + lines.length + ' lines, ' + shown + ' shown'); }
+    await p.click('[data-d="qzset"][data-v="all"]'); await p.waitForTimeout(100);
+    check((await p.locator('#qztext').inputValue()).split('\n').length === JSON.parse(fs.readFileSync(path.join(DIR, 'citations.json'), 'utf8')).length, name + ' Quizlet "All citations" count is wrong');
+    if (mock) { await p.click('[data-d="qzsave"]'); await p.waitForTimeout(150); check((await p.evaluate(() => window.__saved)).includes('abe-rootcamp-quizlet-all.txt'), name + ' Quizlet text file not saved'); }
+    await p.keyboard.press('Escape');
     // progress copy (job 77): save goes through downloads, a bad file is refused
     if (mock) { await p.goto(base + '#progress'); await p.waitForTimeout(400); await p.evaluate(() => document.getElementById('pexp').click()); await p.waitForTimeout(150);
       check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-progress-/.test(f)), name + ' progress copy not saved');

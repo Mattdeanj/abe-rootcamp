@@ -16,6 +16,7 @@ ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral 
 - **Memory pictures:** 21 classic studies carry an illustrated memory picture (Matt's own study images). It shows on the flashcard answer, in the citation details, in the lesson that cites the study, and All citations can be filtered to them.
 - **Picture quiz:** the memory pictures with the name hidden; name the study, then check yourself. Missed ones can be drilled as flashcards.
 - **Summaries:** one-page summaries for each section, to print or save.
+- **Export to Quizlet:** All citations has an Export to Quizlet button. It copies or saves the citations shown, the starred ones, the cards you keep missing or all of them as text for Quizlet's Import (study on the front, topic and finding on the back, a tab between them and one card a line).
 - **Search and citation details:** search every citation, lesson, case and film (press `/`). Any study name opens its details and a list of where it comes up.
 - **Exam date and pace:** set the exam date in Settings; Home counts down and checks the daily new-card pace against it.
 - **Progress:** readiness by exam section (cards, lessons read, mock scores), cards you keep missing, and activity.
