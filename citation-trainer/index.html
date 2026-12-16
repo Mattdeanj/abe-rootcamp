@@ -1380,7 +1380,7 @@ async function exGrade(qi){
     let s=parseInt(v&&v.score,10); if(!(s>=0&&s<=3))s=1; if(s===3&&arr(v.wrong).length)s=2; // an incorrect statement rules out 'excellent'
     A.grade={score:s,hit:arr(v.hit),missed:arr(v.missed),wrong:arr(v.wrong),cites_credited:arr(v.cites_credited),cites_missed:arr(v.cites_missed),feedback:typeof v.feedback==='string'?v.feedback.slice(0,600):'',probe:typeof v.probe==='string'?v.probe.slice(0,300):''};
   }catch(e){ if(e&&e.code==='not_granted'){XS.sample=null; A.self=true;} else A.err=e&&e.code==='rate_limited'?'Grading is busy right now. Wait a moment and try again.':e&&e.code==='timeout'?'Grading is taking too long. Try again, or grade it yourself.':'Grading did not work this time.'; }
-  A.pending=false; exSave(); if(XS.day&&XS.day.done)dayStore(); if(S.tab==='exam')render(); }
+  A.pending=false; exSave(); if(XS.day&&XS.day.done)dayStore(); if(S.tab==='exam'){ render(); const E=XS.ex; if(E&&!E.done&&E.qi===qi&&E.ans[qi]===A&&(E.mode==='practice'||E.items[qi].kind==='p'))announce(A.grade?'Graded: '+A.grade.score+' of 3. Feedback below.':A.err?A.err:A.self?'Grading is not available. Score your answer below.':''); } } /* job 218 */
 function exSubmit(pass){
   const E=XS.ex; if(!E||E.ans[E.qi])return; stopMic();
   const box=$('xans'); const text=pass?'':(box?box.value.trim():E.draft.trim());
@@ -1388,11 +1388,13 @@ function exSubmit(pass){
   if(!pass&&!text){E.ans[E.qi]=null; if(box)box.focus(); return;}
   exGrade(E.qi); exSave();
   if(E.mode==='exam'&&E.items[E.qi].kind!=='p'){ exNext(); return; }
-  render(); exFocusAfter(); }
+  render(); exFocusAfter(); announce(E.ans[E.qi].self?'Answer saved. Score it below.':'Answer saved. Grading…'); }
 /* job 216: after an answer, focus lands on the first scoring control (or Next) instead of the page body */
 function exFocusAfter(){ const y=document.querySelector('#view .xyours'), f=document.querySelector('#view .xgrade input, #view .xgrade button, #view [data-x="next"]'); if(f)f.focus({preventScroll:true}); if(y&&innerWidth>600)y.scrollIntoView({block:'start'}); }
 function exShowBox(){ const b=$('xans'); if(b&&document.activeElement===b&&innerWidth>600)b.scrollIntoView({block:'nearest'}); }
-function exNext(){ const E=XS.ex; if(!E.ans[E.qi])return; if(E.qi+1<E.items.length){E.qi++; if(E.items[E.qi].sec>1)E.caseOpen=false;} else exFinish(); exSave(); render(); window.scrollTo(0,0); exShowBox(); }
+function exNext(){ const E=XS.ex; if(!E.ans[E.qi])return; if(E.qi+1<E.items.length){E.qi++; if(E.items[E.qi].sec>1)E.caseOpen=false;} else exFinish(); exSave(); render(); window.scrollTo(0,0); exShowBox(); exSay(); }
+/* job 218: a screen reader hears the new question, or that the case is over */
+function exSay(){ const E=XS.ex; if(!E)return; if(E.done){announce(E.day?'Session finished. Your report is below.':'Case finished. Your results are below.');return;} const it=E.items[E.qi], prev=E.items[E.qi-1]; announce((!prev||prev.sec!==it.sec?'Section '+it.sec+', '+S.secs[it.sec]+'. ':'')+(it.kind==='f'?'Examiner follow-up: ':it.kind==='p'?'Examiner probes further: ':'Question '+it.n+' of '+it.of+': ')+it.q); }
 function exFinish(){ const E=XS.ex; E.done=true; E.end=Date.now(); exStore(); if(XS.day)dayStore(); }
 function exScores(E){ const by={}; E.items.forEach((it,i)=>{ if(it.kind==='p')return; const A=E.ans[i]; if(!A||!A.grade)return; (by[it.sec]=by[it.sec]||[]).push(A.grade.score); });
   const secs={}; Object.keys(by).forEach(k=>secs[k]=by[k].reduce((a,b)=>a+b,0)/by[k].length);
@@ -1432,9 +1434,9 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
   if(t.dataset.xm){XS.mode=t.dataset.xm;render();return;}
   const x=t.dataset.x, E=XS.ex;
   if(x==='revall'){ const ds=[...document.querySelectorAll('#view details.xcase')], open=!ds.every(d=>d.open); ds.forEach(d=>d.open=open); t.textContent=open?'Close every answer':'Open every answer'; return; }
-  if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); exShowBox(); }
+  if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); exShowBox(); exSay(); }
   else if(x==='resume'){ try{XS.ex=JSON.parse(LSX.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
-  else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render();} else {XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render();} }
+  else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render(); window.scrollTo(0,0); exSay(); const h=document.querySelector('#view h2'); if(h){h.tabIndex=-1; h.focus({preventScroll:true});}} else {XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render(); announce('Case stopped. Nothing was saved.');} }
   else if(x==='again'){ XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
   else if(x==='toans'){ const b=$('xans'); if(b){ b.focus({preventScroll:true}); b.scrollIntoView({block:'center',behavior:'smooth'}); } }
   else if(x==='toq'){ const q=$('xq'); if(q)q.scrollIntoView({block:'start',behavior:'smooth'}); }
@@ -1478,7 +1480,7 @@ document.addEventListener('keydown',e=>{ if(S.tab!=='exam'||!XS.ex||XS.ex.done)r
 setInterval(()=>{const sc=$('spclock'); if(sc&&SP.run&&!SP.run.done){const el=Date.now()-SP.run.start; sc.textContent=mmss(el); if(el>15*60000)sc.style.color='var(--gp)';}},1000);
 setInterval(()=>{const c=$('xclock'), E=XS.ex; if(!E||E.done)return; const el=Date.now()-E.start;
   const m=document.querySelector('#view .xclk'); if(m)m.textContent=mmss(E.day?30*60000-el:el);
-  if(E.day){ if(c){c.textContent=mmss(30*60000-el); if(el>25*60000)c.style.color='var(--gp)';} if(el>=30*60000&&S.tab==='exam'){ stopMic(); const b=$('xans'); if(b&&b.value.trim()&&!E.ans[E.qi]){ E.ans[E.qi]={text:b.value.trim()}; E.draft=''; exGrade(E.qi); } exFinish(); exSave(); render(); window.scrollTo(0,0); } return; }
+  if(E.day){ if(c){c.textContent=mmss(30*60000-el); if(el>25*60000)c.style.color='var(--gp)';} if(el>25*60000&&!E.warned5){E.warned5=1; announce('Five minutes left in this session.');} if(el>=30*60000&&S.tab==='exam'){ stopMic(); const b=$('xans'); if(b&&b.value.trim()&&!E.ans[E.qi]){ E.ans[E.qi]={text:b.value.trim()}; E.draft=''; exGrade(E.qi); } exFinish(); exSave(); render(); window.scrollTo(0,0); announce('Time is up for this session. Your answers so far are saved.'); } return; }
   if(c){c.textContent=mmss(el); if(el>30*60000)c.style.color='var(--gp)';}},1000);
 async function initExamCaps(){ try{ const c=window.claude; if(!c||!c.use)return;
   c.use('sample').then(s=>{XS.sample=s||null; if(S.tab==='exam')render();}).catch(()=>{XS.sample=null;});
