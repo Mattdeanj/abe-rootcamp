@@ -353,3 +353,8 @@ details.xcase:not([open]) .xcgl{display:block}
 }
 /* job 228: keyboard shortcuts table is noise on a touch phone */
 @media (hover:none) and (pointer:coarse){.kbdset{display:none}}
+/* job 236: on phones a row of memory pictures is one swipeable strip, not a tall two-column wall before the answers */
+@media (max-width:600px){
+  .picrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(132px,40%);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:6px}
+  .picrow button{scroll-snap-align:start}
+}
