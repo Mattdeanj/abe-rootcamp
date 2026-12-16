@@ -572,16 +572,18 @@ function vLessons(){
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
   const cov=art(visuals.lessons?.[L.id],'cover noprint',''); /* job 125: title and lead beside the cover on desktop (the lead used to wrap under a floated image) */
   let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><div class="lhead'+(cov?' hascov':'')+'"><div><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+lk(L.lead,L.cites)+'</p></div>'+cov+'</div>';
+  /* job 237: long lessons run to 8,000 px on a phone, so a jump row goes to each part */
+  h+='<nav class="ljump noprint" aria-label="Parts of this lesson">'+[['lkp','Key points'],L.table?['ltab','Table']:null,['lchkh','Check yourself'],['lcit','Citations ('+cs.length+')']].filter(Boolean).map(([k,t])=>'<button class="linkb" data-ljump="'+k+'">'+t+'</button>').join('')+'</nav>';
   const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
   const fdesc=(L.svg.match(/aria-label="([^"]*)"/)||[])[1]||'';
   h+='<span class="hide" id="lfdesc">'+fdesc+'</span>'+'<figure class="lfig'+(LZ.on?' zoom':'')+'" style="margin:0;--vb:'+vbw+'px" data-lz="1"><span aria-hidden="true">'+L.svg+'</span></figure><button type="button" class="btn sm lfbtn" data-lz="1" aria-describedby="lfdesc">Open the figure full screen</button><span class="lfhint">Or tap the diagram. It opens sideways, so turn your phone to read the labels.</span><figcaption>'+esc(L.caption)+'</figcaption>'+figText(L);
-  h+='<h2 style="font-size:22px">Key points</h2><ul class="pts">'+L.points.map(p=>'<li>'+lk(p,L.cites)+'</li>').join('')+'</ul>';
-  if(L.table){ h+='<h2 style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i].replace(/\?$/,''))+'">'+(i?'':'<b>')+(i?lk(x,L.cites):esc(x))+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  h+='<h2 id="lkp" tabindex="-1" style="font-size:22px">Key points</h2><ul class="pts">'+L.points.map(p=>'<li>'+lk(p,L.cites)+'</li>').join('')+'</ul>';
+  if(L.table){ h+='<h2 id="ltab" tabindex="-1" style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i].replace(/\?$/,''))+'">'+(i?'':'<b>')+(i?lk(x,L.cites):esc(x))+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(L.tablenote)h+='<p class="note">'+lk(L.tablenote,L.cites)+'</p>'; }
   h+=lChk(L,cs);
-  h+='<h2 style="font-size:22px">Citations to quote</h2><div class="cites">'+cs.map(c=>'<div class="cite">'+clink(c)+'<span class="ctop"><span class="cdot"> · </span>'+esc(c.topic)+'</span><p>'+esc(c.finding)+'</p></div>').join('')+'</div>';
+  h+='<h2 id="lcit" tabindex="-1" style="font-size:22px">Citations to quote</h2><div class="cites">'+cs.map(c=>'<div class="cite">'+clink(c)+'<span class="ctop"><span class="cdot"> · </span>'+esc(c.topic)+'</span><p>'+esc(c.finding)+'</p></div>').join('')+'</div>';
   h+='<div class="act"><button class="btn main" data-drill="cards">Drill these '+cs.length+' citations <small>flashcards</small></button><button class="btn" data-drill="quiz">Quiz me on them <small>multiple choice</small></button></div>'+lessonFoot(L)+'</article>';
-  return h; }
+  ["ltab","lchkh"].forEach(k=>{ if(!h.includes('id="'+k+'"'))h=h.replace(new RegExp('<button class="linkb" data-ljump="'+k+'">[^<]*<\/button>'),''); }); return h; }
 
 /* ---------- citation of the day (job 57) ---------- */
 const CT={shown:false};
@@ -864,7 +866,7 @@ function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(
     quizOpts(c,'f').forEach(x=>{ if(x!==c&&ds.length<3&&!tw.includes(x.id)&&key(x)!==key(c)&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
     const ch=[c,...ds].sort(()=>Math.random()-.5); return {c:c.id,ch:ch.map(x=>x.id),a:null}; })}; }
 function lChk(L,cs){ if(cs.length<3)return ''; if(!LC[L.id])LC[L.id]=lChkMake(L,cs); const K=LC[L.id];
-  let h='<h2 style="font-size:22px">Check yourself</h2><p class="note" style="margin:0 0 10px">Three questions before you look at the citation list. Which study showed this? Names and years in the finding are hidden.</p>';
+  let h='<h2 id="lchkh" tabindex="-1" style="font-size:22px">Check yourself</h2><p class="note" style="margin:0 0 10px">Three questions before you look at the citation list. Which study showed this? Names and years in the finding are hidden.</p>';
   K.qs.forEach((q,qi)=>{ const c=S.data.find(x=>x.id===q.c); h+='<div class="lq"><p><b>'+(qi+1)+'.</b> '+masked(c)+'</p><div class="lqch">'+q.ch.map((id,i)=>{const o=S.data.find(x=>x.id===id); const cls=q.a===null?'':(id===q.c?' ok':(i===q.a?' bad':'')); return '<button class="btn sm'+cls+'" data-lq="'+qi+'" data-li="'+i+'"'+(q.a!==null?' disabled':'')+'>'+esc(o.authors.replace(/\s*\(.*?\)/g,''))+' '+esc(o.year)+'</button>';}).join('')+'</div>';
     if(q.a!==null){ const w=S.data.find(x=>x.id===q.ch[q.a]), ok=w===c; h+='<p class="lqfb'+(ok?' ok':' bad')+'" role="status" tabindex="-1">'+(ok?'Right: ':'It was ')+clink(c)+', '+esc(c.topic)+'. <span class="soft">When to cite: '+esc(c.cite_when)+'</span>'+(ok?'':'<br><span class="soft">You picked '+study(w)+', which found: '+esc(clip(w.finding,170))+'</span>')+'</p>'; }
     h+='</div>'; });
@@ -1008,9 +1010,9 @@ function emptyState(t){ const {fresh}=queue(); const any=S.data.some(c=>inSec(c)
 function vBrowse(){
   const q=S.q.toLowerCase(); const nst=S.data.filter(c=>inSec(c)&&starred(c.id)).length; const rows=S.data.filter(c=>inSec(c)&&(!S.onlyUnc||c.verification==='memory')&&(!S.onlyStar||starred(c.id))&&(!S.onlyPic||hasPic(c.id))&&(!q||(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference).toLowerCase().includes(q)));
   const unc=S.data.filter(c=>inSec(c)&&c.verification==='memory').length, npic=S.data.filter(c=>inSec(c)&&hasPic(c.id)).length;
-  let h='<div class="bar"><input type="search" id="q" placeholder="Search author, year or topic" aria-label="Search citations" value="'+esc(S.q)+'"><label><input type="checkbox" id="unc"'+(S.onlyUnc?' checked':'')+'> Only unconfirmed references ('+unc+')</label><label><input type="checkbox" id="ost"'+(S.onlyStar?' checked':'')+'> Only starred ('+nst+')</label>'+(nst?'<button class="btn sm" id="drillstar">Drill starred</button>':'')+(npic?'<label><input type="checkbox" id="opi"'+(S.onlyPic?' checked':'')+'> Only with a memory picture ('+npic+')</label>':'')+'</div>';
-  h+='<p class="note" style="margin:0 0 10px">'+rows.length+' citations shown. Tap a study for its details and where it comes up. Unconfirmed means the journal details came from memory and still need checking; the finding itself matches the study guide.</p>';
-  h+='<div class="scroll"><table class="stack"><thead><tr><th>Study</th><th>Finding</th><th>When to cite</th><th>Your progress</th></tr></thead><tbody>';
+  let h='<div class="bar"><input type="search" id="q" placeholder="Search author, year or topic" aria-label="Search citations" value="'+esc(S.q)+'"><label><input type="checkbox" id="unc"'+(S.onlyUnc?' checked':'')+'> Only unconfirmed references ('+unc+')</label><label><input type="checkbox" id="ost"'+(S.onlyStar?' checked':'')+'> Only starred ('+nst+')</label>'+(nst?'<button class="btn sm" id="drillstar">Drill starred</button>':'')+(npic&&(npic<S.data.filter(inSec).length||S.onlyPic)?'<label><input type="checkbox" id="opi"'+(S.onlyPic?' checked':'')+'> Only with a memory picture ('+npic+')</label>':'')+'<label><input type="checkbox" id="ocmp"'+(S.compact?' checked':'')+'> Short list (study and finding only)</label></div>'; /* job 238: the full list runs to 79,000 px on a phone */
+  h+='<p class="note" id="bcount" style="margin:0 0 10px">'+rows.length+' citations shown. Tap a study for its details and where it comes up. Unconfirmed means the journal details came from memory and still need checking; the finding itself matches the study guide.</p>';
+  h+='<div class="scroll"><table class="stack'+(S.compact?' cmp':'')+'"><thead><tr><th>Study</th><th>Finding</th><th>When to cite</th><th>Your progress</th></tr></thead><tbody>';
   rows.forEach(c=>{ const ss=dirs().map(d=>status(getS(c.id,d))); const st=ss.includes('learning')?'learning':ss.every(x=>x==='mastered')?'mastered':ss.includes('mastered')?'learning':'new';
     h+='<tr><td data-l="Study">'+(hasPic(c.id)?'<img class="pthumb" loading="lazy" src="'+picSrc(c.id)+'" alt="">':'')+clink(c)+(starred(c.id)?' <span class="star on" title="Starred">'+STAR+'</span>':'')+'<br><span class="lbl" style="color:var(--soft)">'+esc(c.topic)+'</span>'+(c.verification==='memory'?'<br><span class="flag">Reference unconfirmed</span>':'')+'</td><td data-l="Finding">'+esc(c.finding)+'<div class="ref">'+esc(c.reference)+'</div></td><td data-l="When to cite">'+esc(c.cite_when)+'</td><td class="st" data-l="Progress"><span class="dot d-'+st[0]+'"></span>'+st[0].toUpperCase()+st.slice(1)+'</td></tr>'; });
   return h+'</tbody></table></div>';
@@ -1181,6 +1183,7 @@ function spSay(){ const R=SP.run; if(!R||S.tab!=='sprint')return; const f=(sel,s
   const it=R.items[R.i], x=spQ(it); if(!x)return;
   if(R.shown){ f('[data-sp="score"]',true); announce('Model answer shown: '+x.q.key.length+(x.q.key.length===1?' key point':' key points')+'. Score yourself from 0 to 3.'); }
   else { if(KBD)f('#spans'); announce('Question '+(R.i+1)+' of '+R.items.length+'. Section '+it.sec+'. '+x.q.q); } }
+$('view').addEventListener('click',e=>{ const j=e.target.closest('[data-ljump]'); if(!j)return; const h=$(j.dataset.ljump); if(h){ h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); h.focus({preventScroll:true}); } });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); if(!t||S.tab!=='sprint')return; const v=t.dataset.sp, R=SP.run;
   if(v==='toggle'){ const k=+t.dataset.k, p=SP.pick||[]; SP.pick=p.includes(k)?p.filter(x=>x!==k):p.concat(k).slice(-3); render(); }
   else if(v==='start'){ if(SP.pick&&SP.pick.length){ spStart(SP.pick.slice()); spSay(); } }
@@ -2035,7 +2038,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!
   else if(t.id==='reset2'){ const ids=Object.keys(S.st); S.st={}; S.meta={days:{},newDay:'',newN:0,set:S.meta.set}; S.undo=null; lsSave();
     if(mode==='db')ids.forEach(id=>db.collection('data/users/'+uid).doc(id).delete().catch(()=>{})); put('meta',S.meta); S.cur=null;S.quiz=null; render(); }
 });
-$('view').addEventListener('input',e=>{ if(e.target.id==='q'){S.q=e.target.value;render();} else if(e.target.id==='unc'){S.onlyUnc=e.target.checked;render();} else if(e.target.id==='ost'){S.onlyStar=e.target.checked;render();} else if(e.target.id==='opi'){S.onlyPic=e.target.checked;render();} });
+$('view').addEventListener('input',e=>{ if(e.target.id==='q'){S.q=e.target.value;render();} else if(e.target.id==='unc'){S.onlyUnc=e.target.checked;render();} else if(e.target.id==='ost'){S.onlyStar=e.target.checked;render();} else if(e.target.id==='opi'){S.onlyPic=e.target.checked;render();} else if(e.target.id==='ocmp'){S.compact=e.target.checked;render();} else return; if(S.tab==='browse'){ clearTimeout(S.bcT); S.bcT=setTimeout(()=>{ const n=document.querySelectorAll('#view table.stack tbody tr').length; announce(n+(n===1?' citation':' citations')+' shown.'); },700); } });
 $('sec').addEventListener('change',e=>{S.sec=+e.target.value;S.cur=null;S.quiz=null;S.shown=false;render();});
 $('dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dir=b.dataset.v;S.cur=null;S.quiz=null;S.shown=false;try{LSX.setItem(LS+'-dir',S.dir)}catch(x){}render();});
 document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;

@@ -358,3 +358,10 @@ details.xcase:not([open]) .xcgl{display:block}
   .picrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(132px,40%);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:6px}
   .picrow button{scroll-snap-align:start}
 }
+/* job 237: lesson jump row */
+.ljump{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 14px;font-size:15px}
+.ljump::before{content:"Jump to:";color:var(--soft)}
+h2[tabindex="-1"]{scroll-margin-top:12px}
+/* job 238: short list hides the reference, when-to-cite and progress cells */
+table.cmp .ref,table.cmp td[data-l="When to cite"],table.cmp td[data-l="Progress"],table.cmp th:nth-child(n+3){display:none}
+@media (max-width:600px){table.cmp td[data-l="Finding"]::before{display:none}table.cmp tr{padding-bottom:10px}}
