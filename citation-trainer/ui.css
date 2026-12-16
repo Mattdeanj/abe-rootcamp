@@ -351,3 +351,5 @@ details.xcase:not([open]) .xcgl{display:block}
   .skinds button{min-height:32px;padding-top:2px;padding-bottom:2px}
   .sqbar #scount{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;min-height:0}
 }
+/* job 228: keyboard shortcuts table is noise on a touch phone */
+@media (hover:none) and (pointer:coarse){.kbdset{display:none}}
