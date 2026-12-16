@@ -8670,7 +8670,7 @@
       "q": "What treatment do you recommend?",
       "key": [
        "Partial (Cvek) pulpotomy: remove 2 mm of pulp, control bleeding with NaOCl, calcium silicate cap, seal",
-       "Reattach the fragment or bond composite"
+       "Restore with bonded composite: the fragment was not found (reattach it if it turns up)"
       ],
       "cites": [
        "S06-020",
@@ -8962,7 +8962,7 @@
       "q": "What is your diagnosis?",
       "key": [
        "Internal (inflammatory) root resorption, #8",
-       "Pulp: symptomatic or asymptomatic irreversible pulpitis by AAE terms (vital, diseased pulp); normal apical tissues"
+       "Pulp: asymptomatic irreversible pulpitis by AAE terms (vital but diseased, and it does not hurt); normal apical tissues"
       ],
       "cites": [
        "S04-014",

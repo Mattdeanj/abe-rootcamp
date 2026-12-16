@@ -18,7 +18,7 @@ def more5(Q,S):
  S(3,[Q("Does anything in the medical history change your treatment?",["Healthy; none affect treatment"],["S03-017"]),
       Q("Does he need antibiotics, as prophylaxis or as treatment?",["No: prophylaxis is only for the highest-risk cardiac patients, and he is healthy (AHA 2021)","Antibiotics play no part in treating internal resorption; removing the pulp tissue stops it"],["S03-018"])],
    "What would you ask a patient on IV bisphosphonates before treating this tooth?"),
- S(4,[Q("What is your diagnosis?",["Internal (inflammatory) root resorption, #8","Pulp: symptomatic or asymptomatic irreversible pulpitis by AAE terms (vital, diseased pulp); normal apical tissues"],["S04-014","S04-001"]),
+ S(4,[Q("What is your diagnosis?",["Internal (inflammatory) root resorption, #8","Pulp: asymptomatic irreversible pulpitis by AAE terms (vital but diseased, and it does not hurt); normal apical tissues"],["S04-014","S04-001"]),
       Q("What else could it be?",["External cervical or external inflammatory resorption","A radiographic overlap (canal bifurcation)"],["S04-012","S04-014"])],
    "Why does it matter whether this is internal or external?"),
  S(5,[Q("What causes internal resorption?",["Damage to the odontoblast and predentin layer plus a stimulus such as chronic inflammation or infection of the coronal pulp","Often trauma or caries long before"],["S05-021"]),

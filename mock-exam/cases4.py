@@ -219,7 +219,7 @@ def more4(Q,S):
  S(5,[Q("How deep is the inflammation in a traumatic exposure?",["Usually only the superficial 2 mm, even days later, because the exposure is clean and not carious"],["S06-020"]),
       Q("Why keep the pulp in an immature tooth?",["Continued root development thickens the walls and reduces fracture risk"],["S06-020","S07-022"])],
    "How does a carious exposure differ?"),
- S(6,[Q("What treatment do you recommend?",["Partial (Cvek) pulpotomy: remove 2 mm of pulp, control bleeding with NaOCl, calcium silicate cap, seal","Reattach the fragment or bond composite"],["S06-020","S06-019","S06-038"]),
+ S(6,[Q("What treatment do you recommend?",["Partial (Cvek) pulpotomy: remove 2 mm of pulp, control bleeding with NaOCl, calcium silicate cap, seal","Restore with bonded composite: the fragment was not found (reattach it if it turns up)"],["S06-020","S06-019","S06-038"]),
       Q("What if bleeding does not stop?",["Go deeper: cervical (full) pulpotomy","If the pulp becomes necrotic: regenerative endodontics or apexification"],["S06-022","S06-044"])],
    "Why not a direct pulp cap?"),
  S(7,[Q("Why use a calcium silicate rather than calcium hydroxide?",["More predictable dentin bridge, less inflammation"],["S06-021","S07-023"]),
