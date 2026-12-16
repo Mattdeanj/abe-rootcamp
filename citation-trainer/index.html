@@ -1010,7 +1010,7 @@ function emptyState(t){ const {fresh}=queue(); const any=S.data.some(c=>inSec(c)
 function vBrowse(){
   const q=S.q.toLowerCase(); const nst=S.data.filter(c=>inSec(c)&&starred(c.id)).length; const rows=S.data.filter(c=>inSec(c)&&(!S.onlyUnc||c.verification==='memory')&&(!S.onlyStar||starred(c.id))&&(!S.onlyPic||hasPic(c.id))&&(!q||(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference).toLowerCase().includes(q)));
   const unc=S.data.filter(c=>inSec(c)&&c.verification==='memory').length, npic=S.data.filter(c=>inSec(c)&&hasPic(c.id)).length;
-  let h='<div class="bar"><input type="search" id="q" placeholder="Search author, year or topic" aria-label="Search citations" value="'+esc(S.q)+'"><label><input type="checkbox" id="unc"'+(S.onlyUnc?' checked':'')+'> Only unconfirmed references ('+unc+')</label><label><input type="checkbox" id="ost"'+(S.onlyStar?' checked':'')+'> Only starred ('+nst+')</label>'+(nst?'<button class="btn sm" id="drillstar">Drill starred</button>':'')+(npic&&(npic<S.data.filter(inSec).length||S.onlyPic)?'<label><input type="checkbox" id="opi"'+(S.onlyPic?' checked':'')+'> Only with a memory picture ('+npic+')</label>':'')+'<label><input type="checkbox" id="ocmp"'+(S.compact?' checked':'')+'> Short list (study and finding only)</label></div>'; /* job 238: the full list runs to 79,000 px on a phone */
+  let h='<div class="bar"><input type="search" id="q" placeholder="Search author, year or topic" aria-label="Search citations" value="'+esc(S.q)+'"><label><input type="checkbox" id="unc"'+(S.onlyUnc?' checked':'')+'> Only unconfirmed references ('+unc+')</label><label><input type="checkbox" id="ost"'+(S.onlyStar?' checked':'')+'> Only starred ('+nst+')</label>'+(nst?'<button class="btn sm" id="drillstar">Drill starred</button>':'')+(npic&&(npic<S.data.filter(inSec).length||S.onlyPic)?'<label><input type="checkbox" id="opi"'+(S.onlyPic?' checked':'')+'> Only with a memory picture ('+npic+')</label>':'')+'<label><input type="checkbox" id="ocmp"'+(S.compact?' checked':'')+'> Short list (study and finding only)</label><button class="btn sm" id="qzopen">Export to Quizlet</button></div>'; QZ.shown=rows.map(c=>c.id); /* job 238: the full list runs to 79,000 px on a phone */
   h+='<p class="note" id="bcount" style="margin:0 0 10px">'+rows.length+' citations shown. Tap a study for its details and where it comes up. Unconfirmed means the journal details came from memory and still need checking; the finding itself matches the study guide.</p>';
   h+='<div class="scroll"><table class="stack'+(S.compact?' cmp':'')+'"><thead><tr><th>Study</th><th>Finding</th><th>When to cite</th><th>Your progress</th></tr></thead><tbody>';
   rows.forEach(c=>{ const ss=dirs().map(d=>status(getS(c.id,d))); const st=ss.includes('learning')?'learning':ss.every(x=>x==='mastered')?'mastered':ss.includes('mastered')?'learning':'new';
@@ -1685,6 +1685,27 @@ function toast(t){ let el=$('toast'); if(!el){ el=document.createElement('div');
 const dlg=$('dlg'), DL={kind:null,id:null};
 /* job 131: the dialog remembers what opened it and gives focus back on close; when its content is replaced while open
    (search result -> citation), focus moves to the new heading instead of falling to the page body */
+/* Quizlet export: Quizlet's Import takes pasted text, one card a line, a tab between term and definition */
+const QZ={set:'shown',cw:false,shown:null};
+function qzSets(){ const leech=S.data.filter(c=>DIRS.some(d=>{const x=getS(c.id,d);return x&&x.l>=3;})).map(c=>c.id);
+  return [['shown','Citations shown',QZ.shown||S.data.map(c=>c.id)],['star','Starred',S.data.filter(c=>starred(c.id)).map(c=>c.id)],['miss','Cards you keep missing',leech],['all','All citations',S.data.map(c=>c.id)]]; }
+const qzClean=t=>String(t||'').replace(/[\t\r\n]+/g,' ').replace(/\s{2,}/g,' ').trim();
+function qzText(ids){ return ids.map(id=>S.data.find(c=>c.id===id)).filter(Boolean).map(c=>qzClean(c.authors+' '+c.year)+'\t'+qzClean(c.topic+': '+c.finding+(QZ.cw&&c.cite_when?' Cite when: '+c.cite_when:''))).join('\n'); }
+function qzIds(){ const sets=qzSets(); return (sets.find(x=>x[0]===QZ.set)||sets[3])[2]; }
+function openQuizlet(){ DL.kind='quizlet'; const sets=qzSets(), ids=qzIds(), txt=qzText(ids);
+  let h='<p>Makes a Quizlet set with the study on the front and its finding on the back.</p><div class="act" role="group" aria-label="Which citations">'+sets.map(([k,l,v])=>'<button class="btn sm'+(QZ.set===k?' main':'')+'" data-d="qzset" data-v="'+k+'" aria-pressed="'+(QZ.set===k)+'"'+(v.length?'':' disabled')+'>'+esc(l)+' ('+v.length+')</button>').join('')+'</div>';
+  h+='<p><label><input type="checkbox" data-d="qzside"'+(QZ.cw?' checked':'')+'> Add "when to cite" to the back</label></p>';
+  h+='<label class="hide" for="qztext">Text for Quizlet</label><textarea id="qztext" rows="6" readonly style="width:100%;font-size:13px">'+esc(txt)+'</textarea>';
+  h+='<div class="act"><button class="btn main" data-d="qzcopy"'+(ids.length?'':' disabled')+'>Copy '+ids.length+' cards</button>'+(XS.dl?'<button class="btn" data-d="qzsave"'+(ids.length?'':' disabled')+'>Save as a text file</button>':'')+'</div><p id="qzdone" class="note" role="status"></p>';
+  h+='<ol class="note"><li>In Quizlet, choose <b>Create</b>, then <b>Flashcard set</b>, then <b>Import</b>.</li><li>Paste the text.</li><li>Set <b>Between term and definition</b> to <b>Tab</b> and <b>Between cards</b> to <b>New line</b>.</li><li>Check the preview, add a title and choose <b>Import</b>, then <b>Create</b>.</li></ol>';
+  h+='<p class="note">Your progress here and in Quizlet stays separate. A copy in Quizlet does not change when the course does.</p>';
+  openDlg('Export to Quizlet',h); }
+async function qzCopy(){ const t=qzText(qzIds()), d=$('qzdone');
+  try{ await navigator.clipboard.writeText(t); d.textContent='Copied. Paste it into Quizlet\'s Import box.'; }
+  catch(e){ const a=$('qztext'); a.focus(); a.select(); d.textContent='Copying is blocked here. The text is selected: copy it with Ctrl+C or Cmd+C.'; } }
+async function qzSave(){ if(!XS.dl)return; const t=qzText(qzIds()), d=$('qzdone');
+  try{ await XS.dl.save({filename:'abe-rootcamp-quizlet-'+QZ.set+'.txt',data:t}); d.textContent='Saved. Open the file, copy everything and paste it into Quizlet\'s Import box.'; }
+  catch(e){ if(e&&e.code==='declined')return; d.textContent='Saving files is not available here. Use Copy instead.'; } }
 function openDlg(title,html){ const was=dlg.open, inDlg=dlg.contains(document.activeElement);
   if(!was){ const a=document.activeElement; DL.opener=a&&a!==document.body&&!dlg.contains(a)?a:(DL.kind==='search'?document.querySelector('[data-open="search"]'):DL.kind==='set'?document.querySelector('[data-open="set"]'):null); } /* job 204: opened by a shortcut, focus returns to the header button */
   $('dtitle').innerHTML=title; $('dbody').innerHTML=html; if(!was){ if(dlg.showModal)dlg.showModal(); else dlg.setAttribute('open',''); } $('dbody').scrollTop=0;
@@ -1813,6 +1834,9 @@ document.addEventListener('click',e=>{ const c=e.target.closest('[data-cite]'); 
   const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else openSearch(); return; } });
 dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e.target.classList&&e.target.classList.contains('dpic')){ e.target.classList.toggle('zoom'); return; } const t=e.target.closest('[data-d]'); if(!t){ if(e.target.closest('a[href^="#"]'))closeDlg(); return; } const x=t.dataset.d;
   if(x==='close')closeDlg();
+  else if(x==='qzset'||x==='qzside'){ if(x==='qzset')QZ.set=t.dataset.v; else QZ.cw=!QZ.cw; openQuizlet(); dlg.querySelector('[data-d="'+x+'"]'+(x==='qzset'?'[data-v="'+QZ.set+'"]':''))?.focus(); }
+  else if(x==='qzcopy')qzCopy();
+  else if(x==='qzsave')qzSave();
   else if(x==='res'){ srRemember(SR.q); SR.last=t.dataset.k+':'+t.dataset.id; if(t.dataset.k==='cite')DL.back='search'; goto(t.dataset.k,t.dataset.id); }
   else if(x==='sback'){ DL.back=null; openSearch(true); }
   else if(x==='sq'){ SR.q=t.dataset.q; SR.k='all'; $('sq').value=SR.q; searchRun(); $('sq').focus(); }
@@ -2029,6 +2053,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!
   else if(t.dataset.ahead){ const p=pick(true); if(t.dataset.ahead==='cards'){S.cur=p;S.shown=false;} else {S.quiz=null;S.ahead=p;} render(); }
   else if(t.dataset.drill){ const L=S.lessons.find(l=>l.id===S.lesson); if(L){S.deck={title:L.title,ids:L.cites.slice()};S.cur=null;S.quiz=null;S.shown=false;S.test=null;location.hash=t.dataset.drill;} }
   else if(t.id==='drillleech'){ const ids=[]; S.data.forEach(c=>{ if(DIRS.some(d=>{const x=getS(c.id,d);return x&&x.l>=3;}))ids.push(c.id); }); goDeck('Cards you keep missing',ids); }
+  else if(t.id==='qzopen')openQuizlet();
   else if(t.id==='drillstar')goDeck('Starred citations',S.data.filter(c=>starred(c.id)).map(c=>c.id));
   else if(t.id==='deckoff'){S.deck=null;S.cur=null;S.quiz=null;S.shown=false;render();}
   else if(t.id==='morenew'){S.meta.newN=Math.max(0,S.meta.newN-10);put('meta',S.meta);S.cur=null;S.quiz=null;render();}
