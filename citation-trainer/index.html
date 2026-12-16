@@ -868,7 +868,7 @@ function lChk(L,cs){ if(cs.length<3)return ''; if(!LC[L.id])LC[L.id]=lChkMake(L,
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-lq]'); if(!t||S.tab!=='lessons')return; const L=S.lessons.find(l=>l.id===S.lesson); if(!L)return;
   if(t.dataset.lq==='again'){ delete LC[L.id]; render(); return; }
   const K=LC[L.id], q=K.qs[+t.dataset.lq]; if(q.a!==null)return; q.a=+t.dataset.li; const c=S.data.find(x=>x.id===q.c), ok=q.ch[q.a]===q.c; record(c,'f',ok?2:0,ok);
-  if(K.qs.every(x=>x.a!==null)){ const sc=K.qs.filter(x=>x.ch[x.a]===x.c).length; const m=Object.assign({},S.meta.lchk); m[L.id]=Math.max(m[L.id]||0,sc); S.meta.lchk=m; put('meta',S.meta); }
+  if(K.qs.every(x=>x.a!==null)){ const sc=K.qs.filter(x=>x.ch[x.a]===x.c).length; const m=Object.assign({},S.meta.lchk); m[L.id]=Math.max(m[L.id]||0,sc); S.meta.lchk=m; put('meta',S.meta); setTimeout(()=>announce('Check finished: '+sc+' of 3 right.'),900); } /* job 220 */
   render(); });
 function vCards(){ return deckBar()+vCards0(); }
 function vCards0(){
