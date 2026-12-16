@@ -24,7 +24,7 @@ ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral 
 | Folder | Contents |
 | --- | --- |
 | `citation-trainer/` | The web app: `index.html` plus the data files it loads (`citations.json`, `lessons.json`, `cases.json`, `exam_cases.json`, `rubric.json`, `xray.json`, `pics.json`) and `img/` (memory pictures, one WebP per citation id; `pics.json` maps id to alt text). |
-| `literature-map/` | The master citation dataset (`abe_literature_map.json` and `.csv`). |
+| `literature-map/` | The master citation dataset (`abe_literature_map.json` and `.csv`), and `finding_checks.json` / `.md`: each finding checked against its original paper, with the rows that need a decision listed for review. |
 | `course-build/` | Build scripts: `lessons_build.py` → `lessons.json`, `xray_build.py` → `xray.json`, `add_citations.py` (look up or add citations; regenerates the map CSV and `citations.json`), `validate.py` (consistency check), and `worklog.md` (backlog and build log). |
 | `mock-exam/` | The mock case bank. Edit the cases in `build_bank.py` and `cases2.py`–`cases5.py`, then run `build_bank.py` to write `cases.json` and `rubric.json`, and copy both to `citation-trainer/` (`cases.json` becomes `exam_cases.json`). |
 | `tests/` | `smoke.js`: opens every view at desktop and phone width and walks the main flows. |
@@ -50,6 +50,7 @@ The app is written for Claude Artifacts, which provide its database (progress pe
 ## Sources and limits
 - Content is drawn from published literature and the AAE, ESE, IADT, ADA and AHA guidelines.
 - References were checked against Blicher's *Endodontics Review* bibliography or a web source. Four older references remain unconfirmed and are flagged in the app.
+- Findings whose reference was confirmed only against Blicher or from memory are being checked against the original papers, a batch at a time (`python3 course-build/finding_checks.py` shows progress). Rows the paper doesn't fully support are listed in `literature-map/finding_checks.md` and are not changed until Matt decides.
 - Lesson text and figures only state numbers that appear in the literature map.
 - The mock cases, drills and films are original practice material, not real ABE exam content, and the films are drawings, not radiographs.
 - The study guides and PDFs used during development are not included.

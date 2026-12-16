@@ -119,6 +119,14 @@ for const in ('TWINS', 'PQ_HOLD'):  # citation ids written into the app code (jo
     if not m: err(f'index.html: {const} not found'); continue
     for i in re.findall(r"'(S\d\d-\d{3})'", m.group(1)):
         if i not in ids: err(f'index.html {const}: unknown citation {i}')
+_fc = load('literature-map', 'finding_checks.json')['checks']  # job 245: findings checked against the original papers
+for i, r in _fc.items():
+    if i not in known: err(f'finding_checks.json: unknown citation {i}'); continue
+    if r.get('status') not in ('supported', 'partly', 'not_supported', 'no_abstract'): err(f'finding_checks.json {i}: unknown status {r.get("status")}')
+    if r.get('source') not in ('abstract', 'full_text', 'metadata', 'none'): err(f'finding_checks.json {i}: unknown source {r.get("source")}')
+    if not re.fullmatch(r'\d{4}-\d\d-\d\d', str(r.get('checked', ''))): err(f'finding_checks.json {i}: checked must be a YYYY-MM-DD date')
+    if r.get('url') and not r['url'].startswith('https://'): err(f'finding_checks.json {i}: url is not https')
+    if r.get('status') != 'supported' and not str(r.get('note', '')).strip(): err(f'finding_checks.json {i}: a {r.get("status")} row needs a note saying what the paper shows')
 if '--unused' in sys.argv:
     for c in cit:
         if c['id'] not in used: print('  unused:', c['id'], c['authors'], c['year'], '|', c['topic'])

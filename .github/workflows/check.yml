@@ -18,7 +18,8 @@ jobs:
           python3 course-build/xray_build.py
           python3 course-build/case_films.py
           python3 mock-exam/build_bank.py
-          git diff --exit-code -- citation-trainer mock-exam
+          python3 course-build/finding_checks.py report
+          git diff --exit-code -- citation-trainer mock-exam literature-map
       - uses: actions/setup-node@v4
         with:
           node-version: 22
