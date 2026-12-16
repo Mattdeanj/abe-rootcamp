@@ -1,0 +1,123 @@
+{
+ "about": "Each finding in the literature map checked against the original paper (abstract or full text), job 245 onward. status: supported (the paper says this), partly (part of it, or a number differs; see note), not_supported (the paper does not say this; see note), no_abstract (nothing online to check against yet). A partly or not_supported row is flagged for Matt; the finding itself is not changed here. Run python3 course-build/finding_checks.py for progress, the next rows to check and the review list.",
+ "checks": {
+  "S01-002": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "Thesis monograph (Odontol Revy suppl); no abstract online. Needs the full text or a library copy."
+  },
+  "S01-003": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "metadata",
+   "url": "https://www.scilit.com/publications/2b1f982b55a0454db21206408c9f2fa0",
+   "note": "Reference details confirmed; no abstract online, so the agreement figures could not be checked."
+  },
+  "S01-006": {
+   "status": "not_supported",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://scispace.com/pdf/comparative-dosimetry-of-dental-cbct-devices-and-64-slice-ct-omz4if0pfp.pdf",
+   "note": "This paper measured large-field (68-1073 µSv) and medium-field (69-560 µSv) CBCT, against 860 µSv for 64-slice CT. It does not report the few to few dozen µSv limited-field range the finding gives. That range fits Ludlow 2015 (S01-018) better; consider rewording the finding to what this paper shows, or citing S01-018 for the small-field figure."
+  },
+  "S01-008": {
+   "status": "partly",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://boris.unibe.ch/26747",
+   "note": "Abstract: CBCT showed significantly more lesions (34%) than periapical films, in 37 premolars and 37 molars (156 roots); periapicals were least reliable for second molars and roots near the sinus floor. \"Missed about a third\" reads the 34% one way; if it means 34% more lesions on CBCT, periapicals missed about a quarter. Worth checking the full text before quoting a number."
+  },
+  "S01-012": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "No abstract found online."
+  },
+  "S01-015": {
+   "status": "partly",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://pesquisa.bvsalud.org/portal/resource/en/mdl-8511278",
+   "note": "Abstract: radiovisiography needed 22.3% of the film exposure for clinically acceptable images. It does not compare diagnostic quality, so \"similar diagnostic quality\" goes beyond the abstract; the dose part is supported and the 22.3% figure could be quoted."
+  },
+  "S02-002": {
+   "status": "supported",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://www.pubmed.gov/29571914/",
+   "note": "Adjusted accuracy: laser Doppler 0.97, pulse oximetry 0.97, cold 0.84, EPT 0.82, heat 0.72."
+  },
+  "S02-003": {
+   "status": "supported",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://whitecross.co.jp/pub-med/view/25312886",
+   "note": "Agreement 57 of 59 normal/reversible (96.6%) and 27 of 32 irreversible (84.4%), 95 teeth."
+  },
+  "S02-004": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "metadata",
+   "url": "https://scilit.com/publications/bfe71df8e6b8bf10f195866656b9cf10",
+   "note": "Reference found (Oral Surg Oral Med Oral Pathol 1963;16(7):846-871); no abstract online. The map gives pages 969-977, which may be a second part of the same paper; worth checking which part the finding comes from."
+  },
+  "S02-006": {
+   "status": "supported",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://scholars.uthscsa.edu/en/publications/effect-of-ibuprofen-on-masking-endodontic-diagnosis/",
+   "note": "42 patients; ibuprofen 800 mg masked palpation 40%, percussion 25%, cold 25% in vital teeth; no masking with placebo; less masking when nonvital teeth were included."
+  },
+  "S02-008": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "No abstract online (as noted in the worklog on Dec 15); finding follows Blicher."
+  },
+  "S02-012": {
+   "status": "supported",
+   "checked": "2026-12-16",
+   "source": "abstract",
+   "url": "https://scilit.com/publications/7a304352e84a2005dd10e684a038f928",
+   "note": "Laser Doppler told healthy incisors from nonvital or pulpectomised teeth and was reproducible; the authors call it a promising tool for pulp vitality after trauma (\"promising\", so \"can confirm\" is slightly stronger than the paper)."
+  },
+  "S02-019": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "Textbook scales (Miller, Glickman); nothing to check online."
+  },
+  "S04-006": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "Textbook chapter (Blicher ch 7); nothing to check online."
+  },
+  "S05-025": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "metadata",
+   "url": "https://www.scilit.com/publications/b4830d0fbddde373006629cdd97d15eb",
+   "note": "Reference confirmed (J Am Dent Assoc 1939;26(5):691-712), so this row could move from unconfirmed to web-verified. No abstract online for the four zones."
+  },
+  "S06-029": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "No abstract found online."
+  },
+  "S07-015": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "No abstract found online."
+  },
+  "S09-023": {
+   "status": "no_abstract",
+   "checked": "2026-12-16",
+   "source": "none",
+   "note": "No abstract found online."
+  }
+ }
+}
