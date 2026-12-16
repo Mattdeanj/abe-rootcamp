@@ -505,7 +505,7 @@ function vHome0(){
   else h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
   const blank=fresh0&&!nRead&&!seen&&!cd&&!tried.length; /* job 188: a brand-new account already has Start here and Today; skip the section plan and the all-zero course tiles */
-  h+='</div>'+intro+examPlan()+cotd()+(blank?'':coach(nextL===wkL&&wkL?wkL.id:null));
+  h+='</div>'+intro+examPlan()+cotd()+(blank?'':coach(revL?revL.id:nextL===wkL&&wkL?wkL.id:null));
   if(back){ h+='<a class="part cours" href="#progress"><h3>Your course so far</h3><p>'+nRead+' of '+L.length+' lessons read · '+mast+' of '+all.length+' cards mastered · '+cd+' of '+S.cases.length+' case drills · '+tried.length+' of '+XS.cases.length+' mock cases'+(tried.length?' (average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3)':'')+'</p><span class="soft">Section by section on Progress →</span></a>'; }
   else if(!blank){ h+='<h2>Your course</h2><div class="parts">';
   const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
@@ -609,11 +609,11 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-ct]'); if
 function coach(skipL){ if(!S.data.length)return ''; const by={};
   S.data.forEach(c=>{ const b=by[c.section]||(by[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
   const rk=spRank()[0], k=rk.k, pct=Math.round(100*by[k].sc/by[k].n);
-  const read=S.meta.lessons||{}, ls=S.lessons.filter(l=>l.section===k), L=ls.find(l=>!read[l.id])||ls[0];
+  const read=S.meta.lessons||{}, ls=S.lessons.filter(l=>l.section===k), exD=sett().exam?daysTo(sett().exam):null, lastWk=exD!=null&&exD>=0&&exD<=7, L=lastWk?ls.find(l=>read[l.id])||null:ls.find(l=>!read[l.id])||ls[0]; /* job 239: no new lessons in the last week */
   if(pct>=100&&rk.mock==null) return '<h2>Next: say it out loud</h2><div class="coach"><p>Every card is learned. Cards test recall; the exam tests whether you can use the studies on a case. Your mock scores will rank the sections once you have some.</p><ol><li><a href="#exam">Run a mock case</a> (25 min)</li><li><a href="#sprint">A section sprint</a> (15 min)</li><li><a href="#listen">Listen mode</a> to keep the names fresh (6 min)</li></ol></div>'; /* job 112: nothing left to drill on cards */
   const none=rk.mock==null&&Object.values(by).every(b=>!b.sc); // job 133: nothing started, so 'weakest' means nothing yet
   let h='<h2>'+(none?'Where to start':'Your weakest section')+'</h2><div class="coach"><p><b>'+k+'. '+esc(S.secs[k])+'</b> · '+(none?'section 1 of the 10 in the ABE format':rk.mock!=null?'mock average '+rk.mock.toFixed(1)+' of 3, cards '+pct+'% of the way to mastered':pct?pct+'% of the way to mastered':'not started yet')+'. '+(L&&L.id===skipL?'After the lesson in Today:':'A 20-minute plan:')+'</p><ol>';
-  if(L&&L.id!==skipL)h+='<li><a href="#lesson-'+esc(L.id)+'">Read “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
+  if(L&&L.id!==skipL)h+='<li><a href="#lesson-'+esc(L.id)+'">'+(lastWk?'Re-read':'Read')+' “'+esc(L.title)+'”</a> ('+L.minutes+' min)</li>';
   if(k===1&&XR.items.length)h+='<li><a href="#xray">Read 4 films in the radiograph drill</a> (6 min)</li>';
   h+='<li><button class="linkb" data-coach="rapid" data-k="'+k+'">Rapid fire on section '+k+'</button> (4 min)</li><li><button class="linkb" data-coach="quiz" data-k="'+k+'">Multiple-choice questions on section '+k+'</button> (8 min)</li>'+(rk.mock!=null?'<li><a href="#sprint">A section sprint on your weakest sections</a> (15 min)</li>':'')+'</ol></div>';
   return h; }
