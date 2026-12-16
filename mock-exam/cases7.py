@@ -232,7 +232,7 @@ def more7(Q,S):
  S(9,[Q("What is the prognosis?",["Guarded: resorption is common after severe intrusion"],["S09-017","S10-012"]),
       Q("What improves that prognosis?",["Timely repositioning and early RCT"],["S06-033","S06-038"])],
    "What would you tell him and his parents?"),
- S(10,[Q("How do you follow it up?",["2 weeks (splint), 4 weeks, 6-8 weeks, 6 months, 1 year, then yearly for 5 years"],["S10-011"]),
+ S(10,[Q("How do you follow it up?",["2 weeks, 4 weeks (splint off), 6-8 weeks, 4 months, 6 months, 1 year, then yearly for 5 years"],["S10-011"]),
        Q("What do you check?",["Percussion tone, mobility, sinus tract, resorption on films"],["S10-011","S10-012"])],
    "What would you do if resorption appeared at 6 months?")]})
  return C

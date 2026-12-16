@@ -1515,7 +1515,12 @@ function vPics(){ const all=pqAll(); if(!all.length)return FILES.pics.st==='ok'?
   else h+='<p style="margin-bottom:4px">'+clink(c)+' · '+esc(c.topic)+'</p><p>'+esc(c.finding)+'</p>'+(S.pics[id]?'<p class="note pqcap"><b>In the picture:</b> '+esc(picHook(id))+'</p>':'')+'<div class="act"><button class="btn grade g0" data-pq="miss">Missed it <small>1</small></button><button class="btn grade g2" data-pq="got">Got it <small>2</small></button></div>';
   return h+'</div>'; }
 function pqAct(a){ const R=PQ.run; if(a==='start'){pqStart();} else if(a==='start20'){ pqStart(); PQ.run.ids=PQ.run.ids.slice(0,20); } /* job 202: 265 pictures is a long sitting */ else if(a==='startmiss'){ pqStart(((S.meta.picq||{}).miss||[]).filter(id=>pqAll().includes(id))); } else if(a==='redo'){ pqStart(R.miss); } else if(a==='hint'){ if(R&&!R.shown)R.hint=true; } else if(a==='deck'){ goDeck('Missed pictures',R.miss,'cards'); PQ.run=null; return; } else if(!R||R.done)return; else if(a==='show')R.shown=true; else if(R.shown){ if(a==='miss')R.miss.push(R.ids[R.i]); if(R.i<R.ids.length-1){R.i++;R.shown=false;R.hint=false;pqPre(R);} else { R.done=true; const got=R.ids.length-R.miss.length, p=S.meta.picq||{}, full=R.ids.length===pqAll().length; S.meta.picq=full?{best:Math.max(p.of===R.ids.length?p.best||0:0,got),of:R.ids.length,last:got,miss:R.miss.slice()}:Object.assign({},p,{miss:((p.miss||[]).filter(id=>!R.ids.includes(id))).concat(R.miss)}); put('meta',S.meta); } }
-  render(); }
+  render(); pqSay(a); }
+/* job 230: say what changed, since render() replaces the view; keep the grade buttons on screen after the answer shows */
+function pqSay(a){ const R=PQ.run; if(!R||R.done||a==='deck')return; const c=S.data.find(x=>x.id===R.ids[R.i]); if(!c)return;
+  if(a==='show'){ announce('The answer: '+sayName(c)+'. '+c.finding); const g=document.querySelector('#view [data-pq="got"]'); if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest'}); }
+  else if(a==='hint')announce('Hint: '+secName(c.section)+'. '+topicHint(c));
+  else announce('Picture '+(R.i+1)+' of '+R.ids.length+'. Which study is this?'); }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-pq]'); if(t)pqAct(t.dataset.pq); });
 document.addEventListener('keydown',e=>{ if(S.tab!=='pics'||!PQ.run||PQ.run.done||dlg.open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return; if(e.key===' '&&!PQ.run.shown){e.preventDefault();pqAct('show');} else if((e.key==='h'||e.key==='H')&&!PQ.run.shown)pqAct('hint'); else if(PQ.run.shown&&e.key==='1')pqAct('miss'); else if(PQ.run.shown&&e.key==='2')pqAct('got'); });
 /* ---------- rapid fire ---------- */

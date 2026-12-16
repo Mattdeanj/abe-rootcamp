@@ -15232,7 +15232,7 @@
      {
       "q": "How do you follow it up?",
       "key": [
-       "2 weeks (splint), 4 weeks, 6-8 weeks, 6 months, 1 year, then yearly for 5 years"
+       "2 weeks, 4 weeks (splint off), 6-8 weeks, 4 months, 6 months, 1 year, then yearly for 5 years"
       ],
       "cites": [
        "S10-011"
@@ -15872,7 +15872,7 @@
      {
       "q": "What are the risks of the implant alternative?",
       "key": [
-       "Surgery, cost, peri-implantitis; implants and root-filled teeth had similar failure rates, and smoking raised implant failure"
+       "Surgery, cost, peri-implantitis; implants and root-filled teeth had similar failure rates, and smoking raised failure for both"
       ],
       "cites": [
        "S09-013"
@@ -16401,7 +16401,8 @@
     ],
     "followup": "What would you give for a spreading infection in this patient?",
     "fkey": [
-     "Amoxicillin",
+     "Not amoxicillin: she is allergic to penicillin",
+     "With a rash only (no anaphylaxis, angioedema or hives), the ADA 2019 chairside guide suggests cephalexin",
      "Drain the infection",
      "Antibiotics only for spreading or systemic signs"
     ],
@@ -17038,11 +17039,12 @@
       ]
      }
     ],
-    "followup": "What are Rud and Molven's four categories?",
+    "followup": "What are Rud, Andreasen and Jensen's four healing categories after surgery?",
     "fkey": [
      "Complete healing",
      "Incomplete healing (scar)",
-     "Uncertain and unsatisfactory healing"
+     "Uncertain healing",
+     "Unsatisfactory healing (failure)"
     ],
     "fcites": [
      "S10-009"

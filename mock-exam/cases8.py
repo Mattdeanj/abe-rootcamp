@@ -70,7 +70,7 @@ def more8(Q,S):
       Q("How does the periodontium heal after removing the fractured root?",["Inflammation from the fracture is removed with it"],["S09-021"])],
    "How would a Glickman class III furcation change the plan?"),
  S(8,[Q("What can go wrong?",["Fracture of the remaining root","Periodontal breakdown","Caries at the cut surface"],["S09-021"]),
-      Q("What are the risks of the implant alternative?",["Surgery, cost, peri-implantitis; implants and root-filled teeth had similar failure rates, and smoking raised implant failure"],["S09-013"])],
+      Q("What are the risks of the implant alternative?",["Surgery, cost, peri-implantitis; implants and root-filled teeth had similar failure rates, and smoking raised failure for both"],["S09-013"])],
    "What would make you choose extraction instead?"),
  S(9,[Q("What is the prognosis?",["Fair for the resected tooth with good restoration and hygiene","Implants and restored root-filled teeth have similar survival"],["S09-025","S09-012"]),
       Q("What matters most for long-term success?",["Restoration and periodontal maintenance"],["S09-022"])],
@@ -206,7 +206,7 @@ def more8(Q,S):
 "sections":[
  S(1,[Q("How do you read the film?",["Incomplete healing (scar): irregular, asymmetric radiolucency separate from the root end"],["S10-009"]),
       Q("Would a CBCT help?",["It may overcall failure: CBCT called every persisting radiolucency non-healed, though 42% were scar tissue on histology"],["S10-014"])],
-   "What are Rud and Molven's four categories?"),
+   "What are Rud, Andreasen and Jensen's four healing categories after surgery?"),
  S(2,[Q("What do the clinical findings tell you?",["No symptoms, no sinus tract, normal tests: clinically healthy"],["S10-003"]),
       Q("Is she healed?",["Healing and functional in Friedman & Mor terms: no symptoms, lesion smaller","Not healed radiographically yet; after surgery this may be incomplete healing (scar)"],["S10-003"])],
    "What would change your mind?"),
