@@ -44,7 +44,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 38. [x] Case bank doc: refresh "Cite:" lines in tabs for questions that gained cites in job 31 (m01 m02 m05 m06 m13 m16 m20 m23 m24).
 39. [x] Refresh the guide doc "How to use ABE Rootcamp" for the Dec 11 upgrade (Learn/Drill navigation, search, citation details, exam date, Listen, 23 lessons).
 41. [x] Map doc (Claude Doc e47c3313): the 17 citations added on Dec 11 appended to the section tables (rev 87).
-42. [ ] Real radiographs for the Radiograph drill: needs de-identified image files from Matt (each under 10 MB); case-presentation decks are too large to fetch.
+42. [ ] Real radiographs for the Radiograph drill: needs de-identified image files from Matt (each under 10 MB); case-presentation decks are too large to fetch. Support is built: once Matt sends a film, add it with `course-build/add_real_film.py` (README, Adding a real radiograph) and republish.
 40. [x] Link the 10 citations that no lesson, drill, film or mock case uses yet (`python3 course-build/validate.py --unused`).
 43. [x] QA pass on the Dec 11 overhaul: every route at desktop and 390px phone width, light and dark, with tts/dictation absent; fix layout, overflow and console errors found.
 44. [x] Mock cases m31-m36 (mock-exam/cases6.py): six uncovered topics (e.g. intentional replantation, autotransplantation in a teen, radiation-induced caries + RCT, C-shaped molar, sodium hypochlorite accident follow-up, cracked tooth with isolated probing on a vital tooth). Doc tab "Cases 31-36".

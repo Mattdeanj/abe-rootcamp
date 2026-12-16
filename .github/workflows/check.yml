@@ -26,6 +26,8 @@ jobs:
         run: node tests/rapid_names.js
       - name: Search ranking
         run: node tests/search.js
+      - name: Image assets
+        run: node tests/visuals.js
       - name: App smoke test
         run: |
           npm install --no-save playwright

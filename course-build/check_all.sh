@@ -15,6 +15,7 @@ after=$(sums)
 if [ "$before" != "$after" ]; then diff <(echo "$before") <(echo "$after") || true; echo "Build scripts do not reproduce the data files (listed above). Rebuild, then copy mock-exam/cases.json to citation-trainer/exam_cases.json if the case bank changed."; exit 1; fi
 node tests/rapid_names.js
 node tests/search.js
+node tests/visuals.js
 node tests/leaks.js
 node tests/smoke.js
 node tests/figure_contrast.js

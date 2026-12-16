@@ -652,14 +652,18 @@ function viewer(entries,svg,answer=false,cid='',quiz=false){
   const panes=images.map(([k,a])=>'<span data-pane="'+k+'"'+(k===pick?'':' hidden')+'>'+(a?art(a,'',hideAlt?qAlt:a.alt):svg)+'</span>').join('');
   return '<section class="reader" data-case-view="'+esc(cid)+'"><div class="xfilm"  role="button" tabindex="0" data-expand aria-haspopup="dialog" aria-label="Open full-screen viewer">'+panes+'</div>'+
     '<div class="tools">'+(images.length>1?controls:'')+'<button data-expand aria-label="Zoom: open the film full screen">Zoom</button></div>'+
-    '<div class="viewLabel">'+planeLabel(cid,pick)+'</div><div class="disclaimer">Illustration, not a real patient radiograph</div></section>';
+    '<div class="viewLabel">'+planeLabel(cid,pick)+'</div><div class="disclaimer">'+disclaim(pick)+'</div></section>';
+}
+/* Real radiographs (job 42): visuals.films[id].real is a de-identified patient film shown as its own layer */
+function disclaim(key){
+  return key==='Real film'?'De-identified patient radiograph, used for teaching':'Illustration, not a real patient '+(key==='Clinical'?'photo':'radiograph');
 }
 function selectLayer(box,key){
   if(box.dataset.caseView)caseViews.set(box.dataset.caseView,key);
   box.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==key);
   box.querySelectorAll('[data-layer]').forEach(p=>p.setAttribute('aria-pressed',p.dataset.layer===key));
   box.querySelector('.viewLabel').textContent=planeLabel(box.dataset.caseView,key);
-  box.querySelector('.disclaimer').textContent='Illustration, not a real patient '+(key==='Clinical'?'photo':'radiograph');
+  box.querySelector('.disclaimer').textContent=disclaim(key);
 }
 document.addEventListener('error',e=>{
   const img=e.target;
@@ -822,13 +826,13 @@ document.addEventListener('keydown',e=>{
 },true);
 function filmPicker(xm){
   return '<label class="picker">Radiograph drill <select id="filmPick" aria-label="All films">'+XR.items.map((f,i)=>
-    '<option value="'+i+'"'+(i===XR.i?' selected':'')+'>Film '+(i+1)+' / '+XR.items.length+' · '+esc(f.title)+(xm[f.id]===1?' ✓ Got it':xm[f.id]===0?' ↻ Missed':'')+'</option>').join('')+'</select></label>';
+    '<option value="'+i+'"'+(i===XR.i?' selected':'')+'>Film '+(i+1)+' / '+XR.items.length+' · '+esc(f.title)+(visuals.films?.[f.id]?.real?.src?' · real film':'')+(xm[f.id]===1?' ✓ Got it':xm[f.id]===0?' ↻ Missed':'')+'</option>').join('')+'</select></label>';
 }
 $('view').addEventListener('change',e=>{
   if(e.target.id==='filmPick'){XR.i=Number(e.target.value);XR.shown=false;render();$('filmPick').focus();}
 });
 function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[XR.i], xm=S.meta.xray||{};
-  const film=visuals.films?.[x.id],layers={PA:film};
+  const film=visuals.films?.[x.id],layers=film?.real?.src?{'Real film':film.real,PA:film}:{PA:film};
   if(XR.shown&&film?.key)layers.Findings={...film,src:film.key};
   let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown,'',true)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';

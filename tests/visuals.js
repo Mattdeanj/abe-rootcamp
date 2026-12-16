@@ -5,7 +5,7 @@ const data = name => JSON.parse(fs.readFileSync(path.join(root, name + '.json'),
 const v = data('visuals'), files = new Set();
 let bytes = 0;
 function check(src, entry) {
-  assert.match(src, /^img\/(brand|films|cases|lessons)\/[\w-]+\.(webp|svg|png)$/);
+  assert.match(src, /^img\/(brand|films|films\/real|cases|lessons)\/[\w-]+\.(webp|svg|png)$/);
   const file = path.join(root, src), size = fs.statSync(file).size;
   assert(size > 0 && size < 180000, src + ' must be under 180 KB');
   assert(!files.has(src), 'Duplicate asset '+src);
@@ -22,12 +22,22 @@ function check(src, entry) {
   bytes+=size;
   files.add(src);
 }
+// Real radiographs (job 42): de-identified webp under img/films/real/ with no EXIF or XMP metadata.
+function checkReal(r) {
+  assert(r.src && r.alt && r.w && r.h, 'real film needs src, alt, w and h');
+  assert.match(r.src, /^img\/films\/real\/x\d+\.webp$/);
+  check(r.src, r);
+  const buf = fs.readFileSync(path.join(root, r.src));
+  for (const chunk of ['EXIF', 'XMP ', 'ICCP'])
+    assert(buf.indexOf(chunk, 12) < 0, r.src + ' carries ' + chunk.trim() + ' metadata; re-add it with course-build/add_real_film.py');
+}
 function walk(entry) {
   if (typeof entry === 'string') return check(entry);
   if ('src' in entry) {
     assert(entry.alt && entry.w && entry.h, entry.src);
     check(entry.src,entry);
     if ('key' in entry) check(entry.key,entry);
+    if ('real' in entry) checkReal(entry.real);
   } else Object.values(entry).forEach(walk);
 }
 for (const x of data('xray')) assert(v.films[x.id]?.key, x.id);
