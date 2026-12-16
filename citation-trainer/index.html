@@ -1889,7 +1889,7 @@ async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(
     if(!R.stop)R.i+=R.back?-1:1; R.back=false; if(R.i<0)R.i=0; }
   if(!R.stop){ R.done=true; announce('Session done: '+R.ids.length+' citations heard.'); } if(LN.run===R&&S.tab==='listen')render(); }
 function lnStart(){ const pool=lnPool().map(c=>c.id); if(!pool.length)return; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-  lnStop(); const R={ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); lnLoop(R); }
+  lnStop(); const R={ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); const pb=document.querySelector('#view [data-ln="pause"]'); if(pb)pb.focus(); /* job 226: the Start button is gone, so focus lands on Pause, which stays through every step */ lnLoop(R); }
 function lnStop(){ const R=LN.run; if(R&&!R.done){ R.stop=true; if(XS.tts)try{XS.tts.stop();}catch(e){} } LN.run=null; }
 function lnDraw(){ if(S.tab==='listen')render(); }
 function vListen(){ const R=LN.run;
@@ -1923,10 +1923,10 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-ln]'); i
   else if(x==='drill'){ if(R)goDeck('Listen session',R.ids.slice()); }
   else if(x==='drillmiss'){ if(R)goDeck('Missed in Listen',R.ids.filter(id=>R.miss[id])); }
   else if(!R)return;
-  else if(x==='stop'){ const R=LN.run; if(R&&!R.done&&(R.i>0||Object.keys(R.miss||{}).length)){ const keep=R.ids.slice(0,R.i+1); lnStop(); LN.run={ids:keep,miss:Object.assign({},R.miss),i:keep.length-1,done:true}; } else lnStop(); render(); } /* job 206: stopping part-way still shows what you heard and missed */
-  else if(x==='pause'){ R.paused=!R.paused; if(XS.tts&&!R.mute)try{ R.paused?XS.tts.pause():XS.tts.resume(); }catch(err){} render(); }
+  else if(x==='stop'){ const R=LN.run; if(R&&!R.done&&(R.i>0||Object.keys(R.miss||{}).length)){ const keep=R.ids.slice(0,R.i+1); lnStop(); LN.run={ids:keep,miss:Object.assign({},R.miss),i:keep.length-1,done:true}; const nm=Object.keys(R.miss).length; announce('Stopped: '+keep.length+' heard'+(nm?', '+nm+' marked to drill.':'.')); } else { lnStop(); announce('Stopped.'); } render(); } /* job 206: stopping part-way still shows what you heard and missed */
+  else if(x==='pause'){ R.paused=!R.paused; if(XS.tts&&!R.mute)try{ R.paused?XS.tts.pause():XS.tts.resume(); }catch(err){} announce(R.paused?'Paused':'Resumed'); render(); }
   else if(x==='reveal'){ if(R.phase==='a')return; R.jump=true; R.skip=true; R.paused=false; if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} }
-  else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; render(); }
+  else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; announce(R.miss[id]?'Marked to drill':'Mark removed'); render(); }
   else if(x==='skip'||x==='back'){ if(x==='back')R.back=true; R.skip=true; if(R.paused){ R.paused=false; } if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} } });
 $('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else return; render(); });
 document.addEventListener('keydown',e=>{ const R=LN.run; if(S.tab!=='listen'||!R||R.done||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;

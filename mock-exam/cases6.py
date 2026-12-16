@@ -194,7 +194,7 @@ def more6(Q,S):
       Q("What does the pulpotomy evidence show long-term?",["About 83% success at 5 years in mature molars"],["S09-032"])],
    "How does the restoration over the pulpotomy affect the outcome?"),
  S(10,[Q("How do you follow it up?",["Review symptoms at 1 week; radiograph at 6 and 12 months"],["S10-004"]),
-       Q("What shows success after pulpotomy?",["No symptoms, normal tests on neighbours, no lesion"],["S10-003"])],
+       Q("What shows success after pulpotomy?",["No symptoms, normal percussion and palpation, no new lesion or widened PDL on the film"],["S10-003"])],
    "When would you convert the pulpotomy to RCT?")]})
 
  C.append({"id":"m36","title":"Immature premolar after a broken tubercle","teeth":"#29",

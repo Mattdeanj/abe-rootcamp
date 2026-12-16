@@ -132,7 +132,7 @@ def more5(Q,S):
  S(2,[Q("How do you tell a flare-up from a spreading infection?",["Localized swelling without fever or systemic signs is a flare-up/localized abscess","Spreading cellulitis, fever, trismus or malaise mean systemic involvement"],["S07-016","S07-029"]),
       Q("What else do you ask?",["Pain level, swelling progression, ability to swallow and open"],["S07-029"])],
    "What signs would make you send her to hospital?"),
- S(3,[Q("Does her allergy matter?",["Penicillin allergy: ask what happened; if antibiotics are needed, the ADA 2019 chairside guide lists cephalexin when there was no anaphylaxis, angioedema or hives, otherwise azithromycin or clindamycin"],["S07-016"]),
+ S(3,[Q("Does her allergy matter?",["Penicillin allergy with hives: if antibiotics are ever needed, the ADA 2019 chairside guide rules out cephalexin after anaphylaxis, angioedema or hives, so azithromycin or clindamycin"],["S07-016"]),
       Q("Does she need antibiotics now?",["No: localized swelling without systemic signs is treated by drainage and cleaning"],["S07-016","S07-017","S07-029"])],
    "What risk comes with clindamycin?"),
  S(4,[Q("What is your diagnosis?",["Acute apical abscess (flare-up) on #20","Previously initiated therapy; untreated lingual canal"],["S04-001","S08-001"]),

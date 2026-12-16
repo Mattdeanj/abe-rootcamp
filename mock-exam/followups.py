@@ -1225,7 +1225,7 @@ G = {
       "Still treat conservatively"], ["S03-007"]),
  10: (["Keep following it",
       "Lesions may take up to 4 years to heal",
-      "Avoid surgery if possible"], ["S10-004", "S03-007"]),
+      "Avoid surgery if possible"], ["S10-004", "S10-001", "S03-007"]),
 },
 "m40": {
  1: (["Swelling spreading to the neck, floor of the mouth or eye",
@@ -1256,7 +1256,7 @@ G = {
       "Poor hygiene raises the risk",
       "Regular dental care lowers it"], ["S03-018"]),
  10: (["Re-evaluate and drain again",
-      "Check that antibiotics are working",
+      "Spreading swelling now needs antibiotics: amoxicillin 500 mg three times daily, adding metronidazole if it does not improve",
       "Refer to hospital if it spreads"], ["S07-029"]),
 },
 "m41": {
