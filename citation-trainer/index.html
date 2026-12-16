@@ -1033,7 +1033,7 @@ function reviewChart(days){
   const tog=old?'<div class="rctog" role="group" aria-label="Chart range"><button class="chip'+(wk?'':' on')+'" data-rc="d" aria-pressed="'+!wk+'">14 days</button><button class="chip'+(wk?' on':'')+'" data-rc="w" aria-pressed="'+wk+'">12 weeks</button></div>':'';
   const txt=wk?(tot?tot+' card reviews in the last 12 weeks, on '+on+' days. Busiest week: '+best.n+', the week of '+best.d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.':'No card reviews in the last 12 weeks.')
     :(tot?tot+' card reviews in the last 14 days, on '+on+' of 14 days. Busiest: '+best.n+' on '+niceDay(best.key)+'.':'No card reviews in the last 14 days.');
-  return '<section class="chart" id="rchart"><div class="rchead"><h2>'+(wk?'Reviews per week':'Reviews per day')+'</h2>'+tog+'</div><p>'+txt+'</p><svg viewBox="0 0 336 148" role="img" aria-label="Card reviews per '+(wk?'week, last 12 weeks':'day, last 14 days')+': '+data.map(x=>long(x)+' '+x.n).join(', ')+'">'+bars+'<line x1="0" x2="336" y1="112.5" y2="112.5" stroke="var(--line)"/></svg></section>';
+  return '<section class="chart" id="rchart"><div class="rchead"><h2>'+(wk?'Reviews per week':'Reviews per day')+'</h2>'+tog+'</div><p>'+txt+'</p>'+(tot?'<svg viewBox="0 0 336 148" role="img" aria-label="Card reviews per '+(wk?'week, last 12 weeks':'day, last 14 days')+': '+data.map(x=>long(x)+' '+x.n).join(', ')+'">'+bars+'<line x1="0" x2="336" y1="112.5" y2="112.5" stroke="var(--line)"/></svg>':'')+'</section>';
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-rc]'); if(!b)return; RC.w=b.dataset.rc==='w'; const c=document.getElementById('rchart'); if(!c)return; c.outerHTML=reviewChart(S.meta.days||{}); const n=document.querySelector('#rchart [data-rc="'+b.dataset.rc+'"]'); n&&n.focus(); announce(RC.w?'Showing reviews per week, last 12 weeks':'Showing reviews per day, last 14 days'); });
 function vProgress(){
@@ -1052,8 +1052,10 @@ function vProgress(){
         (activity||'Practice recorded')+'<br>Review a citation card to start tracking mastery.</p><a class="btn main" href="#cards">Review cards</a></div>';
     }
   }
+  if(T.m+T.l>0){ const {due}=queue(), dk=Object.keys(days).filter(k=>days[k]&&days[k].n).sort(), last=dk[dk.length-1], gap=last?Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/DAY):0, per=Math.max(60,Math.ceil(due.length/7)), pile=due.length>80, n=pile?per:due.length; /* job 215: one line on what to do today, same numbers as Home */
+    h+='<div class="deckbar ptoday"><span><b>Today:</b> '+(due.length?(pile?'about '+per+' of your '+due.length+' due cards, roughly '+Math.max(1,Math.round(per/4))+' minutes. At that pace you are caught up in '+Math.ceil(due.length/per)+' days.':n+' card'+(n>1?'s':'')+' due, roughly '+Math.max(1,Math.round(n/4))+' minute'+(Math.round(n/4)>1?'s':'')+'.'):'no cards due. Work through the Study next plan below.')+(gap>=7?' Your last review was '+(gap>=14?Math.round(gap/7)+' weeks':gap+' days')+' ago.':'')+'</span>'+(due.length?'<a class="btn main" href="#cards">Review now</a>':'')+'</div>'; }
   h+='<p class="note">'+S.data.length+' citations × 3 directions = '+T.n+' cards. Practise by finding, study or situation.</p>';
-  h+='<div class="tot"><div><b>'+T.m+'</b><span>cards mastered (not due for 3+ weeks)</span></div><div><b>'+T.l+'</b><span>cards in progress</span></div><div><b>'+(T.n-T.m-T.l)+'</b><span>cards not seen yet</span></div><div><b>'+(n7?Math.round(100*c7/n7)+'%':'–')+'</b><span>recalled correctly, last 7 days ('+n7+' reviews)</span></div></div>';
+  h+='<div class="tot"><div><b>'+T.m+'</b><span>cards mastered (not due for 3+ weeks)</span></div><div><b>'+T.l+'</b><span>cards in progress</span></div><div><b>'+(T.n-T.m-T.l)+'</b><span>cards not seen yet</span></div><div><b>'+(n7?Math.round(100*c7/n7)+'%':'–')+'</b><span>'+(n7?'recalled correctly, last 7 days ('+n7+' review'+(n7>1?'s':'')+')':'no reviews in the last 7 days')+'</span></div></div>';
   if(T.m+T.l>0||Object.keys(S.meta.exams||{}).length)h+=coach().replace('<h2>Your weakest section</h2>','<h2>Study next</h2>');
   const read=S.meta.lessons||{}, ex=S.meta.exams||{}, bySec={}; Object.values(ex).forEach(v=>{ if(v&&v.secs)Object.keys(v.secs).forEach(k=>{ const b=bySec[k]||(bySec[k]={t:0,n:0}); b.t+=v.secs[k]; b.n++; }); });
   const sruns=[]; Object.values(ex).forEach(v=>(v&&v.hist||[]).forEach(r=>{ if(r.s)sruns.push(r); })); sruns.sort((a,b)=>a.t-b.t);
@@ -1386,8 +1388,11 @@ function exSubmit(pass){
   if(!pass&&!text){E.ans[E.qi]=null; if(box)box.focus(); return;}
   exGrade(E.qi); exSave();
   if(E.mode==='exam'&&E.items[E.qi].kind!=='p'){ exNext(); return; }
-  render(); }
-function exNext(){ const E=XS.ex; if(!E.ans[E.qi])return; if(E.qi+1<E.items.length){E.qi++; if(E.items[E.qi].sec>1)E.caseOpen=false;} else exFinish(); exSave(); render(); window.scrollTo(0,0); }
+  render(); exFocusAfter(); }
+/* job 216: after an answer, focus lands on the first scoring control (or Next) instead of the page body */
+function exFocusAfter(){ const y=document.querySelector('#view .xyours'), f=document.querySelector('#view .xgrade input, #view .xgrade button, #view [data-x="next"]'); if(f)f.focus({preventScroll:true}); if(y&&innerWidth>600)y.scrollIntoView({block:'start'}); }
+function exShowBox(){ const b=$('xans'); if(b&&document.activeElement===b&&innerWidth>600)b.scrollIntoView({block:'nearest'}); }
+function exNext(){ const E=XS.ex; if(!E.ans[E.qi])return; if(E.qi+1<E.items.length){E.qi++; if(E.items[E.qi].sec>1)E.caseOpen=false;} else exFinish(); exSave(); render(); window.scrollTo(0,0); exShowBox(); }
 function exFinish(){ const E=XS.ex; E.done=true; E.end=Date.now(); exStore(); if(XS.day)dayStore(); }
 function exScores(E){ const by={}; E.items.forEach((it,i)=>{ if(it.kind==='p')return; const A=E.ans[i]; if(!A||!A.grade)return; (by[it.sec]=by[it.sec]||[]).push(A.grade.score); });
   const secs={}; Object.keys(by).forEach(k=>secs[k]=by[k].reduce((a,b)=>a+b,0)/by[k].length);
@@ -1427,7 +1432,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
   if(t.dataset.xm){XS.mode=t.dataset.xm;render();return;}
   const x=t.dataset.x, E=XS.ex;
   if(x==='revall'){ const ds=[...document.querySelectorAll('#view details.xcase')], open=!ds.every(d=>d.open); ds.forEach(d=>d.open=open); t.textContent=open?'Close every answer':'Open every answer'; return; }
-  if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); }
+  if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); exShowBox(); }
   else if(x==='resume'){ try{XS.ex=JSON.parse(LSX.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
   else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render();} else {XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render();} }
   else if(x==='again'){ XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} render(); window.scrollTo(0,0); }
@@ -1469,7 +1474,7 @@ $('view').addEventListener('change',e=>{ if(e.target.id==='xvoice')XS.voice=e.ta
 $('view').addEventListener('toggle',e=>{ if(e.target.id==='xcase'&&XS.ex)XS.ex.caseOpen=e.target.open; },true);
 document.addEventListener('keydown',e=>{ if(S.tab!=='exam'||!XS.ex||XS.ex.done)return;
   if(e.target.id==='xans'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();exSubmit(false);}
-  else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.key==='Enter'&&XS.ex.ans[XS.ex.qi]){e.preventDefault();exNext();} });
+  else if(!e.target.closest('input,textarea,select,button,a,summary,[role=button],[tabindex]')&&e.key==='Enter'&&XS.ex.ans[XS.ex.qi]){e.preventDefault();exNext();} });
 setInterval(()=>{const sc=$('spclock'); if(sc&&SP.run&&!SP.run.done){const el=Date.now()-SP.run.start; sc.textContent=mmss(el); if(el>15*60000)sc.style.color='var(--gp)';}},1000);
 setInterval(()=>{const c=$('xclock'), E=XS.ex; if(!E||E.done)return; const el=Date.now()-E.start;
   const m=document.querySelector('#view .xclk'); if(m)m.textContent=mmss(E.day?30*60000-el:el);
