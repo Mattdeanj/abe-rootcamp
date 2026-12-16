@@ -24,7 +24,7 @@ add('S01-006','LOUD-LOW: a limited-field CBCT dose is a few to a few dozen micro
  cbct(150,180,1)+C(330,150,50,WHITE)+L(330,150,300,180,6)+t(270,220,'low',16)+t(392,220,'high',16)
  +''.join(film(270+i*14,250-i*8,60,44) for i in range(4))+label(380,320,'≈ a handful of PAs',14,MINT)+tag(130,62,'LOW',30))
 
-add('S01-007','12 RULES on the clipboard: the 2025 AAE/AAOMR update says limited-field CBCT only when exam and 2D films leave the question open, ALADAIP.',
+add('S01-007','12 RULES on the clipboard: the AAE/AAOMR update allows limited-field CBCT only when exam and 2D films leave the question open, ALADAIP.',
  'A clipboard of ticked rules labelled 12, with a small CBCT field of view circle and the word ALADAIP.',
  clipboard(60,80,170,230,6)+t(145,300,'12',26)+C(330,170,60,'none',5)+C(330,170,24,SKY,3)+label(330,265,'small FOV',15,MINT)+label(330,305,'ALADAIP',16,SUN)
  +tag(340,70,'12 RULES',26))
@@ -115,7 +115,7 @@ add('S02-007','FUSSY young tooth: immature teeth often ignore EPT because A-delt
  +C(225,120,4,INK,0)+C(255,120,4,INK,0)+P('M228 140 Q240 134 252 140','none',3)
  +bolt(110,150,0.9)+t(110,210,'EPT: …',15)+snow(380,150,20)+t(380,210,'cold: brr!',15)+tag(240,320,'FUSSY',26,rot=0))
 
-add('S02-008','LINES DOWN, pipes open: after trauma a vital tooth may not respond, because nerve conduction fails before blood flow. Call it vital until a radiolucency, sinus tract or abscess shows.',
+add('S02-008','LINES DOWN, pipes open: a traumatized vital tooth may not respond. Call it vital until a lesion, sinus tract or abscess shows.',
  'A tooth with a cut telephone wire on one side and a flowing red pipe on the other.',
  root1(240,70,1.1,WHITE,None)+P('M226 90 L226 260','none',6,' stroke-dasharray="10 8"')+P('M256 90 L256 260','none',8)+L(256,90,256,260,6,CORAL)
  +P('M120 150 Q170 130 190 150','none',4)+P('M120 170 L150 180 M150 160 L170 175','none',4)+label(110,210,'nerve: no reply',14,PINK)+label(380,200,'blood: flowing',14,MINT)

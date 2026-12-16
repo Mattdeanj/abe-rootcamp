@@ -82,7 +82,7 @@ add('S06-015','NOT CHILLED: warm vertical compaction heats gutta-percha and pack
  +L(240,10,240,118,8)+''.join(P(f'M{200+k*14} 60 Q{194+k*14} 40 {200+k*14} 20','none',3).replace(INK,CORAL) for k in range(3))
  +arrow(320,40,262,100,INK,5)+label(380,160,'3D fill',16,SUN)+tag(110,320,'NOT CHILLED',22))
 
-add('S06-016','A RAY OF hope on a ROPE: in a radiographic survey coronal restoration quality mattered as much as the root filling (91, 68, 44, 18% healthy).',
+add('S06-016','A RAY OF hope on a ROPE: the coronal restoration mattered as much as the root filling for periapical health.',
  'Four bars for root filling and restoration quality, tallest when both are good; a sun ray shines on the tooth with the good crown.',
  bars(70,290,[91,68,44,18],['both good','RF poor','crown poor','both poor'],[MINT,SKY,SUN,CORAL],h=170,bw=56,gap=34)
  +C(430,60,22,SUN,3)+L(410,80,330,110,4,SUN)+tag(110,52,'RAY',28))

@@ -14,7 +14,7 @@ add('S05-004','FABRIC shift: over time canal flora moves from facultative to obl
  ''.join(R(60+k*60,130,60,100,[SUN,SUN,PINK,CORAL,DARK,DARK][k],0,3) for k in range(6))+arrow(60,260,420,260)
  +t(100,290,'facultative',14)+t(380,290,'anaerobes',14)+t(240,320,'time · deeper toward apex',13)+tag(240,80,'FABRIC',26))
 
-add('S05-005','FIG DOOR: primary infections are mixed and anaerobic; persistent ones after treatment have fewer species, mostly Gram-positive like E. faecalis.',
+add('S05-005','FIG DOOR: primary infections are mixed and anaerobic; persistent ones have fewer species, mostly Gram-positive like E. faecalis.',
  'A door with a fig on it: before treatment a crowd of bugs, after treatment one tough purple bug.',
  R(200,80,90,220,'#b98b5c',8)+C(270,200,6,SUN,2)+C(245,130,20,'#6b3f6b',3)
  +bugs([(80,140),(120,130),(100,170),(140,180),(70,200),(120,220),(150,150)],10)+t(110,270,'before: many',14)
@@ -25,7 +25,7 @@ add('S05-006','BIOFILM CITY inside the root: intraradicular biofilms in most roo
  root1(200,40,1.3,WHITE,None)+''.join(R(188,90+k*30,24,24,[CORAL,SUN,PINK][k%3],3,2) for k in range(6))
  +lesion(200,285,18)+bug(240,300,7)+label(360,140,'inside: most roots',14,MINT)+label(360,290,'outside: ~6%',14,PINK)+tag(100,80,'CITY',26))
 
-add('S05-007','NEAR the cause of persistence: mostly bugs inside the canal; also extraradicular infection, true cysts, foreign bodies and cholesterol crystals.',
+add('S05-007','NEAR the cause of persistence: mostly bugs left in the canal; less often extraradicular infection, cysts or foreign bodies.',
  'A root tip lesion ringed by five small icons: bugs in the canal, a star-shaped actinomyces colony, a cyst balloon, a splinter and a crystal.',
  root1(240,40,1.0,WHITE,SKY)+bugs([(240,120),(240,160)],8)+lesion(240,235,24)
  +g(''.join(L(0,0,18*__import__('math').cos(k*1.05),18*__import__('math').sin(k*1.05),4,CORAL) for k in range(6)),110,240)

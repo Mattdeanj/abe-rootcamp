@@ -13,7 +13,7 @@ add('S01-020','ED in the LAND of real patients: in 32 root-filled teeth CBCT fou
  +root1(330,60,1.1,WHITE,None)+crack(328,60,334,250)
  +label(140,300,'sens 88%',16,MINT)+label(330,300,'spec 75%',16,PINK)+tag(400,46,'REAL',24))
 
-add('S01-021','CBCT GOGGLES change the view: with CBCT added the pulpal diagnosis changed in 19%, apical in 30%, etiology in 55% and the treatment plan in 49%.',
+add('S01-021','CBCT GOGGLES change the view: adding CBCT changed the apical diagnosis in 30% and the treatment plan in 49%.',
  'A pair of goggles above four bars: pulp 19, apical 30, cause 55, plan 49.',
  R(150,40,80,50,SKY,20)+R(250,40,80,50,SKY,20)+L(230,64,250,64,6)+L(150,64,120,56,6)+L(330,64,360,56,6)
  +bars(80,310,[19,30,55,49],['pulp','apical','cause','plan'],[PINK,SUN,CORAL,MINT],h=170,bw=56,gap=34)+tag(410,90,'GOGGLES',20))

@@ -3,13 +3,13 @@ M={}
 def add(i,hook,alt,body): M[i]=dict(hook=hook,alt=alt,svg=svg(body,alt))
 def jaw(x,y,w,h): return R(x,y,w,h,'#f3e3c3',22)
 
-add('S03-001','The castaway VOLLEYBALL guards only the highest risk: AHA 2007 keeps prophylaxis for prosthetic valves, prior IE, some congenital defects and transplant valvulopathy.',
+add('S03-001','The castaway VOLLEYBALL guards only the highest risk: prophylaxis for prosthetic valves, prior IE and some heart defects.',
  'A volleyball with a face sits beside a heart with a metal valve under a shield; ordinary hearts outside the shield get no pill.',
  C(110,190,60,WHITE)+P('M60 160 Q110 190 160 160 M70 230 Q110 200 150 230','none',3)+C(92,178,5,INK,0)+C(128,178,5,INK,0)+P('M96 206 Q110 214 124 206','none',3)
  +P('M260 110 L330 90 L400 110 L400 180 Q400 240 330 270 Q260 240 260 180 Z',MINT)+heart(330,170,1.2)+R(318,150,24,24,GREY,4,3)
  +label(330,310,'highest risk only',15,SUN)+tag(110,70,'VOLLEYBALL',22))
 
-add('S03-002','SOLO joint, no pill: the ADA 2015 guideline does not generally recommend antibiotics before dental work for prosthetic joints.',
+add('S03-002','SOLO joint, no pill: the ADA guideline does not generally recommend antibiotics before dental work for prosthetic joints.',
  'A hip replacement standing alone with a crossed-out pill beside it.',
  C(170,110,34,GREY)+R(158,140,24,150,GREY,8)+P('M140 300 L200 300 L190 320 L150 320 Z',GREY,3)
  +pill(330,170,1.2,CORAL,WHITE,-20)+nosign(330,170,64)+tag(240,62,'SOLO JOINT',26))
@@ -35,7 +35,7 @@ add('S03-006','LINK, not cause: an umbrella review tied apical periodontitis to 
  heart(140,170,1.6)+molar(340,90,0.8)+lesion(340,215,14)+P('M190 170 Q240 140 300 160','none',4,' stroke-dasharray="6 8"')
  +label(240,300,'association ≠ cause',16,SUN)+tag(240,62,'UMBRELLA',24))
 
-add('S03-007','RUG over the bone: AAOMS 2022 says MRONJ risk is low at osteoporosis doses, higher at cancer doses; choose root canal over extraction.',
+add('S03-007','RUG over the bone: AAOMS says MRONJ risk is low at osteoporosis doses, higher at cancer doses; choose root canal over extraction.',
  'A bone with a patch exposed; a tooth gets a root canal file while forceps are crossed out. Two pill bottles read low dose and high dose.',
  jaw(50,170,260,120)+P('M120 170 Q150 150 180 170 L170 200 Q150 210 130 200 Z','#f9f3e3',3)+molar(240,90,0.6)+L(240,40,240,130,5,TEAL)
  +g(L(0,0,30,60,6)+L(30,0,0,60,6),350,100)+nosign(365,130,40)
@@ -75,7 +75,7 @@ add('S03-014','Three CAUTION signs: short NSAID courses are fairly safe, but wat
  +P('M80 230 Q110 210 140 240 Q120 280 90 260 Z',PINK)+P('M230 210 Q260 220 250 250 Q240 290 220 260 Q200 230 230 210 Z',CORAL)+heart(370,240,0.9)
  +label(110,310,'GI',14)+label(240,310,'kidney',14)+label(370,310,'heart',14))
 
-add('S03-015','HAZ-ard check on anaesthetics: articaine and prilocaine paresthesia, methaemoglobinaemia with prilocaine or benzocaine, lower doses in liver disease.',
+add('S03-015','HAZ-ard check: paresthesia with articaine and prilocaine, methaemoglobinaemia with prilocaine, lower doses in liver disease.',
  'Local anaesthetic cartridges under a hazard sign, with a small liver and a blue-tinged face.',
  ''.join(R(80+k*50,150,36,130,WHITE,8)+R(80+k*50,150,36,20,[CORAL,SUN,SKY][k],6,3) for k in range(3))
  +P('M320 80 L390 200 L250 200 Z',SUN)+t(320,180,'!',48)+P('M290 250 Q330 230 380 250 Q360 290 310 290 Z','#a0522d')+t(335,320,'liver ↓ dose',14)
@@ -91,12 +91,12 @@ add('S03-017','The LITTLE book: the standard reference for managing medically co
  book(140,110,140,180,'#21786e','LITTLE')+P('M160 110 Q120 60 200 70 Q260 80 240 120','none',5)+C(240,124,10,GREY,3)
  +''.join(R(330,270-k*45,90,36,[MINT,SUN,PINK,CORAL][k],6,3)+t(375,295-k*45,'ASA '+['I','II','III','IV'][k],14) for k in range(4)))
 
-add('S03-018','BRUSH beats PILLS: AHA 2021 kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.',
+add('S03-018','BRUSH beats PILLS: the newest AHA statement kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.',
  'A toothbrush stands tall beside a pill marked CLINDA that is crossed out.',
  R(110,60,26,190,TEAL,10)+R(100,40,46,40,WHITE,6,3)+''.join(L(108+k*8,40,108+k*8,20,3) for k in range(5))
  +pill(320,170,1.3,CORAL,WHITE,-15,'CLINDA')+nosign(320,170,70)+label(240,310,'hygiene first',16,MINT)+tag(330,62,'BRUSH > PILL',22))
 
-add('S04-001','The DICTIONARY: the 2009 AAE consensus set the pulpal and periapical terms used on the exam.',
+add('S04-001','The DICTIONARY: the AAE consensus set the pulpal and periapical terms used on the exam.',
  'An open dictionary with entries reading normal, reversible, irreversible and necrosis.',
  P('M60 100 Q150 80 240 100 L240 300 Q150 280 60 300 Z',WHITE)+P('M240 100 Q330 80 420 100 L420 300 Q330 280 240 300 Z',WHITE)
  +''.join(t(150,140+k*36,w,15,w=700) for k,w in enumerate(['normal','reversible','irreversible','necrosis']))
@@ -107,7 +107,7 @@ add('S04-002','NEAR half granuloma: about half the lesions were granulomas, a th
  pie(160,190,100,[(0.5,TEAL),(0.35,CORAL),(0.15,SKY)])+label(360,130,'granuloma ~½',14,MINT)+label(360,180,'abscess ~⅓',14,PINK)+label(360,230,'cyst 15%',14,SKY)+t(360,270,'9% true · 6% pocket',13)
  +tag(380,62,'NEAR HALF',22))
 
-add('S04-004','ROOT DAMAGE? The 2017 workshop sorts endo-perio lesions by root damage first, then periodontitis status.',
+add('S04-004','ROOT DAMAGE? The world workshop sorts endo-perio lesions by root damage first, then periodontitis status.',
  'A signpost forks into root damage yes and root damage no, each with a small tooth.',
  L(240,120,240,320,8)+P('M240 130 L120 100 L110 125 L240 160 Z',CORAL)+P('M240 170 L370 140 L380 165 L240 200 Z',MINT)
  +t(160,124,'damage',14)+t(320,170,'no damage',14)+molar(90,200,0.5)+L(85,220,95,260,3,CORAL)+molar(400,200,0.5)

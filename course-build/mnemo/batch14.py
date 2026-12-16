@@ -52,19 +52,19 @@ add('S10-010','RUBY FAST: with a microscope and Super-EBA root-end fills about 9
  'A red gem beside a timeline: most healed by 7 months, 97% by 1 year.',
  P('M120 70 L180 110 L120 200 L60 110 Z',CORAL)+timeline(270,[(80,'0'),(300,'7 mo'),(420,'1 yr')])+label(300,220,'most',14,SUN)+label(420,180,'~97%',16,MINT)+tag(330,70,'RUBY FAST',22))
 
-add('S10-011','The RECALL TRAIN after trauma: injury-specific checks at about 2 weeks, 4 weeks, 6–8 weeks, 4 months, 6 months, 1 year, then yearly up to 5 years.',
+add('S10-011','The RECALL TRAIN after trauma: checks at about 2 and 4 weeks, then months, 1 year, and yearly up to 5 years.',
  'A train track with stations labelled 2 wk, 4 wk, 6-8 wk, 4 mo, 6 mo, 1 yr and yearly to 5 yrs.',
  L(30,200,450,200,6)+''.join(L(40+k*30,190,40+k*30,210,3) for k in range(14))
  +''.join(C(x,200,10,SUN,3)+t(x,170 if k%2 else 240,lab,12) for k,(x,lab) in enumerate([(50,'2 wk'),(110,'4 wk'),(170,'6–8 wk'),(230,'4 mo'),(290,'6 mo'),(350,'1 yr'),(430,'→ 5 yrs')]))
  +tag(240,70,'RECALL TRAIN',22,rot=0))
 
-add('S10-012','A METAL RING: replacement resorption is often heard (high percussion tone) before it shows on film; inflammatory resorption shows within weeks to months.',
+add('S10-012','A METAL RING: replacement resorption is often heard (high percussion tone) before it shows on a film.',
  'A mirror handle taps a tooth that rings like a bell, with sound lines; a film beside it still looks normal.',
  root1(160,70,1.2,WHITE,PINK)+L(260,60,190,110,6)+R(250,40,40,30,GREY,6,3)
  +''.join(P(f'M{100-k*14} 110 Q{88-k*14} 140 {100-k*14} 170','none',3) for k in range(3))
  +film(320,120,110,120)+root1(375,135,0.5,'#9aa5b1',None)+t(375,270,'film: normal',13)+tag(110,320,'METAL RING',22,rot=0))
 
-add('S10-013','LONGER WATCH, 2026: the newest trauma guidelines expand injury-specific follow-up, building on the 2020 recall schedule.',
+add('S10-013','LONGER WATCH: the newest trauma guidelines expand injury-specific follow-up beyond the older recall schedule.',
  'A pair of binoculars over a longer timeline running from 2020 to now.',
  C(190,140,44,SKY)+C(290,140,44,SKY)+R(225,120,30,30,DARK,6,3)+timeline(270,[(80,'2020'),(420,'now +')],SUN)+tag(240,50,'LONGER WATCH',22,rot=0))
 

@@ -30,7 +30,7 @@
   "f": "mn"
  },
  "S01-007": {
-  "t": "12 RULES on the clipboard: the 2025 AAE/AAOMR update says limited-field CBCT only when exam and 2D films leave the question open, ALADAIP.",
+  "t": "12 RULES on the clipboard: the AAE/AAOMR update allows limited-field CBCT only when exam and 2D films leave the question open, ALADAIP.",
   "alt": "A clipboard of ticked rules labelled 12, with a small CBCT field of view circle and the word ALADAIP.",
   "f": "mn"
  },
@@ -100,7 +100,7 @@
   "f": "mn"
  },
  "S01-021": {
-  "t": "CBCT GOGGLES change the view: with CBCT added the pulpal diagnosis changed in 19%, apical in 30%, etiology in 55% and the treatment plan in 49%.",
+  "t": "CBCT GOGGLES change the view: adding CBCT changed the apical diagnosis in 30% and the treatment plan in 49%.",
   "alt": "A pair of goggles above four bars: pulp 19, apical 30, cause 55, plan 49.",
   "f": "mn"
  },
@@ -140,7 +140,7 @@
   "f": "mn"
  },
  "S02-008": {
-  "t": "LINES DOWN, pipes open: after trauma a vital tooth may not respond, because nerve conduction fails before blood flow. Call it vital until a radiolucency, sinus tract or abscess shows.",
+  "t": "LINES DOWN, pipes open: a traumatized vital tooth may not respond. Call it vital until a lesion, sinus tract or abscess shows.",
   "alt": "A tooth with a cut telephone wire on one side and a flowing red pipe on the other.",
   "f": "mn"
  },
@@ -205,17 +205,17 @@
   "f": "mn"
  },
  "S02-021": {
-  "t": "Keep up with the JONESES: go big. Refrigerant on a large #2 cotton pellet cooled the tooth more than a small pellet, a swab or a cotton roll.",
+  "t": "Keep up with the JONESES: go big. Refrigerant on a large #2 cotton pellet cooled the tooth more than smaller carriers.",
   "alt": "A big fluffy cotton pellet frosted with snowflakes sits on a tooth next to a deep-blue thermometer; a small swab beside a second tooth barely cools its thermometer.",
   "f": "mn"
  },
  "S03-001": {
-  "t": "The castaway VOLLEYBALL guards only the highest risk: AHA 2007 keeps prophylaxis for prosthetic valves, prior IE, some congenital defects and transplant valvulopathy.",
+  "t": "The castaway VOLLEYBALL guards only the highest risk: prophylaxis for prosthetic valves, prior IE and some heart defects.",
   "alt": "A volleyball with a face sits beside a heart with a metal valve under a shield; ordinary hearts outside the shield get no pill.",
   "f": "mn"
  },
  "S03-002": {
-  "t": "SOLO joint, no pill: the ADA 2015 guideline does not generally recommend antibiotics before dental work for prosthetic joints.",
+  "t": "SOLO joint, no pill: the ADA guideline does not generally recommend antibiotics before dental work for prosthetic joints.",
   "alt": "A hip replacement standing alone with a crossed-out pill beside it.",
   "f": "mn"
  },
@@ -240,7 +240,7 @@
   "f": "mn"
  },
  "S03-007": {
-  "t": "RUG over the bone: AAOMS 2022 says MRONJ risk is low at osteoporosis doses, higher at cancer doses; choose root canal over extraction.",
+  "t": "RUG over the bone: AAOMS says MRONJ risk is low at osteoporosis doses, higher at cancer doses; choose root canal over extraction.",
   "alt": "A bone with a patch exposed; a tooth gets a root canal file while forceps are crossed out. Two pill bottles read low dose and high dose.",
   "f": "mn"
  },
@@ -280,7 +280,7 @@
   "f": "mn"
  },
  "S03-015": {
-  "t": "HAZ-ard check on anaesthetics: articaine and prilocaine paresthesia, methaemoglobinaemia with prilocaine or benzocaine, lower doses in liver disease.",
+  "t": "HAZ-ard check: paresthesia with articaine and prilocaine, methaemoglobinaemia with prilocaine, lower doses in liver disease.",
   "alt": "Local anaesthetic cartridges under a hazard sign, with a small liver and a blue-tinged face.",
   "f": "mn"
  },
@@ -295,12 +295,12 @@
   "f": "mn"
  },
  "S03-018": {
-  "t": "BRUSH beats PILLS: AHA 2021 kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.",
+  "t": "BRUSH beats PILLS: the newest AHA statement kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.",
   "alt": "A toothbrush stands tall beside a pill marked CLINDA that is crossed out.",
   "f": "mn"
  },
  "S04-001": {
-  "t": "The DICTIONARY: the 2009 AAE consensus set the pulpal and periapical terms used on the exam.",
+  "t": "The DICTIONARY: the AAE consensus set the pulpal and periapical terms used on the exam.",
   "alt": "An open dictionary with entries reading normal, reversible, irreversible and necrosis.",
   "f": "mn"
  },
@@ -315,7 +315,7 @@
   "f": "mn"
  },
  "S04-004": {
-  "t": "ROOT DAMAGE? The 2017 workshop sorts endo-perio lesions by root damage first, then periodontitis status.",
+  "t": "ROOT DAMAGE? The world workshop sorts endo-perio lesions by root damage first, then periodontitis status.",
   "alt": "A signpost forks into root damage yes and root damage no, each with a small tooth.",
   "f": "mn"
  },
@@ -415,7 +415,7 @@
   "f": "mn"
  },
  "S05-005": {
-  "t": "FIG DOOR: primary infections are mixed and anaerobic; persistent ones after treatment have fewer species, mostly Gram-positive like E. faecalis.",
+  "t": "FIG DOOR: primary infections are mixed and anaerobic; persistent ones have fewer species, mostly Gram-positive like E. faecalis.",
   "alt": "A door with a fig on it: before treatment a crowd of bugs, after treatment one tough purple bug.",
   "f": "mn"
  },
@@ -425,7 +425,7 @@
   "f": "mn"
  },
  "S05-007": {
-  "t": "NEAR the cause of persistence: mostly bugs inside the canal; also extraradicular infection, true cysts, foreign bodies and cholesterol crystals.",
+  "t": "NEAR the cause of persistence: mostly bugs left in the canal; less often extraradicular infection, cysts or foreign bodies.",
   "alt": "A root tip lesion ringed by five small icons: bugs in the canal, a star-shaped actinomyces colony, a cyst balloon, a splinter and a crystal.",
   "f": "mn"
  },
@@ -520,7 +520,7 @@
   "f": "mn"
  },
  "S05-026": {
-  "t": "It GOES DEEP: after replantation, surface resorption that exposes dentinal tubules lets bacteria from a necrotic, infected pulp reach the PDL, and the resorption turns inflammatory.",
+  "t": "It GOES DEEP: once surface resorption opens the tubules, bacteria from an infected pulp reach the PDL and resorption turns inflammatory.",
   "alt": "A root in cross-section: the cementum has a small bite; tubules run from the infected pulp with bugs to the bite, which grows into a large inflamed crater.",
   "f": "mn"
  },
@@ -600,7 +600,7 @@
   "f": "mn"
  },
  "S06-016": {
-  "t": "A RAY OF hope on a ROPE: in a radiographic survey coronal restoration quality mattered as much as the root filling (91, 68, 44, 18% healthy).",
+  "t": "A RAY OF hope on a ROPE: the coronal restoration mattered as much as the root filling for periapical health.",
   "alt": "Four bars for root filling and restoration quality, tallest when both are good; a sun ray shines on the tooth with the good crown.",
   "f": "mn"
  },
@@ -675,7 +675,7 @@
   "f": "mn"
  },
  "S06-031": {
-  "t": "HIGHER class, lower success: topical trichloroacetic acid, curettage and glass ionomer worked for class 1–2 invasive resorption, less for 3, rarely 4.",
+  "t": "HIGHER class, lower success: acid, curettage and glass ionomer worked for class 1–2 cervical resorption, less for 3, rarely 4.",
   "alt": "A staircase of four steps going down from class 1 to class 4, with a smiling tooth at the top and a sad tooth at the bottom.",
   "f": "mn"
  },
@@ -700,17 +700,17 @@
   "f": "mn"
  },
  "S06-036": {
-  "t": "DUNK the S3: the first GRADE-based S3 endodontic guideline grades recommendations from diagnosis to surgery, including pulpotomy for symptomatic vital teeth.",
+  "t": "DUNK the S3: the first GRADE-based endodontic guideline, from diagnosis to surgery, includes pulpotomy for symptomatic vital teeth.",
   "alt": "A book labelled S3 is dunked through a basketball hoop; graded stars appear beside it.",
   "f": "mn"
  },
  "S06-037": {
-  "t": "DUNK only the soft stuff: in deep caries remove caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate, mature teeth too.",
+  "t": "DUNK only the soft stuff: remove deep caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate.",
   "alt": "A molar with a deep cavity: the leathery caries next to the pulp is left in place under a grey calcium silicate layer.",
   "f": "mn"
  },
  "S06-038": {
-  "t": "NEW PLAYBOOK, 2026: revised trauma guidelines adapt the 2020 international protocols for endodontists, with longer follow-up and CBCT when indicated.",
+  "t": "NEW PLAYBOOK: the AAE trauma guidelines adapt the international protocols for endodontists, with longer follow-up and CBCT when needed.",
   "alt": "An open playbook with a tooth, a calendar and a CBCT scanner drawn on its pages, labelled revised.",
   "f": "mn"
  },
@@ -720,7 +720,7 @@
   "f": "mn"
  },
  "S06-040": {
-  "t": "CUSHY result, soft evidence: coronal pulpotomy in mature teeth with irreversible pulpitis succeeded over 90% at 12 months, but evidence quality was low.",
+  "t": "CUSHY result, soft evidence: pulpotomy in mature teeth with irreversible pulpitis succeeded over 90% at 12 months; low-quality evidence.",
   "alt": "A molar resting on a soft cushion with >90% above it, and a wobbly, low-quality evidence block beside it.",
   "f": "mn"
  },
@@ -730,22 +730,22 @@
   "f": "mn"
  },
  "S06-042": {
-  "t": "A CASTLE consensus: expert position on endodontic care of traumatised permanent teeth, pulp preservation and when to start RCT; builds on the 2020 guidelines.",
+  "t": "A CASTLE consensus: the ESE position on endodontics after trauma covers keeping the pulp and when to start RCT.",
   "alt": "A castle made of a front tooth, with a flag, guarding a living pink pulp inside.",
   "f": "mn"
  },
  "S06-043": {
-  "t": "CONNECT the dots: a printed guide template found calcified canals faster and with less tooth loss than freehand access, whatever the operator.",
+  "t": "CONNECT the dots: a printed guide found calcified canals faster and with less tooth loss than freehand access.",
   "alt": "A 3D-printed template with a sleeve sits on a front tooth; a dotted line connects the sleeve straight to a hidden canal.",
   "f": "mn"
  },
  "S06-044": {
-  "t": "THE RECIPE for regeneration: visit 1, gentle 1.5% hypochlorite and a low-dose paste or calcium hydroxide for 1–4 weeks; visit 2, EDTA, bleeding, a collagen matrix and a calcium silicate cap.",
+  "t": "THE RECIPE: visit 1, 1.5% hypochlorite and a medicament; visit 2, EDTA, bleeding, a matrix and a calcium silicate cap.",
   "alt": "A recipe card with two steps: visit 1 bottle and paste; visit 2 blood drop and cap.",
   "f": "mn"
  },
  "S06-045": {
-  "t": "TA-DA, both 93%: Biodentine full pulpotomy matched RCT at one year in molars with irreversible pulpitis, with less pain and happier patients.",
+  "t": "TA-DA, both 93%: Biodentine full pulpotomy matched RCT at one year in irreversible pulpitis, with less pain.",
   "alt": "Two molars both labelled 93%: the pulpotomy one smiling with a magic wand and sparkles, the RCT one calm.",
   "f": "mn"
  },
@@ -775,7 +775,7 @@
   "f": "mn"
  },
  "S06-051": {
-  "t": "LEAF and root: in a 2024 meta-analysis pulpotomy for irreversible pulpitis had 92.9% clinical but 78.5% radiographic success beyond 24 months.",
+  "t": "LEAF and root: pulpotomy for irreversible pulpitis had 92.9% clinical but 78.5% radiographic success beyond 24 months.",
   "alt": "Two leaves on a stem: a big green leaf labelled clinical 93 and a smaller one labelled X-ray 79.",
   "f": "mn"
  },
@@ -825,7 +825,7 @@
   "f": "mn"
  },
  "S07-008": {
-  "t": "HOT TOOTH, cold block: the inferior alveolar block often fails in irreversible pulpitis (roughly 20–60% success), so plan supplemental injections.",
+  "t": "HOT TOOTH, cold block: the IANB often fails in irreversible pulpitis (roughly 20–60% success), so plan supplemental injections.",
   "alt": "A red hot molar with flames; a syringe beside it and a gauge showing only 20 to 60 percent.",
   "f": "mn"
  },
@@ -865,7 +865,7 @@
   "f": "mn"
  },
  "S07-016": {
-  "t": "LOCKED cabinet: antibiotics are not for pulpitis, apical periodontitis or a localised abscess; keep them for spreading or systemic infection.",
+  "t": "LOCKED cabinet: no antibiotics for pulpitis, apical periodontitis or a localised abscess; only for spreading or systemic infection.",
   "alt": "A cabinet with antibiotic bottles locked with a padlock; a key labelled spreading or systemic.",
   "f": "mn"
  },
@@ -925,12 +925,12 @@
   "f": "mn"
  },
  "S07-028": {
-  "t": "SECURE the rules: antibiotics are not for pulpitis, apical periodontitis or localised abscess; only as an adjunct for spreading infection, systemic signs, avulsion or the immunocompromised.",
+  "t": "SECURE the rules: antibiotics only as an adjunct for spreading or systemic infection, avulsion or the immunocompromised.",
   "alt": "A shield guards an antibiotic bottle; a short list beside it: spreading, systemic, avulsion, immune.",
   "f": "mn"
  },
  "S07-029": {
-  "t": "AMOX FIRST, and only when it spreads: no antibiotics for pulpitis, symptomatic apical periodontitis or a drained localised abscess; first line amoxicillin.",
+  "t": "AMOX FIRST, and only when it spreads: no antibiotics for pulpitis or a drained local abscess; first line is amoxicillin.",
   "alt": "A podium with amoxicillin on the top step; a spreading-swelling face beside it.",
   "f": "mn"
  },
@@ -1025,7 +1025,7 @@
   "f": "mn"
  },
  "S08-012": {
-  "t": "BLEACH BURST: hypochlorite extrusion gives sudden severe pain, swelling and bruising; support, analgesics, cold then warm compresses, antibiotics if infection risk.",
+  "t": "BLEACH BURST: hypochlorite extrusion means sudden pain, swelling and bruising; support, analgesics, cold then warm compresses.",
   "alt": "A swollen bruised cheek with a lightning bolt; an ice pack, then a warm pack, shown with an arrow.",
   "f": "mn"
  },
@@ -1070,7 +1070,7 @@
   "f": "mn"
  },
  "S09-001": {
-  "t": "FOUR GEARS of success: initial RCT succeeded about 83% (strict) to 89% (loose); the gears are pre-op lesion, patency, extent of fill and coronal restoration.",
+  "t": "FOUR GEARS: initial RCT succeeded 83–89%; the gears are pre-op lesion, patency, extent of fill and coronal restoration.",
   "alt": "Four meshing gears labelled lesion, patency, fill and crown; a badge reads 83 to 89%.",
   "f": "mn"
  },
@@ -1080,12 +1080,12 @@
   "f": "mn"
  },
  "S09-003": {
-  "t": "STAY 95: four-year survival after primary or secondary RCT was about 95%; loss came with pre-op pain, cracks, no contacts on both sides, and no crown.",
+  "t": "STAY 95: about 95% of root-filled teeth survived 4 years; loss came with pre-op pain, cracks, missing contacts and no crown.",
   "alt": "A tooth standing proud with 95%, next to a list of four risks: pain, crack, no contacts, no crown.",
   "f": "mn"
  },
  "S09-004": {
-  "t": "The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots, mid-treatment complications and lateral compaction.",
+  "t": "The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots or complications.",
   "alt": "A car carrying a tooth, with gauges 86% healed and 95% functional.",
   "f": "mn"
  },
@@ -1095,7 +1095,7 @@
   "f": "mn"
  },
  "S09-006": {
-  "t": "The BARON's surgery: apical surgery healed 74%, functional 94%; better over age 45, with a smaller crypt and an inadequate prior root filling.",
+  "t": "The BARON's surgery: apical surgery healed 74%, functional 94%; better over 45, with a smaller crypt or a poor prior filling.",
   "alt": "A man in a top hat and monocle beside badges 74% healed and 94% functional.",
   "f": "mn"
  },
@@ -1135,7 +1135,7 @@
   "f": "mn"
  },
  "S09-014": {
-  "t": "A TAN that lasts 2 years: about 85% of cracked teeth with pulpitis survived 2 years after RCT; terminal tooth, several cracks and deep pockets lowered it.",
+  "t": "A TAN that lasts 2 years: about 85% of cracked teeth with pulpitis survived 2 years after RCT; terminal teeth did worse.",
   "alt": "A cracked molar wearing sunglasses under a sun; badge 85% at 2 years.",
   "f": "mn"
  },
@@ -1150,7 +1150,7 @@
   "f": "mn"
  },
  "S09-017": {
-  "t": "INTRUSION is worst: pulp necrosis risk climbs with injury severity, from concussion (lowest) to intrusion (highest), and is higher in mature teeth.",
+  "t": "INTRUSION is worst: pulp necrosis risk climbs with injury severity, from concussion to intrusion, and is higher in mature teeth.",
   "alt": "A thermometer-like scale from concussion at the bottom to intrusion at the top.",
   "f": "mn"
  },
@@ -1195,12 +1195,12 @@
   "f": "mn"
  },
  "S09-026": {
-  "t": "CLEAN CULTURE pays: teeth with apical periodontitis healed 94% when the canal culture was negative at filling, only 68% when bacteria remained.",
+  "t": "CLEAN CULTURE pays: lesions healed 94% when the canal culture was negative at filling, only 68% when bacteria remained.",
   "alt": "Two petri dishes: an empty one over a tall 94% bar and one with bugs over a 68% bar.",
   "f": "mn"
  },
  "S09-027": {
-  "t": "ECR PATROL, 2026: survival 95% at 1 year, about 86% at 5; internal repair and lesions over 180° did worse.",
+  "t": "ECR PATROL: survival 95% at 1 year, about 86% at 5; internal repair and lesions over 180° did worse.",
   "alt": "A line falling from 95% at year 1 to 86% at year 5, with a warning on lesions over 180 degrees.",
   "f": "mn"
  },
@@ -1225,7 +1225,7 @@
   "f": "mn"
  },
  "S09-032": {
-  "t": "A RAMEN bowl at 5 years: complete and partial pulpotomy in molars with symptomatic irreversible pulpitis succeeded 83% overall, no real difference.",
+  "t": "A RAMEN bowl at 5 years: complete and partial pulpotomy for symptomatic irreversible pulpitis both succeeded, 83% overall.",
   "alt": "A noodle bowl with two chopsticks labelled complete and partial; 83% at 5 years.",
   "f": "mn"
  },
@@ -1250,7 +1250,7 @@
   "f": "mn"
  },
  "S09-037": {
-  "t": "A WIDE DOOR keeps the pulp alive: after intrusion, a foramen of 1.2 mm or more kept the pulp far more often than 0.7 mm or less; after extrusion, over about 1.5 mm helps; the narrower the foramen, the worse.",
+  "t": "A WIDE DOOR keeps the pulp alive: after intrusion a foramen of 1.2 mm or more did far better than 0.7 mm or less.",
   "alt": "Two roots: one with a wide-open apex like a big doorway and a smiling pink pulp, one with a narrow apex and a grey dead pulp.",
   "f": "mn"
  },
@@ -1305,17 +1305,17 @@
   "f": "mn"
  },
  "S10-011": {
-  "t": "The RECALL TRAIN after trauma: injury-specific checks at about 2 weeks, 4 weeks, 6–8 weeks, 4 months, 6 months, 1 year, then yearly up to 5 years.",
+  "t": "The RECALL TRAIN after trauma: checks at about 2 and 4 weeks, then months, 1 year, and yearly up to 5 years.",
   "alt": "A train track with stations labelled 2 wk, 4 wk, 6-8 wk, 4 mo, 6 mo, 1 yr and yearly to 5 yrs.",
   "f": "mn"
  },
  "S10-012": {
-  "t": "A METAL RING: replacement resorption is often heard (high percussion tone) before it shows on film; inflammatory resorption shows within weeks to months.",
+  "t": "A METAL RING: replacement resorption is often heard (high percussion tone) before it shows on a film.",
   "alt": "A mirror handle taps a tooth that rings like a bell, with sound lines; a film beside it still looks normal.",
   "f": "mn"
  },
  "S10-013": {
-  "t": "LONGER WATCH, 2026: the newest trauma guidelines expand injury-specific follow-up, building on the 2020 recall schedule.",
+  "t": "LONGER WATCH: the newest trauma guidelines expand injury-specific follow-up beyond the older recall schedule.",
   "alt": "A pair of binoculars over a longer timeline running from 2020 to now.",
   "f": "mn"
  },

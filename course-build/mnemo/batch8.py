@@ -41,7 +41,7 @@ add('S06-030','TIGHT LID: as a root-end filling, MTA leaked less dye than amalga
   for x,lab,f in [(90,'amalgam',GREY),(190,'IRM',WHITE),(290,'EBA',SUN),(390,'MTA',MINT)])
  +tag(240,46,'TIGHT LID',24,rot=0))
 
-add('S06-031','HIGHER class, lower success: topical trichloroacetic acid, curettage and glass ionomer worked for class 1–2 invasive resorption, less for 3, rarely 4.',
+add('S06-031','HIGHER class, lower success: acid, curettage and glass ionomer worked for class 1–2 cervical resorption, less for 3, rarely 4.',
  'A staircase of four steps going down from class 1 to class 4, with a smiling tooth at the top and a sad tooth at the bottom.',
  ''.join(R(60+k*90,90+k*50,90,260-(90+k*50),[MINT,MINT,SUN,CORAL][k],4)+t(105+k*90,(120+k*50) if k<3 else 290,f'class {k+1}',14) for k in range(4))
  +molar(105,30,0.45,face='happy')+molar(448,250,0.4,face='sad')+label(380,60,'TCA + curette + GI',13,WHITE)+tag(220,40,'HIGHER',24))
@@ -71,18 +71,18 @@ add('S06-035','MICRO SET: microsurgery with a microscope and ultrasonic tips hea
  g(R(-20,-90,40,100,GREY,8)+C(0,-100,26,SKY,4)+R(-50,10,100,18,DARK,4)+L(0,28,0,70,6)+R(-40,70,80,14,DARK,4),110,190)
  +bars(230,290,[94,59],['micro','traditional'],[MINT,CORAL],h=180,bw=70,gap=50)+tag(380,46,'MICRO SET',22))
 
-add('S06-036','DUNK the S3: the first GRADE-based S3 endodontic guideline grades recommendations from diagnosis to surgery, including pulpotomy for symptomatic vital teeth.',
+add('S06-036','DUNK the S3: the first GRADE-based endodontic guideline, from diagnosis to surgery, includes pulpotomy for symptomatic vital teeth.',
  'A book labelled S3 is dunked through a basketball hoop; graded stars appear beside it.',
  R(260,70,140,10,CORAL,4,3)+''.join(L(270+k*24,80,280+k*20,150,3) for k in range(6))+R(300,30,10,40,GREY,2,3)
  +book(260,140,110,140,'#21786e','S3')+''.join(t(100,130+k*50,'★'*(3-k),28,SUN) for k in range(3))+tag(110,320,'DUNK',28,rot=0))
 
-add('S06-037','DUNK only the soft stuff: in deep caries remove caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate, mature teeth too.',
+add('S06-037','DUNK only the soft stuff: remove deep caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate.',
  'A molar with a deep cavity: the leathery caries next to the pulp is left in place under a grey calcium silicate layer.',
  molar(240,90,1.6,pulp=PINK)+P('M200 92 Q240 140 284 92 Z',WHITE,3)+P('M214 112 Q240 128 268 112 L262 122 Q240 136 218 122 Z','#8a5a3c',3)
  +R(214,100,56,12,GREY,4,3)+label(370,250,'leave the deepest',14,SUN)+arrow(330,236,270,124)+label(370,300,'mature teeth too',14,MINT)
  +tag(100,60,'DUNK',28))
 
-add('S06-038','NEW PLAYBOOK, 2026: revised trauma guidelines adapt the 2020 international protocols for endodontists, with longer follow-up and CBCT when indicated.',
+add('S06-038','NEW PLAYBOOK: the AAE trauma guidelines adapt the international protocols for endodontists, with longer follow-up and CBCT when needed.',
  'An open playbook with a tooth, a calendar and a CBCT scanner drawn on its pages, labelled revised.',
  P('M60 90 L240 110 L240 300 L60 280 Z',WHITE)+P('M420 90 L240 110 L240 300 L420 280 Z',WHITE)
  +root1(150,140,0.6,WHITE,PINK)+R(300,140,70,60,WHITE,6,3)+R(300,140,70,18,CORAL,6,3)+cbct(330,240,0.5)
@@ -93,7 +93,7 @@ add('S06-039','ONE CONE: single-cone obturation with bioceramic sealer succeeded
  P('M200 30 L280 30 L262 250 L218 250 Z',WHITE)+P('M228 40 L252 40 L242 244 L238 244 Z',CORAL,3)+C(240,40,24,PINK,3)
  +C(240,262,12,WHITE,3)+label(370,260,'puff OK',14,MINT)+label(380,150,'~91%',20,SUN)+tag(110,70,'ONE CONE',24))
 
-add('S06-040','CUSHY result, soft evidence: coronal pulpotomy in mature teeth with irreversible pulpitis succeeded over 90% at 12 months, but evidence quality was low.',
+add('S06-040','CUSHY result, soft evidence: pulpotomy in mature teeth with irreversible pulpitis succeeded over 90% at 12 months; low-quality evidence.',
  'A molar resting on a soft cushion with >90% above it, and a wobbly, low-quality evidence block beside it.',
  R(100,250,280,50,PINK,24)+molar(240,100,1.1,pulp=PINK)+R(220,118,40,12,GREY,4,3)+label(240,60,'>90% at 12 mo',15,MINT)
  +g(R(-30,-30,60,60,GREY,4),400,180,1,14)+t(400,240,'low quality',13)+tag(100,60,'CUSHY',26))
@@ -103,25 +103,25 @@ add('S06-041','FEATHER-light differences: pooled pulpotomy success 86% in irreve
  bars(70,300,[84,91,83,96],['sympt.','asympt.','closed','open'],[CORAL,MINT,SKY,SUN],h=170,bw=56,gap=34)
  +P('M380 40 Q460 60 400 110 Q370 80 380 40 Z',WHITE,3)+L(380,40,404,110,3)+label(120,60,'pooled 86%',15,SUN)+tag(300,40,'FEATHER',22))
 
-add('S06-042','A CASTLE consensus: expert position on endodontic care of traumatised permanent teeth, pulp preservation and when to start RCT; builds on the 2020 guidelines.',
+add('S06-042','A CASTLE consensus: the ESE position on endodontics after trauma covers keeping the pulp and when to start RCT.',
  'A castle made of a front tooth, with a flag, guarding a living pink pulp inside.',
  P('M150 110 L150 300 L330 300 L330 110 L300 110 L300 140 L270 140 L270 110 L210 110 L210 140 L180 140 L180 110 Z',WHITE)
  +R(220,190,40,110,PINK,20,3)+L(240,110,240,40,4)+P('M240 40 L290 54 L240 68 Z',CORAL,3)+label(400,200,'pulp first',14,MINT)+tag(100,50,'CASTLE',26))
 
-add('S06-043','CONNECT the dots: a printed guide template found calcified canals faster and with less tooth loss than freehand access, whatever the operator.',
+add('S06-043','CONNECT the dots: a printed guide found calcified canals faster and with less tooth loss than freehand access.',
  'A 3D-printed template with a sleeve sits on a front tooth; a dotted line connects the sleeve straight to a hidden canal.',
  root1(240,110,1.2,WHITE,None)+L(240,150,240,300,3,GREY,'4 6')+R(170,60,140,46,SKY,10)+R(226,30,28,40,GREY,4,3)
  +L(240,10,240,130,6)+''.join(C(240,150+k*30,5,CORAL,0) for k in range(5))+label(390,200,'less tooth lost',14,MINT)+label(390,250,'faster',14,SUN)
  +tag(100,60,'CONNECT',24))
 
-add('S06-044','THE RECIPE for regeneration: visit 1, gentle 1.5% hypochlorite and a low-dose paste or calcium hydroxide for 1–4 weeks; visit 2, EDTA, bleeding, a collagen matrix and a calcium silicate cap.',
+add('S06-044','THE RECIPE: visit 1, 1.5% hypochlorite and a medicament; visit 2, EDTA, bleeding, a matrix and a calcium silicate cap.',
  'A recipe card with two steps: visit 1 bottle and paste; visit 2 blood drop and cap.',
  R(70,60,340,250,WHITE,12)+L(70,110,410,110,3,CORAL)+t(240,95,'2 visits',18)
  +t(150,150,'Visit 1',16)+t(150,190,'1.5% NaOCl',14)+t(150,220,'paste 1–4 wk',14)
  +t(330,150,'Visit 2',16)+t(330,190,'EDTA',14)+P('M330 206 Q320 226 330 236 Q340 226 330 206 Z',CORAL,2)+t(330,270,'cap',14)
  +tag(380,40,'RECIPE',24))
 
-add('S06-045','TA-DA, both 93%: Biodentine full pulpotomy matched RCT at one year in molars with irreversible pulpitis, with less pain and happier patients.',
+add('S06-045','TA-DA, both 93%: Biodentine full pulpotomy matched RCT at one year in irreversible pulpitis, with less pain.',
  'Two molars both labelled 93%: the pulpotomy one smiling with a magic wand and sparkles, the RCT one calm.',
  molar(150,110,1.1,face='happy',pulp=PINK)+molar(340,110,1.1,face='calm')
  +L(80,80,120,40,5)+t(126,38,'✦',22,SUN)+label(150,300,'pulpotomy 93%',14,MINT)+label(340,300,'RCT 93%',14,SKY)+tag(240,40,'TA-DA',26))
@@ -138,7 +138,7 @@ add('S06-047','TWO WAYS up: regeneration and apexification both succeeded over 8
  +L(240,120,240,60,4)+P('M240 60 L280 72 L240 84 Z',CORAL,3)+label(240,40,'>85%',14,SUN)
  +t(110,300,'regen',14)+t(370,300,'apexification',14)+label(100,140,'thicker · longer',13,PINK)+tag(400,60,'TWO WAYS',20))
 
-add('S06-051','LEAF and root: in a 2024 meta-analysis pulpotomy for irreversible pulpitis had 92.9% clinical but 78.5% radiographic success beyond 24 months.',
+add('S06-051','LEAF and root: pulpotomy for irreversible pulpitis had 92.9% clinical but 78.5% radiographic success beyond 24 months.',
  'Two leaves on a stem: a big green leaf labelled clinical 93 and a smaller one labelled X-ray 79.',
  L(240,320,240,120,6)+P('M240 160 Q120 100 110 200 Q180 230 240 160 Z',MINT)+P('M240 220 Q330 190 350 250 Q300 280 240 220 Z',SKY)
  +label(140,250,'clinical 92.9%',14,MINT)+label(380,300,'X-ray 78.5%',14,SKY)+tag(380,70,'LEAF',28))

@@ -34,7 +34,7 @@ add('S07-007','The HULL folds in: dens invaginatus, graded by how deep the fold 
  ''.join(root1(x,90,0.85,WHITE)+P(f'M{x-8} 76 L{x-4} {d} L{x+4} {d} L{x+8} 76','none',4).replace(INK,TEAL)+t(x,280,n,22) for x,d,n in [(110,120,'I'),(240,170,'II'),(370,240,'III')])
  +tag(240,40,'HULL',28,rot=0))
 
-add('S07-008','HOT TOOTH, cold block: the inferior alveolar block often fails in irreversible pulpitis (roughly 20–60% success), so plan supplemental injections.',
+add('S07-008','HOT TOOTH, cold block: the IANB often fails in irreversible pulpitis (roughly 20–60% success), so plan supplemental injections.',
  'A red hot molar with flames; a syringe beside it and a gauge showing only 20 to 60 percent.',
  molar(150,110,1.2,CORAL,face='ouch')+''.join(P(f'M{x} 100 Q{x-10} 80 {x} 60 Q{x+10} 80 {x} 100 Z',SUN,3) for x in (110,150,190))
  +syringe(340,120,1.0)+R(280,200,160,26,WHITE,13,3)+R(280,200,50,26,MINT,13,3)+R(330,200,50,26,SUN,0,3)+t(360,260,'20–60%',18)+tag(150,320,'HOT TOOTH',22,rot=0))
@@ -64,7 +64,7 @@ add('S07-015','The MARSHAL holds back inflammation: systemic corticosteroids cut
  P(''.join(('M' if k==0 else 'L')+f'{240+90*__import__("math").cos(k*0.628-1.571):.0f} {170+90*__import__("math").sin(k*0.628-1.571)*(1 if k%2==0 else 0.5)/(1 if k%2==0 else 1):.0f} ' for k in range(10))+'Z',SUN)
  +t(240,180,'steroid',18)+arrow(60,300,160,240,CORAL,6)+t(80,330,'arachidonic',13)+nosign(170,232,22)+tag(380,60,'MARSHAL',24))
 
-add('S07-016','LOCKED cabinet: antibiotics are not for pulpitis, apical periodontitis or a localised abscess; keep them for spreading or systemic infection.',
+add('S07-016','LOCKED cabinet: no antibiotics for pulpitis, apical periodontitis or a localised abscess; only for spreading or systemic infection.',
  'A cabinet with antibiotic bottles locked with a padlock; a key labelled spreading or systemic.',
  R(110,80,200,220,'#b98b5c',10)+bottle(170,170,'abx')+bottle(250,170,'abx')+R(190,140,40,36,SUN,6,3)+P('M198 140 Q198 116 210 116 Q222 116 222 140','none',5)
  +g(C(0,0,16,SUN,3)+L(16,0,70,0,6)+L(56,0,56,14,5),340,220)+label(360,322,'spreading / systemic',14,PINK)+tag(380,60,'LOCKED',24))
@@ -117,13 +117,13 @@ add('S07-026','A COCOA SOAK: fluoride soaking of delayed-replant roots slowed re
  R(140,150,180,150,CORAL,20)+P('M320 180 Q380 190 380 230 Q380 270 320 270','none',10)+R(150,160,160,20,'#8a5a3c',8,3)+t(230,250,'NaF',24)
  +root1(230,40,0.7,WHITE,None)+''.join(P(f'M{x} 120 Q{x-10} 100 {x} 80','none',3) for x in (170,300))+tag(390,60,'COCOA',26))
 
-add('S07-028','SECURE the rules: antibiotics are not for pulpitis, apical periodontitis or localised abscess; only as an adjunct for spreading infection, systemic signs, avulsion or the immunocompromised.',
+add('S07-028','SECURE the rules: antibiotics only as an adjunct for spreading or systemic infection, avulsion or the immunocompromised.',
  'A shield guards an antibiotic bottle; a short list beside it: spreading, systemic, avulsion, immune.',
  P('M120 70 L230 90 L230 190 Q230 270 175 300 Q120 270 120 190 Z',SKY)+bottle(175,150,'abx',WHITE)
  +clipboard(270,90,170,200,4)+t(355,114,'spreading',14)+t(355,154,'systemic',14)+t(355,194,'avulsion',14)+t(355,234,'immune ↓',14)
  +tag(110,330,'SECURE',24,rot=0))
 
-add('S07-029','AMOX FIRST, and only when it spreads: no antibiotics for pulpitis, symptomatic apical periodontitis or a drained localised abscess; first line amoxicillin.',
+add('S07-029','AMOX FIRST, and only when it spreads: no antibiotics for pulpitis or a drained local abscess; first line is amoxicillin.',
  'A podium with amoxicillin on the top step; a spreading-swelling face beside it.',
  L(300,60,330,130,8,SKY)+L(360,60,330,130,8,CORAL)+C(330,180,56,SUN)+C(330,180,42,'none',3)+t(330,176,'amox',18)+t(330,200,'1st line',13)+person(90,140,1.3,TEAL,PINK,'frown')+C(110,175,14,CORAL,3)+label(90,300,'spreading',14,PINK)+tag(380,50,'AMOX FIRST',20))
 

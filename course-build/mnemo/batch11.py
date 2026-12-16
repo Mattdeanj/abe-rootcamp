@@ -10,7 +10,7 @@ def implant(x,y,s=1): return g(P('M-30 0 C-30 -18 30 -18 30 0 L30 30 L-30 30 Z',
 def car(x,y,fill): return g(R(-70,-20,140,40,fill,14)+R(-36,-50,72,34,SKY,8,3)+C(-40,22,14,DARK,3)+C(40,22,14,DARK,3),x,y)
 def note(x,y,s,size=14,fill=SUN): return label(x,y,s,size,fill)
 
-add('S09-001','FOUR GEARS of success: initial RCT succeeded about 83% (strict) to 89% (loose); the gears are pre-op lesion, patency, extent of fill and coronal restoration.',
+add('S09-001','FOUR GEARS: initial RCT succeeded 83–89%; the gears are pre-op lesion, patency, extent of fill and coronal restoration.',
  'Four meshing gears labelled lesion, patency, fill and crown; a badge reads 83 to 89%.',
  gear(130,130,36,SKY)+gear(220,190,36,MINT)+gear(310,130,36,SUN)+gear(390,210,30,PINK)
  +t(130,135,'lesion',11)+t(220,195,'patency',11)+t(310,135,'fill',12)+t(390,215,'crown',11)+note(240,300,'83% strict · 89% loose',15)+tag(100,50,'GEARS',24))
@@ -20,12 +20,12 @@ add('S09-002','AGAIN works: retreatment succeeded about 80% (strict) to 86% (loo
  molar(240,110,1.0)+P('M120 180 A120 120 0 1 1 240 300','none',8).replace(INK,TEAL)+arrow(250,300,230,300,TEAL,8)
  +note(390,300,'80–86%',18)+tag(100,50,'AGAIN',26))
 
-add('S09-003','STAY 95: four-year survival after primary or secondary RCT was about 95%; loss came with pre-op pain, cracks, no contacts on both sides, and no crown.',
+add('S09-003','STAY 95: about 95% of root-filled teeth survived 4 years; loss came with pre-op pain, cracks, missing contacts and no crown.',
  'A tooth standing proud with 95%, next to a list of four risks: pain, crack, no contacts, no crown.',
  molar(130,100,1.3,face='happy')+note(130,310,'~95% at 4 yrs',15,MINT)
  +clipboard(260,80,180,220,4,False)+t(350,104,'pre-op pain',14)+t(350,149,'crack',14)+t(350,194,'no contacts',14)+t(350,239,'no crown',14)+tag(380,40,'STAY',26))
 
-add('S09-004','The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots, mid-treatment complications and lateral compaction.',
+add('S09-004','The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots or complications.',
  'A car carrying a tooth, with gauges 86% healed and 95% functional.',
  car(220,200,CORAL)+root1(220,60,0.55,WHITE,PINK)+note(110,300,'86% healed',15,MINT)+note(330,300,'95% functional',15,SKY)+tag(390,60,'CHEVY',26))
 
@@ -34,7 +34,7 @@ add('S09-005','FIXABLE: Toronto retreatment healed 82%, functional 94%; poorly f
  car(240,160,SKY)+R(150,190,180,14,GREY,4,3)+L(240,204,240,260,8)+g(R(-50,-8,100,16,GREY,6,3)+C(54,0,16,GREY,3),370,100,1,-30)
  +note(110,300,'82% healed',15,MINT)+note(330,300,'94% functional',15,SKY)+note(130,60,'poor fill: fixable',13,PINK)+tag(380,40,'FIXABLE',22))
 
-add('S09-006','The BARON\'s surgery: apical surgery healed 74%, functional 94%; better over age 45, with a smaller crypt and an inadequate prior root filling.',
+add('S09-006','The BARON\'s surgery: apical surgery healed 74%, functional 94%; better over 45, with a smaller crypt or a poor prior filling.',
  'A man in a top hat and monocle beside badges 74% healed and 94% functional.',
  person(130,110,1.6,DARK,PINK,'smile')+R(104,58,52,40,DARK,4,3)+R(92,94,76,8,DARK,3,3)+C(144,138,9,'none',3)
  +note(340,120,'74% healed',16,MINT)+note(340,170,'94% functional',16,SKY)+note(340,240,'45+ · small crypt',13,SUN)+tag(110,320,'BARON',24,rot=0))
@@ -68,7 +68,7 @@ add('S09-013','SMOKE hurts both: implants and endodontic restorations failed at 
  molar(130,100,1.0)+implant(320,90,0.9)+note(130,280,'~6%',16)+note(320,280,'~6%',16)
  +R(170,40,120,16,WHITE,3,3)+R(270,40,20,16,CORAL,3,3)+P('M290 36 Q310 20 300 6','none',3).replace(INK,GREY)+tag(240,330,'SMOKE',24,rot=0))
 
-add('S09-014','A TAN that lasts 2 years: about 85% of cracked teeth with pulpitis survived 2 years after RCT; terminal tooth, several cracks and deep pockets lowered it.',
+add('S09-014','A TAN that lasts 2 years: about 85% of cracked teeth with pulpitis survived 2 years after RCT; terminal teeth did worse.',
  'A cracked molar wearing sunglasses under a sun; badge 85% at 2 years.',
  C(400,70,30,SUN,3)+molar(220,100,1.4)+crack(214,96,226,200)+R(180,124,36,14,DARK,6,3)+R(224,124,36,14,DARK,6,3)
  +note(220,320,'~85% at 2 yrs',16,MINT)+note(360,250,'terminal · deep pocket',12,PINK)+tag(90,60,'TAN',28))
@@ -82,7 +82,7 @@ add('S09-016','HEAT SCALE of invasive resorption: success 100% for class 1–2, 
  'Bars falling from 100% for classes 1 and 2 to 78% for class 3 and 12.5% for class 4.',
  bars(80,300,[100,100,78,12.5],['class 1','class 2','class 3','class 4'],[MINT,MINT,SUN,CORAL],h=190,bw=56,gap=30)+tag(380,40,'HEAT SCALE',20))
 
-add('S09-017','INTRUSION is worst: pulp necrosis risk climbs with injury severity, from concussion (lowest) to intrusion (highest), and is higher in mature teeth.',
+add('S09-017','INTRUSION is worst: pulp necrosis risk climbs with injury severity, from concussion to intrusion, and is higher in mature teeth.',
  'A thermometer-like scale from concussion at the bottom to intrusion at the top.',
  R(220,50,40,250,WHITE,20)+R(226,60,28,230,'none',14,0)+P('M226 290 L254 290 L254 70 L226 70 Z',CORAL,3)
  +''.join(t(140,y,lab,13)+L(190,y-4,220,y-4,3) for y,lab in [(290,'concussion'),(230,'subluxation'),(170,'luxation'),(80,'intrusion')])
@@ -126,13 +126,13 @@ add('S09-025','The BRIDGE LAGS: at 6+ years restored root-filled teeth and singl
  'Three bars: RCT 97, implant 97, bridge 82.',
  bars(100,300,[97,97,82],['RCT','implant','bridge'],[MINT,SKY,CORAL],h=190,bw=70,gap=30)+tag(390,40,'BRIDGE LAGS',20))
 
-add('S09-026','CLEAN CULTURE pays: teeth with apical periodontitis healed 94% when the canal culture was negative at filling, only 68% when bacteria remained.',
+add('S09-026','CLEAN CULTURE pays: lesions healed 94% when the canal culture was negative at filling, only 68% when bacteria remained.',
  'Two petri dishes: an empty one over a tall 94% bar and one with bugs over a 68% bar.',
  bars(150,300,[94,68],['culture –','culture +'],[MINT,CORAL],h=150,bw=70,gap=60)
  +f'<ellipse cx="80" cy="120" rx="44" ry="16" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>'+t(80,170,'negative',13)
  +f'<ellipse cx="420" cy="120" rx="44" ry="16" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>'+bug(410,116,7)+bug(430,120,7)+t(420,170,'positive',13)+tag(240,40,'CLEAN CULTURE',20,rot=0))
 
-add('S09-027','ECR PATROL, 2026: survival 95% at 1 year, about 86% at 5; internal repair and lesions over 180° did worse.',
+add('S09-027','ECR PATROL: survival 95% at 1 year, about 86% at 5; internal repair and lesions over 180° did worse.',
  'A line falling from 95% at year 1 to 86% at year 5, with a warning on lesions over 180 degrees.',
  L(70,60,70,280,4)+L(70,280,430,280,4)+P('M90 90 L420 150','none',6).replace(INK,TEAL)+C(90,90,8,TEAL,3)+C(420,150,8,TEAL,3)
  +t(110,80,'95%',16)+t(400,130,'86%',16)+t(90,306,'1 yr',13)+t(420,306,'5 yrs',13)+note(250,230,'>180° · internal repair ↓',13,PINK)+tag(360,40,'PATROL',22))
@@ -156,7 +156,7 @@ add('S09-031','CBCT PIE: after microsurgery, 59.5% complete and 28.4% limited he
  'A pie chart: 59.5% complete, 28.4% limited, the rest unhealed.',
  pie(190,190,110,[(0.595,MINT),(0.284,SKY),(0.121,CORAL)])+note(390,140,'complete 59.5%',13,MINT)+note(390,190,'limited 28.4%',13,SKY)+note(390,240,'success 87.8%',13,SUN)+tag(380,50,'CBCT PIE',22))
 
-add('S09-032','A RAMEN bowl at 5 years: complete and partial pulpotomy in molars with symptomatic irreversible pulpitis succeeded 83% overall, no real difference.',
+add('S09-032','A RAMEN bowl at 5 years: complete and partial pulpotomy for symptomatic irreversible pulpitis both succeeded, 83% overall.',
  'A noodle bowl with two chopsticks labelled complete and partial; 83% at 5 years.',
  P('M110 170 L370 170 Q360 300 240 300 Q120 300 110 170 Z',CORAL)+''.join(P(f'M{140+k*40} 170 Q{150+k*40} 140 {160+k*40} 170','none',3) for k in range(6))
  +L(300,40,250,170,6)+L(340,40,270,170,6)+t(120,90,'complete',13)+t(420,90,'partial',13)+note(240,330,'83% at 5 yrs',15,MINT)+tag(100,40,'RAMEN',24))
