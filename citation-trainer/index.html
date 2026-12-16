@@ -1172,11 +1172,17 @@ function vSprint(){
   if(a&&a.text)h+='<div class="xyours"><span class="lbl" style="color:var(--soft)">Your answer</span><p>'+esc(a.text)+'</p></div>';
   h+='<div class="xgrade"><p><b>Key points</b></p><ul class="ok">'+x.q.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>'+citeList(x.q.cites,'Citations to quote')+'<p style="margin-top:12px"><b>Score yourself:</b></p><div class="act" style="margin-top:6px">'+SCORE.map((n,sc)=>'<button class="btn sm" data-sp="score" data-s="'+sc+'"'+(a&&a.s===sc?' aria-pressed="true"':'')+'>'+sc+' · '+n+'</button>').join('')+'</div></div>';
   return h; }
+/* job 232: after each step say what is on screen now and put focus where the next action is */
+function spSay(){ const R=SP.run; if(!R||S.tab!=='sprint')return; const f=(sel,scroll)=>{ const el=document.querySelector('#view '+sel); if(el){ el.focus({preventScroll:true}); if(scroll&&el.scrollIntoView)el.scrollIntoView({block:'nearest'}); } return el; };
+  if(R.done){ const h=f('h2'); if(h)h.tabIndex=-1, h.focus(); const m=(S.meta.sprint||{}).mean; announce('Sprint finished. Average '+(m!=null?m:0)+' of 3.'); return; }
+  const it=R.items[R.i], x=spQ(it); if(!x)return;
+  if(R.shown){ f('[data-sp="score"]',true); announce('Model answer shown: '+x.q.key.length+(x.q.key.length===1?' key point':' key points')+'. Score yourself from 0 to 3.'); }
+  else { if(KBD)f('#spans'); announce('Question '+(R.i+1)+' of '+R.items.length+'. Section '+it.sec+'. '+x.q.q); } }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); if(!t||S.tab!=='sprint')return; const v=t.dataset.sp, R=SP.run;
   if(v==='toggle'){ const k=+t.dataset.k, p=SP.pick||[]; SP.pick=p.includes(k)?p.filter(x=>x!==k):p.concat(k).slice(-3); render(); }
-  else if(v==='start'){ if(SP.pick&&SP.pick.length)spStart(SP.pick.slice()); }
-  else if(v==='show'||v==='pass'){ const b=$('spans'); R.ans[R.i]={text:v==='pass'?'':(b?b.value.trim():''),s:v==='pass'?0:null}; if(v==='pass'){ R.i++; R.shown=false; if(R.i>=R.items.length)spFinish(); } else R.shown=true; spSave(); render(); }
-  else if(v==='score'){ R.ans[R.i].s=+t.dataset.s; R.i++; R.shown=false; if(R.i>=R.items.length)spFinish(); spSave(); render(); window.scrollTo(0,0); }
+  else if(v==='start'){ if(SP.pick&&SP.pick.length){ spStart(SP.pick.slice()); spSay(); } }
+  else if(v==='show'||v==='pass'){ const b=$('spans'); R.ans[R.i]={text:v==='pass'?'':(b?b.value.trim():''),s:v==='pass'?0:null}; if(v==='pass'){ R.i++; R.shown=false; if(R.i>=R.items.length)spFinish(); } else R.shown=true; spSave(); render(); spSay(); }
+  else if(v==='score'){ R.ans[R.i].s=+t.dataset.s; R.i++; R.shown=false; if(R.i>=R.items.length)spFinish(); spSave(); render(); window.scrollTo(0,0); spSay(); }
   else if(v==='quit'){ if(R.ans.some(a=>a&&a.s!=null)){ R.items=R.items.slice(0,R.i); R.ans=R.ans.slice(0,R.i); spFinish(); } else { SP.run=null; spSave(); } render(); }
   else if(v==='again'){ SP.run=null; SP.pick=null; spSave(); render(); }
   else if(v==='drill'){ goDeck('Section sprint misses',SP.low||[]); } });
@@ -1541,6 +1547,8 @@ function rfScore(c,ans){ const t=fold(ans).replace(/[^a-z0-9 ]/g,' '), words=t.s
 function rfStart(){ RE_SAID=''; const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n); /* job 158: 10, 20 or 30 questions */
   RS.run={items:pick.map(c=>({id:c.id,w:Math.random()<.35&&c.cite_when?'w':'f'})),i:0,ans:pick.map(()=>null),draft:'',t0:Date.now(),done:false}; rfSpeak(); render(); rfTick(); rfAnnounce(); }
 function rfAnnounce(){ const R=RS.run,c=rfCur(); if(!c||RS.voice&&XS.tts)return; announce('Question '+(R.i+1)+' of '+R.items.length+'. '+rfPrompt(c,R.items[R.i].w)); }
+/* job 231: after Check the answer box is gone, after Next a new one appears: put focus where the next key press belongs */
+function rfFocus(sel){ const el=document.querySelector('#view '+sel); if(el&&el.offsetParent){ el.focus({preventScroll:true}); if(el.scrollIntoView)el.scrollIntoView({block:'nearest'}); } }
 function rfCur(){ const R=RS.run; return R&&S.data.find(c=>c.id===R.items[R.i].id); }
 /* 'which study would you cite here?' prompts: a few cite-when notes name another study or the answer's own year, which gives it away (job 104) */
 const WQ={'S01-007':'Whenever you order or defend a CBCT.','S01-017':'When a film looks normal despite symptoms, or when a lesion looks different on an angled view.','S02-004':'When asked about the limitations of pulp testing.',
@@ -1551,8 +1559,8 @@ function rfPrompt(c,w){ return w==='w'?'Which study would you cite here? '+plain
 function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.speak(rfPrompt(c,R.items[R.i].w)).catch(()=>{}); }
 function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} const bi=$('rbari'); if(bi){ bi.style.width=Math.max(0,Math.min(100,(20000-(Date.now()-R.t0))/200))+'%'; bi.classList.toggle('low',left<=5); } if(left<=0)rfCheck(); },250); }
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
-  const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
-function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); announce('Round done: '+pts+' of '+R.items.length*2+' points.'); } }
+  const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); rfFocus('[data-r="next"]'); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
+function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();if(KBD)rfFocus('#rans');rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); announce('Round done: '+pts+' of '+R.items.length*2+' points.'); } }
 /* job 128/132: a prompt over 200 characters drops to body-size type (flashcards, Listen, Rapid fire) */
 function promptP(t){ return '<p class="prompt'+(t.replace(/<[^>]+>/g,'').length>200?' long':'')+'">'+t+'</p>'; }
 function vRapid(){ const R=RS.run;
