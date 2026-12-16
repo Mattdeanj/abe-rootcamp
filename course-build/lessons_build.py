@@ -933,6 +933,72 @@ lessons+=[
  "tablenote":"For pain that does not come from a tooth, such as cardiac pain, see Medical history that changes treatment.",
  "cites":["S04-006","S04-011","S04-008","S02-018","S04-016","S08-014"]}]
 
+# 28 Systemic disease tiles (thin-section lessons): prognosis versus what you change
+tiles=[('Diabetes','Lower odds of healing a','lesion; more teeth lost',OK),
+('Other systemic disease','Possible link to poorer','outcome; weak evidence',OK),
+('Sickle cell anemia','More necrosis in intact','teeth: test them',GP),
+('Bacteremia','Rare inside the canal; seen','when over-instrumented',GP),
+('NSAIDs','Caution with GI, renal','or heart disease',GP),
+('Local anesthetic','Lower doses in liver','disease (Haas 2002)',GP)]
+b=''
+for i,(t,l1,l2,c) in enumerate(tiles):
+    x=20+(i%3)*232; y=20+(i//3)*150
+    b+=f'<rect x="{x}" y="{y}" width="216" height="134" rx="12" fill="{GR}" stroke="{LN}"/><rect x="{x}" y="{y}" width="216" height="8" rx="4" fill="{c}"/>'
+    b+=f'<text x="{x+14}" y="{y+40}" font-size="15" font-weight="700" fill="#14181a">{t}</text><text x="{x+14}" y="{y+72}" font-size="13.5" fill="#3d4a4e">{l1}</text><text x="{x+14}" y="{y+92}" font-size="13.5" fill="#3d4a4e">{l2}</text>'
+b+=f'<text x="20" y="324" font-size="13" fill="#3d4a4e"><tspan fill="{OK}" font-weight="700">Blue</tspan> = changes the prognosis you give. <tspan fill="{GP}" font-weight="700">Orange</tspan> = changes what you do.</text>'
+L28=svg(720,336,b,'Six medical findings: diabetes and other systemic disease change the prognosis; sickle cell anemia, bacteremia risk, NSAIDs and local anesthetic doses change what you do')
+
+# 29 Trauma recall: schedule and the three questions at each visit
+b=''
+b+=f'<line x1="40" y1="80" x2="690" y2="80" stroke="#5b676b" stroke-width="3"/>'
+for x,t in [(60,'2 wk'),(150,'4 wk'),(240,'6–8 wk'),(330,'4 mo'),(420,'6 mo'),(520,'1 yr'),(640,'yearly to 5 yr')]:
+    b+=f'<circle cx="{x}" cy="80" r="8" fill="{GP}"/><text x="{x}" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">{t}</text>'
+b+=f'<line x1="60" y1="108" x2="420" y2="108" stroke="{GP}" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>'
+b+=f'<text x="240" y="130" text-anchor="middle" font-size="13" fill="#3d4a4e">inflammatory resorption shows within weeks to months</text>'
+b+=f'<text x="20" y="168" font-size="15" font-weight="700" fill="{OK}">Ask at every visit</text>'
+qs=[('Is the pulp alive?','no response early is not|necrosis on its own',OKS,OK),('Is the root resorbing?','film, plus percussion tone|for replacement resorption',GPS,GP),('Is the canal calcifying?','obliteration: monitor,|treat only with disease',GR,LN)]
+for i,(a,sub,f,st) in enumerate(qs):
+    b+=box(20+i*232,182,216,76,f,st,a,sub,fs=15)
+L29=svg(720,272,b,'Trauma recall schedule from 2 weeks to yearly up to 5 years, with inflammatory resorption showing in the first months, and three questions to ask at each visit: is the pulp alive, is the root resorbing, is the canal calcifying')
+
+lessons+=[
+{"id":"systemic","title":"Systemic disease, prognosis and risk","section":3,"minutes":5,
+ "lead":"Some conditions change the prognosis you give, others change what you do. Say which, and how strong the evidence is.",
+ "svg":L28,"caption":"Say that systemic disease is linked to poorer outcomes, not that it causes them: the reviews find associations.",
+ "points":["Diabetes is the condition to know for prognosis. Diabetic patients with a periapical lesion before treatment had lower odds of a successful outcome (Fouad & Burleson 2003), and a meta-analysis linked diabetes to a greater risk of losing root-filled teeth (Segura-Egea 2019).",
+  "For other systemic conditions, a systematic review found that some may be associated with poorer outcomes, but the evidence is limited (Aminoshariae 2017). Say that, rather than quoting a lower success figure.",
+  "Sickle cell anemia: patients had a higher rate of pulp necrosis in intact teeth (Costa 2013). Test the pulps of intact teeth in these patients rather than assuming they are healthy.",
+  "Bacteremia was rare when instrumentation stayed within the canal, but occurred when necrotic canals were over-instrumented (Baumgartner 1976). Length control matters most in the patients the AHA 2021 statement covers.",
+  "With antiresorptives, case reports of osteonecrosis of the jaw in bisphosphonate patients support root canal treatment over extraction (Katz 2005), in line with AAOMS 2022.",
+  "Drugs need adjusting too. Short-term NSAIDs carry limited risk, but use caution with GI, renal and cardiovascular disease (Aminoshariae 2016). Prilocaine and benzocaine can cause methemoglobinemia, and local anesthetic doses should be reduced in hepatic disease (Haas 2002).",
+  "Little & Falace (2016) is the standard reference behind any medical-modification answer, from ASA status to drug interactions and emergencies."],
+ "table":{"head":["Finding","What it means for you","Cite"],"rows":[
+  ["Diabetes with a periapical lesion","Lower odds of healing; more root-filled teeth lost","Fouad & Burleson 2003; Segura-Egea 2019"],
+  ["Other systemic disease","Possible link to poorer outcome; evidence limited","Aminoshariae 2017"],
+  ["Sickle cell anemia","More necrosis in intact teeth: test them","Costa 2013"],
+  ["Highest-risk cardiac patient","Keep instruments inside the canal; premedicate","Baumgartner 1976; AHA 2021"],
+  ["Bisphosphonate or denosumab","Root canal treatment rather than extraction","Katz 2005; AAOMS 2022"],
+  ["GI, renal or heart disease; liver disease","NSAID caution; lower anesthetic doses","Aminoshariae 2016; Haas 2002"]]},
+ "tablenote":"For the endocarditis, joint, blood-thinner and cardiac-device rules, see Medical history that changes treatment.",
+ "cites":["S03-003","S03-004","S03-005","S03-009","S03-016","S03-018","S03-008","S03-007","S03-014","S03-015","S03-017"]},
+{"id":"traumarecall","title":"What to check at a trauma recall","section":10,"minutes":5,
+ "lead":"Each trauma recall asks three things: is the pulp alive, is the root resorbing, and is the canal calcifying? Follow the schedule for the injury, not the 1-year rule for routine root canal treatment.",
+ "svg":L29,"caption":"The AAE 2026 guidelines build on the IADT 2020 recall intervals; quote both.",
+ "points":["Follow an injury-specific schedule, for example 2 weeks, 4 weeks, 6–8 weeks, 4 months, 6 months, 1 year, then yearly up to 5 years (IADT 2020). The AAE 2026 guidelines expand these follow-up protocols.",
+  "A traumatized tooth that does not respond to pulp tests may still be vital, because the nerves stop conducting before the blood supply is lost. Treat it as vital until a periapical radiolucency, a sinus tract or an abscess appears (Bhaskar & Rappaport 1973).",
+  "Expect necrosis more often after severe injuries: risk is lowest after concussion, highest after intrusion, and higher in mature teeth (Andreasen & Pedersen 1985). After luxation, a wide apical foramen predicted pulp survival (Andreasen 1986).",
+  "Pulp canal obliteration is common after luxation, and only about 1 in 10–20 of these teeth later become necrotic, so monitor and treat only with signs of disease (Robertson 1996).",
+  "Inflammatory resorption shows within weeks to months, and replacement resorption is often found clinically, by a high percussion tone, before it shows on a film (Andreasen 1995). Tap the tooth at every visit.",
+  "Inflammatory resorption needs an infected pulp and exposed tubules, and can start within about 2 weeks (Andreasen 1981). In replanted dog teeth, extirpation and calcium hydroxide started within 1–2 weeks prevented it (Trope 1992).",
+  "Root fractures heal with hard tissue, PDL, bone and PDL, or not at all, depending on root development, displacement and splinting (Andreasen 2004). After autotransplantation, periodontal healing was usually complete on films by 8 weeks, and most resorption was found within 6 months (Andreasen 1990)."],
+ "table":{"head":["Finding at recall","What you do","Cite"],"rows":[
+  ["No response to cold or EPT, no other signs","Treat as vital and keep reviewing","Bhaskar & Rappaport 1973"],
+  ["Periapical radiolucency, sinus tract or abscess","Start root canal treatment","Bhaskar & Rappaport 1973"],
+  ["Calcified canal, no symptoms","Monitor","Robertson 1996"],
+  ["Inflammatory resorption","Root canal treatment with calcium hydroxide","Andreasen 1981; Trope 1992"],
+  ["High percussion tone","Suspect replacement resorption before the film shows it","Andreasen 1995"]]},
+ "tablenote":"For splinting and the first visit, see Dental trauma essentials.",
+ "cites":["S10-011","S10-013","S02-008","S09-017","S09-037","S04-011","S10-012","S05-026","S06-033","S09-019","S07-033"]}]
 
 # Literature top-up round 4 (job 46): extra points and cites added to existing lessons
 EXTRA={
