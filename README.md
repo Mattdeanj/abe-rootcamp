@@ -34,6 +34,7 @@ All scripts find the repository from their own location, so they run from any fo
 ## Checking a change
 ```
 python3 course-build/validate.py   # every citation id resolves, files in sync, figures well-formed
+node tests/visuals.js              # image sizes and dimensions; real films carry no metadata
 node tests/smoke.js                # needs Playwright with Chromium
 ```
 The same checks run on GitHub for every push (`.github/workflows/check.yml`).
@@ -47,9 +48,17 @@ The app is written for Claude Artifacts, which provide its database (progress pe
 3. Work the new citation into the lessons, case drills and mock cases that it supports.
 4. Run `python3 course-build/validate.py`, then republish.
 
+## Adding a real radiograph
+A film in the radiograph drill can carry a de-identified patient radiograph next to its drawing. The drill then shows a **Real film** layer first, labelled "De-identified patient radiograph, used for teaching", and the drawing with its findings overlay stays as the answer key.
+1. Use only radiographs you have permission to use for teaching. Export DICOM to JPEG or PNG first.
+2. Crop out names, dates of birth, chart numbers, clinic names and dates burned into the image. The script can't see these.
+3. Pick the film it matches (`x01`-`x28`, listed in `citation-trainer/xray.json`) and write alt text that describes the film the way the drill's other films do.
+4. Run `python3 course-build/add_real_film.py x03 path/to/film.jpg "Alt text." --checked-for-names`. It writes `citation-trainer/img/films/real/x03.webp` (grayscale, at most 900 x 1200 px, under 170 KB, with all metadata removed) and adds `films.x03.real` to `visuals.json`. `--remove` in place of the file takes it out again.
+5. Run `node tests/visuals.js`, then republish.
+
 ## Sources and limits
 - Content is drawn from published literature and the AAE, ESE, IADT, ADA and AHA guidelines.
 - References were checked against Blicher's *Endodontics Review* bibliography or a web source. Four older references remain unconfirmed and are flagged in the app.
 - Lesson text and figures only state numbers that appear in the literature map.
-- The mock cases, drills and films are original practice material, not real ABE exam content, and the films are drawings, not radiographs.
+- The mock cases, drills and films are original practice material, not real ABE exam content, and the films are drawings, not radiographs, except where a film has a Real film layer (see above).
 - The study guides and PDFs used during development are not included.

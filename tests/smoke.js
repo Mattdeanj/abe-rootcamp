@@ -64,6 +64,16 @@ const MOCK = () => {
     check(await p.evaluate(() => { const f = document.querySelector('#scope .xfilm'); return !f.style.filter && /invert\(1\)/.test(f.style.getPropertyValue('--flt')); }), name + ' invert should filter the image, not the frame');
     await p.click('.xfilm'); await p.waitForTimeout(150);
     check(await p.locator('.xfilm.zoom').count() === 0, name + ' film did not shrink');
+    // job 42: a de-identified real film shows as its own layer, first, with its own label (stand-in image here)
+    await p.route('**/visuals.json', async r => { const v = JSON.parse(fs.readFileSync(path.join(DIR, 'visuals.json'), 'utf8')); v.films.x01.real = { src: 'img/films/x02.webp', w: 900, h: 1200, alt: 'Test real film.' }; await r.fulfill({ contentType: 'application/json', body: JSON.stringify(v) }); });
+    await p.goto(base + '#xray'); await p.reload(); await p.waitForTimeout(400); await p.selectOption('#filmPick', '0'); await p.waitForTimeout(200);
+    check(await p.evaluate(() => document.querySelector('#view .reader [data-layer]')?.dataset.layer === 'Real film' && !document.querySelector('[data-pane="Real film"]').hidden), name + ' real film is not the first layer');
+    check(/De-identified/.test(await p.locator('#view .reader .disclaimer').textContent()), name + ' real film shows the illustration label');
+    check(await p.evaluate(() => [...document.querySelectorAll('#view .xfilm img')].every(i => /^Practice radiograph/.test(i.alt))), name + ' real film alt text gives away the finding before the answer');
+    check(/real film/.test(await p.locator('#filmPick option >> nth=0').textContent()), name + ' film list does not mark the real film');
+    await p.click('#view .reader [data-layer="PA"]'); await p.waitForTimeout(100);
+    check(/^Illustration/.test(await p.locator('#view .reader .disclaimer').textContent()), name + ' drawing layer lost its illustration label');
+    await p.unroute('**/visuals.json'); await p.reload(); await p.waitForTimeout(300);
     // lesson figure: on a phone, tap to enlarge the text
     if (w <= 600) {
       await p.goto(base + '#lesson-retreat'); await p.waitForTimeout(300);
