@@ -1,19 +1,19 @@
 # ABE Rootcamp
 
-ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral exam. It was built for endodontic co-residents and is not for sale. Learning the literature comes first: every part of the course is tied to a curated map of 255 citations, organised by the 10 sections ABE examiners score.
+ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral exam. It was built for endodontic co-residents and is not for sale. Learning the literature comes first: every part of the course is tied to a curated map of 265 citations, organised by the 10 sections ABE examiners score.
 
 ## What's in the course
-- **Literature map:** 255 citations. Each one has its finding, when to cite it, the full reference, and how the reference was verified.
+- **Literature map:** 265 citations. Each one has its finding, when to cite it, the full reference, and how the reference was verified.
 - **Flashcards:** spaced repetition in three directions (finding → study, study → finding, situation → study), with undo, starring, and multiple-choice tests.
 - **Lessons:** 27 visual lessons in exam-section order, each with a figure, a table, "Check yourself" questions, a citation deck and links to the drills and mock cases on the same topic.
 - **Radiograph drill:** 28 schematic films.
 - **Case drills:** 48 short scenarios where you pick the citations that support the answer.
-- **Mock oral exam:** 48 full cases in the ABE format, with 10 sections and 2–3 questions each plus an examiner follow-up (961 questions in total). A **Section sprint** (#sprint) pulls about 8 questions from different cases on your two weakest exam sections, with self-scoring and a deck of the missed citations. Every case also opens as a printable **answer sheet** or in **examiner mode** (#casesheet/<id>[/examiner]) so a co-resident can ask the questions and score each section.
+- **Mock oral exam:** 48 full cases in the ABE format, with 10 sections and 2–3 questions each plus an examiner follow-up (963 questions in total). A **Section sprint** (#sprint) pulls about 8 questions from different cases on your two weakest exam sections, with self-scoring and a deck of the missed citations. Every case also opens as a printable **answer sheet** or in **examiner mode** (#casesheet/<id>[/examiner]) so a co-resident can ask the questions and score each section.
   - Answers are spoken or typed. Claude grades each section 0–3; self-grading is available when Claude grading isn't. Every graded answer has a model answer.
   - **Full exam day:** three timed 30-minute sessions with an examiner voice and a combined report.
 - **Rapid fire:** name the study for a finding within 20 seconds.
 - **Listen:** hands-free audio review. You hear a finding, get a few seconds to name the study, then hear the answer.
-- **Memory pictures:** 21 classic studies carry an illustrated memory picture (Matt's own study images). It shows on the flashcard answer, in the citation details, in the lesson that cites the study, and All citations can be filtered to them.
+- **Memory pictures:** every citation carries an illustrated memory picture (Matt's own study images). It shows on the flashcard answer, in the citation details, in the lesson that cites the study, and All citations can be filtered to them.
 - **Picture quiz:** the memory pictures with the name hidden; name the study, then check yourself. Missed ones can be drilled as flashcards.
 - **Summaries:** one-page summaries for each section, to print or save.
 - **Search and citation details:** search every citation, lesson, case and film (press `/`). Any study name opens its details and a list of where it comes up.
@@ -27,7 +27,7 @@ ABE Rootcamp is a study course for the American Board of Endodontics (ABE) oral 
 | `literature-map/` | The master citation dataset (`abe_literature_map.json` and `.csv`). |
 | `course-build/` | Build scripts: `lessons_build.py` → `lessons.json`, `xray_build.py` → `xray.json`, `add_citations.py` (look up or add citations; regenerates the map CSV and `citations.json`), `validate.py` (consistency check), and `worklog.md` (backlog and build log). |
 | `mock-exam/` | The mock case bank. Edit the cases in `build_bank.py` and `cases2.py`–`cases5.py`, then run `build_bank.py` to write `cases.json` and `rubric.json`, and copy both to `citation-trainer/` (`cases.json` becomes `exam_cases.json`). |
-| `tests/` | `smoke.js`: opens every view at desktop and phone width and walks the main flows. |
+| `tests/` | `smoke.js` opens every view at desktop and phone width and walks the main flows; `rapid_names.js`, `search.js`, `figure_contrast.js` and `leaks.js` check rapid-fire answer matching, search ranking, figure contrast and that nothing gives an answer away early. |
 
 All scripts find the repository from their own location, so they run from any folder.
 
@@ -49,7 +49,7 @@ The app is written for Claude Artifacts, which provide its database (progress pe
 
 ## Sources and limits
 - Content is drawn from published literature and the AAE, ESE, IADT, ADA and AHA guidelines.
-- References were checked against Blicher's *Endodontics Review* bibliography or a web source. Four older references remain unconfirmed and are flagged in the app.
+- References were checked against Blicher's *Endodontics Review* bibliography or a web source. Five older references remain unconfirmed and are flagged in the app.
 - Lesson text and figures only state numbers that appear in the literature map.
 - The mock cases, drills and films are original practice material, not real ABE exam content, and the films are drawings, not radiographs.
 - The study guides and PDFs used during development are not included.
