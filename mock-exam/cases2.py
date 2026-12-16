@@ -166,7 +166,7 @@ def more(Q,S):
 "images":"Periapical and bitewing radiographs: large MOD amalgam, normal periapical tissues, no visible crack.",
 "sections":[
  S(1,[Q("Why do radiographs rarely show cracks?",["Cracks usually run mesiodistally, parallel to the film","A crack only shows when the beam passes along it"],["S01-012"]),
-      Q("Would CBCT help?",["Usually not: cracks are below CBCT resolution","Bone loss patterns may help in later stages"],["S01-011"])],
+      Q("Would CBCT help?",["Usually not: a crack shows on CBCT only once the parts separate by more than about 50 micrometres","Bone loss patterns may help in later stages"],["S01-011","S04-016"])],
    "What radiographic sign suggests a crack has reached the root?"),
  S(2,[Q("Which tests help diagnose a cracked tooth?",["Bite test on individual cusps","Transillumination and magnification","Staining, and removing the restoration to see the crack"],["S02-014","S04-016"]),
       Q("What does the cold response tell you?",["Brief, sharp response that fades: reversible pulpitis","Lingering pain would suggest irreversible pulpitis"],["S02-010"])],

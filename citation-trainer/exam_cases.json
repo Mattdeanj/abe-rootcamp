@@ -3509,7 +3509,8 @@
     "fkey": [
      "Corticosteroids reduce postoperative pain",
      "She uses inhaled steroids, but short-term oral steroid is generally safe",
-     "NSAIDs are contraindicated because of aspirin-exacerbated asthma"
+     "NSAIDs are contraindicated because of aspirin-exacerbated asthma",
+     "Given before treatment, a systemic steroid also raised IANB success in irreversible pulpitis (Alajlan 2024)"
     ],
     "fcites": [
      "S07-015",
@@ -3784,11 +3785,12 @@
      {
       "q": "Would CBCT help?",
       "key": [
-       "Usually not: cracks are below CBCT resolution",
+       "Usually not: a crack shows on CBCT only once the parts separate by more than about 50 micrometres",
        "Bone loss patterns may help in later stages"
       ],
       "cites": [
-       "S01-011"
+       "S01-011",
+       "S04-016"
       ]
      }
     ],
@@ -4938,7 +4940,7 @@
      {
       "q": "How do her allergy and medical history affect management?",
       "key": [
-       "Penicillin allergy: avoid penicillins; clindamycin is no longer favoured for prophylaxis by the AHA",
+       "Penicillin allergy (hives): avoid penicillins if an antibiotic is ever needed; no antibiotic prophylaxis is indicated for this surgery",
        "Hypothyroidism controlled on levothyroxine needs no change"
       ],
       "cites": [
@@ -5145,7 +5147,7 @@
      {
       "q": "What is the prognosis for the numbness?",
       "key": [
-       "About 20% have temporary lip numbness after mandibular posterior surgery; about 1% permanent (Wesson & Gale)",
+       "After mandibular molar surgery about 20% had temporary lip numbness and about 1% permanent (Wesson & Gale); premolar surgery near the foramen carries the same kind of risk",
        "Prognosis worse if there is no improvement by 3 months"
       ],
       "cites": [
@@ -5607,7 +5609,7 @@
       "key": [
        "Shows the untreated canal and the lesion size",
        "Rules out a fracture or perforation",
-       "Supported for retreatment planning by the AAE/AAOMR statement; adding CBCT changes the plan in about half of cases"
+       "Supported for retreatment planning by the AAE/AAOMR statement; adding CBCT changed the plan in about 62% of cases in one study (Ee 2014)"
       ],
       "cites": [
        "S01-007",
@@ -6062,7 +6064,7 @@
      {
       "q": "What is the risk of extraction here?",
       "key": [
-       "Osteoradionecrosis risk after extraction in bone that received over 60 Gy",
+       "Osteoradionecrosis risk after extraction is highest in bone inside a high-dose field, as here (66 Gy)",
        "Root canal treatment is preferred to extraction"
       ],
       "cites": [

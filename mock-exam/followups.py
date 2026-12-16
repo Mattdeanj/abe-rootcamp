@@ -287,7 +287,7 @@ F = {
       "Bitewings and periapicals of the area for caries or lesions"], ["S02-001"]),
  3: (["Corticosteroids reduce postoperative pain",
       "She uses inhaled steroids, but short-term oral steroid is generally safe",
-      "NSAIDs are contraindicated because of aspirin-exacerbated asthma"], ["S07-015", "S07-031"]),
+      "NSAIDs are contraindicated because of aspirin-exacerbated asthma", "Given before treatment, a systemic steroid also raised IANB success in irreversible pulpitis (Alajlan 2024)"], ["S07-015", "S07-031"]),
  4: (["Bleeding in the canal, sudden pain, apex locator reading zero in the middle of the root",
       "Paper point shows blood at one level; take radiographs at a shifted angle",
       "Look under the microscope on the furcal wall of the mesial root, the danger zone"], ["S08-010"]),
