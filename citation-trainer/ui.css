@@ -163,7 +163,7 @@ header .today{display:none}
 @media screen{
 .hero .todo{position:relative;overflow:hidden;padding:18px 20px;min-height:166px;gap:8px}
 .hero .todo .k{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;line-height:1.25}
-.hero .todo .k:after{content:'→';font-size:20px}
+.hero .todo .k:after{content:'→';font-size:20px}.hero div.todo .k:after{content:none}
 .hero .todo .dailyArt{width:90px;height:66px;object-fit:cover;border-radius:10px}
 .hero .todo:has(.dailyArt){display:grid;grid-template-columns:auto 90px;grid-template-rows:auto 1fr auto;column-gap:14px}
 .hero .dailyArt{grid-area:1/2/3/3}

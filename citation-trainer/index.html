@@ -482,7 +482,7 @@ function vHome0(){
   const cs=S.meta.cases||{}, cd=Object.keys(cs).length;
   const fresh0=!(nRead&&seen&&cd)&&!tried.length&&LSX.getItem(LS+'-intro')!=='done', okm=d=>d?' <span class="readmark">Done</span>':'';
   let h=fresh0?'<section class="starthere" aria-labelledby="shh"><h2 id="shh">Start here</h2><p>New to ABE Rootcamp? These three steps take about 25 minutes and show you how every part works.</p><div class="shsteps">'
-    +(L1=>'<a href="#lesson-'+esc(L1.id)+'"><span class="n">1</span><b>Read one lesson</b><em class="tm">'+L1.minutes+' min</em>'+okm(nRead)+'<span class="s">'+esc(L1.title)+'. Every lesson ends with the studies to quote.</span></a>')((!nRead&&nextL)||L.find(l=>l.id==='diagnosis')||{id:'diagnosis',title:'Diagnostic terminology',minutes:6}) /* job 188: same lesson as the Learn card in Today */
+    +(L1=>'<a href="#lesson-'+esc(L1.id)+'"><span class="n">1</span><b>Read one lesson</b>'+(L1.minutes?'<em class="tm">'+L1.minutes+' min</em>':'')+okm(nRead)+'<span class="s">'+esc(L1.title)+'. Every lesson ends with the studies to quote.</span></a>')((!nRead&&nextL)||L.find(l=>l.id==='diagnosis')||{id:'diagnosis',title:'Diagnostic terminology'}) /* job 188: same lesson as the Learn card in Today */
     +'<a href="#cards"><span class="n">2</span><b>Learn your first cards</b><em class="tm">10 min</em>'+okm(seen)+'<span class="s">10 min. Say the study out loud, then flip and grade yourself honestly.</span></a>'
     +'<a href="#cases"><span class="n">3</span><b>Try a case drill</b><em class="tm">5 min</em>'+okm(cd)+'<span class="s">5 min. Pick the citations that back up the answer.</span></a>'
     +'</div><button class="btn" id="introdone">Got it, hide this</button></section>'
@@ -502,6 +502,7 @@ function vHome0(){
   /* job 235: in the last week the plan says no new material, so Learn revisits a lesson already read (weakest section first) */
   const exD=sett().exam?daysTo(sett().exam):null, lastWk=exD!=null&&exD>=0&&exD<=7, revL=lastWk&&nRead?(L.find(l=>read[l.id]&&l.section===wk)||L.filter(l=>read[l.id]).sort((x,y)=>read[x.id]-read[y.id])[0]):null;
   if(revL)h+='<a class="todo" href="#lesson-'+esc(revL.id)+'">'+art(visuals.lessons?.[revL.id],'dailyArt','')+'<span class="k">Revisit</span><b>'+esc(revL.title)+'</b><span>'+(revL.section===wk?'Your weakest section, '+wk+'. '+esc(S.secs[wk])+' · ':'Read longest ago · ')+'re-read it and drill its citations, no new lessons this week</span></a>';
+  else if(!L.length){ const fe=FILES.lessons&&FILES.lessons.st==='err'; h+='<div class="todo" role="status"><span class="k">Learn</span><b>'+(fe?'Lessons did not load':'Loading lessons…')+'</b><span>'+(fe?'Check your connection. ':'Your next lesson shows here in a moment.')+'</span>'+(fe?'<button class="btn sm" data-retry="lessons" style="margin-top:6px;align-self:flex-start">Try again</button>':'')+'</div>'; } /* job 245: never 'All 0 lessons read' while lessons load or after they fail */
   else h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
   h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
   const blank=fresh0&&!nRead&&!seen&&!cd&&!tried.length; /* job 188: a brand-new account already has Start here and Today; skip the section plan and the all-zero course tiles */
@@ -1297,7 +1298,7 @@ $('view').addEventListener('click',e=>{
 });
 function caseThumb(K){
   const a=visuals.cases?.[K.id]?.pa;
-  return a?'<span class="casePreview">'+art({src:'img/cases/thumb/'+K.id+'.webp',w:480,h:360},'','Periapical illustration of '+K.teeth)+'<small>Illustration, not a real patient radiograph</small></span>':'';
+  return a?'<span class="casePreview" aria-hidden="true">'+art({src:'img/cases/thumb/'+K.id+'.webp',w:480,h:360},'','')+'<small>Illustration, not a real patient radiograph</small></span>':''; /* job 246: inside the case button the picture is decoration, so screen readers hear the case first */
 }
 function vExam(){
   if(!XS.cases.length)return loadMsg('exam');
@@ -1405,7 +1406,7 @@ function exSubmit(pass){
   if(E.mode==='exam'&&E.items[E.qi].kind!=='p'){ exNext(); return; }
   render(); exFocusAfter(); announce(E.ans[E.qi].self?'Answer saved. Score it below.':'Answer saved. Grading…'); }
 /* job 216: after an answer, focus lands on the first scoring control (or Next) instead of the page body */
-function exFocusAfter(){ const y=document.querySelector('#view .xyours'), f=document.querySelector('#view .xgrade input, #view .xgrade button, #view [data-x="next"]'); if(f)f.focus({preventScroll:true}); if(y&&innerWidth>600)y.scrollIntoView({block:'start'}); }
+function exFocusAfter(){ const y=document.querySelector('#view .xyours'), f=document.querySelector('#view .xgrade input, #view .xgrade button, #view [data-x="next"]'); if(f)f.focus({preventScroll:true}); if(y)y.scrollIntoView({block:'start'}); } /* job 246: phones too start at your answer and the key points, not half way down the scoring list */
 function exShowBox(){ const b=$('xans'); if(b&&document.activeElement===b&&innerWidth>600)b.scrollIntoView({block:'nearest'}); }
 function exNext(){ const E=XS.ex; if(!E.ans[E.qi])return; if(E.qi+1<E.items.length){E.qi++; if(E.items[E.qi].sec>1)E.caseOpen=false;} else exFinish(); exSave(); render(); window.scrollTo(0,0); exShowBox(); exSay(); }
 /* job 218: a screen reader hears the new question, or that the case is over */
@@ -1475,7 +1476,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
     if(x==='selfscore')s=+t.dataset.s; else { const ticks=[...box.querySelectorAll('input[data-kp]')]; ticks.forEach(c=>(c.checked?hit:missed).push(it.key[+c.dataset.kp]));
       cited=!!(box.querySelector('[data-kc]')||{}).checked; harm=!!(box.querySelector('[data-kw]')||{}).checked; const why=!!(box.querySelector('[data-kr]')||{}).checked;
       s=selfScore(hit.length,ticks.length,cited,why,harm); fb=selfWhy(s,hit.length,ticks.length,cited,why,harm); }
-    A.grade={score:s,hit,missed,wrong:harm?['You marked a statement that could harm the patient: check the model answer.']:[],cites_credited:[],cites_missed:cited?[]:it.cites.slice(),feedback:fb,probe:''}; exSave(); exStore(); if(XS.day&&XS.day.done)dayStore(); render(); }
+    A.grade={score:s,hit,missed,wrong:harm?['You marked a statement that could harm the patient: check the model answer.']:[],cites_credited:[],cites_missed:cited?[]:it.cites.slice(),feedback:fb,probe:''}; exSave(); exStore(); if(XS.day&&XS.day.done)dayStore(); render(); announce('Scored '+s+' of 3. '+fb); } /* job 246 */
   else if(x==='probe'){ const q=+t.dataset.q; const G=E.ans[q].grade; E.items.splice(q+1,0,{sec:E.items[q].sec,kind:'p',q:G.probe,key:[],cites:E.items[q].cites}); E.ans.splice(q+1,0,null); exNext(); }
   else if(x==='drillweak'){ const K=exCase();
     const weak=[...new Set(E.items.flatMap((it,i)=>{const A=E.ans[i];return it.kind!=='p'&&A&&A.grade&&A.grade.score<=1?it.cites:(A&&A.grade?(A.grade.cites_missed||[]).filter(id=>it.cites.includes(id)):[]);}))].filter(id=>S.data.some(c=>c.id===id));
