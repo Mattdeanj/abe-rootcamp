@@ -221,7 +221,7 @@ cases.append({"id":"m05","title":"Pink spot on a front tooth during pregnancy","
       Q("What makes resorption more likely to recur?",["Incomplete removal of resorptive tissue","Continued exposure to predisposing factors"],["S09-027"])],
    "How does the 3D classification help with prognosis?"),
  S(10,[Q("How would you follow her?",["Clinical and radiographic review at 6 months and 1 year, then yearly","CBCT if recurrence is suspected"],["S04-018"]),
-       Q("What signs suggest recurrence?",["New pink spot, bleeding on probing, new radiolucency"],[])],
+       Q("What signs suggest recurrence?",["New pink spot","Bleeding on probing","New radiolucency"],[])],
    "When is it safe to take a follow-up CBCT for this patient?")]})
 
 # ---------------- Case 6

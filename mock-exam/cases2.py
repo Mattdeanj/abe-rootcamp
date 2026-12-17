@@ -37,7 +37,7 @@ def more(Q,S):
       Q("How does her immunosuppression affect healing?",["Healing may be slower","Evidence on systemic disease and outcomes is limited"],["S03-005"])],
    "How would a crack in the furcation change the prognosis?"),
  S(10,[Q("When would you re-evaluate?",["Probe and take radiographs at 3 months","Then at 6 and 12 months, and yearly up to 4 years if healing is incomplete"],["S10-004"]),
-       Q("What would show healing?",["Sinus tract closes, the pocket returns to normal, and furcal bone fills in"],["S10-003"])],
+       Q("What would show healing?",["Sinus tract closes","The pocket returns to normal","Furcal bone fills in"],["S10-003"])],
    "If the pocket closes but the apical lesion persists, what would you do?")]})
 
  C.append({"id":"m08","title":"Immature incisor with a necrotic pulp","teeth":"#9",
@@ -114,7 +114,7 @@ def more(Q,S):
  S(9,[Q("What is the prognosis if you find and treat the canal?",["Similar to other teeth with a lesion: initial treatment succeeds about 83-89% (Ng 2011)","Lower if the canal cannot be negotiated to length"],["S09-001","S09-004"]),
       Q("What if you treated it surgically instead?",["Endodontic microsurgery healed about 94% in a meta-analysis, against 59% for traditional surgery (Setzer 2010)","Surgery seals the apex but leaves the uncleaned canal; choose it when the canal cannot be found safely"],["S09-008"])],
    "How does a lesion before treatment change the prognosis?"),
- S(10,[Q("How would you evaluate healing?",["Radiographs at 6 and 12 months; continue up to 4 years if healing is incomplete"],["S10-004","S10-001"]),
+ S(10,[Q("How would you evaluate healing?",["Radiographs at 6 and 12 months","Continue up to 4 years if healing is incomplete"],["S10-004","S10-001"]),
        Q("Would you check the neighbours?",["Yes, #7 and #9 were exposed to the same trauma"],[])],
    "How long can periapical healing take?")]})
 
@@ -229,7 +229,7 @@ def more(Q,S):
       Q("What if she has a flare-up of jaw pain after your exam?",["Reassure; it usually settles","Heat, soft diet and short-term analgesics"],[])],
    "What are the ethical issues with treating a tooth you are unsure about?"),
  S(9,[Q("What is the prognosis for her pain?",["Myofascial pain usually improves with conservative care","Chronic widespread pain makes it harder to treat"],["S04-010"]),
-      Q("What is the prognosis for #3?",["Good: adequate root filling, no lesion, sealed restoration"],["S09-001","S06-016"])],
+      Q("What is the prognosis for #3?",["Good: adequate root filling","No lesion","Sealed restoration"],["S09-001","S06-016"])],
    "What factors predict pain that persists after root canal treatment?"),
  S(10,[Q("How would you follow her?",["Check #3 at 6 and 12 months","Coordinate with the orofacial pain specialist"],["S10-004"]),
        Q("What would make you re-examine the teeth?",["New swelling, a sinus tract, a lesion on radiographs, or a change in the pain"],["S10-003"])],

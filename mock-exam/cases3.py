@@ -88,7 +88,7 @@ def more3(Q,S):
 "images":"Periapical and occlusal radiographs: empty #9 socket with no alveolar fracture. #8 and #10 roots intact. The avulsed tooth has a mature closed apex.",
 "sections":[
  S(1,[Q("What radiographs do you take, and why?",["Periapical and occlusal views of the area","Look for alveolar fracture and injuries to neighbouring teeth","Soft tissue film of the lip if a fragment may be embedded"],["S06-032"]),
-      Q("Is a CBCT needed?",["Not routinely; consider it if an alveolar or root fracture is suspected"],["S01-007"])],
+      Q("Is a CBCT needed?",["Not routinely","Consider it if an alveolar or root fracture is suspected"],["S01-007"])],
    "Why take a soft tissue radiograph of the lip?"),
  S(2,[Q("What do you record at the first visit?",["Time and storage of the tooth (dry time)","Pulp tests and mobility of neighbouring teeth","Photographs","Other injuries and neurological signs"],["S06-032","S06-038"]),
       Q("Why test the neighbouring teeth now?",["Baseline; luxated teeth may not respond at first","A negative response straight after trauma does not mean necrosis"],["S02-008"])],
@@ -133,7 +133,7 @@ def more3(Q,S):
       Q("Can you tell if he has a lesion that is healing rather than persistent disease?",["Compare with old radiographs: 9 years is long enough for healing","A lesion that persists or grows after 4 years is a failure"],["S10-001","S10-002"])],
    "How long should you wait before calling a lesion a failure?"),
  S(3,[Q("How do his diabetes and smoking affect outcome?",["Diabetes may reduce healing of apical periodontitis, more so if poorly controlled","Smoking raises failure for both root-filled teeth and implants"],["S03-003","S03-004","S09-013"]),
-      Q("Does well-controlled diabetes change treatment?",["Routine care; check glucose control and morning appointment"],["S03-017"])],
+      Q("Does well-controlled diabetes change treatment?",["Routine care","Check glucose control and morning appointment"],["S03-017"])],
    "What HbA1c would make you delay elective treatment?"),
  S(4,[Q("What is your diagnosis?",["Previously treated #19","Symptomatic apical periodontitis"],["S04-001"]),
       Q("Why has the treatment failed?",["Persistent intraradicular infection in the untreated MM canal and short, poorly filled mesial canals","Less often: extraradicular infection or a cyst"],["S05-007","S05-005"])],

@@ -1923,7 +1923,9 @@
      {
       "q": "What signs suggest recurrence?",
       "key": [
-       "New pink spot, bleeding on probing, new radiolucency"
+       "New pink spot",
+       "Bleeding on probing",
+       "New radiolucency"
       ],
       "cites": []
      }
@@ -2660,7 +2662,9 @@
      {
       "q": "What would show healing?",
       "key": [
-       "Sinus tract closes, the pocket returns to normal, and furcal bone fills in"
+       "Sinus tract closes",
+       "The pocket returns to normal",
+       "Furcal bone fills in"
       ],
       "cites": [
        "S10-003"
@@ -3374,7 +3378,8 @@
      {
       "q": "How would you evaluate healing?",
       "key": [
-       "Radiographs at 6 and 12 months; continue up to 4 years if healing is incomplete"
+       "Radiographs at 6 and 12 months",
+       "Continue up to 4 years if healing is incomplete"
       ],
       "cites": [
        "S10-004",
@@ -4418,7 +4423,9 @@
      {
       "q": "What is the prognosis for #3?",
       "key": [
-       "Good: adequate root filling, no lesion, sealed restoration"
+       "Good: adequate root filling",
+       "No lesion",
+       "Sealed restoration"
       ],
       "cites": [
        "S09-001",
@@ -5242,7 +5249,8 @@
      {
       "q": "Is a CBCT needed?",
       "key": [
-       "Not routinely; consider it if an alveolar or root fracture is suspected"
+       "Not routinely",
+       "Consider it if an alveolar or root fracture is suspected"
       ],
       "cites": [
        "S01-007"
@@ -5696,7 +5704,8 @@
      {
       "q": "Does well-controlled diabetes change treatment?",
       "key": [
-       "Routine care; check glucose control and morning appointment"
+       "Routine care",
+       "Check glucose control and morning appointment"
       ],
       "cites": [
        "S03-017"
@@ -7143,7 +7152,8 @@
      {
       "q": "Any medical considerations?",
       "key": [
-       "Healthy adolescent; consent from a parent"
+       "Healthy adolescent",
+       "Consent from a parent"
       ],
       "cites": [
        "S03-017"
@@ -7317,7 +7327,8 @@
      {
       "q": "How do you avoid perforation?",
       "key": [
-       "CBCT-guided plan, magnification, ultrasonics; consider guided access"
+       "CBCT-guided plan, magnification, ultrasonics",
+       "Consider guided access"
       ],
       "cites": [
        "S06-043"
@@ -7637,7 +7648,8 @@
      {
       "q": "Why look for MB2?",
       "key": [
-       "Present in most maxillary first molars; missing it is a common cause of failure"
+       "Present in most maxillary first molars",
+       "Missing it is a common cause of failure"
       ],
       "cites": [
        "S07-005",
@@ -7979,7 +7991,8 @@
      {
       "q": "Why not retreat or do surgery?",
       "key": [
-       "No evidence of a dental cause; more dental treatment will not help and may worsen pain"
+       "No evidence of a dental cause",
+       "More dental treatment will not help and may worsen pain"
       ],
       "cites": [
        "S04-009"
@@ -8009,7 +8022,8 @@
      {
       "q": "How do NSAIDs fit in?",
       "key": [
-       "Short-term relief of muscle pain; avoid long-term use"
+       "Short-term relief of muscle pain",
+       "Avoid long-term use"
       ],
       "cites": [
        "S07-027",
@@ -8331,7 +8345,8 @@
      {
       "q": "Would you retreat or do apical surgery?",
       "key": [
-       "No: neither treats a fracture; the prognosis is hopeless"
+       "No: neither treats a fracture",
+       "The prognosis is hopeless"
       ],
       "cites": [
        "S09-021"
@@ -8397,7 +8412,8 @@
      {
       "q": "How do you counsel him about the earlier treatment?",
       "key": [
-       "Fractures can happen years later; avoid blaming"
+       "Fractures can happen years later",
+       "Avoid blaming"
       ],
       "cites": [
        "S08-015"
@@ -8454,7 +8470,8 @@
      {
       "q": "What follow-up do you plan?",
       "key": [
-       "Post-extraction review; implant planning at 3-4 months"
+       "Post-extraction review",
+       "Implant planning at 3-4 months"
       ],
       "cites": [
        "S10-004"
@@ -8716,7 +8733,8 @@
      {
       "q": "What are the drawbacks of MTA in the front?",
       "key": [
-       "Grey discolouration; use a non-staining calcium silicate (e.g. Biodentine)"
+       "Grey discolouration",
+       "Use a non-staining calcium silicate (e.g. Biodentine)"
       ],
       "cites": [
        "S07-023"
@@ -8927,7 +8945,8 @@
      {
       "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy; none affect treatment"
+       "Healthy",
+       "None affect treatment"
       ],
       "cites": [
        "S03-017"
@@ -9301,7 +9320,8 @@
      {
       "q": "Any drug interactions to think about?",
       "key": [
-       "Amlodipine can cause gingival enlargement; no major local anaesthetic interaction"
+       "Amlodipine can cause gingival enlargement",
+       "No major local anaesthetic interaction"
       ],
       "cites": [
        "S03-015"
@@ -9610,7 +9630,8 @@
      {
       "q": "Why does #9 not respond to tests?",
       "key": [
-       "Nerve conduction can be lost after trauma; a negative test now does not mean necrosis"
+       "Nerve conduction can be lost after trauma",
+       "A negative test now does not mean necrosis"
       ],
       "cites": [
        "S02-008"
@@ -10081,7 +10102,8 @@
      {
       "q": "Which patients are at higher risk?",
       "key": [
-       "Pre-operative pain or swelling, necrosis with a lesion, retreatment; women more often"
+       "Pre-operative pain or swelling, necrosis with a lesion, retreatment",
+       "Women more often"
       ],
       "cites": [
        "S08-001",
@@ -10151,7 +10173,8 @@
      {
       "q": "Why does draining help more than antibiotics?",
       "key": [
-       "Removes the source and the pressure; antibiotics do not reach the necrotic canal"
+       "Removes the source and the pressure",
+       "Antibiotics do not reach the necrotic canal"
       ],
       "cites": [
        "S07-017"
@@ -10254,7 +10277,8 @@
      {
       "q": "What do you expect on the 1-year film?",
       "key": [
-       "Lesion smaller or gone; some take up to 4 years"
+       "Lesion smaller or gone",
+       "Some take up to 4 years"
       ],
       "cites": [
        "S10-001"
@@ -10301,7 +10325,8 @@
      {
       "q": "Can you tell a cyst from a granuloma on a radiograph?",
       "key": [
-       "No: size and outline cannot tell them apart; only histology can"
+       "No: size and outline cannot tell them apart",
+       "Only histology can"
       ],
       "cites": [
        "S04-002"
@@ -10433,7 +10458,8 @@
      {
       "q": "How common are cysts among periapical lesions?",
       "key": [
-       "About 15%; true cysts about 9% and pocket cysts about 6%"
+       "About 15%",
+       "True cysts about 9% and pocket cysts about 6%"
       ],
       "cites": [
        "S04-002"
@@ -10500,7 +10526,8 @@
      {
       "q": "Why can a large lesion heal without surgery?",
       "key": [
-       "Removing the infection in the canal stops the inflammatory stimulus; bone regenerates"
+       "Removing the infection in the canal stops the inflammatory stimulus",
+       "Bone regenerates"
       ],
       "cites": [
        "S05-001",
@@ -10577,7 +10604,8 @@
      {
       "q": "What affects healing time?",
       "key": [
-       "Lesion size; healing often takes more than 1 year"
+       "Lesion size",
+       "Healing often takes more than 1 year"
       ],
       "cites": [
        "S10-007",
@@ -10790,7 +10818,8 @@
      {
       "q": "What caused the lesions?",
       "key": [
-       "Caries let bacteria reach and kill the pulp; the infected canal causes apical periodontitis"
+       "Caries let bacteria reach and kill the pulp",
+       "The infected canal causes apical periodontitis"
       ],
       "cites": [
        "S05-001",
@@ -11087,7 +11116,8 @@
      {
       "q": "Does he need antibiotics?",
       "key": [
-       "Not routinely; antibiotics are not indicated for a localized chronic lesion"
+       "Not routinely",
+       "Antibiotics are not indicated for a localized chronic lesion"
       ],
       "cites": [
        "S07-016"
@@ -11156,7 +11186,8 @@
      {
       "q": "Why might a third non-surgical attempt not help?",
       "key": [
-       "The root fillings are already good; the cause is probably beyond reach from the crown"
+       "The root fillings are already good",
+       "The cause is probably beyond reach from the crown"
       ],
       "cites": [
        "S09-005"
@@ -11265,7 +11296,8 @@
      {
       "q": "How do you lower the fracture risk?",
       "key": [
-       "Divergent but not curved roots help; gentle luxation, no elevators on the root surface"
+       "Divergent but not curved roots help",
+       "Gentle luxation, no elevators on the root surface"
       ],
       "cites": [
        "S06-034"
@@ -11298,7 +11330,8 @@
      {
       "q": "How does it compare with an implant?",
       "key": [
-       "Retained root-filled teeth and implants survive similarly; replantation keeps the natural tooth"
+       "Retained root-filled teeth and implants survive similarly",
+       "Replantation keeps the natural tooth"
       ],
       "cites": [
        "S09-025",
@@ -11588,7 +11621,8 @@
      {
       "q": "Why does sodium hypochlorite concentration matter?",
       "key": [
-       "Higher concentration dissolves tissue better; dilution and organic matter reduce its effect"
+       "Higher concentration dissolves tissue better",
+       "Dilution and organic matter reduce its effect"
       ],
       "cites": [
        "S06-009",
@@ -11804,7 +11838,8 @@
      {
       "q": "Do you give antibiotics?",
       "key": [
-       "Not routinely; consider if signs of secondary infection appear"
+       "Not routinely",
+       "Consider if signs of secondary infection appear"
       ],
       "cites": [
        "S08-012",
@@ -11908,7 +11943,8 @@
      {
       "q": "How do you finish the tooth?",
       "key": [
-       "Correct the working length; saline or chlorhexidine irrigation at low pressure for the rest of treatment"
+       "Correct the working length",
+       "Saline or chlorhexidine irrigation at low pressure for the rest of treatment"
       ],
       "cites": [
        "S06-007",
@@ -11974,7 +12010,8 @@
      {
       "q": "How do you document and communicate?",
       "key": [
-       "Record events and advice; tell the patient what happened and follow up closely"
+       "Record events and advice",
+       "Tell the patient what happened and follow up closely"
       ],
       "cites": [
        "S08-012"
@@ -12506,7 +12543,8 @@
      {
       "q": "How do you confirm the anaesthetic worked before starting?",
       "key": [
-       "Cold test after the block; lip numbness alone does not mean pulpal anaesthesia"
+       "Cold test after the block",
+       "Lip numbness alone does not mean pulpal anaesthesia"
       ],
       "cites": [
        "S07-008"
@@ -12529,7 +12567,8 @@
      {
       "q": "Does anything in the medical history change your treatment?",
       "key": [
-       "Healthy; anxiety: consider sedation"
+       "Healthy",
+       "Anxiety: consider sedation"
       ],
       "cites": [
        "S07-011"
@@ -12597,7 +12636,9 @@
      {
       "q": "Why is anaesthesia harder in irreversible pulpitis?",
       "key": [
-       "Inflamed tissue sensitises nerves; tetrodotoxin-resistant sodium channels; central sensitisation"
+       "Inflamed tissue sensitises nerves",
+       "Tetrodotoxin-resistant sodium channels",
+       "Central sensitisation"
       ],
       "cites": [
        "S07-008"
@@ -12677,7 +12718,8 @@
      {
       "q": "Why give a supplemental injection rather than repeat the block?",
       "key": [
-       "Repeating the block rarely helps; supplemental techniques double success"
+       "Repeating the block rarely helps",
+       "Supplemental techniques double success"
       ],
       "cites": [
        "S07-030"
@@ -12780,7 +12822,8 @@
      {
       "q": "How do you follow it up?",
       "key": [
-       "Review symptoms at 1 week; radiograph at 6 and 12 months"
+       "Review symptoms at 1 week",
+       "Radiograph at 6 and 12 months"
       ],
       "cites": [
        "S10-004"
@@ -13007,7 +13050,8 @@
      {
       "q": "How do regeneration and apexification compare?",
       "key": [
-       "Comparable success, above 85%; regeneration can continue root development"
+       "Comparable success, above 85%",
+       "Regeneration can continue root development"
       ],
       "cites": [
        "S06-047",
@@ -13075,7 +13119,9 @@
      {
       "q": "How do you prevent discoloration?",
       "key": [
-       "Avoid minocycline; seal dentin; use a non-staining calcium silicate"
+       "Avoid minocycline",
+       "Seal dentin",
+       "Use a non-staining calcium silicate"
       ],
       "cites": [
        "S06-044"
@@ -13226,7 +13272,8 @@
      {
       "q": "Does the sinus tract change the plan?",
       "key": [
-       "It confirms necrosis with a chronic abscess; source is #30"
+       "It confirms necrosis with a chronic abscess",
+       "Source is #30"
       ],
       "cites": [
        "S02-018"
@@ -13259,7 +13306,8 @@
      {
       "q": "Her mother asks for antibiotics to cover the extraction. Do you prescribe them?",
       "key": [
-       "Not routinely needed; localized infection removed with the tooth"
+       "Not routinely needed",
+       "Localized infection removed with the tooth"
       ],
       "cites": [
        "S07-016"
@@ -13323,7 +13371,8 @@
      {
       "q": "Why does root stage matter for the pulp?",
       "key": [
-       "An open apex allows the pulp to revascularize; resorption was related to root development stage"
+       "An open apex allows the pulp to revascularize",
+       "Resorption was related to root development stage"
       ],
       "cites": [
        "S07-033"
@@ -13384,7 +13433,8 @@
      {
       "q": "Why keep the donor root moist?",
       "key": [
-       "PDL cells die with drying; dry time predicts replacement resorption"
+       "PDL cells die with drying",
+       "Dry time predicts replacement resorption"
       ],
       "cites": [
        "S09-018"
@@ -13538,7 +13588,8 @@
      {
       "q": "Does a normal film rule out dental disease?",
       "key": [
-       "No, lesions in cancellous bone may not show; but tests are also normal here"
+       "No, lesions in cancellous bone may not show",
+       "Tests are also normal here"
       ],
       "cites": [
        "S01-001",
@@ -13602,7 +13653,8 @@
      {
       "q": "What do you do now?",
       "key": [
-       "Stop dental treatment; urgent medical referral (emergency if pain is ongoing)"
+       "Stop dental treatment",
+       "Urgent medical referral (emergency if pain is ongoing)"
       ],
       "cites": [
        "S03-013",
@@ -13697,7 +13749,8 @@
      {
       "q": "Would you do a root canal?",
       "key": [
-       "No: normal pulps; treatment would not help and delays diagnosis"
+       "No: normal pulps",
+       "Treatment would not help and delays diagnosis"
       ],
       "cites": [
        "S04-009"
@@ -13706,7 +13759,8 @@
      {
       "q": "What is your role?",
       "key": [
-       "Recognise, refer, and document; resume dental care once cleared"
+       "Recognise, refer, and document",
+       "Resume dental care once cleared"
       ],
       "cites": [
        "S03-013"
@@ -13761,7 +13815,8 @@
      {
       "q": "What harm can come from treating the teeth?",
       "key": [
-       "Unneeded RCT or extraction; missed heart attack"
+       "Unneeded RCT or extraction",
+       "Missed heart attack"
       ],
       "cites": [
        "S04-009"
@@ -13825,7 +13880,8 @@
      {
       "q": "How do you follow up?",
       "key": [
-       "Contact to confirm he was seen; review teeth at the next recall"
+       "Contact to confirm he was seen",
+       "Review teeth at the next recall"
       ],
       "cites": [
        "S03-017"
@@ -13870,7 +13926,8 @@
      {
       "q": "What do the films show?",
       "key": [
-       "Periapical radiolucency on #4; tracing confirms the source"
+       "Periapical radiolucency on #4",
+       "Tracing confirms the source"
       ],
       "cites": [
        "S02-018"
@@ -13902,7 +13959,8 @@
      {
       "q": "How do you confirm the diagnosis?",
       "key": [
-       "Negative cold and EPT; sinus tract traced to #4"
+       "Negative cold and EPT",
+       "Sinus tract traced to #4"
       ],
       "cites": [
        "S02-001"
@@ -13911,7 +13969,8 @@
      {
       "q": "Does the sinus tract mean MRONJ?",
       "key": [
-       "Not by itself; it is lined by granulation tissue and closes once the source is treated"
+       "Not by itself",
+       "It is lined by granulation tissue and closes once the source is treated"
       ],
       "cites": [
        "S02-018"
@@ -13945,7 +14004,8 @@
      {
       "q": "Who else do you involve?",
       "key": [
-       "Her oncologist; record the drug, dose and duration"
+       "Her oncologist",
+       "Record the drug, dose and duration"
       ],
       "cites": [
        "S03-007"
@@ -14005,7 +14065,8 @@
      {
       "q": "Why are these patients at risk?",
       "key": [
-       "Antiresorptive drug suppresses bone turnover; trauma or infection exposes bone that does not heal"
+       "Antiresorptive drug suppresses bone turnover",
+       "Trauma or infection exposes bone that does not heal"
       ],
       "cites": [
        "S03-007"
@@ -14048,7 +14109,8 @@
      {
       "q": "Would you do apical surgery if it fails?",
       "key": [
-       "Avoid if possible; consider retreatment or leaving a root in place rather than extraction"
+       "Avoid if possible",
+       "Consider retreatment or leaving a root in place rather than extraction"
       ],
       "cites": [
        "S03-007"
@@ -14116,7 +14178,9 @@
      {
       "q": "What if bone becomes exposed?",
       "key": [
-       "Refer to oral surgery or oncology; antimicrobial rinses; avoid aggressive surgery"
+       "Refer to oral surgery or oncology",
+       "Antimicrobial rinses",
+       "Avoid aggressive surgery"
       ],
       "cites": [
        "S03-007"
@@ -14139,7 +14203,8 @@
      {
       "q": "What is the prognosis for the tooth?",
       "key": [
-       "Good if RCT is done well and restored; pre-op lesion lowers healing a little"
+       "Good if RCT is done well and restored",
+       "Pre-op lesion lowers healing a little"
       ],
       "cites": [
        "S09-004"
@@ -14172,7 +14237,8 @@
      {
       "q": "How do you follow up?",
       "key": [
-       "Sinus tract closure in weeks; radiographs at 6 and 12 months, then yearly"
+       "Sinus tract closure in weeks",
+       "Radiographs at 6 and 12 months, then yearly"
       ],
       "cites": [
        "S10-004"
@@ -14289,7 +14355,9 @@
      {
       "q": "What about the warfarin?",
       "key": [
-       "Do not stop it; confirm the INR is in his usual range on the day; use local measures for bleeding"
+       "Do not stop it",
+       "Confirm the INR is in his usual range on the day",
+       "Use local measures for bleeding"
       ],
       "cites": [
        "S03-011"
@@ -14321,7 +14389,8 @@
      {
       "q": "Is this the same as needing therapeutic antibiotics?",
       "key": [
-       "No: prophylaxis is for endocarditis risk; a localized abscess itself is treated by drainage"
+       "No: prophylaxis is for endocarditis risk",
+       "A localized abscess itself is treated by drainage"
       ],
       "cites": [
        "S07-016",
@@ -14391,7 +14460,8 @@
      {
       "q": "Which analgesics?",
       "key": [
-       "Acetaminophen; avoid NSAIDs with warfarin because of the bleeding interaction"
+       "Acetaminophen",
+       "Avoid NSAIDs with warfarin because of the bleeding interaction"
       ],
       "cites": [
        "S03-017",
@@ -14416,7 +14486,8 @@
      {
       "q": "Why does drainage work?",
       "key": [
-       "Removes pus and bacteria; antibiotics cannot reach an undrained abscess well"
+       "Removes pus and bacteria",
+       "Antibiotics cannot reach an undrained abscess well"
       ],
       "cites": [
        "S07-017"
@@ -14736,7 +14807,8 @@
      {
       "q": "How do you anaesthetize this tooth?",
       "key": [
-       "IANB, then confirm with cold; supplemental articaine infiltration or intraosseous if needed"
+       "IANB, then confirm with cold",
+       "Supplemental articaine infiltration or intraosseous if needed"
       ],
       "cites": [
        "S07-008",
@@ -14994,7 +15066,8 @@
      {
       "q": "Would you give him a systemic antibiotic after this intrusion? When might you?",
       "key": [
-       "Not routine for intrusion; consider for contaminated soft tissue"
+       "Not routine for intrusion",
+       "Consider for contaminated soft tissue"
       ],
       "cites": [
        "S07-028"
@@ -15057,7 +15130,8 @@
      {
       "q": "Why does it lead to resorption?",
       "key": [
-       "Damaged root surface plus infected pulp drives inflammatory resorption; crushed PDL causes replacement resorption"
+       "Damaged root surface plus infected pulp drives inflammatory resorption",
+       "Crushed PDL causes replacement resorption"
       ],
       "cites": [
        "S05-021",
@@ -15412,7 +15486,8 @@
      {
       "q": "What drives the pulp's inflammation?",
       "key": [
-       "Bacteria and their products through the dentin; severity rises as they approach the pulp"
+       "Bacteria and their products through the dentin",
+       "Severity rises as they approach the pulp"
       ],
       "cites": [
        "S05-011"
@@ -15421,7 +15496,8 @@
      {
       "q": "Why does remaining dentin matter?",
       "key": [
-       "Remaining dentin thickness is the main factor for pulp survival; under 0.5 mm injury rises"
+       "Remaining dentin thickness is the main factor for pulp survival",
+       "Under 0.5 mm injury rises"
       ],
       "cites": [
        "S05-018"
@@ -15487,7 +15563,8 @@
      {
       "q": "Why can an inflamed pulp heal?",
       "key": [
-       "Removing bacteria lets the pulp repair; exposed pulps without bacteria heal with dentin bridges"
+       "Removing bacteria lets the pulp repair",
+       "Exposed pulps without bacteria heal with dentin bridges"
       ],
       "cites": [
        "S05-001"
@@ -15586,7 +15663,8 @@
      {
       "q": "What signs show success?",
       "key": [
-       "Normal cold response, no symptoms, no lesion; a dentin bridge if capped"
+       "Normal cold response, no symptoms, no lesion",
+       "A dentin bridge if capped"
       ],
       "cites": [
        "S10-003"
@@ -15631,7 +15709,9 @@
      {
       "q": "What does the CBCT add?",
       "key": [
-       "Bone loss pattern on one root only; furcation intact; root separation for resection"
+       "Bone loss pattern on one root only",
+       "Furcation intact",
+       "Root separation for resection"
       ],
       "cites": [
        "S01-011",
@@ -15691,7 +15771,8 @@
      {
       "q": "Does his diabetes matter?",
       "key": [
-       "Well controlled: proceed; diabetes is associated with poorer endodontic outcomes and tooth loss"
+       "Well controlled: proceed",
+       "Diabetes is associated with poorer endodontic outcomes and tooth loss"
       ],
       "cites": [
        "S03-004",
@@ -15701,7 +15782,8 @@
      {
       "q": "What else do you check?",
       "key": [
-       "Glycemic control on the day; healing after surgery"
+       "Glycemic control on the day",
+       "Healing after surgery"
       ],
       "cites": [
        "S03-005"
@@ -15771,7 +15853,8 @@
      {
       "q": "Why does a fractured root have a hopeless prognosis?",
       "key": [
-       "Bacteria in the fracture line cannot be removed; bone loss continues"
+       "Bacteria in the fracture line cannot be removed",
+       "Bone loss continues"
       ],
       "cites": [
        "S09-021"
@@ -15805,7 +15888,8 @@
      {
       "q": "What about the restoration?",
       "key": [
-       "Re-crown; consider splinting or a bridge if mobility or load is a concern"
+       "Re-crown",
+       "Consider splinting or a bridge if mobility or load is a concern"
       ],
       "cites": [
        "S06-017"
@@ -15872,7 +15956,8 @@
      {
       "q": "What are the risks of the implant alternative?",
       "key": [
-       "Surgery, cost, peri-implantitis; implants and root-filled teeth had similar failure rates, and smoking raised failure for both"
+       "Surgery, cost, peri-implantitis",
+       "Implants and root-filled teeth had similar failure rates, and smoking raised failure for both"
       ],
       "cites": [
        "S09-013"
@@ -16106,7 +16191,8 @@
      {
       "q": "Why do regenerative cases fail?",
       "key": [
-       "Persistent bacteria in the canal; stem cells survive only in a disinfected canal"
+       "Persistent bacteria in the canal",
+       "Stem cells survive only in a disinfected canal"
       ],
       "cites": [
        "S06-026",
@@ -16116,7 +16202,8 @@
      {
       "q": "What about the irrigants used?",
       "key": [
-       "High-concentration sodium hypochlorite harms stem cells; 1.5% then EDTA is advised"
+       "High-concentration sodium hypochlorite harms stem cells",
+       "1.5% then EDTA is advised"
       ],
       "cites": [
        "S06-026"
@@ -16151,7 +16238,8 @@
      {
       "q": "How do you treat the discoloration?",
       "key": [
-       "Remove the staining material from the crown; internal bleaching later if needed"
+       "Remove the staining material from the crown",
+       "Internal bleaching later if needed"
       ],
       "cites": [
        "S06-044"
@@ -16246,7 +16334,8 @@
      {
       "q": "How does it compare with regeneration?",
       "key": [
-       "Comparable success; regeneration better for root growth"
+       "Comparable success",
+       "Regeneration better for root growth"
       ],
       "cites": [
        "S06-047",
@@ -16324,7 +16413,8 @@
      {
       "q": "Does lesion size tell you if it is a cyst?",
       "key": [
-       "No: only histology tells; most lesions are granulomas or abscesses"
+       "No: only histology tells",
+       "Most lesions are granulomas or abscesses"
       ],
       "cites": [
        "S04-002",
@@ -16382,7 +16472,8 @@
      {
       "q": "Does the penicillin allergy matter?",
       "key": [
-       "Only if antibiotics become indicated; record the reaction"
+       "Only if antibiotics become indicated",
+       "Record the reaction"
       ],
       "cites": [
        "S07-029"
@@ -16738,7 +16829,8 @@
      {
       "q": "Should he stop aspirin and clopidogrel?",
       "key": [
-       "No: do not stop dual antiplatelet therapy, especially within a year of a stent; manage bleeding locally"
+       "No: do not stop dual antiplatelet therapy, especially within a year of a stent",
+       "Manage bleeding locally"
       ],
       "cites": [
        "S03-010"
@@ -16804,7 +16896,8 @@
      {
       "q": "What causes the apical inflammation?",
       "key": [
-       "Bacteria from the necrotic pulp; cytokines drive bone resorption"
+       "Bacteria from the necrotic pulp",
+       "Cytokines drive bone resorption"
       ],
       "cites": [
        "S05-001",
@@ -16850,7 +16943,8 @@
      {
       "q": "Which analgesics?",
       "key": [
-       "Acetaminophen preferred; use NSAIDs with caution given his cardiovascular disease and antiplatelet drugs"
+       "Acetaminophen preferred",
+       "Use NSAIDs with caution given his cardiovascular disease and antiplatelet drugs"
       ],
       "cites": [
        "S03-014",
@@ -16953,7 +17047,8 @@
      {
       "q": "Does age lower healing?",
       "key": [
-       "Not by itself; systemic disease may"
+       "Not by itself",
+       "Systemic disease may"
       ],
       "cites": [
        "S03-005"
@@ -16977,7 +17072,8 @@
      {
       "q": "How do you follow up?",
       "key": [
-       "Review symptoms in a week; radiograph at 6-12 months"
+       "Review symptoms in a week",
+       "Radiograph at 6-12 months"
       ],
       "cites": [
        "S10-004"
@@ -17123,7 +17219,8 @@
      {
       "q": "What is your diagnosis?",
       "key": [
-       "Previously treated with normal apical tissues clinically; radiographic incomplete healing (scar), #8"
+       "Previously treated with normal apical tissues clinically",
+       "Radiographic incomplete healing (scar), #8"
       ],
       "cites": [
        "S04-001",
@@ -17156,7 +17253,8 @@
      {
       "q": "Why does a scar form?",
       "key": [
-       "Both cortical plates were lost; fibrous tissue fills the defect instead of bone"
+       "Both cortical plates were lost",
+       "Fibrous tissue fills the defect instead of bone"
       ],
       "cites": [
        "S10-009"
@@ -17233,7 +17331,8 @@
      {
       "q": "Why MTA?",
       "key": [
-       "Less leakage than amalgam, IRM or Super EBA; biocompatible"
+       "Less leakage than amalgam, IRM or Super EBA",
+       "Biocompatible"
       ],
       "cites": [
        "S06-030"
@@ -17332,7 +17431,9 @@
      {
       "q": "What do you tell her?",
       "key": [
-       "The shadow is likely scar; keep monitoring; come back with symptoms"
+       "The shadow is likely scar",
+       "Keep monitoring",
+       "Come back with symptoms"
       ],
       "cites": [
        "S10-014"
