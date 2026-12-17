@@ -865,9 +865,9 @@ document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.cz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.lz){e.preventDefault();e.target.click();return;} if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.xr==='zoom'){e.preventDefault();XR.zoom=!XR.zoom;render();const f=document.querySelector('.xfilm');if(f)f.focus();return;} if(S.tab==='lessons'&&S.lesson==='xray'&&e.key===' '&&!XR.shown&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();XR.shown=true;render();} });
 function lChkMake(L,cs){ const pool=cs.slice().sort(()=>Math.random()-.5).slice(0,3);
   // wrong options: up to two other studies from this lesson (the ones you just read and could mix up), then plausible look-alikes
-  return {id:L.id,qs:pool.map(c=>{ const key=x=>x.authors.replace(/\s*\(.*?\)/g,'')+' '+x.year; /* job 113: compare the chip text, so two chips never read the same (IADT 2020, Ng et al 2011) */ const ds=[], tw=twinOf(c.id);
-    cs.filter(x=>x.id!==c.id&&key(x)!==key(c)&&!tw.includes(x.id)).sort(()=>Math.random()-.5).forEach(x=>{ if(ds.length<2&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
-    quizOpts(c,'f').forEach(x=>{ if(x!==c&&ds.length<3&&!tw.includes(x.id)&&key(x)!==key(c)&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
+  return {id:L.id,qs:pool.map(c=>{ const key=x=>x.authors.replace(/\s*\(.*?\)/g,'')+' '+x.year; /* job 113: compare the chip text, so two chips never read the same (IADT 2020, Ng et al 2011) */ const ds=[], tw=twinOf(c.id), mt=fold(masked(c).replace(/<[^>]+>/g,'')), named=x=>{ const sn=fold(x.authors).split(/[ ,&(]/)[0]; return sn.length>3&&new RegExp('\\b'+sn+'\\b').test(mt); }; /* job 269: a study the finding itself names is an easy cross-off */
+    cs.filter(x=>x.id!==c.id&&key(x)!==key(c)&&!tw.includes(x.id)&&!named(x)).sort(()=>Math.random()-.5).forEach(x=>{ if(ds.length<2&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
+    quizOpts(c,'f').forEach(x=>{ if(x!==c&&ds.length<3&&!named(x)&&!tw.includes(x.id)&&key(x)!==key(c)&&!ds.some(y=>key(y)===key(x)))ds.push(x); });
     const ch=[c,...ds].sort(()=>Math.random()-.5); return {c:c.id,ch:ch.map(x=>x.id),a:null}; })}; }
 function lChk(L,cs){ if(cs.length<3)return ''; if(!LC[L.id])LC[L.id]=lChkMake(L,cs); const K=LC[L.id];
   let h='<h2 id="lchkh" tabindex="-1" style="font-size:22px">Check yourself</h2><p class="note" style="margin:0 0 10px">Three questions before you look at the citation list. Which study showed this? Names and years in the finding are hidden.</p>';
@@ -931,9 +931,9 @@ const qJac=(a,b)=>{ if(!a.size||!b.size)return 0; let n=0; a.forEach(w=>{if(b.ha
 function quizOpts(c,d){ // three plausible wrong answers: same section, similar topic, close in year; never duplicates
   const ct=qWords(c.topic), cf=qWords(c.finding);
   const tw=d==='s'?[]:twinOf(c.id);
-  const fa=x=>fold(x.authors).split(/[ ,&(]/)[0], same=x=>d!=='s'&&fa(x)===fa(c)&&String(x.year)===String(c.year); /* job 260: never 'Patel 2012' against another 'Patel 2012' */
-  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id)&&!same(x));
-  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id)&&!same(x));
+  const fa=x=>fold(x.authors).split(/[ ,&(]/)[0], same=x=>d!=='s'&&fa(x)===fa(c)&&String(x.year)===String(c.year); /* job 260: never 'Patel 2012' against another 'Patel 2012' */ const mt=d==='f'?fold(masked(c).replace(/<[^>]+>/g,'')):'', nm=x=>{ const sn=fa(x); return !!mt&&sn.length>3&&new RegExp('\\b'+sn+'\\b').test(mt); }; /* job 269 */
+  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id)&&!same(x)&&!nm(x));
+  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id)&&!same(x)&&!nm(x));
   const sc=pool.map(x=>{ const tj=qJac(ct,qWords(x.topic)), fj=qJac(cf,qWords(x.finding));
     // 'w' asks which study to cite: a near-identical topic could be just as right, so do not use one
     if(d==='w'&&tj>0.5)return null;
@@ -1536,7 +1536,7 @@ function vPics(){ const all=pqAll(); if(!all.length)return FILES.pics.st==='ok'?
 function pqAct(a){ const R=PQ.run; if(a==='start'){pqStart();} else if(a==='start20'){ pqStart(); PQ.run.ids=PQ.run.ids.slice(0,20); } /* job 202: 265 pictures is a long sitting */ else if(a==='startmiss'){ pqStart(((S.meta.picq||{}).miss||[]).filter(id=>pqAll().includes(id))); } else if(a==='redo'){ pqStart(R.miss); } else if(a==='hint'){ if(R&&!R.shown)R.hint=true; } else if(a==='deck'){ goDeck('Missed pictures',R.miss,'cards'); PQ.run=null; return; } else if(!R||R.done)return; else if(a==='show')R.shown=true; else if(R.shown){ if(a==='miss')R.miss.push(R.ids[R.i]); if(R.i<R.ids.length-1){R.i++;R.shown=false;R.hint=false;pqPre(R);} else { R.done=true; const got=R.ids.length-R.miss.length, p=S.meta.picq||{}, full=R.ids.length===pqAll().length; S.meta.picq=full?{best:Math.max(p.of===R.ids.length?p.best||0:0,got),of:R.ids.length,last:got,miss:R.miss.slice()}:Object.assign({},p,{miss:((p.miss||[]).filter(id=>!R.ids.includes(id))).concat(R.miss)}); put('meta',S.meta); } }
   render(); pqSay(a); }
 /* job 230: say what changed, since render() replaces the view; keep the grade buttons on screen after the answer shows */
-function pqSay(a){ const R=PQ.run; if(!R||R.done||a==='deck')return; const c=S.data.find(x=>x.id===R.ids[R.i]); if(!c)return;
+function pqSay(a){ const R=PQ.run; if(R&&R.done&&(a==='got'||a==='miss')){ const h=document.querySelector('#view .rend h2'); if(h){h.focus({preventScroll:true}); window.scrollTo(0,0);} return; } /* job 270: focus fell to the page at the end */ if(!R||R.done||a==='deck')return; const c=S.data.find(x=>x.id===R.ids[R.i]); if(!c)return;
   if(a==='show'){ announce('The answer: '+sayName(c)+'. '+c.finding); const g=document.querySelector('#view [data-pq="got"]'); if(g&&g.scrollIntoView)g.scrollIntoView({block:'nearest'}); }
   else if(a==='hint')announce('Hint: '+secName(c.section)+'. '+topicHint(c));
   else announce('Picture '+(R.i+1)+' of '+R.ids.length+'. Which study is this?'); }
