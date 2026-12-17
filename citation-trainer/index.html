@@ -1767,6 +1767,11 @@ function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
     mock:sRank(XS.cases,q,'mock').map(o=>({K:o.x,i:o.i})).map(o=>['mock',o.K.id,hl(o.K.title,q),'Case '+(o.i+1)+' · '+hl(o.K.teeth,q)+' · '+snip(o.K.patient+'. '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images,q,90)]),
     drill:sRank(S.cases,q,'drill').map(o=>({k:o.x,i:o.i})).map(o=>['drill',o.i,hl(o.k.title,q),snip(o.k.stem,q)]),
     film:sRank(XR.items,q,'film').map(o=>({x:o.x,i:o.i})).map(o=>['film',o.i,hl(o.x.title,q),snip(o.x.q+' · '+o.x.ans.join(' · '),q)]) }; }
+/* job 254: a misspelt surname or keyword ('Sjogrin', 'Nixdorff', 'resorbtion') offers the closest real words */
+function lev(a,b){ if(Math.abs(a.length-b.length)>2)return 9; let p=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; }
+let SRW=null;
+function srWords(){ const nL=(S.lessons||[]).length; if(SRW&&SRW.nL===nL)return SRW; const m=new Map(); const add=t=>String(t||'').split(/[^A-Za-zÀ-ž'-]+/).forEach(w=>{ if(w.length<4)return; const f=fold(w); if(!m.has(f))m.set(f,/^[A-ZÀ-Ž]/.test(w)?w:f); }); S.data.forEach(c=>{add(c.authors);add(c.topic);}); (S.lessons||[]).forEach(l=>add(l.title)); m.nL=nL; return SRW=m; }
+function srNear(q){ const W=srWords(), out=[]; q.forEach(w=>{ if(w.length<4||/\d/.test(w))return; let best=null,bd=3; W.forEach((orig,f)=>{ const d=lev(w,f); if(d<bd||(d===bd&&best&&f.length<fold(best).length)){bd=d;best=orig;} }); if(best&&bd<=(w.length>6?2:1)&&!out.includes(best))out.push(best); }); return out.slice(0,4); }
 function searchRun(){ const box=$('sres'), kb=$('skinds'), ct=$('scount'); if(!box)return; const q=fold(SR.q).split(/\s+/).filter(Boolean);
   if(!q.length){ kb.innerHTML=''; ct.textContent='';
     const rec=srRecent(); let h='';
@@ -1783,8 +1788,8 @@ function searchRun(){ const box=$('sres'), kb=$('skinds'), ct=$('scount'); if(!b
   let h='';
   SKINDS.slice(1).forEach(([k,t])=>{ const rows=R[k]; if(!rows.length||(SR.k!=='all'&&SR.k!==k))return; const m=SR.k==='all'?max[k]:rows.length;
     h+='<h3>'+t+' ('+rows.length+')</h3>'+rows.slice(0,m).map(row).join('')+(rows.length>m?'<button class="linkb smore" data-d="sk" data-k="'+k+'">Show all '+rows.length+' '+t.toLowerCase()+'</button>':''); });
-  if(!tot){ const alone=q.map(w=>{const r=searchHits([w]);return [w,Object.values(r).reduce((n,a)=>n+a.length,0)];}).filter(x=>x[1]);
-    h='<div class="sempty">'+spot('search')+'<p><b>Nothing matches every word of “'+esc(SR.q)+'”.</b></p>'+(q.length>1&&alone.length?'<p>Search one word instead:</p><div class="schips">'+alone.map(([w,n])=>'<button class="chip" data-d="sq" data-q="'+esc(w)+'">'+esc(w)+' · '+n+'</button>').join('')+'</div>':'<p>Try an author’s surname, a year, a tooth number such as #30, or one keyword such as resorption.</p>')+'</div>'; }
+  if(!tot){ const alone=q.map(w=>{const r=searchHits([w]);return [w,Object.values(r).reduce((n,a)=>n+a.length,0)];}).filter(x=>x[1]); const near=srNear(q);
+    h='<div class="sempty">'+spot('search')+'<p><b>Nothing matches every word of “'+esc(SR.q)+'”.</b></p>'+(near.length?'<p>Did you mean:</p><div class="schips">'+near.map(n=>'<button class="chip" data-d="sq" data-q="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>':'')+(q.length>1&&alone.length?'<p>Search one word instead:</p><div class="schips">'+alone.map(([w,n])=>'<button class="chip" data-d="sq" data-q="'+esc(w)+'">'+esc(w)+' · '+n+'</button>').join('')+'</div>':(near.length?'':'<p>Try an author’s surname, a year, a tooth number such as #30, or one keyword such as resorption.</p>'))+'</div>'; }
   box.innerHTML=h; }
 function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
   if(kind==='lesson')location.hash='lesson-'+v;
