@@ -66,7 +66,7 @@ L3=svg(720,352,b,'Vital pulp therapy options from selective caries removal to pu
 
 # 4 Periapical lesion histology: Nair 1996 bar + cyst types
 b=''
-segs=[('Granuloma','50%',50,OK),('Abscess','35%',35,GP),('Pocket cyst','6%',6,'#8a6bd1'),('True cyst','9%',9,FILM)]
+segs=[('Granuloma','50%',50,OK),('Abscess','35%',35,GP),('Pocket cyst','6%',6,'#8a6bd1'),('True cyst','9%',9,'#7d8b90')]  # job 273: FILM vanished on the dark card
 x=20
 for n,p,v,c in segs:
     w=680*v/100
@@ -82,7 +82,7 @@ b+=root(180,130)
 b+=f'<path d="M140 300 Q180 250 220 300 Q230 350 180 360 Q130 350 140 300z" fill="none" stroke="#8a6bd1" stroke-width="5"/>'
 b+=f'<text x="180" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">Pocket (bay) cyst</text><text x="180" y="402" text-anchor="middle" font-size="13" fill="#3d4a4e">lumen open to the canal: can heal after RCT</text>'
 b+=root(520,130)
-b+=f'<ellipse cx="520" cy="335" rx="52" ry="32" fill="none" stroke="{FILM}" stroke-width="5"/><text x="520" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">True cyst</text><text x="520" y="402" text-anchor="middle" font-size="13" fill="#3d4a4e">closed lumen, separate from the canal: may need surgery</text>'
+b+=f'<ellipse cx="520" cy="335" rx="52" ry="32" fill="none" stroke="#7d8b90" stroke-width="5"/><text x="520" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#14181a">True cyst</text><text x="520" y="402" text-anchor="middle" font-size="13" fill="#3d4a4e">closed lumen, separate from the canal: may need surgery</text>'
 L4=svg(720,412,b,'Nair 1996: half of periapical lesions were granulomas, a third abscesses and 15% cysts; pocket cysts open to the canal, true cysts are closed')
 
 # 5 Trauma splint chart (IADT 2020)

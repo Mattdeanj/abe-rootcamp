@@ -103,7 +103,7 @@ const MOCK = () => {
     check(/of \d+ right/.test(await p.locator('#cres').innerText()), name + ' case drill result line missing above the options');
     check(await p.evaluate(() => document.activeElement.id) === 'cres', name + ' focus did not move to the case drill result'); await p.click('#cagain');
     // self-grading follows the rubric (job 92)
-    check(await p.evaluate(() => selfScore(3, 3, true, true, false) === 3 && selfScore(3, 3, false, true, false) === 2 && selfScore(3, 3, true, false, false) === 1 && selfScore(1, 3, true, true, false) === 1 && selfScore(3, 3, true, true, true) === 0 && selfScore(0, 3, false, false, false) === 0), name + ' self-grade scoring does not follow the rubric');
+    check(await p.evaluate(() => selfScore(3, 3, true, true, false) === 3 && selfScore(3, 3, false, true, false) === 2 && selfScore(3, 3, true, false, false) === 1 && selfScore(1, 3, true, true, false) === 1 && selfScore(3, 3, true, true, true) === 0 && selfScore(0, 3, false, false, false) === 0 && selfScore(3, 4, true, true, false) === 3 && selfScore(2, 3, true, true, false) === 2 && selfScore(3, 5, true, true, false) === 2), name + ' self-grade scoring does not follow the rubric');
     check(await p.evaluate(() => spoken('Tooth #19: NaOCl vs CHX, 3-4 mm, ~86%, >2 mm short, 5.5 °C, CBCT & AAE, e.g. MTA') === 'Tooth number 19: sodium hypochlorite versus chlorhexidine, 3 to 4 millimetres, about 86%, more than 2 millimetres short, 5.5 degrees Celsius, C B C T and A A E, for example M T A'), name + ' speech text cleaner wrong: ' + await p.evaluate(() => spoken('Tooth #19: NaOCl vs CHX, 3-4 mm, ~86%, >2 mm short, 5.5 °C, CBCT & AAE, e.g. MTA')));
     {
       // search quality (job 99): abbreviations, spellings and word forms find the same citations
