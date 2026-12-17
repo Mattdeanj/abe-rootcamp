@@ -37,7 +37,7 @@ def more7(Q,S):
       Q("How does that compare with an implant?",["Similar survival, plus it grows with the patient and keeps bone"],["S09-025"])],
    "What would you tell the parents about long-term outcome?"),
  S(10,[Q("How do you follow it up?",["2 weeks, 1, 3, 6 months, then yearly: mobility, percussion tone, pulp tests, radiographs"],["S10-011"]),
-       Q("What signs of success?",["Normal mobility, PDL space, continued root growth, pulp canal obliteration in revascularized teeth"],["S04-011"])],
+       Q("What signs of success?",["Normal mobility and PDL space","Continued root growth","Pulp canal obliteration in revascularized teeth"],["S04-011"])],
    "What does pulp canal obliteration mean in a transplanted tooth?")]})
 
  C.append({"id":"m38","title":"Lower toothache when climbing stairs","teeth":"#18-#19",
@@ -88,7 +88,7 @@ def more7(Q,S):
 "images":"Periapical film: #4 periapical radiolucency; gutta-percha traced through the sinus tract points to #4. Normal crestal bone.",
 "sections":[
  S(1,[Q("What do the films show?",["Periapical radiolucency on #4","Tracing confirms the source"],["S02-018"]),
-      Q("What would make you suspect osteonecrosis?",["Exposed bone, sclerosis or sequestra, widened PDL without a pulp cause"],["S03-007"])],
+      Q("What would make you suspect osteonecrosis?",["Exposed bone","Sclerosis or sequestra","Widened PDL without a pulp cause"],["S03-007"])],
    "How would you image suspected MRONJ?"),
  S(2,[Q("How do you confirm the diagnosis?",["Negative cold and EPT","Sinus tract traced to #4"],["S02-001"]),
       Q("Does the sinus tract mean MRONJ?",["Not by itself","It is lined by granulation tissue and closes once the source is treated"],["S02-018"])],
@@ -130,7 +130,7 @@ def more7(Q,S):
       Q("Do you need a CBCT?",["No: the diagnosis is clear on a periapical film"],["S01-007"])],
    "What signs would make you image further?"),
  S(2,[Q("What is the diagnosis by tests?",["Pulp necrosis with acute apical abscess, localized"],["S04-001"]),
-      Q("What signs would mean spreading infection?",["Fever, malaise, trismus, rapidly spreading swelling, difficulty swallowing"],["S07-029"])],
+      Q("What signs would mean spreading infection?",["Fever and malaise","Trismus","Rapidly spreading swelling","Difficulty swallowing"],["S07-029"])],
    "How do you check for spread to the floor of the mouth?"),
  S(3,[Q("Does he need antibiotic prophylaxis?",["Yes: a prosthetic valve is a highest-risk condition, and the procedure manipulates gingiva and the periapical area"],["S03-001","S03-018"]),
       Q("What about the warfarin?",["Do not stop it","Confirm the INR is in his usual range on the day","Use local measures for bleeding"],["S03-011"])],
@@ -148,7 +148,7 @@ def more7(Q,S):
       Q("What organisms are in the abscess?",["Polymicrobial and anaerobe-dominated, with variable antibiotic susceptibility (Baumgartner & Xia 2003)","So drainage matters more than the choice of drug"],["S05-010"])],
    "Which antibiotics cover these organisms best?"),
  S(8,[Q("What complications worry you?",["Infective endocarditis","Bleeding","Spread of infection"],["S03-018","S03-011"]),
-      Q("What would make you send him to hospital?",["Fever, airway signs, spread to the eye or neck"],["S07-029"])],
+      Q("What would make you send him to hospital?",["Fever","Airway signs","Spread to the eye or neck"],["S07-029"])],
    "What signs of endocarditis would you tell him to watch for?"),
  S(9,[Q("What is the prognosis for the tooth?",["Good with complete RCT and a crown: about 86% healed and 95% functional at 4-6 years in the Toronto study","Healing is lower with a pre-operative lesion; the valve does not change the tooth's prognosis"],["S09-004","S06-017"]),
       Q("And the endocarditis risk?",["A prosthetic valve is in the AHA highest-risk group, so prophylaxis is indicated (Wilson 2021)","AHA 2021 stresses daily oral hygiene over antibiotics for lowering risk"],["S03-018"])],
@@ -181,7 +181,7 @@ def more7(Q,S):
       Q("How did the pulp become inflamed?",["Bacteria reaching the pulp through recurrent caries"],["S05-011"])],
    "How close must bacteria be before pulpitis becomes irreversible?"),
  S(6,[Q("How do you anaesthetize this tooth?",["IANB, then confirm with cold","Supplemental articaine infiltration or intraosseous if needed"],["S07-008","S07-009"]),
-      Q("What will you do after the pulp is removed?",["Clean and shape, obturate, restore with cuspal coverage"],["S06-017"])],
+      Q("What will you do after the pulp is removed?",["Clean and shape","Obturate","Restore with cuspal coverage"],["S06-017"])],
    "What would you do if the patient still felt pain on access?"),
  S(7,[Q("Why do inflamed pulps resist anaesthesia?",["Sensitised nociceptors and resistant sodium channels"],["S07-008"]),
       Q("What does pre-op ibuprofen do?",["Raises block success in irreversible pulpitis"],["S07-010"])],
@@ -193,7 +193,7 @@ def more7(Q,S):
       Q("What is the tooth prognosis?",["Good with RCT and a crown","Pulpotomy also has high success"],["S09-001","S06-051"])],
    "Would persistence of the radiopacity mean failure?"),
  S(10,[Q("How do you follow up?",["6 and 12 months, then yearly up to 4 years"],["S10-004"]),
-       Q("What shows success?",["No symptoms, normal PDL, regression of the radiopacity"],["S04-005","S10-003"])],
+       Q("What shows success?",["No symptoms","Normal PDL","Regression of the radiopacity"],["S04-005","S10-003"])],
    "How long would you follow it before deciding?")]})
 
  C.append({"id":"m42","title":"Front tooth pushed up into the gum","teeth":"#8",
@@ -233,6 +233,6 @@ def more7(Q,S):
       Q("What improves that prognosis?",["Timely repositioning and early RCT"],["S06-033","S06-038"])],
    "What would you tell him and his parents?"),
  S(10,[Q("How do you follow it up?",["2 weeks, 4 weeks (splint off), 6-8 weeks, 4 months, 6 months, 1 year, then yearly for 5 years"],["S10-011"]),
-       Q("What do you check?",["Percussion tone, mobility, sinus tract, resorption on films"],["S10-011","S10-012"])],
+       Q("What do you check?",["Percussion tone","Mobility","Sinus tract","Resorption on films"],["S10-011","S10-012"])],
    "What would you do if resorption appeared at 6 months?")]})
  return C

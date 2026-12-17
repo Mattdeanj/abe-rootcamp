@@ -12,7 +12,7 @@ def more6(Q,S):
  S(1,[Q("What does the CBCT add?",["Shows the lesion size and position, the thick buccal bone and how close the canal is to the apices","Confirms no missed canal or fracture line"],["S01-009","S01-007"]),
       Q("Why does the canal position matter?",["Surgery near the inferior alveolar canal risks nerve injury"],["S08-013"])],
    "Why is a second molar harder to reach surgically than a first molar?"),
- S(2,[Q("What would make you suspect a crack?",["A narrow isolated pocket, pain on release, or a J-shaped lesion"],["S02-016","S02-014"]),
+ S(2,[Q("What would make you suspect a crack?",["A narrow isolated pocket","Pain on release","A J-shaped lesion"],["S02-016","S02-014"]),
       Q("How do you confirm the tooth is the source?",["Percussion and biting test; selective anaesthesia if unclear","Persistent lesion on the same root"],["S04-001"])],
    "What would you do if the patient's pain did not match the lesion?"),
  S(3,[Q("Any medical concerns for extraction and replantation?",["Healthy: none","Would avoid in patients on IV bisphosphonates or after jaw radiation"],["S03-007","S03-017"]),
@@ -37,7 +37,7 @@ def more6(Q,S):
       Q("How does it compare with an implant?",["Retained root-filled teeth and implants survive similarly","Replantation keeps the natural tooth"],["S09-025","S09-012"])],
    "Which root shapes make replantation a poor choice?"),
  S(10,[Q("How do you follow it up?",["2 weeks (mobility, splint), then 6 and 12 months with radiographs, then yearly"],["S10-004"]),
-       Q("What shows success?",["Normal mobility and percussion sound, no symptoms, lesion healing, no resorption"],["S10-012","S10-003"])],
+       Q("What shows success?",["Normal mobility and percussion sound","No symptoms","Lesion healing","No resorption"],["S10-012","S10-003"])],
    "What does a metallic percussion sound at recall mean?")]})
 
  C.append({"id":"m32","title":"C-shaped lower second molar","teeth":"#31",
@@ -76,7 +76,7 @@ def more6(Q,S):
       Q("What decides long-term survival?",["A good crown and coronal seal"],["S09-022"])],
    "Why would you crown this molar?"),
  S(10,[Q("When do you review it?",["6 and 12 months, then yearly up to 4 years"],["S10-004"]),
-       Q("What would you look for?",["No symptoms, normal PDL space, no lesion"],["S10-003"])],
+       Q("What would you look for?",["No symptoms","Normal PDL space","No lesion"],["S10-003"])],
    "What would you do if a lesion developed at 1 year?")]})
 
  C.append({"id":"m33","title":"Swelling after irrigation","teeth":"#3",
@@ -91,7 +91,7 @@ def more6(Q,S):
       Q("How should working length be set?",["Electronic apex locator confirmed with a radiograph"],["S06-007"])],
    "How accurate are apex locators?"),
  S(2,[Q("What happened?",["Sodium hypochlorite extrusion into the periapical tissues"],["S08-012"]),
-      Q("What do you check today?",["Extent of swelling, airway, vision, nerve function, signs of infection"],["S08-012"])],
+      Q("What do you check today?",["Extent of swelling","Airway","Vision and nerve function","Signs of infection"],["S08-012"])],
    "Which signs would make you refer to hospital?"),
  S(3,[Q("Does her blood pressure matter?",["Bleeding into tissues can be worse; check blood pressure","Lisinopril has no direct effect on management"],["S03-017"]),
       Q("Do you give antibiotics?",["Not routinely","Consider if signs of secondary infection appear"],["S08-012","S07-016"])],
@@ -100,7 +100,7 @@ def more6(Q,S):
       Q("What else could cause sudden swelling?",["Allergic reaction (rare), emphysema from air"],["S08-012"])],
    "How would you tell air emphysema from a hypochlorite accident?"),
  S(5,[Q("Why does sodium hypochlorite damage tissue?",["Strong alkaline oxidiser: saponification, protein breakdown and tissue dissolution"],["S07-021","S06-009"]),
-      Q("What raised the risk here?",["Overlength file, wide apex or resorption, wedging the needle, high pressure"],["S08-012"])],
+      Q("What raised the risk here?",["Overlength file","Wide apex or resorption","Wedging the needle","High pressure"],["S08-012"])],
    "Which irrigation needle design lowers risk?"),
  S(6,[Q("How do you manage it?",["Reassure; analgesics (ibuprofen with acetaminophen)","Cold compresses first day, then warm","Antibiotics only if infection; refer if airway or vision are at risk"],["S08-012","S07-014","S07-027"]),
       Q("How do you finish the tooth?",["Correct the working length","Saline or chlorhexidine irrigation at low pressure for the rest of treatment"],["S06-007","S06-010"])],
@@ -108,7 +108,7 @@ def more6(Q,S):
  S(7,[Q("Why switch irrigant for the next visit?",["Avoid more hypochlorite in damaged tissues while they heal"],["S08-012"]),
       Q("What does concentration change?",["Higher concentration dissolves more tissue and is more toxic"],["S06-009"])],
    "Would you use negative pressure irrigation here?"),
- S(8,[Q("What later complications can follow?",["Secondary infection, scarring, nerve paraesthesia (rare)"],["S08-012"]),
+ S(8,[Q("What later complications can follow?",["Secondary infection","Scarring","Nerve paraesthesia (rare)"],["S08-012"]),
       Q("How do you document and communicate?",["Record events and advice","Tell the patient what happened and follow up closely"],["S08-012"])],
    "What would you tell her about bruising over the next week?"),
  S(9,[Q("What is the prognosis?",["Most recover fully over days to weeks","Tooth prognosis unchanged if treatment is completed well"],["S08-012","S09-001"]),
@@ -194,7 +194,7 @@ def more6(Q,S):
       Q("What does the pulpotomy evidence show long-term?",["About 83% success at 5 years in mature molars"],["S09-032"])],
    "How does the restoration over the pulpotomy affect the outcome?"),
  S(10,[Q("How do you follow it up?",["Review symptoms at 1 week","Radiograph at 6 and 12 months"],["S10-004"]),
-       Q("What shows success after pulpotomy?",["No symptoms, normal percussion and palpation, no new lesion or widened PDL on the film"],["S10-003"])],
+       Q("What shows success after pulpotomy?",["No symptoms","Normal percussion and palpation","No new lesion or widened PDL on the film"],["S10-003"])],
    "When would you convert the pulpotomy to RCT?")]})
 
  C.append({"id":"m36","title":"Immature premolar after a broken tubercle","teeth":"#29",

@@ -73,7 +73,7 @@ def more4(Q,S):
       Q("How do you avoid perforation?",["CBCT-guided plan, magnification, ultrasonics","Consider guided access"],["S06-043"])],
    "How would you manage a perforation in the invagination wall?"),
  S(9,[Q("What is the prognosis?",["Good if the canal system is disinfected and sealed","Complex anatomy lowers predictability"],["S09-001","S07-007"]),
-      Q("What would lower that prognosis?",["Lesion size, incomplete removal of the invagination, missed spaces"],["S09-001"])],
+      Q("What would lower that prognosis?",["Lesion size","Incomplete removal of the invagination","Missed spaces"],["S09-001"])],
    "How would you discuss the prognosis with his parents?"),
  S(10,[Q("How do you follow him up?",["6 and 12 months, then yearly up to 4 years","Monitor #10's pulp"],["S10-004","S10-001"]),
        Q("What would make you call it a failure?",["Persistent or enlarging lesion after 4 years, or symptoms"],["S10-003"])],
@@ -91,7 +91,7 @@ def more4(Q,S):
       Q("What does the CBCT show and why was it justified?",["Apical periodontitis breaching the sinus floor with mucosal thickening","Justified: 2D could not answer the question"],["S04-008","S01-007"])],
    "What is the 'halo' sign around a maxillary root?"),
  S(2,[Q("How do you separate dental from sinus pain?",["Pulp tests of all teeth in the quadrant","Pain that does not change with head position, and a non-responding tooth, point to a dental source"],["S02-001","S02-011"]),
-      Q("What symptom suggests odontogenic sinusitis?",["Unilateral symptoms, foul smell, failure of medical treatment"],["S04-008"])],
+      Q("What symptom suggests odontogenic sinusitis?",["Unilateral symptoms","Foul smell","Failure of medical treatment"],["S04-008"])],
    "Why might several teeth be tender to percussion in sinusitis?"),
  S(3,[Q("Does her medical history matter?",["Lisinopril: limit epinephrine dose; check BP","Repeated antibiotics without treating the source"],["S03-017","S03-015"]),
       Q("Should she have more antibiotics?",["Not without treating the tooth; source control is the key","Antibiotics only for spreading or systemic infection"],["S07-016","S07-028"])],
@@ -148,13 +148,13 @@ def more4(Q,S):
       Q("How do NSAIDs fit in?",["Short-term relief of muscle pain","Avoid long-term use"],["S07-027","S03-014"])],
    "What is the role of tricyclic antidepressants in chronic orofacial pain?"),
  S(8,[Q("What is the risk of treating the wrong cause?",["Unneeded retreatment, surgery or extraction with ongoing pain"],["S04-009"]),
-      Q("How would you document this?",["Record tests, anaesthetic test results and referral"],["S04-009"])],
+      Q("How would you document this?",["Record tests","Anaesthetic test results","Referral"],["S04-009"])],
    "What would you tell her referring dentist?"),
  S(9,[Q("What is the prognosis for the tooth?",["Good: the root filling is sound and there is no lesion"],["S09-001","S09-003"]),
       Q("What is the prognosis for the pain?",["Myofascial pain usually improves with conservative care"],["S04-010"])],
    "What factors make chronic pain harder to treat?"),
  S(10,[Q("How do you follow her up?",["Recall at 1 year for the tooth","Liaise with the orofacial pain specialist"],["S10-004"]),
-       Q("What would show the tooth is the cause after all?",["A new lesion, sinus tract or localized swelling"],["S10-003"])],
+       Q("What would show the tooth is the cause after all?",["A new lesion","A sinus tract","Localized swelling"],["S10-003"])],
    "When would you use CBCT again?")]})
 
  C.append({"id":"m23","title":"Post, sinus tract and a narrow pocket","teeth":"#5",
@@ -193,7 +193,7 @@ def more4(Q,S):
       Q("What is the prognosis for an implant here?",["Similar survival to root-filled teeth","Diabetes and bone loss lower it slightly"],["S09-012","S09-013","S09-025"])],
    "How does buccal bone loss affect implant planning?"),
  S(10,[Q("What follow-up do you plan?",["Post-extraction review","Implant planning at 3-4 months"],["S10-004"]),
-       Q("What would you tell his general dentist?",["Diagnosis, findings at surgery and the restorative plan"],["S10-004"])],
+       Q("What would you tell his general dentist?",["Diagnosis","Findings at surgery","The restorative plan"],["S10-004"])],
    "What would you look for on the neighbouring teeth?")]})
 
  C.append({"id":"m24","title":"Fractured incisor with an exposed pulp, age 8","teeth":"#8",

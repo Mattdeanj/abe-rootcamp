@@ -232,6 +232,6 @@ def more(Q,S):
       Q("What is the prognosis for #3?",["Good: adequate root filling","No lesion","Sealed restoration"],["S09-001","S06-016"])],
    "What factors predict pain that persists after root canal treatment?"),
  S(10,[Q("How would you follow her?",["Check #3 at 6 and 12 months","Coordinate with the orofacial pain specialist"],["S10-004"]),
-       Q("What would make you re-examine the teeth?",["New swelling, a sinus tract, a lesion on radiographs, or a change in the pain"],["S10-003"])],
+       Q("What would make you re-examine the teeth?",["New swelling","A sinus tract","A lesion on radiographs","A change in the pain"],["S10-003"])],
    "How would a pain diary help?")]})
  return C

@@ -4459,7 +4459,10 @@
      {
       "q": "What would make you re-examine the teeth?",
       "key": [
-       "New swelling, a sinus tract, a lesion on radiographs, or a change in the pain"
+       "New swelling",
+       "A sinus tract",
+       "A lesion on radiographs",
+       "A change in the pain"
       ],
       "cites": [
        "S10-003"
@@ -7363,7 +7366,9 @@
      {
       "q": "What would lower that prognosis?",
       "key": [
-       "Lesion size, incomplete removal of the invagination, missed spaces"
+       "Lesion size",
+       "Incomplete removal of the invagination",
+       "Missed spaces"
       ],
       "cites": [
        "S09-001"
@@ -7479,7 +7484,9 @@
      {
       "q": "What symptom suggests odontogenic sinusitis?",
       "key": [
-       "Unilateral symptoms, foul smell, failure of medical treatment"
+       "Unilateral symptoms",
+       "Foul smell",
+       "Failure of medical treatment"
       ],
       "cites": [
        "S04-008"
@@ -8054,7 +8061,9 @@
      {
       "q": "How would you document this?",
       "key": [
-       "Record tests, anaesthetic test results and referral"
+       "Record tests",
+       "Anaesthetic test results",
+       "Referral"
       ],
       "cites": [
        "S04-009"
@@ -8118,7 +8127,9 @@
      {
       "q": "What would show the tooth is the cause after all?",
       "key": [
-       "A new lesion, sinus tract or localized swelling"
+       "A new lesion",
+       "A sinus tract",
+       "Localized swelling"
       ],
       "cites": [
        "S10-003"
@@ -8480,7 +8491,9 @@
      {
       "q": "What would you tell his general dentist?",
       "key": [
-       "Diagnosis, findings at surgery and the restorative plan"
+       "Diagnosis",
+       "Findings at surgery",
+       "The restorative plan"
       ],
       "cites": [
        "S10-004"
@@ -9099,7 +9112,9 @@
      {
       "q": "Why use a calcium silicate cement for a perforation?",
       "key": [
-       "Biocompatible, sets in moisture and induces hard tissue"
+       "Biocompatible",
+       "Sets in moisture",
+       "Induces hard tissue"
       ],
       "cites": [
        "S07-023"
@@ -9447,7 +9462,9 @@
      {
       "q": "Why MTA?",
       "key": [
-       "Seals in a moist field, is biocompatible and induces cementum-like tissue"
+       "Seals in a moist field",
+       "Biocompatible",
+       "Induces cementum-like tissue"
       ],
       "cites": [
        "S07-023"
@@ -9527,7 +9544,9 @@
      {
       "q": "What factors worsen it?",
       "key": [
-       "Size, delay and a crestal location"
+       "Size",
+       "Delay",
+       "A crestal location"
       ],
       "cites": [
        "S08-010"
@@ -9560,7 +9579,9 @@
      {
       "q": "What shows success?",
       "key": [
-       "No symptoms, normal probing, no furcation radiolucency"
+       "No symptoms",
+       "Normal probing",
+       "No furcation radiolucency"
       ],
       "cites": [
        "S10-003"
@@ -9919,7 +9940,10 @@
      {
       "q": "What do you check each time?",
       "key": [
-       "Pulp tests, percussion, mobility, colour, radiographs"
+       "Pulp tests",
+       "Percussion and mobility",
+       "Colour",
+       "Radiographs"
       ],
       "cites": [
        "S10-011"
@@ -9997,7 +10021,9 @@
      {
       "q": "What else do you ask?",
       "key": [
-       "Pain level, swelling progression, ability to swallow and open"
+       "Pain level",
+       "Swelling progression",
+       "Ability to swallow and open"
       ],
       "cites": [
        "S07-029"
@@ -10397,7 +10423,8 @@
      {
       "q": "Would you ask about anything else?",
       "key": [
-       "Weight loss, numbness of the lip or chin (warning signs of non-odontogenic disease)"
+       "Weight loss",
+       "Numbness of the lip or chin (warning signs of non-odontogenic disease)"
       ],
       "cites": [
        "S04-007"
@@ -11069,7 +11096,9 @@
      {
       "q": "What would make you suspect a crack?",
       "key": [
-       "A narrow isolated pocket, pain on release, or a J-shaped lesion"
+       "A narrow isolated pocket",
+       "Pain on release",
+       "A J-shaped lesion"
       ],
       "cites": [
        "S02-016",
@@ -11364,7 +11393,10 @@
      {
       "q": "What shows success?",
       "key": [
-       "Normal mobility and percussion sound, no symptoms, lesion healing, no resorption"
+       "Normal mobility and percussion sound",
+       "No symptoms",
+       "Lesion healing",
+       "No resorption"
       ],
       "cites": [
        "S10-012",
@@ -11726,7 +11758,9 @@
      {
       "q": "What would you look for?",
       "key": [
-       "No symptoms, normal PDL space, no lesion"
+       "No symptoms",
+       "Normal PDL space",
+       "No lesion"
       ],
       "cites": [
        "S10-003"
@@ -11805,7 +11839,10 @@
      {
       "q": "What do you check today?",
       "key": [
-       "Extent of swelling, airway, vision, nerve function, signs of infection"
+       "Extent of swelling",
+       "Airway",
+       "Vision and nerve function",
+       "Signs of infection"
       ],
       "cites": [
        "S08-012"
@@ -11907,7 +11944,10 @@
      {
       "q": "What raised the risk here?",
       "key": [
-       "Overlength file, wide apex or resorption, wedging the needle, high pressure"
+       "Overlength file",
+       "Wide apex or resorption",
+       "Wedging the needle",
+       "High pressure"
       ],
       "cites": [
        "S08-012"
@@ -12001,7 +12041,9 @@
      {
       "q": "What later complications can follow?",
       "key": [
-       "Secondary infection, scarring, nerve paraesthesia (rare)"
+       "Secondary infection",
+       "Scarring",
+       "Nerve paraesthesia (rare)"
       ],
       "cites": [
        "S08-012"
@@ -12832,7 +12874,9 @@
      {
       "q": "What shows success after pulpotomy?",
       "key": [
-       "No symptoms, normal percussion and palpation, no new lesion or widened PDL on the film"
+       "No symptoms",
+       "Normal percussion and palpation",
+       "No new lesion or widened PDL on the film"
       ],
       "cites": [
        "S10-003"
@@ -13543,7 +13587,9 @@
      {
       "q": "What signs of success?",
       "key": [
-       "Normal mobility, PDL space, continued root growth, pulp canal obliteration in revascularized teeth"
+       "Normal mobility and PDL space",
+       "Continued root growth",
+       "Pulp canal obliteration in revascularized teeth"
       ],
       "cites": [
        "S04-011"
@@ -13936,7 +13982,9 @@
      {
       "q": "What would make you suspect osteonecrosis?",
       "key": [
-       "Exposed bone, sclerosis or sequestra, widened PDL without a pulp cause"
+       "Exposed bone",
+       "Sclerosis or sequestra",
+       "Widened PDL without a pulp cause"
       ],
       "cites": [
        "S03-007"
@@ -14324,7 +14372,10 @@
      {
       "q": "What signs would mean spreading infection?",
       "key": [
-       "Fever, malaise, trismus, rapidly spreading swelling, difficulty swallowing"
+       "Fever and malaise",
+       "Trismus",
+       "Rapidly spreading swelling",
+       "Difficulty swallowing"
       ],
       "cites": [
        "S07-029"
@@ -14533,7 +14584,9 @@
      {
       "q": "What would make you send him to hospital?",
       "key": [
-       "Fever, airway signs, spread to the eye or neck"
+       "Fever",
+       "Airway signs",
+       "Spread to the eye or neck"
       ],
       "cites": [
        "S07-029"
@@ -14818,7 +14871,9 @@
      {
       "q": "What will you do after the pulp is removed?",
       "key": [
-       "Clean and shape, obturate, restore with cuspal coverage"
+       "Clean and shape",
+       "Obturate",
+       "Restore with cuspal coverage"
       ],
       "cites": [
        "S06-017"
@@ -14952,7 +15007,9 @@
      {
       "q": "What shows success?",
       "key": [
-       "No symptoms, normal PDL, regression of the radiopacity"
+       "No symptoms",
+       "Normal PDL",
+       "Regression of the radiopacity"
       ],
       "cites": [
        "S04-005",
@@ -15315,7 +15372,10 @@
      {
       "q": "What do you check?",
       "key": [
-       "Percussion tone, mobility, sinus tract, resorption on films"
+       "Percussion tone",
+       "Mobility",
+       "Sinus tract",
+       "Resorption on films"
       ],
       "cites": [
        "S10-011",
@@ -15521,7 +15581,10 @@
      {
       "q": "How do you manage the caries?",
       "key": [
-       "Rubber dam, clean the periphery fully, leave leathery dentin over the pulp (selective removal), seal with a bonded restoration"
+       "Rubber dam",
+       "Clean the periphery fully",
+       "Leave leathery dentin over the pulp (selective removal)",
+       "Seal with a bonded restoration"
       ],
       "cites": [
        "S06-037"
@@ -15530,7 +15593,10 @@
      {
       "q": "And if the pulp is exposed?",
       "key": [
-       "Disinfect with sodium hypochlorite, control bleeding, cap with MTA or another calcium silicate, seal immediately"
+       "Disinfect with sodium hypochlorite",
+       "Control bleeding",
+       "Cap with MTA or another calcium silicate",
+       "Seal immediately"
       ],
       "cites": [
        "S06-019",
@@ -15599,7 +15665,9 @@
      {
       "q": "How would you recognise failure?",
       "key": [
-       "Lingering pain, spontaneous pain, loss of response, or a lesion"
+       "Lingering or spontaneous pain",
+       "Loss of response",
+       "A lesion"
       ],
       "cites": [
        "S04-001"
@@ -15631,7 +15699,9 @@
      {
       "q": "What would lower that prognosis?",
       "key": [
-       "Uncontrolled bleeding, a poor seal, irreversible inflammation"
+       "Uncontrolled bleeding",
+       "A poor seal",
+       "Irreversible inflammation"
       ],
       "cites": [
        "S06-037"
@@ -15843,7 +15913,9 @@
      {
       "q": "Why did the root fracture?",
       "key": [
-       "Loss of tooth structure, wedging forces from a post or obturation, occlusal load"
+       "Loss of tooth structure",
+       "Wedging forces from a post or obturation",
+       "Occlusal load"
       ],
       "cites": [
        "S08-015",
@@ -16024,7 +16096,9 @@
      {
       "q": "What would you watch for?",
       "key": [
-       "Probing depths, mobility, caries at the root surface"
+       "Probing depths",
+       "Mobility",
+       "Caries at the root surface"
       ],
       "cites": [
        "S02-019"
@@ -16368,7 +16442,9 @@
      {
       "q": "What counts as success?",
       "key": [
-       "Sinus tract closed, lesion healing, no symptoms"
+       "Sinus tract closed",
+       "Lesion healing",
+       "No symptoms"
       ],
       "cites": [
        "S10-003"
@@ -17082,7 +17158,8 @@
      {
       "q": "What counts as success?",
       "key": [
-       "No symptoms, lesion healing"
+       "No symptoms",
+       "Lesion healing"
       ],
       "cites": [
        "S10-003"
@@ -17152,7 +17229,9 @@
      {
       "q": "What do the clinical findings tell you?",
       "key": [
-       "No symptoms, no sinus tract, normal tests: clinically healthy"
+       "No symptoms, no sinus tract",
+       "Normal tests",
+       "Clinically healthy"
       ],
       "cites": [
        "S10-003"
@@ -17230,7 +17309,9 @@
      {
       "q": "What else could the radiolucency be?",
       "key": [
-       "Persistent disease, a cyst, or a non-endodontic lesion"
+       "Persistent disease",
+       "A cyst",
+       "A non-endodontic lesion"
       ],
       "cites": [
        "S04-007"
@@ -17263,7 +17344,10 @@
      {
       "q": "Why can a lesion persist after a good root filling?",
       "key": [
-       "Extraradicular infection, cyst, foreign body or scar"
+       "Extraradicular infection",
+       "Cyst",
+       "Foreign body",
+       "Scar"
       ],
       "cites": [
        "S05-007"
@@ -17297,7 +17381,9 @@
      {
       "q": "When would you re-operate?",
       "key": [
-       "Symptoms, a sinus tract, or a lesion that grows"
+       "Symptoms",
+       "A sinus tract",
+       "A lesion that grows"
       ],
       "cites": [
        "S10-003"
@@ -17320,7 +17406,9 @@
      {
       "q": "What makes surgical healing likely?",
       "key": [
-       "Microscope, ultrasonic preparation and MTA root-end filling"
+       "Microscope",
+       "Ultrasonic preparation",
+       "MTA root-end filling"
       ],
       "cites": [
        "S09-009",
@@ -17355,7 +17443,10 @@
      {
       "q": "What complications can follow surgery?",
       "key": [
-       "Persistent disease, scar, recession, paraesthesia in the mandible"
+       "Persistent disease",
+       "Scar",
+       "Recession",
+       "Paraesthesia in the mandible"
       ],
       "cites": [
        "S08-013",
