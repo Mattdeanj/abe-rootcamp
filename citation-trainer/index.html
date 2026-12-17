@@ -928,8 +928,9 @@ const qJac=(a,b)=>{ if(!a.size||!b.size)return 0; let n=0; a.forEach(w=>{if(b.ha
 function quizOpts(c,d){ // three plausible wrong answers: same section, similar topic, close in year; never duplicates
   const ct=qWords(c.topic), cf=qWords(c.finding);
   const tw=d==='s'?[]:twinOf(c.id);
-  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id));
-  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id));
+  const fa=x=>fold(x.authors).split(/[ ,&(]/)[0], same=x=>d!=='s'&&fa(x)===fa(c)&&String(x.year)===String(c.year); /* job 260: never 'Patel 2012' against another 'Patel 2012' */
+  let pool=S.data.filter(x=>x.section===c.section&&x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id)&&!same(x));
+  if(pool.length<3)pool=S.data.filter(x=>x.id!==c.id&&x.authors!==c.authors&&!tw.includes(x.id)&&!same(x));
   const sc=pool.map(x=>{ const tj=qJac(ct,qWords(x.topic)), fj=qJac(cf,qWords(x.finding));
     // 'w' asks which study to cite: a near-identical topic could be just as right, so do not use one
     if(d==='w'&&tj>0.5)return null;
@@ -1539,7 +1540,7 @@ document.addEventListener('keydown',e=>{ if(S.tab!=='pics'||!PQ.run||PQ.run.done
 /* ---------- rapid fire ---------- */
 const RS={sec:0,n:10,run:null,timer:null};
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ø/g,'o').replace(/æ/g,'ae').replace(/ß/g,'ss');
-function lev(a,b){ if(Math.abs(a.length-b.length)>2)return 9; const d=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t;}} return d[b.length]; }
+function lev(a,b){ if(Math.abs(a.length-b.length)>2)return 9; const m=[]; for(let i=0;i<=a.length;i++){ m[i]=[i]; for(let j=1;j<=b.length;j++){ if(!i){m[0][j]=j;continue;} let v=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,m[i-2][j-2]+1); m[i][j]=v; } } return m[a.length][b.length]; } /* job 259: a swapped pair of letters (Siquiera) counts as one slip */
 const RF_STOP=new Set('et al and also the of on for in joint position statement statements consensus conference clinical considerations guideline guidelines society association american european international update review'.split(' '));
 const RF_ACR=[[/american association of endodontists/i,'aae'],[/european society of endodontology/i,'ese'],[/international association of dental traumatology/i,'iadt'],[/american heart association/i,'aha'],[/american dental association/i,'ada'],[/american association of oral and maxillofacial surgeons/i,'aaoms']];
 function rfNames(c){ // every author surname or body acronym that should earn credit, folded to lower case without accents
@@ -1547,8 +1548,10 @@ function rfNames(c){ // every author surname or body acronym that should earn cr
   const words=(c.authors.replace(/\(Part \d+\)/gi,'').match(/[\p{L}'’-]{2,}/gu)||[]).filter(w=>/^\p{Lu}/u.test(w)).map(fold).flatMap(x=>x.split('-')).filter(x=>x.length>=2&&!RF_STOP.has(x));
   RF_ACR.forEach(([re,a])=>{ if(re.test(c.authors))caps.push(a); });
   return {names:[...new Set(words.concat(caps))],caps}; }
+let RF_ALL=null; function rfAll(c){ if(!RF_ALL||RF_ALL.n!==S.data.length){ RF_ALL=new Set(); S.data.forEach(x=>rfNames(x).names.forEach(n=>RF_ALL.add(n))); RF_ALL.n=S.data.length; } return RF_ALL; }
 function rfScore(c,ans){ const t=fold(ans).replace(/[^a-z0-9 ]/g,' '), words=t.split(/\s+/).filter(Boolean); const {names}=rfNames(c);
-  const hitName=names.some(n=>words.includes(n)||(n.length>=6&&words.some(w=>lev(w,n)<=(n.length>=9?2:1))));
+  const dd=x=>x.replace(/(.)\1+/g,'$1'); /* job 259: doubled letters (Rudd, Willson) and a joined particle (DeChevigny, Vandersluis) still count */
+  const hitName=names.some(n=>words.includes(n)||words.some(w=>dd(w)===dd(n)&&n.length>=3)||(n.length>=5&&words.some(w=>w.endsWith(n)&&/^(de|van|vander|vanden|von|le|la|di|da|mc|mac|o)$/.test(w.slice(0,w.length-n.length))))||(n.length>=6&&words.some(w=>!rfAll(c).has(w)&&lev(w,n)<=(n.length>=9?2:1)))); /* a real author's name (Seltzer) never fuzzy-matches a different one (Setzer) */
   const hitYear=words.includes(String(c.year).slice(0,4))||(t.includes(String(c.year).slice(2,4))&&/\b(19|20)?\d\d\b/.test(t)&&words.includes(String(c.year).slice(2,4)));
   return hitName?(hitYear?2:1):0; }
 function rfStart(){ RE_SAID=''; const pool=S.data.filter(c=>!RS.sec||c.section===RS.sec); const pick=pool.slice().sort(()=>Math.random()-.5).slice(0,RS.n); /* job 158: 10, 20 or 30 questions */
@@ -1768,7 +1771,6 @@ function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
     drill:sRank(S.cases,q,'drill').map(o=>({k:o.x,i:o.i})).map(o=>['drill',o.i,hl(o.k.title,q),snip(o.k.stem,q)]),
     film:sRank(XR.items,q,'film').map(o=>({x:o.x,i:o.i})).map(o=>['film',o.i,hl(o.x.title,q),snip(o.x.q+' · '+o.x.ans.join(' · '),q)]) }; }
 /* job 254: a misspelt surname or keyword ('Sjogrin', 'Nixdorff', 'resorbtion') offers the closest real words */
-function lev(a,b){ if(Math.abs(a.length-b.length)>2)return 9; let p=[...Array(b.length+1).keys()]; for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; }
 let SRW=null;
 function srWords(){ const nL=(S.lessons||[]).length; if(SRW&&SRW.nL===nL)return SRW; const m=new Map(); const add=t=>String(t||'').split(/[^A-Za-zÀ-ž'-]+/).forEach(w=>{ if(w.length<4)return; const f=fold(w); if(!m.has(f))m.set(f,/^[A-ZÀ-Ž]/.test(w)?w:f); }); S.data.forEach(c=>{add(c.authors);add(c.topic);}); (S.lessons||[]).forEach(l=>add(l.title)); m.nL=nL; return SRW=m; }
 function srNear(q){ const W=srWords(), out=[]; q.forEach(w=>{ if(w.length<4||/\d/.test(w))return; let best=null,bd=3; W.forEach((orig,f)=>{ const d=lev(w,f); if(d<bd||(d===bd&&best&&f.length<fold(best).length)){bd=d;best=orig;} }); if(best&&bd<=(w.length>6?2:1)&&!out.includes(best))out.push(best); }); return out.slice(0,4); }
