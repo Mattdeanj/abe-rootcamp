@@ -465,7 +465,7 @@ function contBar(){ // one-tap way back into unfinished work
   const bar=(t,href,b,soft)=>'<div class="deckbar cont'+(soft?' quiet':'')+'"><span>'+t+'</span><a class="btn'+(soft?' sm':' main')+'" href="#'+href+'">'+b+'</a></div>'; /* job 126: unfinished work stands out; the last lesson is a quiet link */
   const d=J('-day'); if(d&&!d.done&&d.cids)return bar('<b>Exam day in progress:</b> session '+(d.i+1)+' of 3.','exam','Resume exam day');
   const e=J('-exam'); if(e&&!e.done&&e.items){ const K=(XS.cases||[]).find(k=>k.id===e.cid); return bar('<b>Unfinished mock case'+(K?':</b> '+esc(K.title):'.</b>')+' · question '+(Math.min(e.items.length,(e.ans||[]).filter(Boolean).length+1))+' of '+e.items.length+'.','exam','Resume the case'); }
-  const r=J('-sprint'); if(r&&!r.done&&r.items)return bar('<b>Section sprint in progress.</b>','sprint','Resume the sprint');
+  const r=J('-sprint'); if(r&&!r.done&&r.items)return bar('<b>Section sprint in progress:</b> question '+Math.min(r.items.length,(r.i||0)+1)+' of '+r.items.length+(r.secs&&r.secs.length?' · sections '+r.secs.join(' and '):'')+'.','sprint','Resume the sprint'); /* job 271 */
   const l=J('-last'); if(l&&l.h&&Date.now()-l.at<7*DAY)return bar('<b>Last lesson you opened:</b> '+esc(l.t)+'.',l.h,'Go back to it',true);
   return ''; }
 function vHome(){ return (LSX._mem?'<div class="deckbar memwarn" role="note"><span><b>Progress will not be kept.</b> This browser is blocking storage (often a private window or blocked cookies), so what you do here lasts only until you close the tab.</span><a class="btn" href="#progress">Save a copy</a></div>':'')+vHome0(); } /* job 142 */
