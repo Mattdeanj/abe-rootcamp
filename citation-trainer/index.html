@@ -1945,15 +1945,19 @@ function vListen(){ const R=LN.run;
   h+='<div class="film lnfilm" style="min-height:240px"><span class="tag">'+secName(c.section)+'</span><p class="lnow" role="status">'+(R.paused?'Paused':ph==='q'?'Which study showed this?':ph==='t'?'Say the study out loud…':'The answer')+'</p>'+promptP(masked(c))+(ph==='a'?'<div class="ans'+(hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'?' lnans':'')+'">'+(hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'?'<img class="lnpic" src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360">':'')+'<h3>'+study(c)+'</h3><p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p></div>':'')/* job 206: the memory picture comes with the answer */+'<div class="act" style="margin:12px 0 0">'+starBtn(c.id)+'</div></div>';
   h+='<div class="lnctl">'+(ph==='a'?'<button class="btn main" data-ln="miss" aria-pressed="'+(!!R.miss[c.id])+'">'+(R.miss[c.id]?'Marked to drill: tap to undo':'I missed it')+'</button>':'<button class="btn main" data-ln="reveal">Show the answer now</button>')+'<button class="btn" data-ln="pause">'+(R.paused?'Resume':'Pause')+'</button><button class="btn" data-ln="back"'+(R.i?'':' disabled')+'>Previous</button><button class="btn" data-ln="skip">Next</button><button class="btn" data-ln="stop">Stop</button></div>';
   h+='<p class="note lnkeys">Keys: Space pause, A show the answer, M missed it, arrow keys previous and next, Esc stop.</p>';
-  if(R.mute)h+='<p class="note">Running on a timer without the voice.</p>';
+  if(R.mute)h+='<p class="note">Running on a timer without the voice.'+(R.autoP?' Paused while the screen was off, so you did not miss any cards. Press Resume to go on.':'')+'</p>';
   return h; }
+/* job 256: on a timer (no voice) nobody is looking while the screen is off, so pause instead of letting cards run past unseen */
+document.addEventListener('visibilitychange',()=>{ const R=LN.run; if(!R||R.stop||!R.mute)return;
+  if(document.visibilityState==='hidden'&&!R.paused){ R.paused=true; R.autoP=true; if(S.tab==='listen')render(); }
+  else if(document.visibilityState==='visible'&&R.autoP&&S.tab==='listen'){ render(); announce('Listen is paused. Press Resume to go on.'); } });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-ln]'); if(!t)return; const x=t.dataset.ln, R=LN.run;
   if(x==='start')lnStart();
   else if(x==='drill'){ if(R)goDeck('Listen session',R.ids.slice()); }
   else if(x==='drillmiss'){ if(R)goDeck('Missed in Listen',R.ids.filter(id=>R.miss[id])); }
   else if(!R)return;
   else if(x==='stop'){ const R=LN.run; if(R&&!R.done&&(R.i>0||Object.keys(R.miss||{}).length)){ const keep=R.ids.slice(0,R.i+1); lnStop(); LN.run={ids:keep,miss:Object.assign({},R.miss),i:keep.length-1,done:true}; const nm=Object.keys(R.miss).length; announce('Stopped: '+keep.length+' heard'+(nm?', '+nm+' marked to drill.':'.')); } else { lnStop(); announce('Stopped.'); } render(); } /* job 206: stopping part-way still shows what you heard and missed */
-  else if(x==='pause'){ R.paused=!R.paused; if(XS.tts&&!R.mute)try{ R.paused?XS.tts.pause():XS.tts.resume(); }catch(err){} announce(R.paused?'Paused':'Resumed'); render(); }
+  else if(x==='pause'){ R.paused=!R.paused; R.autoP=false; if(XS.tts&&!R.mute)try{ R.paused?XS.tts.pause():XS.tts.resume(); }catch(err){} announce(R.paused?'Paused':'Resumed'); render(); }
   else if(x==='reveal'){ if(R.phase==='a')return; R.jump=true; R.skip=true; R.paused=false; if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} }
   else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; announce(R.miss[id]?'Marked to drill':'Mark removed'); render(); }
   else if(x==='skip'||x==='back'){ if(x==='back')R.back=true; R.skip=true; if(R.paused){ R.paused=false; } if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} } });
