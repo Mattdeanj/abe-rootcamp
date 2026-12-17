@@ -990,10 +990,11 @@ let RE_SAID='';
 function roundEnd(o){ const id='re'+(o.key||'x'); if(RE_SAID!==o.title){ RE_SAID=o.title; announce(o.title); }
   let h='<section class="sess rend" aria-labelledby="'+id+'"><h2 id="'+id+'" tabindex="-1" data-af>'+o.title+'</h2>';
   if(o.stats&&o.stats.length)h+='<div class="sessn">'+o.stats.map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>';
+  const act='<div class="act">'+(o.buttons||[]).join('')+'</div>'; if((o.buttons||[]).some(Boolean))h+=act; /* job 267: the next step sits above the list on phones */
   if(o.missHtml)h+=o.missHtml;
   else if(o.miss&&o.miss.length)h+='<p style="margin:12px 0 6px"><b>'+(o.missLabel||'Look at these again')+'</b></p><ul class="pts">'+o.miss.slice(0,8).map(c=>'<li>'+clink(c)+' · '+esc(c.topic)+'</li>').join('')+'</ul>'+(o.miss.length>8?'<p class="note">and '+(o.miss.length-8)+' more.</p>':'')+(sett().pic!=='off'?picRow(o.miss.slice(0,8).map(c=>c.id)):''); /* job 207 */
   else if(o.allRight)h+='<p style="margin:12px 0 0">'+o.allRight+'</p>';
-  h+='<div class="act">'+(o.buttons||[]).join('')+'</div>'+(o.note?'<p class="note" style="margin:8px 0 0">'+o.note+'</p>':'')+(o.more||'')+'</section>';
+  h+=(o.note?'<p class="note" style="margin:8px 0 0">'+o.note+'</p>':'')+(o.more||'')+'</section>';
   return h; }
 /* end of a flashcard session: what went well, what to look at again, one next step (job 79) */
 function sessSummary(){ const X=S.sess; if(!X||!X.log.length||X.day!==today())return '';
@@ -1169,9 +1170,10 @@ function vSprint(){
   if(R.done){ let h='<a class="backl" href="#exam">← Mock exam</a><h2 style="margin-top:0">Sprint results</h2>'+(R.end?'<p class="soft" style="margin:-4px 0 12px">'+mmss(R.end-R.start)+' used of 15:00</p>':'')+'<div class="srows">'; const low=[];
     R.secs.forEach(k=>{ const sc=R.items.map((it,i)=>it.sec===k&&R.ans[i]?R.ans[i].s:null).filter(v=>v!=null), v=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
       h+='<div class="srow"><span>'+k+'. '+esc(S.secs[k])+'</span><span class="track"><i style="width:'+(v!=null?v/3*100:0)+'%;background:'+(v==null?'transparent':v>=2?'var(--ok)':v>=1?'var(--gp)':'var(--bad)')+'"></i></span><b>'+(v!=null?v.toFixed(1):'–')+'</b></div>'; });
-    h+='</div><ul class="pts">'; R.items.forEach((it,i)=>{ const x=spQ(it), a=R.ans[i]; if(!x)return; if(!a||a.s<2)x.q.cites.forEach(id=>{ if(!low.includes(id))low.push(id); });
+    h+='</div>@@SPACT@@<h3 style="margin:16px 0 6px">Question by question</h3><ul class="pts">'; R.items.forEach((it,i)=>{ const x=spQ(it), a=R.ans[i]; if(!x)return; if(!a||a.s<2)x.q.cites.forEach(id=>{ if(!low.includes(id))low.push(id); });
       h+='<li><b>'+(a&&a.s!=null?a.s+' of 3':'Passed')+'</b> · '+esc(x.q.q)+' <span class="soft">('+esc(x.K.title)+')</span></li>'; });
-    h+='</ul><div class="act">'+(low.length?'<button class="btn main" data-sp="drill">Drill the '+low.length+' citations you missed</button>':'')+'<button class="btn" data-sp="again">New sprint</button></div>';
+    h+='</ul>'; const wk=R.secs.map(k=>({k,v:(R.items.map((it,i)=>it.sec===k&&R.ans[i]?R.ans[i].s:null).filter(v=>v!=null))})).map(o=>({k:o.k,v:o.v.length?o.v.reduce((a,b)=>a+b,0)/o.v.length:-1})).sort((a,b)=>a.v-b.v)[0], wl=wk&&wk.v<2?S.lessons.find(l=>l.section===wk.k):null;
+    h=h.replace('@@SPACT@@','<div class="act">'+(low.length?'<button class="btn main" data-sp="drill">Drill the '+low.length+' citations you missed</button>':'')+(wl?'<a class="btn" href="#lesson-'+wl.id+'">Read: '+esc(wl.title)+'</a>':'')+'<button class="btn" data-sp="again">New sprint</button></div>'); /* job 267 */
     SP.low=low; return h; }
   const it=R.items[R.i], x=spQ(it); if(!x){ R.i++; if(R.i>=R.items.length)spFinish(); spSave(); return vSprint(); }
   const a=R.ans[R.i];
@@ -1573,7 +1575,7 @@ function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.spea
 function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} const bi=$('rbari'); if(bi){ bi.style.width=Math.max(0,Math.min(100,(20000-(Date.now()-R.t0))/200))+'%'; bi.classList.toggle('low',left<=5); } if(left<=0)rfCheck(); },250); }
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
   const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); rfFocus('[data-r="next"]'); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
-function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();if(KBD)rfFocus('#rans');rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); render(); announce('Round done: '+pts+' of '+R.items.length*2+' points.'); } }
+function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();if(KBD)rfFocus('#rans');rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); RE_SAID=''; render(); const hd=$('rerapid'); if(hd)hd.focus({preventScroll:true}); window.scrollTo(0,0); } }
 /* job 128/132: a prompt over 200 characters drops to body-size type (flashcards, Listen, Rapid fire) */
 function promptP(t){ return '<p class="prompt'+(t.replace(/<[^>]+>/g,'').length>200?' long':'')+'">'+t+'</p>'; }
 function vRapid(){ const R=RS.run;
