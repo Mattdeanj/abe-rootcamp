@@ -447,7 +447,7 @@ function front(c,d){
   const pl=promptP; /* job 128: long findings drop to body-size type instead of 9 lines of heading */
   if(d==='f')return tag+'<p class="kind">Which study? '+esc(topicHint(c))+'</p>'+pl(masked(c));
   if(d==='w')return tag+'<p class="kind">Which study would you cite here?</p>'+pl(masked(c,wText(c)));
-  return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>';
+  return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>'+(lookAlikes(c).length?'<p class="kind">The paper on '+esc(/^[A-Z][a-z]/.test(c.topic)?c.topic[0].toLowerCase()+c.topic.slice(1):c.topic)+' (it has a twin from the same year)</p>':''); /* job 283 */
 }
 function back(c,d){
   return '<div class="ans">'+(d==='s'?'<h3>'+esc(c.topic)+'</h3><p>'+esc(c.finding)+'</p>':'<h3>'+study(c)+'</h3>'+(d==='w'?'<p><b>'+esc(c.topic)+'.</b> '+esc(c.finding)+'</p>':''))
@@ -1911,7 +1911,7 @@ function sayName(c){ let a=c.authors, org=(a.match(/\((ESE|AHA|ADA|AAE|AAOMS|AAO
   a=a.replace(/;\s*also\b.*$/,'').replace(/\s*\((?:also\b[^)]*|\d{4}|[^)]*)\)/g,'').replace(/,\s*ch\.\s*/,', chapter ').replace(/\b([A-Z][a-zà-ÿ'’-]+) [A-Z]{1,3}\b(?=\s|,|$)/g,'$1');
   const parts=a.split(/\s*;\s*/).filter(Boolean); a=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]||a;
   a=a.replace(/&/g,' and ').replace(/\bet al\b\.?/g,'and colleagues').replace(/\s+/g,' ').trim();
-  return a+(org&&!a.includes(org)?', for the '+org:'')+', '+c.year; }
+  return a+(org&&!a.includes(org)?', for the '+org:'')+', '+c.year+(lookAlikes(c).length?', the one on '+(/^[A-Z][a-z]/.test(c.topic)?c.topic[0].toLowerCase()+c.topic.slice(1):c.topic):''); } /* job 284: same author and year said apart */
 function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms; const iv=setInterval(()=>{ if(R.stop||R.skip){clearInterval(iv);r();return;} if(!R.paused){ left-=100; if(count){ const n=Math.ceil(left/1000), el=$('lncount'); if(n!==R.left){ R.left=n; if(el)el.textContent=Math.max(0,n)+' s'; } } if(left<=0){clearInterval(iv);r();} } },100); }); }
 async function lnSay(text,R){ if(R.stop||R.skip)return;
   if(XS.tts&&!R.mute){ try{ await XS.tts.speak(text,{rate:1}); return; }catch(e){ if(R.stop||R.skip)return; if(e&&e.code==='not_granted'){ XS.tts=null; R.mute=true; } else if(e&&e.code==='rate_limited'){ await lnWait(4000,R); } } }
