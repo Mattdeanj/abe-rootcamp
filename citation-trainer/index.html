@@ -607,9 +607,9 @@ function cotd(){ if(!S.data.length)return ''; const c=cotdPick(), m=S.meta.cotd|
   if(done)return h+'<p class="soft" style="margin:8px 0 0">'+(m.k?'You knew it today.':'Marked to review today.')+' A new one comes tomorrow. <button class="linkb" data-cite="'+esc(c.id)+'">Details</button></p></section>';
   return h+'<div class="act" style="margin-top:10px"><button class="btn" data-ct="knew">I knew it</button><button class="btn" data-ct="miss">I did not</button></div></section>'; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-ct]'); if(!b||S.tab!=='home')return; const v=b.dataset.ct;
-  if(v==='show'){CT.shown=true; render(); return;}
+  if(v==='show'){CT.shown=true; render(); const c=cotdPick(); announce('The answer: '+sayName(c)+'. Cite when: '+c.cite_when); const f=document.querySelector('#view [data-ct="knew"]'); if(f)f.focus({preventScroll:true}); return;} /* job 291: the reveal moved nothing, so keyboard and screen-reader users lost their place */
   const t=today(), k=v==='knew'?1:0, run=cotdRun()+1; S.meta.cotd={d:t,k,run,id:cotdPick().id};
-  const day=Object.assign({n:0,c:0},S.meta.days[t]); day.n++; if(k)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); CT.shown=false; render(); });
+  const day=Object.assign({n:0,c:0},S.meta.days[t]); day.n++; if(k)day.c++; S.meta.days=Object.assign({},S.meta.days,{[t]:day}); put('meta',S.meta); CT.shown=false; render(); announce((k?'Marked as known.':'Marked to review.')+' A new one comes tomorrow.'); const d=document.querySelector('#view .cotd [data-cite]'); if(d)d.focus({preventScroll:true}); });
 function coach(skipL){ if(!S.data.length)return ''; const by={};
   S.data.forEach(c=>{ const b=by[c.section]||(by[c.section]={n:0,sc:0}); DIRS.forEach(d=>{ const st=status(getS(c.id,d)); b.n++; b.sc+=st==='mastered'?1:st==='learning'?0.4:0; }); });
   const rk=spRank()[0], k=rk.k, pct=Math.round(100*by[k].sc/by[k].n);
@@ -1800,7 +1800,7 @@ function searchRun(){ const box=$('sres'), kb=$('skinds'), ct=$('scount'); if(!b
   box.innerHTML=h; }
 function goto(kind,v){ if(kind==='cite'){ openCite(v); return; } closeDlg();
   if(kind==='lesson')location.hash='lesson-'+v;
-  else if(kind==='drill'){ S.ci=+v; S.cpick=null; if(location.hash==='#cases')render(); else location.hash='cases'; }
+  else if(kind==='drill'){ S.ci=+v; S.cpick=null; if(location.hash==='#cases')caseGo(+v,true); else { addEventListener('hashchange',()=>setTimeout(()=>caseGo(+v,true),0),{once:true}); location.hash='cases'; } } /* job 292: land on the drill itself, announced, not the top of the tab */
   else if(kind==='mock'){ XS.focus=v; XS.filter='all'; if(location.hash==='#exam')render(); else location.hash='exam'; }
   else if(kind==='film'){ XR.i=+v; XR.shown=false; if(location.hash==='#xray')render(); else location.hash='xray'; } }
 const root=document.documentElement, hostTheme=root.dataset.theme||'';
