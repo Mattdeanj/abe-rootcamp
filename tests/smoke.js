@@ -239,6 +239,7 @@ const MOCK = () => {
     await p.evaluate(() => document.querySelector('[data-d="sk"][data-k="film"]').click()); await p.waitForTimeout(100);
     check(await p.evaluate(() => [...document.querySelectorAll('.sres')].every(b => b.dataset.k === 'film')), name + ' search kind filter not applied');
     await p.fill('#sq', 'ng zebra'); await p.waitForTimeout(150); check((await p.locator('.sempty .chip').count()) === 1, name + ' no-result state lacks one-word suggestion');
+    await p.fill('#sq', 'ng 2011'); await p.waitForTimeout(150); { const t = await p.$$eval('.sres', r => r.slice(0, 3).map(x => x.innerText)); check(t.length === 3 && new Set(t.map(x => x.split('·')[0].trim())).size === 3, name + ' search does not tell the three Ng 2011 papers apart by topic'); } /* job 280 */
     await p.fill('#sq', 'kakehashi'); await p.waitForTimeout(150); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     // job 131: a citation opened from search has focus on its heading and a way back to the same result
     await p.waitForSelector('[data-d="sback"]'); check(await p.evaluate(() => document.activeElement && document.activeElement.id === 'dtitle'), name + ' citation from search: focus not on heading');
