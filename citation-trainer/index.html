@@ -1997,7 +1997,7 @@ async function progExport(){ const data=progData(), filename='abe-rootcamp-progr
 function progMerge(j){ if(!j||j.app!=='abe-rootcamp'||typeof j.st!=='object'||!j.st)throw new Error('not a progress file');
   let n=0; Object.keys(j.st).forEach(id=>{ if(!S.data.some(c=>c.id===id))return; const a=j.st[id]||{},b=S.st[id]||{},m=Object.assign({},b); let ch=false;
     DIRS.forEach(k=>{ const x=a[k]; if(x&&typeof x.t==='number'&&(!b[k]||x.t>b[k].t)){m[k]=x;ch=true;} }); if(ch){ S.st[id]=m; put(id,m); n++; } });
-  const M=j.meta||{}, me=S.meta;
+  const ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{}, M0=ob(j.meta), M=Object.assign({},M0,{days:ob(M0.days),exams:ob(M0.exams),star:ob(M0.star)}), me=S.meta; /* job 290: a damaged file must not write junk keys */
   me.days=Object.assign({},M.days||{},me.days||{}); Object.keys(M.days||{}).forEach(d=>{ const x=M.days[d],y=(S.meta.days||{})[d]; if(y&&x&&x.n>y.n)me.days[d]=x; });
   const ex=Object.assign({},me.exams||{}); Object.keys(M.exams||{}).forEach(id=>{ const x=M.exams[id],y=ex[id]; if(!x)return; const H={}; ((y&&y.hist)||[]).concat(x.hist||[]).forEach(r=>{ if(r&&r.t)H[r.t]=r; }); const hist=Object.values(H).sort((p,q)=>p.t-q.t).slice(-6); /* job 141: same cap as a live save */
     ex[id]=Object.assign({},(!y||x.best>y.best)?x:y,{hist}); }); me.exams=ex;
