@@ -1073,6 +1073,8 @@ function vProgress(){
     }
   }
   if(T.m+T.l>0){ const {due}=queue(), dk=Object.keys(days).filter(k=>days[k]&&days[k].n).sort(), last=dk[dk.length-1], gap=last?Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/DAY):0, per=Math.max(60,Math.ceil(due.length/7)), pile=due.length>80, n=pile?per:due.length; /* job 215: one line on what to do today, same numbers as Home */
+    { const ex=sett().exam, D=ex?daysTo(ex):null; if(D!=null&&D>=0){ const q=ex.split('-').map(Number), nice=new Date(q[0],q[1]-1,q[2]).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}), P=paceInfo(); /* job 315: Progress shows the same countdown and pace verdict as Home */
+      h+='<p class="note pexam"><b>'+(D===0?'Exam day':D+' day'+(D===1?'':'s')+' to your exam')+'</b> · '+esc(nice)+'. '+(P.state==='ok'?'Your pace sees every card with two weeks or more to spare.':P.state==='tight'?'At '+P.cur+' new a day you '+(P.fin>=D?'would see the last new card after the exam':'finish with under two weeks for review')+'; about '+P.need+' a day finishes two weeks before.':P.state==='late'?'Due cards first now; new cards are optional.':P.state==='done'?'You have seen every card.':'')+' <a href="#home">Plan on Home</a></p>'; } }
     h+='<div class="deckbar ptoday"><span><b>Today:</b> '+(due.length?(pile?'about '+per+' of your '+due.length+' due cards, roughly '+Math.max(1,Math.round(per/4))+' minutes. At that pace you are caught up in '+Math.ceil(due.length/per)+' days.':n+' card'+(n>1?'s':'')+' due, roughly '+Math.max(1,Math.round(n/4))+' minute'+(Math.round(n/4)>1?'s':'')+'.'):'no cards due. Work through the Study next plan below.')+(gap>=7?' Your last review was '+(gap>=14?Math.round(gap/7)+' weeks':gap+' days')+' ago.':'')+'</span>'+(due.length?'<a class="btn main" href="#cards">Review now</a>':'')+'</div>'; }
   h+='<p class="note">'+S.data.length+' citations × 3 directions = '+T.n+' cards. Practise by finding, study or situation.</p>';
   h+='<div class="tot"><div><b>'+T.m+'</b><span>cards mastered (not due for 3+ weeks)</span></div><div><b>'+T.l+'</b><span>cards in progress</span></div><div><b>'+(T.n-T.m-T.l)+'</b><span>cards not seen yet</span></div><div><b>'+(n7?Math.round(100*c7/n7)+'%':'–')+'</b><span>'+(n7?'recalled correctly, last 7 days ('+n7+' review'+(n7>1?'s':'')+')':'no reviews in the last 7 days')+'</span></div></div>';
@@ -1828,7 +1830,7 @@ function setEffect(){ const P=paceInfo(), n=P.cur, unseen=P.unseen, days=P.fin;
   if(P.D!=null){ const D=P.D, away='That is '+(D===0?'today':D+' day'+(D===1?'':'s')+' away')+'. ';
     if(D<0)date='That date has passed. Set your next sitting or clear it.';
     else if(P.state==='done')date=away+'You have already seen every card.';
-    else if(P.state==='late'){ date=away+'With under two weeks to go, put due cards first; new cards are optional now.'; }
+    else if(P.state==='late'){ date=away+'With under two weeks to go, put due cards first; new cards are optional now.'; if(unseen&&days>D)pace+=' That runs past your exam date, which is fine this close: review comes first.'; } /* job 315 */
     else if(P.state==='ok')date=away+'Your pace finishes new cards with two weeks or more to spare for review.';
     else { date=away+'To see every card two weeks before the exam you need about '+P.need+' new cards a day.'; pace+=' That is behind your exam date.'; } }
   return {pace,date}; }
@@ -1884,7 +1886,7 @@ function examPlan(){ const s=sett();
   let h='<div class="plan"><div><p class="big"><b>'+(D===0?'Exam day':D+' day'+(D===1?'':'s')+' to your exam')+'</b> <span class="soft" style="font-size:15px">· '+esc(nice)+'</span></p><p>'+phase+'</p><p class="soft" style="margin-top:4px">';
   if(!unseen)h+='You have seen every card. Keep up the reviews.';
   else if(P.state==='late')h+=unseen+' cards not seen yet. This close to the exam, due cards and the citations you half know are worth more than new ones. If you add new cards, take them from your weakest section.';
-  else if(tight)h+=unseen+' cards not seen yet. At '+cur+' new a day'+cu+', that takes '+fin+' days, which leaves under two weeks for review. You need about '+need+' new a day to finish two weeks before the exam.';
+  else if(tight)h+=unseen+' cards not seen yet. At '+cur+' new a day'+cu+', that takes '+fin+' days, '+(fin>=D?'which runs past your exam date':'which leaves under two weeks for review')+'. You need about '+need+' new a day to finish two weeks before the exam.';
   else h+=unseen+' cards not seen yet. At '+cur+' new a day'+cu+', you will have seen them all in '+fin+' days, with '+(D-fin)+' days left for review.';
   h+='</p></div>'+(tight&&need>cur&&need<=80?'<button class="btn" data-pace="'+need+'">Set '+need+' new cards a day</button>':'<button class="btn" data-open="set">Change</button>')+'</div>'; return h; }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-pace]'); if(t){ setSet('npd',+t.dataset.pace); toast('New cards set to '+t.dataset.pace+' a day.'); render(); } });
