@@ -986,7 +986,7 @@ function vCases(){
   h+='</div>';
   if(!done)h+='<div class="act stk"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
-    h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+esc(K.why)+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
+    h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+lk(K.why,K.ans.concat(K.alt||[]))+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
      +'<div class="act stk"><button class="btn main" id="cnext">Next case <small class="kbd">Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
   return h; }
 let RE_SAID='';
@@ -1698,7 +1698,7 @@ const LKRX={};
 function lkRx(c){ if(LKRX[c.id]!==undefined)return LKRX[c.id]; const a=String(c.authors), par=(a.match(/\(([^)]+)\)/)||[])[1]||'';
   const names=[a.split(/[ ,]/)[0], par.split(/[ ,;]/)[0]].filter(x=>x&&x.length>1&&!/^(et|al)$/i.test(x));
   const q=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  return LKRX[c.id]=names.length?new RegExp('(?<![\\w-])(?:'+names.map(q).join('|')+')[^();,.0-9]{0,40}?'+q(String(c.year))+'(?!\\d)','g'):null; }
+  return LKRX[c.id]=names.length?new RegExp('(?<![\\w-])(?:'+names.map(q).join('|')+')[^();.0-9]{0,40}?'+q(String(c.year))+'(?!\\d)','g'):null; }
 function lk(raw,ids){ raw=String(raw||''); if(!S.data||!S.data.length)return esc(raw); const hits=[], seen=new Set();
   const pool=(ids||[]).map(id=>S.data.find(c=>c.id===id)).filter(Boolean).concat(S.data);
   for(const c of pool){ if(seen.has(c.id))continue; seen.add(c.id); if(raw.indexOf(String(c.year))<0)continue; const r=lkRx(c); if(!r)continue; r.lastIndex=0; let m; while((m=r.exec(raw)))hits.push({i:m.index,j:m.index+m[0].length,id:c.id}); }

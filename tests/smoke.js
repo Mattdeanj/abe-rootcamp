@@ -112,6 +112,7 @@ const MOCK = () => {
       check(!bad.length, name + ' search misses: ' + bad.join(', '));
     }
     check(await p.evaluate(async () => (await fetch('citations.json').then(r => r.json())).filter(c => /\b(1[89]|20)\d\d\b/.test(wText(c))).map(c => c.id).join()) === '', name + ' a cite-when prompt names a year');
+    check(await p.evaluate(async () => (await fetch('citations.json').then(r => r.json())).filter(c => { const y = new RegExp('\\b' + String(c.year).replace(/\D/g, '') + '\\b'); return y.test(topicHint(c)) || y.test(plainMask(c, c.finding, 'blank')); }).map(c => c.id).join()) === '', name + ' a topic hint or spoken prompt names the year'); // job 323
     check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const S7 = cs.find(c => c.id === 'S07-028'), S3 = cs.find(c => c.id === 'S03-001');
       return cs.every(c => !/[\u0000\u0001]/.test(maskText(c)) && !maskText(c).includes(c.year)) && /^This guidance: antibiotics/.test(maskText(S7)) && /Reaffirmed in 2021\.$/.test(maskText(S3)); }), name + ' masked prompts do not read naturally');
     check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const A = cs.find(c => c.id === 'S06-038');
