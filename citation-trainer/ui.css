@@ -344,6 +344,8 @@ details.xcase:not([open]) .xcgl{display:block}
 /* job 214: memory pictures keep their own cream card; in dark mode dim it a little so it does not glare */
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) img[src*="img/mn/"]{filter:brightness(.9)}}
 :root[data-theme=dark] img[src*="img/mn/"]{filter:brightness(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .previews img{filter:blur(3px) brightness(.9)}}
+:root[data-theme=dark] .previews img{filter:blur(3px) brightness(.9)} /* job 319: keep the picture quiz previews blurred in dark mode */
 /* job 224: phone with the keyboard open (short screen): smaller dialog header and search bar, so more results show */
 @media (max-width:600px) and (max-height:480px){
   .dhead{padding:6px 16px 2px;align-items:center}
