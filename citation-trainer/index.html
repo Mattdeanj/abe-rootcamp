@@ -702,7 +702,7 @@ function expandFigure(f,trigger){
   f.classList.add('zoom');
   f.setAttribute('aria-pressed','true');
   const oldLabel=f.getAttribute('aria-label');
-  scope.showModal();
+  scope.showModal(); try{ history.pushState({zv:1},''); ZV=true; }catch(e){ ZV=false; } /* job 326: the phone's Back closes the viewer instead of leaving the page */
   f.setAttribute('aria-label','Image. Plus and minus zoom, arrow keys pan, 0 resets, Escape or Enter closes');
   if(!f.hasAttribute('tabindex'))f.setAttribute('tabindex','0');
   f.focus({preventScroll:true});
@@ -803,9 +803,12 @@ function expandFigure(f,trigger){
     f.style.removeProperty('--move');f.style.removeProperty('--flt');if(oldLabel!==null)f.setAttribute('aria-label',oldLabel);
     anchor.replaceWith(origin);scope.replaceChildren();
     if(trigger.isConnected)trigger.focus({preventScroll:true});
+    if(ZV){ ZV=false; try{ history.back(); }catch(e){} }
   };
 }
-window.addEventListener('hashchange',()=>{if(scope.open)scope.close();});
+let ZV=false;
+window.addEventListener('hashchange',()=>{ if(scope.open){ ZV=false; scope.close(); } });
+window.addEventListener('popstate',()=>{ if(scope.open&&ZV){ ZV=false; scope.close(); } });
 document.addEventListener('click',e=>{
   const layer=e.target.closest('[data-layer]');
   if(layer){
@@ -834,7 +837,7 @@ $('view').addEventListener('change',e=>{
 function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[XR.i], xm=S.meta.xray||{};
   const film=visuals.films?.[x.id],layers={PA:film};
   if(XR.shown&&film?.key)layers.Findings={...film,src:film.key};
-  let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown,'',true)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
+  let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown,'xray',true)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';
   else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
     h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="lbl2">Cite</p><ul class="xcites">'+cs.map(c=>'<li>'+clink(c)+' <span class="soft">· '+esc(c.topic)+'</span></li>').join('')+'</ul>'; /* job 140: one study per line, no ragged wrap on phones */
