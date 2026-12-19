@@ -888,7 +888,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-lq]'); i
   if(t.dataset.lq==='drillmiss'){ goDeck('Missed in '+L.title,t.dataset.ids.split(',')); return; }
   const K=LC[L.id], q=K.qs[+t.dataset.lq]; if(q.a!==null)return; q.a=+t.dataset.li; const c=S.data.find(x=>x.id===q.c), ok=q.ch[q.a]===q.c; record(c,'f',ok?2:0,ok);
   if(K.qs.every(x=>x.a!==null)){ const sc=K.qs.filter(x=>x.ch[x.a]===x.c).length; const m=Object.assign({},S.meta.lchk); m[L.id]=Math.max(m[L.id]||0,sc); S.meta.lchk=m; put('meta',S.meta); setTimeout(()=>announce('Check finished: '+sc+' of 3 right.'),900); } /* job 220 */
-  render(); });
+  render(); const qb=document.querySelectorAll('#view .lq')[+t.dataset.lq], fb=qb&&qb.querySelector('.lqfb'), dn=document.querySelector('#view .lqdone'); if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:'nearest'}); if(dn&&dn.scrollIntoView)dn.scrollIntoView({block:'nearest'}); }); /* job 337: the feedback (and the score on the last answer) is on screen, not just focused */
 function vCards(){ return deckBar()+vCards0(); }
 function vCards0(){
   if(!S.cur)S.cur=pick(false);
