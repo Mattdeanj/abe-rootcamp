@@ -1932,7 +1932,7 @@ function sayName(c){ let a=c.authors, org=(a.match(/\((ESE|AHA|ADA|AAE|AAOMS|AAO
   const parts=a.split(/\s*;\s*/).filter(Boolean); a=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]||a;
   a=a.replace(/&/g,' and ').replace(/\bet al\b\.?/g,'and colleagues').replace(/\s+/g,' ').trim();
   return a+(org&&!a.includes(org)?', for the '+org:'')+', '+c.year+(lookAlikes(c).length?', the one on '+(/^[A-Z][a-z]/.test(c.topic)?c.topic[0].toLowerCase()+c.topic.slice(1):c.topic):''); } /* job 284: same author and year said apart */
-function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms; const iv=setInterval(()=>{ if(R.stop||R.skip){clearInterval(iv);r();return;} if(!R.paused){ left-=100; if(count){ const n=Math.ceil(left/1000), el=$('lncount'); if(n!==R.left){ R.left=n; if(el)el.textContent=Math.max(0,n)+' s'; } } if(left<=0){clearInterval(iv);r();} } },100); }); }
+function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms, last=Date.now(); const iv=setInterval(()=>{ const now=Date.now(), dt=Math.min(now-last,5000); last=now; if(R.stop||R.skip){clearInterval(iv);r();return;} if(!R.paused){ left-=dt; /* job 333: wall-clock time, since a locked phone slows timers to about 1 a second */ if(count){ const n=Math.ceil(left/1000), el=$('lncount'); if(n!==R.left){ R.left=n; if(el)el.textContent=Math.max(0,n)+' s'; } } if(left<=0){clearInterval(iv);r();} } },100); }); }
 async function lnSay(text,R){ if(R.stop||R.skip)return;
   if(XS.tts&&!R.mute){ try{ await XS.tts.speak(text,{rate:1}); return; }catch(e){ if(R.stop||R.skip)return; if(e&&e.code==='not_granted'){ XS.tts=null; R.mute=true; } else if(e&&e.code==='rate_limited'){ await lnWait(4000,R); } } }
   await lnWait(Math.min(12000,1500+text.length*60),R); }
