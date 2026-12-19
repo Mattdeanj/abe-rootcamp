@@ -2024,7 +2024,14 @@ function progMerge(j){ if(!j||j.app!=='abe-rootcamp'||typeof j.st!=='object'||!j
     ex[id]=Object.assign({},(!y||x.best>y.best)?x:y,{hist}); }); me.exams=ex;
   if(M.examday&&(!me.examday||M.examday.best>me.examday.best))me.examday=M.examday;
   me.star=Object.assign({},M.star||{},me.star||{});
-  ['lessons','cases','lchk','xray','picq','rapid','sprint','cotd'].forEach(k=>{ if(M[k]!=null&&me[k]==null)me[k]=M[k]; });
+  /* job 342: per-item maps combine instead of being skipped whenever this browser has any entry */
+  ['lessons','xray'].forEach(k=>{ if(M[k]==null&&me[k]==null)return; me[k]=Object.assign({},ob(M[k]),ob(me[k])); });
+  ['cases','lchk'].forEach(k=>{ if(M[k]==null&&me[k]==null)return; const x=ob(M[k]), y=Object.assign({},ob(me[k])); Object.keys(x).forEach(id=>{ if(typeof x[id]==='number'&&!(y[id]>=x[id]))y[id]=x[id]; }); me[k]=y; });
+  if(M.rapid&&typeof M.rapid==='object'){ const x=M.rapid, y=me.rapid||{}, by=Object.assign({},ob(x.by)||{}); if(!x.by&&x.of)by[x.of]=x.best; Object.entries(ob(y.by||(y.of?{[y.of]:y.best}:{}))).forEach(([o,v])=>{ if(!(by[o]>=v))by[o]=v; }); const last=me.rapid&&(!x.at||String(y.at)>=String(x.at))?y:x; me.rapid=Object.assign({},last,{by,best:by[last.of]!=null?by[last.of]:last.best}); }
+  if(M.sprint&&typeof M.sprint==='object'){ const y=me.sprint, H={}; ((y&&y.hist)||[]).concat(M.sprint.hist||[]).forEach(r=>{ if(r&&r.at)H[r.at+'|'+r.mean]=r; }); const hist=Object.values(H).sort((p,q)=>String(p.at).localeCompare(String(q.at))).slice(-10); const last=y&&String(y.at)>=String(M.sprint.at)?y:M.sprint; me.sprint=Object.assign({},last,{hist}); }
+  if(M.picq&&(!me.picq||(M.picq.of===me.picq.of&&M.picq.best>me.picq.best)))me.picq=Object.assign({},me.picq||{},M.picq);
+  if(M.set&&typeof M.set==='object'){ me.set=Object.assign({},M.set,ob(me.set)); } /* the exam date and new cards a day came back only by hand */
+  if(M.cotd!=null&&me.cotd==null)me.cotd=M.cotd;
   put('meta',me);
   try{ Object.keys(j.local||{}).forEach(k=>{ if(/^-csh-[a-z0-9]+$/.test(k)&&!LSX.getItem(LS+k))LSX.setItem(LS+k,String(j.local[k])); }); }catch(e){}
   return n; }
