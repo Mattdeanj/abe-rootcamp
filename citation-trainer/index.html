@@ -1584,6 +1584,8 @@ function wText(c){ return WQ[c.id]||c.cite_when; }
 function rfPrompt(c,w){ return w==='w'?'Which study would you cite here? '+plainMask(c,wText(c),'blank'):'Which study showed this? '+plainMask(c,c.finding,'blank'); }
 function rfSpeak(){ const R=RS.run,c=rfCur(); if(XS.tts&&c&&RS.voice)XS.tts.speak(rfPrompt(c,R.items[R.i].w)).catch(()=>{}); }
 function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i]){clearInterval(RS.timer);return;} const left=20-Math.floor((Date.now()-R.t0)/1000); const el=$('rclock'); if(el){el.textContent=Math.max(0,left)+'s';el.style.color=left<=5?'var(--gp)':'';} const bi=$('rbari'); if(bi){ bi.style.width=Math.max(0,Math.min(100,(20000-(Date.now()-R.t0))/200))+'%'; bi.classList.toggle('low',left<=5); } if(left<=0)rfCheck(); },250); }
+/* job 309: the 20-second clock stops while the app is in the background (a call, a text), so the question is not lost */
+document.addEventListener('visibilitychange',()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i])return; if(document.visibilityState==='hidden')R.hid=Date.now(); else if(R.hid){ R.t0+=Date.now()-R.hid; R.hid=0; } });
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
   const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); rfFocus('[data-r="next"]'); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
 function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();if(KBD)rfFocus('#rans');rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); const prev=(S.meta.rapid||{}).best||0; S.meta.rapid={best:Math.max(prev,pts),last:pts,of:R.items.length*2,at:today()}; put('meta',S.meta); RE_SAID=''; render(); const hd=$('rerapid'); if(hd)hd.focus({preventScroll:true}); window.scrollTo(0,0); } }
@@ -2081,11 +2083,14 @@ document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.targe
   if(S.tab==='cards'){ if(e.key===' '&&!S.shown&&S.cur&&!e.target.closest('button,a,summary')){e.preventDefault();cardReveal();} else if(S.shown&&/^[1-4]$/.test(e.key))grade(+e.key-1); else if(e.key==='z'||e.key==='Z')undo(); else if((e.key==='s'||e.key==='S')&&S.cur){toggleStar(S.cur.c.id);render();announce(starred(S.cur.c.id)?'Starred.':'Star removed.');} }
   else if(S.tab==='cases'&&S.cpick&&S.cpick.done&&e.key==='Enter'&&!e.target.closest('button,a,summary,[tabindex]:not(#cres):not(#cwhyh)')){e.preventDefault();caseGo(S.ci+1,true);} /* job 221: Enter on Try again or a study link did Next instead */
   else if(S.tab==='quiz'&&S.quiz){ if(S.quiz.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=S.quiz.ch.length)answer(+e.key-1); else if(S.quiz.a!==null&&e.key==='Enter'&&!e.target.closest('a,summary,button:not(#nextq)')){e.preventDefault();S.quiz=null;render();} } });
+/* job 308: the skip link's #view hash was routed as an unknown tab and sent you Home; move focus to the content instead */
+document.querySelector('a.skip')?.addEventListener('click',e=>{ e.preventDefault(); const v=$('view'), t=v.querySelector('h1,h2,h3')||v; if(!t.hasAttribute('tabindex'))t.tabIndex=-1; t.focus(); });
+let ROUTED=false; window.addEventListener('hashchange',()=>{ROUTED=true;},true); /* on first load leave focus alone, so Tab starts at the skip link */
 const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson-')){sub=h.slice(7);h='lessons';} else if(h==='xray'){h='lessons';sub='xray';} else if(h.includes('/')){[h,sub]=h.split('/');}
   const prev=S.tab+'/'+S.lesson; S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen','pics','sprint','casesheet'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
   if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ if(S.tab==='lessons'||S.tab==='listen')window.scrollTo(0,0);
     /* job 306: a link that changes the screen left focus on the page; start screen readers and keyboards at the new screen's heading */
-    setTimeout(()=>{ const a=document.activeElement; if(a&&a!==document.body&&a.isConnected)return; const hd=document.querySelector('#view h1, #view h2, #view h3'); if(hd){ if(!hd.hasAttribute('tabindex'))hd.tabIndex=-1; hd.focus({preventScroll:true}); } },0); } };
+    if(ROUTED)setTimeout(()=>{ const a=document.activeElement; if(a&&a!==document.body&&a.isConnected)return; const hd=document.querySelector('#view h1, #view h2, #view h3'); if(hd){ if(!hd.hasAttribute('tabindex'))hd.tabIndex=-1; hd.focus({preventScroll:true}); } },0); } };
 window.addEventListener('hashchange',route);
 
 /* ---------- data files: load what the open tab needs first, the rest shortly after; retry on failure ---------- */
