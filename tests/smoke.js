@@ -69,7 +69,7 @@ const MOCK = () => {
       await p.goto(base + '#lesson-retreat'); await p.waitForTimeout(300);
       await p.evaluate(() => document.querySelector('.lfig').click()); await p.waitForTimeout(150);
       check(await p.locator('.lfig.zoom').count() === 1, name + ' lesson figure did not enlarge'); await shot('lfig_zoom');
-      await p.evaluate(() => document.querySelector('.lfig').click());
+      await p.evaluate(() => document.querySelector('.lfig').click()); await p.waitForTimeout(300); // job 326: closing the viewer steps history back; let that land before the next page
     }
     // a data file that fails to load shows a retry button, and retry recovers
     { let fail = true; await p.route('**/exam_cases.json', r => fail ? r.abort() : r.continue());
