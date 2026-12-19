@@ -1771,13 +1771,13 @@ const SALIAS=[['naocl','sodium hypochlorite','hypochlorite'],['chx','chlorhexidi
   ['mronj','osteonecrosis of the jaw','bisphosphonate'],['ca(oh)2','calcium hydroxide'],['apicoectomy','root-end resection','root-end surgery','apical surgery','endodontic surgery','microsurgery'],
   ['retreatment','re-treatment','retreat'],['regenerative','revascularization','revitalization','regeneration'],['anesthesia','anaesthesia','anesthetic','anaesthetic','numb'],
   ['flare-up','flare up','flareup','interappointment'],['vpt','vital pulp therapy','vital pulp treatment'],['rct','root canal treatment','root canal therapy'],['ortho','orthodontic'],
-  ['iadt','dental trauma guideline'],['ibuprofen','nsaid'],['avulsion','avulsed','knocked out'],['crack','cracked tooth','infraction'],['abscess','swelling']].map(g=>g.map(fold));
+  ['iadt','dental trauma guideline'],['ibuprofen','nsaid'],['avulsion','avulsed','knocked out'],['crack','cracked tooth','infraction'],['abscess','swelling'],['paresthesia','paraesthesia','nerve injury'],['single visit','single-visit','one visit','one-visit'],['coronal seal','coronal leakage','coronal restoration'],['outcome','success rate','prognosis']] /* job 325 */.map(g=>g.map(fold));
 function salias(f){ let x=''; SALIAS.forEach(g=>{ if(g.some(a=>wpos(f,a)>=0))x+=' '+g.join(' '); }); return f+x; }
 /* each query word also matches its plain stem: fractured -> fractur, avulsed -> avuls */
 const sforms=w=>{ const v=[w]; if(w.length>=6){ const m=w.match(/^(.{4,}?)(ed|ing|es|s)$/); if(m)v.push(m[1].replace(/e$/,'')); } return v; };
 function sHit(q){ const qf=q.map(sforms); return t=>{ const f=salias(fold(t)); return qf.every(v=>v.some(w=>wpos(f,w)>=0)); }; }
 /* citation hits in rank order; tests/search.js runs this same code */
-function citeRank(D,q){ const hit=sHit(q), cs=D.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>hit(c.authors+' '+c.year+' '+c.topic)?1:0, yr=c=>q.includes(String(c.year))?1:0, lead=c=>{ const f=fold(c.authors); return q.some(w=>f.indexOf(w)===0)?1:0; };
+function citeRank(D,q){ const hit=sHit(q), cs=D.filter(c=>hit(c.authors+' '+c.year+' '+c.topic+' '+c.finding+' '+c.cite_when+' '+c.reference)), head=c=>{ const f=salias(fold(c.authors+' '+c.year+' '+c.topic)); return q.every(w=>wpos(f,w)>=0)?1:0; }, /* job 325: whole words here, so 'healing' no longer ranks Healey first */ yr=c=>q.includes(String(c.year))?1:0, lead=c=>{ const f=fold(c.authors); return q.some(w=>f.indexOf(w)===0)?1:0; };
   return cs.sort((a,b)=>head(b)-head(a)||lead(b)-lead(a)||yr(b)-yr(a)); }
 /* job 167: per kind, [title, body]; title matches rank first, then the course order */
 const SBODY={lesson:[l=>l.title,l=>l.lead+' '+l.points.join(' ')+' '+(l.table?l.table.rows.flat().join(' '):'')],
@@ -1785,7 +1785,7 @@ const SBODY={lesson:[l=>l.title,l=>l.lead+' '+l.points.join(' ')+' '+(l.table?l.
   drill:[k=>k.title,k=>k.stem], film:[x=>x.title,x=>x.q+' '+x.ans.join(' ')]};
 /* job 185: after title matches, the item that mentions the words most often comes first (avulsion: trauma lesson before resorption) */
 function sCount(t,q){ const f=salias(fold(t)); let n=0; q.map(sforms).forEach(v=>v.forEach(w=>{ let k=wpos(f,w); while(k>=0){ n++; k=wpos(f,w,k+w.length); } })); return n; }
-function sRank(A,q,kind){ const hit=sHit(q), [T,B]=SBODY[kind]; return A.map((x,i)=>({x,i})).filter(o=>hit(T(o.x)+' '+B(o.x))).map(o=>(o.t=hit(T(o.x))?1:0,o.n=sCount(T(o.x)+' '+B(o.x),q),o)).sort((a,b)=>b.t-a.t||b.n-a.n||a.i-b.i); }
+function sRank(A,q,kind){ const hit=sHit(q), [T,B]=SBODY[kind]; return A.map((x,i)=>({x,i})).filter(o=>hit(T(o.x)+' '+B(o.x))).map(o=>(o.t=hit(T(o.x))?1:0,o.n=sCount(T(o.x)+' '+B(o.x),q),o.s=q.map(sforms).some(v=>v.some(w=>salias(fold(T(o.x))).indexOf(w)===0))?1:0,o)).sort((a,b)=>b.t-a.t||b.s-a.s||b.n-a.n||a.i-b.i); } /* job 325: a title that starts with the query comes first ('pain': Pain, anesthesia and antibiotics) */
 function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
   return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),
     lesson:sRank(S.lessons,q,'lesson').map(o=>o.x).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),

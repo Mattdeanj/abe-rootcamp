@@ -16,6 +16,7 @@ const other = [
   ['resorption', 'lesson', 'resorption'], ['CBCT', 'lesson', 'cbct'], ['CBCT', 'drill', 'Is a CBCT worth'],
   ['pulpotomy', 'lesson', 'vpt'], ['regenerative', 'lesson', 'regen'], ['sinus', 'film', 'Sinus floor'],
   ['retreatment', 'lesson', 'retreat'], ['flare-up', 'drill', 'Will it flare up'], ['#30', 'mock', 'm37'],
+  ['pain', 'lesson', 'pain'], ['success rate', 'lesson', 'outcomes'], ['coronal leakage', 'lesson', 'restorability'], ['ferrule', 'lesson', 'restorability'], ['NaOCl', 'lesson', 'irrigation'], // job 325
 ];
 const first = {
   'Kakehashi': 'S05-001', 'Ng 2011': 'S09-001', 'Sjogren': 'S06-014', 'Sjögren 1997': 'S09-026', 'Cvek': 'S06-020',
@@ -23,6 +24,7 @@ const first = {
   'Aquilino': 'S06-017', 'Salehrabi': 'S09-010', 'de Chevigny': 'S09-004', 'Tewari': 'S06-047', 'Strindberg': 'S10-002',
   'Heithersay': 'S04-012', 'Patel 2026': 'S09-027', 'Torabinejad 1994': 'S06-030', 'Allen 1989': 'S09-023', 'Fouad 1996': 'S07-017',
   'avulsion': 'S06-032', 'knocked out': 'S06-032', 'MRONJ': 'S03-007', 'flare-up': 'S08-001', 'Hargreaves': 'S07-013',
+  'paresthesia': 'S07-012', 'coronal leakage': 'S06-016', 'one visit': 'S06-046', 'ferrule': 'S06-018', 'intrusion': 'S09-017', // job 325
 };
 const top3 = {
   'Ng 2011 retreatment': 'S09-002', 'CBCT': 'S01-007', 'cone beam': 'S01-007', 'antibiotics': 'S07-017', 'ECR': 'S04-013',
