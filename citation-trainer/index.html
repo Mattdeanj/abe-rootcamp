@@ -877,10 +877,12 @@ function lChk(L,cs){ if(cs.length<3)return ''; if(!LC[L.id])LC[L.id]=lChkMake(L,
     if(q.a!==null){ const w=S.data.find(x=>x.id===q.ch[q.a]), ok=w===c; h+='<p class="lqfb'+(ok?' ok':' bad')+'" role="status" tabindex="-1">'+(ok?'Right: ':'It was ')+clink(c)+', '+esc(c.topic)+'. <span class="soft">When to cite: '+esc(c.cite_when)+'</span>'+(ok?'':'<br><span class="soft">You picked '+study(w)+', which found: '+esc(clip(w.finding,170))+'</span>')+'</p>'; }
     h+='</div>'; });
   const done=K.qs.every(q=>q.a!==null), sc=K.qs.filter(q=>q.a!==null&&q.ch[q.a]===q.c).length;
-  if(done)h+='<p class="note"><b>'+sc+' of 3.</b> '+(sc===3?'Well done.':'Drill these citations below to fix the ones you missed.')+' <button class="btn sm" data-lq="again">New questions</button></p>';
+  if(done){ const mi=K.qs.filter(q=>q.ch[q.a]!==q.c).map(q=>q.c); /* job 312: drill exactly the ones you missed, straight from the score line */
+    h+='<p class="note lqdone"><b>'+sc+' of 3.</b> '+(sc===3?'Well done.':'Drill '+(mi.length===1?'the one':'the '+mi.length)+' you missed now, while it is fresh.')+' '+(mi.length?'<button class="btn sm main" data-lq="drillmiss" data-ids="'+esc(mi.join(','))+'">Drill '+(mi.length===1?'it':'them')+'</button> ':'')+'<button class="btn sm" data-lq="again">New questions</button></p>'; }
   return h; }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-lq]'); if(!t||S.tab!=='lessons')return; const L=S.lessons.find(l=>l.id===S.lesson); if(!L)return;
   if(t.dataset.lq==='again'){ delete LC[L.id]; render(); return; }
+  if(t.dataset.lq==='drillmiss'){ goDeck('Missed in '+L.title,t.dataset.ids.split(',')); return; }
   const K=LC[L.id], q=K.qs[+t.dataset.lq]; if(q.a!==null)return; q.a=+t.dataset.li; const c=S.data.find(x=>x.id===q.c), ok=q.ch[q.a]===q.c; record(c,'f',ok?2:0,ok);
   if(K.qs.every(x=>x.a!==null)){ const sc=K.qs.filter(x=>x.ch[x.a]===x.c).length; const m=Object.assign({},S.meta.lchk); m[L.id]=Math.max(m[L.id]||0,sc); S.meta.lchk=m; put('meta',S.meta); setTimeout(()=>announce('Check finished: '+sc+' of 3 right.'),900); } /* job 220 */
   render(); });
