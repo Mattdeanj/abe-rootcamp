@@ -971,7 +971,7 @@ function vCases(){
   if(!S.cases.length)return loadMsg('cases');
   const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
   const nDone=S.cases.filter(x=>best[x.id]!=null).length, nFull=S.cases.filter(x=>best[x.id]===1).length;
-  let h='<div class="cnav"><button class="btn sm" data-case="'+((k-1+S.cases.length)%S.cases.length)+'" aria-label="Previous case">← Previous case</button><span><b>Case '+(k+1)+' of '+S.cases.length+'</b><span class="soft">'+nDone+' tried, '+nFull+' all right</span></span><button class="btn sm" data-case="'+((k+1)%S.cases.length)+'" aria-label="Next case">Next case →</button></div>';
+  let h='<h2 class="vh">Case drill</h2><div class="cnav"><button class="btn sm" data-case="'+((k-1+S.cases.length)%S.cases.length)+'" aria-label="Previous case">← Previous case</button><span><b>Case '+(k+1)+' of '+S.cases.length+'</b><span class="soft">'+nDone+' tried, '+nFull+' all right</span></span><button class="btn sm" data-case="'+((k+1)%S.cases.length)+'" aria-label="Next case">Next case →</button></div>';
   h+='<details class="cdots"'+(CDO.open??false?' open':'')+'><summary>All '+S.cases.length+' cases</summary><div class="dots" role="group" aria-label="Cases">'+S.cases.map((x,i)=>'<button data-case="'+i+'" data-cpick class="'+(best[x.id]===1?'done':best[x.id]!=null?'part':'')+'" aria-current="'+(i===k)+'" title="'+esc(x.title)+'" aria-label="Case '+(i+1)+': '+esc(x.title)+(best[x.id]===1?', all right':best[x.id]!=null?', partly right':', not tried')+'">'+(i+1)+'</button>').join('')+'</div><p class="dkey soft"><span class="dk dkd"></span>All right <span class="dk dkp"></span>Partly right <span class="dk"></span>Not tried</p></details>';
   h+='<div class="film case"><span class="tag">Case '+(k+1)+' of '+S.cases.length+'</span><p class="kind">'+esc(K.title)+'</p><p class="stem">'+esc(K.stem)+'</p><p class="ask">'+esc(K.ask)+' Pick every one that applies.</p></div>';
   const sel=(S.cpick&&S.cpick.sel)||[];
@@ -1119,15 +1119,16 @@ function streak(){ let n=0; for(let i=0;;i++){const d=new Date(Date.now()-i*DAY)
 /* Keep keyboard focus in place when a view re-renders: back to the same control, else the view's main button. */
 function focusSig(){ const a=document.activeElement, v=$('view'); if(!a||a===document.body||!v.contains(a)||a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type==='text'))return null;
   const d=Object.entries(a.dataset||{}).filter(([k])=>k!=='af').map(([k,x])=>'[data-'+k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())+'="'+CSS.escape(x)+'"]').join('');
-  const al=a.getAttribute('aria-label'); return {sel:a.id?'#'+CSS.escape(a.id):al?a.tagName.toLowerCase()+'[aria-label="'+CSS.escape(al)+'"]':d?a.tagName.toLowerCase()+d:null}; }
+  const al=a.getAttribute('aria-label'); return {r:LASTR,sel:a.id?'#'+CSS.escape(a.id):al?a.tagName.toLowerCase()+'[aria-label="'+CSS.escape(al)+'"]':d?a.tagName.toLowerCase()+d:null}; }
 function focusBack(f){ const v=$('view'); let t=f.sel&&v.querySelector(f.sel);
   if(t&&t.disabled){ const all=[...v.querySelectorAll('button,a[href],input,textarea,select,[tabindex="-1"][role="status"]')], i=all.indexOf(t); t=all.slice(i+1).find(x=>!x.disabled&&x.offsetParent&&!/TEXTAREA|INPUT/.test(x.tagName))||null; } /* job 111: a disabled pick hands focus to what follows it */
   else if(t&&!t.offsetParent)t=null;
   let af=v.querySelector('[data-af]'); if(af&&/TEXTAREA|INPUT/.test(af.tagName)&&!KBD)af=null; /* no phone keyboard pop-up after a tap */
-  if(!t)t=af||[...v.querySelectorAll('.btn.main,.btn.grade')].find(b=>!b.disabled&&b.offsetParent)||v.querySelector('h2');
-  if(!t)return; if(t.tagName==='H2'&&!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+  const moved=f.r&&f.r!==S.tab+'/'+S.lesson; /* job 306: on a new screen start at its heading, not at its first main button (a lesson's was at the very end) */
+  if(!t)t=moved?(af||v.querySelector('h1,h2,h3')):af||[...v.querySelectorAll('.btn.main,.btn.grade')].find(b=>!b.disabled&&b.offsetParent)||v.querySelector('h2');
+  if(!t)return; if(/^H[123]$/.test(t.tagName)&&!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
   t.focus({preventScroll:true}); if(!KBD)return; const r=t.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<0)t.scrollIntoView({block:'nearest'}); }
-let KBD=false; addEventListener('keydown',()=>{KBD=true;},true); addEventListener('pointerdown',()=>{KBD=false;},true);
+let KBD=false, LASTR=''; addEventListener('keydown',()=>{KBD=true;},true); addEventListener('pointerdown',()=>{KBD=false;},true);
 function render(){
   const {due,fresh}=queue(); $('nDue').textContent=due.length; const pile=due.length>80; $('nNew').textContent=pile?0:Math.min(newLeft(),fresh.length); $('nNew').parentNode.title=pile?'New cards wait until the due pile is down':''; /* job 161: matches the Home review card */ $('nStreak').textContent=streak();
   shell(); if(S.data.length)tabNeed().forEach(k=>{ if(!FILES[k].st)need(k); });
@@ -1135,7 +1136,7 @@ function render(){
   document.querySelectorAll('#dir button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dir));
   const keepQ=document.activeElement&&document.activeElement.id==='q', fsig=focusSig();
   $('view').innerHTML={home:vHome,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics,sprint:vSprint,casesheet:vCaseSheet}[S.tab]();
-  if(fsig)focusBack(fsig);
+  if(fsig)focusBack(fsig); LASTR=S.tab+'/'+S.lesson;
   if(S.tab==='exam'&&XS.focus){ const el=document.querySelector('#view [data-cid="'+XS.focus+'"]'); XS.focus=null; if(el){ el.classList.add('focus'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } }
   $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.',pics:'Keys: <kbd>Space</kbd> show the answer, <kbd>H</kbd> hint, then <kbd>1</kbd> missed or <kbd>2</kbd> got it.',listen:'Keys: <kbd>Space</kbd> pause or resume, <kbd>A</kbd> answer now, <kbd>M</kbd> I missed it, <kbd>←</kbd> <kbd>→</kbd> previous / next, <kbd>Esc</kbd> stop.',sprint:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> show the model answer.',lessons:S.lesson==='xray'?'Keys: <kbd>Space</kbd> show the findings, <kbd>1</kbd> / <kbd>2</kbd> got it / missed parts, <kbd>N</kbd> or <kbd>→</kbd> next film, <kbd>P</kbd> or <kbd>←</kbd> previous, <kbd>Enter</kbd> on the film opens it full screen.':''}[S.tab]||'';
   if(S.tab==='lessons'&&S.lesson){ const L0=S.lessons.find(l=>l.id===S.lesson); if(L0)try{LSX.setItem(LS+'-last',JSON.stringify({h:'lesson-'+L0.id,t:L0.title,at:Date.now()}));}catch(e){} }
@@ -2082,7 +2083,9 @@ document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.targe
   else if(S.tab==='quiz'&&S.quiz){ if(S.quiz.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=S.quiz.ch.length)answer(+e.key-1); else if(S.quiz.a!==null&&e.key==='Enter'&&!e.target.closest('a,summary,button:not(#nextq)')){e.preventDefault();S.quiz=null;render();} } });
 const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson-')){sub=h.slice(7);h='lessons';} else if(h==='xray'){h='lessons';sub='xray';} else if(h.includes('/')){[h,sub]=h.split('/');}
   const prev=S.tab+'/'+S.lesson; S.tab=['home','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen','pics','sprint','casesheet'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
-  if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ if(S.tab==='lessons'||S.tab==='listen')window.scrollTo(0,0); } };
+  if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ if(S.tab==='lessons'||S.tab==='listen')window.scrollTo(0,0);
+    /* job 306: a link that changes the screen left focus on the page; start screen readers and keyboards at the new screen's heading */
+    setTimeout(()=>{ const a=document.activeElement; if(a&&a!==document.body&&a.isConnected)return; const hd=document.querySelector('#view h1, #view h2, #view h3'); if(hd){ if(!hd.hasAttribute('tabindex'))hd.tabIndex=-1; hd.focus({preventScroll:true}); } },0); } };
 window.addEventListener('hashchange',route);
 
 /* ---------- data files: load what the open tab needs first, the rest shortly after; retry on failure ---------- */
