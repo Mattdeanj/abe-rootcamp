@@ -1186,13 +1186,13 @@ function vSprint(){
   h+='<div class="film" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+esc(x.K.title)+' · '+esc(x.K.teeth)+'</p><p class="prompt">'+esc(x.q.q)+'</p></div>';
   if(!R.shown){ h+='<label class="hide" for="spans">Your answer</label><textarea id="spans" data-af rows="5" placeholder="Answer as you would to the examiner, and name the studies you would cite.">'+esc(a&&a.text||'')+'</textarea><div class="act"><button class="btn main" data-sp="show">Show the model answer <small class="kbd">Ctrl + Enter</small></button><button class="btn" data-sp="pass">Pass</button></div>'; return h; }
   if(a&&a.text)h+='<div class="xyours"><span class="lbl" style="color:var(--soft)">Your answer</span><p>'+esc(a.text)+'</p></div>';
-  h+='<div class="xgrade"><p><b>Key points</b></p><ul class="ok">'+x.q.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>'+citeList(x.q.cites,'Citations to quote')+'<p style="margin-top:12px"><b>Score yourself:</b></p><div class="act" style="margin-top:6px">'+SCORE.map((n,sc)=>'<button class="btn sm" data-sp="score" data-s="'+sc+'"'+(a&&a.s===sc?' aria-pressed="true"':'')+'>'+sc+' · '+n+'</button>').join('')+'</div></div>';
+  h+='<div class="xgrade"><p><b>Key points</b></p><ul class="ok">'+x.q.key.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>'+citeList(x.q.cites,'Citations to quote')+'<p style="margin-top:12px"><b>Score yourself:</b> <span class="soft kn">keys 0 to 3</span></p><div class="act" style="margin-top:6px">'+SCORE.map((n,sc)=>'<button class="btn sm" data-sp="score" data-s="'+sc+'"'+(a&&a.s===sc?' aria-pressed="true"':'')+'>'+sc+' · '+n+'</button>').join('')+'</div></div>';
   return h; }
 /* job 232: after each step say what is on screen now and put focus where the next action is */
 function spSay(){ const R=SP.run; if(!R||S.tab!=='sprint')return; const f=(sel,scroll)=>{ const el=document.querySelector('#view '+sel); if(el){ el.focus({preventScroll:true}); if(scroll&&el.scrollIntoView)el.scrollIntoView({block:'nearest'}); } return el; };
   if(R.done){ const h=f('h2'); if(h)h.tabIndex=-1, h.focus(); const m=(S.meta.sprint||{}).mean; announce('Sprint finished. Average '+(m!=null?m:0)+' of 3.'); return; }
   const it=R.items[R.i], x=spQ(it); if(!x)return;
-  if(R.shown){ f('[data-sp="score"]',true); announce('Model answer shown: '+x.q.key.length+(x.q.key.length===1?' key point':' key points')+'. Score yourself from 0 to 3.'); }
+  if(R.shown){ const sb=f('[data-sp="score"]'); const row=sb&&sb.closest('.act'); if(row&&row.scrollIntoView)row.scrollIntoView({block:'nearest'}); /* job 303: all four scores in view, not just the first */ announce('Model answer shown: '+x.q.key.length+(x.q.key.length===1?' key point':' key points')+'. Score yourself from 0 to 3.'); }
   else { if(KBD)f('#spans'); announce('Question '+(R.i+1)+' of '+R.items.length+'. Section '+it.sec+'. '+x.q.q); } }
 $('view').addEventListener('click',e=>{ const j=e.target.closest('[data-ljump]'); if(!j)return; const h=$(j.dataset.ljump); if(h){ h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); h.focus({preventScroll:true}); } });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); if(!t||S.tab!=='sprint')return; const v=t.dataset.sp, R=SP.run;
@@ -1204,6 +1204,8 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); i
   else if(v==='again'){ SP.run=null; SP.pick=null; spSave(); render(); }
   else if(v==='drill'){ goDeck('Section sprint misses',SP.low||[]); } });
 document.addEventListener('keydown',e=>{ if(S.tab==='sprint'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&$('spans')){ e.preventDefault(); const b=document.querySelector('[data-sp="show"]'); if(b)b.click(); } });
+/* job 303: score yourself from the keyboard, 0 to 3, once the model answer shows */
+document.addEventListener('keydown',e=>{ if(S.tab!=='sprint'||e.ctrlKey||e.metaKey||e.altKey||!/^[0-3]$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return; const R=SP.run; if(!R||R.done||!R.shown)return; const b=document.querySelector('#view [data-sp="score"][data-s="'+e.key+'"]'); if(b){ e.preventDefault(); b.click(); } });
 
 /* ---------- case sheets: printable answer sheet and examiner mode (job 52) ---------- */
 const CSH={sc:{},cid:null};
