@@ -1054,8 +1054,8 @@ function reviewChart(days){
     return '<g><title>'+long(x)+': '+n+' review'+(n===1?'':'s')+'</title><rect x="'+bx+'" y="'+(112-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="var(--gp)"'+(n?'':' opacity=".35"')+'/>'+(n?'<text x="'+(bx+bw/2)+'" y="'+(106-h)+'" class="v">'+n+'</text>':'')+'<text x="'+(bx+bw/2)+'" y="128"'+(last&&!wk?' class="td"':'')+'>'+d.getDate()+'</text>'+(mo?'<text x="'+(bx+bw/2)+'" y="143" class="mo">'+d.toLocaleDateString(undefined,{month:'short'})+'</text>':'')+'</g>';
   }).join('');
   const tog=old?'<div class="rctog" role="group" aria-label="Chart range"><button class="chip'+(wk?'':' on')+'" data-rc="d" aria-pressed="'+!wk+'">14 days</button><button class="chip'+(wk?' on':'')+'" data-rc="w" aria-pressed="'+wk+'">12 weeks</button></div>':'';
-  const txt=wk?(tot?tot+' card reviews in the last 12 weeks, on '+on+' days. Busiest week: '+best.n+', the week of '+best.d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.':'No card reviews in the last 12 weeks.')
-    :(tot?tot+' card reviews in the last 14 days, on '+on+' of 14 days. Busiest: '+best.n+' on '+niceDay(best.key)+'.':'No card reviews in the last 14 days.');
+  const txt=wk?(tot?tot+' card review'+(tot===1?'':'s')+' in the last 12 weeks, on '+on+' day'+(on===1?'':'s')+'. Busiest week: '+best.n+', the week of '+best.d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+'.':'No card reviews in the last 12 weeks.')
+    :(tot?tot+' card review'+(tot===1?'':'s')+' in the last 14 days, on '+on+' of 14 days. Busiest: '+best.n+' on '+niceDay(best.key)+'.':'No card reviews in the last 14 days.');
   return '<section class="chart" id="rchart"><div class="rchead"><h2>'+(wk?'Reviews per week':'Reviews per day')+'</h2>'+tog+'</div><p>'+txt+'</p>'+(tot?'<svg viewBox="0 0 336 148" role="img" aria-label="Card reviews per '+(wk?'week, last 12 weeks':'day, last 14 days')+': '+data.map(x=>long(x)+' '+x.n).join(', ')+'">'+bars+'<line x1="0" x2="336" y1="112.5" y2="112.5" stroke="var(--line)"/></svg>':'')+'</section>';
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-rc]'); if(!b)return; RC.w=b.dataset.rc==='w'; const c=document.getElementById('rchart'); if(!c)return; c.outerHTML=reviewChart(S.meta.days||{}); const n=document.querySelector('#rchart [data-rc="'+b.dataset.rc+'"]'); n&&n.focus(); announce(RC.w?'Showing reviews per week, last 12 weeks':'Showing reviews per day, last 14 days'); });
@@ -1067,12 +1067,12 @@ function vProgress(){
   let h=(T.m+T.l===0&&!Object.keys(S.meta.exams||{}).length)?'<div class="emptyst">'+spot('progress')+'<p><b>Nothing to show yet.</b> These numbers fill in as you review citation cards, read lessons and run mock cases. Start with today\'s cards.</p><a class="btn main" href="#cards">Start today\'s cards</a></div>':'';
   const showReadiness=!h;
   if(h){
-    const activity=[['lessons','lesson'],['cases','case drill'],['xray','film']]
-      .map(([k,label])=>[Object.keys(S.meta[k]||{}).length,label]).filter(([n])=>n)
+    const activity=[['lessons','lesson'],['cases','case drill'],['xray','film'],['exams','mock case']]
+      .map(([k,label])=>[Object.keys(S.meta[k]||{}).length,label]).concat([[((S.meta.sprint||{}).hist||[]).length,'section sprint'],[S.meta.examday?1:0,'full exam day'],[S.meta.rapid?1:0,'rapid-fire round'],[S.meta.picq?1:0,'picture quiz']]).filter(([n])=>n) /* job 338: mock cases and sprints count too */
       .map(([n,label])=>n+' '+label+(n===1?'':'s')).join(' · ');
-    if(activity||S.meta.picq||S.meta.rapid||Object.keys(days).length){
+    if(activity||S.meta.picq||S.meta.rapid||S.meta.examday||Object.keys(days).length){
       h='<div class="emptyst">'+spot('progress')+'<p><b>Study activity</b><br>'+
-        (activity||'Practice recorded')+'<br>Review a citation card to start tracking mastery.</p><a class="btn main" href="#cards">Review cards</a></div>';
+        (activity||'Practice recorded')+'<br>Mastery and readiness start with your first citation card: each one you review is tracked by section.</p><a class="btn main" href="#cards">Review cards</a></div>';
     }
   }
   if(T.m+T.l>0){ const {due}=queue(), dk=Object.keys(days).filter(k=>days[k]&&days[k].n).sort(), last=dk[dk.length-1], gap=last?Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/DAY):0, per=Math.max(60,Math.ceil(due.length/7)), pile=due.length>80, n=pile?per:due.length; /* job 215: one line on what to do today, same numbers as Home */
@@ -1110,6 +1110,7 @@ function vProgress(){
   h+=part('#exam','Full exam day',ed?'Best '+ed.best.toFixed(1)+' of 3 · last '+esc(niceDay(ed.at)):'Not sat yet');
   if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last round '+S.meta.picq.last:'Not started');
   h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last round '+rp.last+' ('+esc(niceDay(rp.at))+')':'Not started');
+  const sp=S.meta.sprint; h+=part('#sprint','Section sprint',sp&&sp.mean!=null?'Last '+sp.mean+' of 3 on '+Object.keys(sp.secs||{}).length+' section'+(Object.keys(sp.secs||{}).length===1?'':'s')+' ('+esc(niceDay(sp.at))+')':'Not started'); /* job 338 */
   h+=part('#browse','Starred citations',nst?nst+' starred':'None yet');
   h+='</div>';
   const runs=tried.filter(K=>ex[K.id].hist&&ex[K.id].hist.length>1);
