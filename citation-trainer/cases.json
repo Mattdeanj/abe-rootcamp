@@ -191,7 +191,7 @@
    "S09-012",
    "S09-025"
   ],
-  "why": "Retreatment healed about 82% of teeth (de Chevigny 2008) and modern microsurgery about 94% (Setzer 2010). Retained teeth survive as well as implants: survival was equivalent (Iqbal & Kim 2007), failure rates were similar at about 6% (Doyle 2007), and restored root-filled teeth and single implants both survived about 97% at 6+ years (Torabinejad 2007).",
+  "why": "Retreatment healed about 82% of teeth (de Chevigny 2008, the retreatment paper) and modern microsurgery about 94% (Setzer 2010, the meta-analysis). Retained teeth survive as well as implants: survival was equivalent (Iqbal & Kim 2007), failure rates were similar at about 6% (Doyle 2007), and restored root-filled teeth and single implants both survived about 97% at 6+ years (Torabinejad 2007).",
   "alt": [
    "S09-006",
    "S09-030",
@@ -224,7 +224,7 @@
    "S07-009",
    "S07-010"
   ],
-  "why": "IANB often fails in irreversible pulpitis, so supplemental techniques are frequently needed (Reader, Nusstein & Drum 2011). After a failed block, articaine buccal infiltration succeeded most often, ahead of intraosseous and PDL injections (Kanaa 2012). Ibuprofen taken an hour before raised block success (Parirokh 2010).",
+  "why": "IANB often fails in irreversible pulpitis, so supplemental techniques are frequently needed (Reader, Nusstein & Drum 2011). After a failed block, articaine buccal infiltration succeeded most often, ahead of intraosseous and PDL injections (Kanaa 2012). Ibuprofen taken an hour before raised block success (Parirokh 2010, the pre-op NSAID trial).",
   "alt": [
    "S07-030",
    "S07-031"
@@ -271,7 +271,7 @@
    "S09-017",
    "S10-011"
   ],
-  "why": "After trauma a vital tooth can fail to respond because nerve conduction is lost before the blood supply (Bhaskar & Rappaport 1973), so a negative test alone is not necrosis. Necrosis risk rises with injury severity and is higher in mature teeth (Andreasen & Pedersen 1985); follow the IADT recall schedule (Bourguignon 2020).",
+  "why": "After trauma a vital tooth can fail to respond because nerve conduction is lost before the blood supply (Bhaskar & Rappaport 1973), so a negative test alone is not necrosis. Necrosis risk rises with injury severity and is higher in mature teeth (Andreasen & Pedersen 1985); follow the IADT recall schedule (Bourguignon 2020, the follow-up schedule).",
   "alt": [
    "S09-037"
   ]
@@ -405,7 +405,7 @@
    "S07-029",
    "S07-019"
   ],
-  "why": "Spreading infection with systemic signs is the situation where antibiotics are indicated, as an adjunct to drainage and removing the source: the ADA guideline (Lockhart 2019) and the ESE position statement (Segura-Egea 2018) both reserve them for this. The AAE 2017 guidance puts amoxicillin first, adding clavulanate or metronidazole if there is no improvement, and amoxicillin-clavulanate and clindamycin covered nearly all abscess isolates (Baumgartner & Xia 2003). Difficulty breathing or swallowing would mean same-day hospital referral.",
+  "why": "Spreading infection with systemic signs is the situation where antibiotics are indicated, as an adjunct to drainage and removing the source: the ADA guideline (Lockhart 2019) and the ESE position statement (Segura-Egea 2018) both reserve them for this. The AAE 2017 guidance puts amoxicillin first, adding clavulanate or metronidazole if there is no improvement, and amoxicillin-clavulanate and clindamycin covered nearly all abscess isolates (Baumgartner & Xia 2003, the susceptibility study). Difficulty breathing or swallowing would mean same-day hospital referral.",
   "alt": [
    "S07-013",
    "S07-017"
@@ -498,7 +498,7 @@
    "S07-010",
    "S07-008"
   ],
-  "why": "The block alone often fails in irreversible pulpitis (Reader). A supplemental injection after a failed block or an extra injection given with it both improved success, with no difference between them (Rujirawan 2025). Pre-op ibuprofen (Parirokh 2010) or a systemic corticosteroid (RR 1.66, Alajlan 2024) raises block success.",
+  "why": "The block alone often fails in irreversible pulpitis (Reader). A supplemental injection after a failed block or an extra injection given with it both improved success, with no difference between them (Rujirawan 2025). Pre-op ibuprofen (Parirokh 2010, the pre-op NSAID trial) or a systemic corticosteroid (RR 1.66, Alajlan 2024) raises block success.",
   "alt": [
    "S07-009",
    "S07-011"
@@ -513,7 +513,7 @@
    "S09-031",
    "S09-008"
   ],
-  "why": "Microsurgery succeeds in about 94% overall (Setzer 2010), but a combined endodontic-periodontal lesion carried 8.6 times the risk of failure of an isolated endodontic lesion, and an adequate root-end filling raised the chance of success 5.3 times (Zhang 2023). Quote a guarded prognosis.",
+  "why": "Microsurgery succeeds in about 94% overall (Setzer 2010, the meta-analysis), but a combined endodontic-periodontal lesion carried 8.6 times the risk of failure of an isolated endodontic lesion, and an adequate root-end filling raised the chance of success 5.3 times (Zhang 2023). Quote a guarded prognosis.",
   "alt": [
    "S09-007",
    "S09-009"

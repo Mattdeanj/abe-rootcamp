@@ -1976,7 +1976,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-ln]'); i
   else if(x==='reveal'){ if(R.phase==='a')return; R.jump=true; R.skip=true; R.paused=false; if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} }
   else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; announce(R.miss[id]?'Marked to drill':'Mark removed'); render(); }
   else if(x==='skip'||x==='back'){ if(x==='back')R.back=true; R.skip=true; if(R.paused){ R.paused=false; } if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} } });
-$('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else return; render(); });
+$('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else return; try{LSX.setItem(LS+'-listen',JSON.stringify({sec:LN.sec,src:LN.src,gap:LN.gap,n:LN.n}))}catch(x){} render(); }); /* job 301: Listen choices survive a reload */
 document.addEventListener('keydown',e=>{ const R=LN.run; if(S.tab!=='listen'||!R||R.done||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   const m={' ':'pause',a:'reveal',A:'reveal',m:'miss',M:'miss',ArrowRight:'skip',ArrowLeft:'back',Escape:'stop'}[e.key]; if(!m)return;
   if(m===' '&&e.target.tagName==='BUTTON')return; if(m==='miss'&&R.phase!=='a')return; if(m==='back'&&!R.i)return; e.preventDefault(); const b=document.querySelector('[data-ln="'+m+'"]'); if(b)b.click(); });
@@ -2107,6 +2107,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-retry]');
 /* ---------- boot ---------- */
 for(let k=1;k<=10;k++){const o=document.createElement('option');o.value=k;o.textContent=k+'. '+S.secs[k];$('sec').appendChild(o);}
 try{const d=LSX.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
+try{const l=JSON.parse(LSX.getItem(LS+'-listen')||'null'); if(l&&typeof l==='object'){ if(l.sec>=0&&l.sec<=10)LN.sec=+l.sec; if(['learn','all','star'].includes(l.src))LN.src=l.src; if([3,5,8,12].includes(l.gap))LN.gap=l.gap; if([10,20,40].includes(l.n))LN.n=l.n; } }catch(e){}
 applyTheme(true);
 lsLoad();
 const bootT=setTimeout(()=>{ const b=$('boot'); if(b)b.textContent='Still loading the course. On a slow connection the first visit takes a little while; after that it opens faster.'; },6000);
