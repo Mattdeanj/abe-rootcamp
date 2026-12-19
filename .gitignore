@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 *.pdf
 .DS_Store
+# scratch screenshots from UI checks
+k[0-9]*.png
