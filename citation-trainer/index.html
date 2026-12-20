@@ -1991,16 +1991,19 @@ function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms, last=Date.now(
 async function lnSay(text,R){ if(R.stop||R.skip)return;
   if(XS.tts&&!R.mute){ try{ await XS.tts.speak(text,{rate:1}); return; }catch(e){ if(R.stop||R.skip)return; if(e&&e.code==='not_granted'){ XS.tts=null; R.mute=true; } else if(e&&e.code==='rate_limited'){ await lnWait(4000,R); } } }
   await lnWait(Math.min(12000,1500+text.length*60),R); }
-async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.jump=false; R.phase='q'; lnDraw(); const lq=R.num?'Which study found this? '+plainMask(c,numText(c),'blank'):'Which study? '+plainMask(c,c.finding,'blank'); if(R.mute)announce((R.i+1)+' of '+R.ids.length+'. '+lq);
+/* job 383: the place in a Listen session is kept, so a call, a lock screen or a reload can pick it up again */
+function lnSave(R){ try{ if(R)LSX.setItem(LS+'-lnpos',JSON.stringify({ids:R.ids,i:R.i,miss:R.miss,num:R.num,at:Date.now()})); else LSX.removeItem(LS+'-lnpos'); }catch(e){} }
+function lnSaved(){ try{ const p=JSON.parse(LSX.getItem(LS+'-lnpos')||'null'); return p&&p.ids&&p.i>0&&p.i<p.ids.length&&Date.now()-p.at<864e5?p:null; }catch(e){ return null; } }
+async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); lnSave(R); R.skip=false; R.jump=false; R.phase='q'; lnDraw(); const lq=R.num?'Which study found this? '+plainMask(c,numText(c),'blank'):'Which study? '+plainMask(c,c.finding,'blank'); if(R.mute)announce((R.i+1)+' of '+R.ids.length+'. '+lq);
     await lnSay((R.i?'Next. ':'')+lq,R);
     if(!R.stop&&!R.skip){ R.phase='t'; R.left=LN.gap; lnDraw(); await lnWait(LN.gap*1000,R,true); }
     if(R.jump&&!R.stop){ R.skip=false; R.jump=false; }
     if(!R.stop&&!R.skip){ R.phase='a'; lnDraw(); if(R.mute)announce('The answer: '+sayName(c)+'.'); await lnSay(sayName(c)+'.',R); }
     if(!R.stop&&!R.skip)await lnWait(1800,R);
     if(!R.stop)R.i+=R.back?-1:1; R.back=false; if(R.i<0)R.i=0; }
-  if(!R.stop){ R.done=true; announce('Session done: '+R.ids.length+' citations heard.'); } if(LN.run===R&&S.tab==='listen')render(); }
+  if(!R.stop){ R.done=true; lnSave(null); announce('Session done: '+R.ids.length+' citations heard.'); } if(LN.run===R&&S.tab==='listen')render(); }
 function lnStart(){ const pool=lnPool().map(c=>c.id); if(!pool.length)return; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-  lnStop(); const R={num:LN.num,ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); const pb=document.querySelector('#view [data-ln="pause"]'); if(pb)pb.focus(); /* job 226: the Start button is gone, so focus lands on Pause, which stays through every step */ lnLoop(R); }
+  lnStop(); lnSave(null); const R={num:LN.num,ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); const pb=document.querySelector('#view [data-ln="pause"]'); if(pb)pb.focus(); /* job 226: the Start button is gone, so focus lands on Pause, which stays through every step */ lnLoop(R); }
 function lnStop(){ const R=LN.run; if(R&&!R.done){ R.stop=true; if(XS.tts)try{XS.tts.stop();}catch(e){} } LN.run=null; }
 function lnDraw(){ if(S.tab==='listen')render(); }
 function vListen(){ const R=LN.run;
@@ -2016,7 +2019,8 @@ function vListen(){ const R=LN.run;
     h+='<select id="lnsrc" aria-label="Which citations">'+[['learn','Citations I am still learning'],['all','Every citation'],['star','Starred citations ('+nst+')']].map(([k,t])=>'<option value="'+k+'"'+(k===LN.src?' selected':'')+'>'+t+'</option>').join('')+'</select>';
     h+='<select id="lngap" aria-label="Thinking time">'+[3,5,8,12].map(k=>'<option value="'+k+'"'+(k===LN.gap?' selected':'')+'>'+k+' seconds to answer</option>').join('')+'</select>';
     h+='<select id="lnn" aria-label="Session length">'+[10,20,40].map(k=>'<option value="'+k+'"'+(k===LN.n?' selected':'')+'>'+k+' citations (about '+Math.max(1,Math.round(k*(LN.gap+14)/60))+' min)</option>').join('')+'</select><label><input type="checkbox" id="lnnum"'+(LN.num?' checked':'')+'> Numbers only</label></div>';
-    if(pool.length)h+='<div class="act"><button class="btn main" data-ln="start">Start listening <small>'+Math.min(LN.n,pool.length)+' of '+pool.length+' citations, shuffled</small></button></div>';
+    const sv=!R&&lnSaved(); if(sv)h+='<div class="deckbar lnresume"><span>You stopped part-way: '+sv.i+' of '+sv.ids.length+' heard'+(Object.keys(sv.miss||{}).length?', '+Object.keys(sv.miss).length+' marked to drill':'')+'.</span><button class="btn main" data-ln="resume">Pick up at citation '+(sv.i+1)+'</button></div>'; /* job 383 */
+    if(pool.length)h+='<div class="act"><button class="btn'+(sv?'':' main')+'" data-ln="start">Start listening <small>'+Math.min(LN.n,pool.length)+' of '+pool.length+' citations, shuffled</small></button></div>';
     else h+='<div class="empty"><p class="big">Nothing in this selection yet.</p><p>'+(LN.src==='learn'?'Cards you have started but not mastered show up here. Do some flashcards first, or choose “Every citation”.':LN.src==='star'?'Star a citation from any flashcard or from All citations and it shows up here.':'Choose another section.')+'</p></div>';
     if(!XS.tts)h+='<p class="note">The voice is available when you open the course in Claude. Without it, this page still steps through the cards on a timer so you can answer out loud.</p>';
     return h; }
@@ -2035,13 +2039,14 @@ document.addEventListener('visibilitychange',()=>{ const R=LN.run; if(!R||R.stop
   else if(document.visibilityState==='visible'&&R.autoP&&S.tab==='listen'){ render(); announce('Listen is paused. Press Resume to go on.'); } });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-ln]'); if(!t)return; const x=t.dataset.ln, R=LN.run;
   if(x==='start')lnStart();
+  else if(x==='resume'){ const sv=lnSaved(); if(!sv)return; lnStop(); const ids=sv.ids.filter(id=>S.data.some(c=>c.id===id)); const R={num:!!sv.num,ids,i:Math.min(sv.i,ids.length-1),phase:'q',paused:false,stop:false,skip:false,jump:false,miss:sv.miss||{},mute:!XS.tts}; LN.run=R; render(); const pb=document.querySelector('#view [data-ln="pause"]'); if(pb)pb.focus(); lnLoop(R); }
   else if(x==='drill'){ if(R)goDeck('Listen session',R.ids.slice()); }
   else if(x==='drillmiss'){ if(R)goDeck('Missed in Listen',R.ids.filter(id=>R.miss[id])); }
   else if(!R)return;
-  else if(x==='stop'){ const R=LN.run; if(R&&!R.done&&(R.i>0||Object.keys(R.miss||{}).length)){ const keep=R.ids.slice(0,R.i+1); lnStop(); LN.run={ids:keep,miss:Object.assign({},R.miss),i:keep.length-1,done:true}; const nm=Object.keys(R.miss).length; announce('Stopped: '+keep.length+' heard'+(nm?', '+nm+' marked to drill.':'.')); } else { lnStop(); announce('Stopped.'); } render(); } /* job 206: stopping part-way still shows what you heard and missed */
+  else if(x==='stop'){ lnSave(null); const R=LN.run; if(R&&!R.done&&(R.i>0||Object.keys(R.miss||{}).length)){ const keep=R.ids.slice(0,R.i+1); lnStop(); LN.run={ids:keep,miss:Object.assign({},R.miss),i:keep.length-1,done:true}; const nm=Object.keys(R.miss).length; announce('Stopped: '+keep.length+' heard'+(nm?', '+nm+' marked to drill.':'.')); } else { lnStop(); announce('Stopped.'); } render(); } /* job 206: stopping part-way still shows what you heard and missed */
   else if(x==='pause'){ R.paused=!R.paused; R.autoP=false; if(XS.tts&&!R.mute)try{ R.paused?XS.tts.pause():XS.tts.resume(); }catch(err){} announce(R.paused?'Paused':'Resumed'); render(); }
   else if(x==='reveal'){ if(R.phase==='a')return; R.jump=true; R.skip=true; R.paused=false; if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} }
-  else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; announce(R.miss[id]?'Marked to drill':'Mark removed'); render(); }
+  else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; announce(R.miss[id]?'Marked to drill':'Mark removed'); lnSave(R); render(); }
   else if(x==='skip'||x==='back'){ if(x==='back')R.back=true; R.skip=true; if(R.paused){ R.paused=false; } if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} } });
 $('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else if(id==='lnnum')LN.num=e.target.checked; else return; try{LSX.setItem(LS+'-listen',JSON.stringify({sec:LN.sec,src:LN.src,gap:LN.gap,n:LN.n,num:LN.num}))}catch(x){} render(); if(id==='lnnum'){const r=$('lnnum'); if(r)r.focus();} }); /* job 301: Listen choices survive a reload */
 document.addEventListener('keydown',e=>{ const R=LN.run; if(S.tab!=='listen'||!R||R.done||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
