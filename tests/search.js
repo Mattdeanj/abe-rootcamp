@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '../citation-trainer/index.html'), 'utf8');
 const line = a => { const i = html.indexOf(a); if (i < 0) throw new Error('missing ' + a); return html.slice(i, html.indexOf('\n', i)); };
 const src = line('const fold=') + '\n' + line('function wpos(') + '\n' + html.slice(html.indexOf('const SALIAS='), html.indexOf('function searchHits('));
-const { citeRank, sRank, fold } = new Function(src + ';return {citeRank,sRank,fold};')();
+const { citeRank, sRank, fold, sWords } = new Function(src + ';return {citeRank,sRank,fold,sWords};')();
 const J = f => JSON.parse(fs.readFileSync(path.join(__dirname, '../citation-trainer/' + f), 'utf8'));
 const D = J('citations.json');
 const X = J('xray.json');
@@ -25,13 +25,14 @@ const first = {
   'Heithersay': 'S04-012', 'Patel 2026': 'S09-027', 'Torabinejad 1994': 'S06-030', 'Allen 1989': 'S09-023', 'Fouad 1996': 'S07-017',
   'avulsion': 'S06-032', 'knocked out': 'S06-032', 'MRONJ': 'S03-007', 'flare-up': 'S08-001', 'Hargreaves': 'S07-013',
   'paresthesia': 'S07-012', 'coronal leakage': 'S06-016', 'one visit': 'S06-046', 'ferrule': 'S06-018', 'intrusion': 'S09-017', // job 325
+  '0.86': 'S01-011', '1.5mm': 'S06-018', '1.5 mm': 'S06-018', '82%': 'S09-005', // job 370: figures
 };
 const top3 = {
   'Ng 2011 retreatment': 'S09-002', 'CBCT': 'S01-007', 'cone beam': 'S01-007', 'antibiotics': 'S07-017', 'ECR': 'S04-013',
-  'vertical root fracture': 'S02-016', 'regenerative': 'S06-044', 'apicoectomy': 'S06-035', 'Setzer': 'S06-035', 'Nair': 'S04-002',
+  'vertical root fracture': 'S02-016', 'regenerative': 'S06-044', 'apicoectomy': 'S06-035', 'Setzer': 'S06-035', 'Nair': 'S04-002', '47%': 'S09-023', '94 %': 'S06-035',
 };
 const bad = [];
-const run = q => citeRank(D, fold(q).split(/\s+/).filter(Boolean)).map(c => c.id);
+const run = q => citeRank(D, sWords(q)).map(c => c.id);
 for (const [q, id] of Object.entries(first)) { const r = run(q); if (r[0] !== id) bad.push(`"${q}" first ${r[0] || 'nothing'}, want ${id}`); }
 for (const [q, id] of Object.entries(top3)) { const r = run(q); if (!r.slice(0, 3).includes(id)) bad.push(`"${q}" top 3 ${r.slice(0, 3).join(',') || 'nothing'}, want ${id}`); }
 for (const [q, k, want] of other) {
