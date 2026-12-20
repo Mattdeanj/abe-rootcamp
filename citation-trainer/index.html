@@ -595,8 +595,10 @@ function cotdPick(){ const t=today(); let st=null; try{st=JSON.parse(LSX.getItem
   if(st&&st.d===t&&S.data.some(c=>c.id===st.id))return S.data.find(c=>c.id===st.id);
   // prefer a study you have met but not mastered; otherwise any study
   const met=S.data.filter(c=>DIRS.some(d=>getS(c.id,d))&&!DIRS.every(d=>status(getS(c.id,d))==='mastered'));
-  const pool=met.length>=5?met:S.data; let h=7; for(const ch of t)h=(h*31+ch.charCodeAt(0))%2147483647;
-  const c=pool[h%pool.length]; try{LSX.setItem(LS+'-cotd',JSON.stringify({d:t,id:c.id}));}catch(e){} return c; }
+  /* job 345: every study comes up once before any repeats; 'seen' resets when all have been shown */
+  let seen=new Set(st&&Array.isArray(st.seen)?st.seen:[]); if(st&&st.id)seen.add(st.id); if(S.data.every(c=>seen.has(c.id)))seen=new Set();
+  const fresh=c=>!seen.has(c.id), pm=met.filter(fresh), pool=pm.length>=5?pm:S.data.filter(fresh); let h=7; for(const ch of t)h=(h*31+ch.charCodeAt(0))%2147483647;
+  const c=pool[h%pool.length]; seen.add(c.id); try{LSX.setItem(LS+'-cotd',JSON.stringify({d:t,id:c.id,seen:[...seen]}));}catch(e){} return c; }
 function cotdRun(){ const m=S.meta.cotd; if(!m||!m.d)return 0; const y=new Date(Date.now()-DAY), yk=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
   return m.d===today()||m.d===yk?m.run||0:0; }
 function cotd(){ if(!S.data.length)return ''; const c=cotdPick(), m=S.meta.cotd||{}, done=m.d===today(), run=cotdRun();
