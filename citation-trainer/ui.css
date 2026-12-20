@@ -373,6 +373,7 @@ table.cmp .ref,table.cmp td[data-l="When to cite"],table.cmp td[data-l="Progress
 .nums>summary{cursor:pointer;font:700 17px/1.3 Sora,sans-serif;padding:12px 0;min-height:24px}
 .nums[open]{padding-bottom:10px}.numl{margin:0;padding-left:20px}.numl li{margin:0 0 10px;line-height:1.5}.nums b{color:var(--ink);font-weight:700}
 html:has(.cshbar){scroll-padding-bottom:112px} /* job 380: focus and jumps stay clear of the examiner bar */
+.lqwhy{margin:6px 0 0;font-size:14px}
 .cites .cite p b,.cl .clf b,.sheet li b,.xgrade li b,.xgrade .chk span b{font:inherit;font-weight:700} /* job 359, 377: figures bold in the body font */
 .xorder ol{margin:6px 0 0;padding-left:22px;font-size:15px}.xorder li{margin:2px 0} /* job 364 */
 .xorder>summary{display:flex;align-items:center;gap:6px}.xorder>summary::-webkit-details-marker{display:none}.xorder>summary::before{content:"▸"}.xorder[open]>summary::before{content:"▾"}
