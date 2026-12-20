@@ -363,8 +363,14 @@ const lsSave=()=>{try{LSX.setItem(LS,JSON.stringify({st:S.st,meta:S.meta}))}catc
 const pend={},busy={};
 function put(k,v){ lsSave(); if(mode!=='db')return; pend[k]=v; flush(k); }
 async function flush(k){ if(busy[k]||!(k in pend))return; busy[k]=true; const v=pend[k]; delete pend[k];
-  try{ await db.collection('data/users/'+uid).doc(k).set(JSON.parse(JSON.stringify(v))); }catch(e){ setStore('Could not save to your account just now; progress is kept in this browser.'); }
+  try{ await db.collection('data/users/'+uid).doc(k).set(JSON.parse(JSON.stringify(v))); if(SAVEFAIL.n){ SAVEFAIL.n=0; setStore(DBMSG); } }
+  catch(e){ /* job 357: a failed write is kept and retried (5 s, 15 s, 45 s… up to 5 min, and when the connection comes back), not dropped */
+    if(!(k in pend))pend[k]=v; SAVEFAIL.n++; setStore('Could not save to your account just now. Progress is kept in this browser and will be sent again shortly.');
+    clearTimeout(SAVEFAIL.t); SAVEFAIL.t=setTimeout(flushAll,Math.min(300000,5000*Math.pow(3,Math.min(SAVEFAIL.n-1,4)))); busy[k]=false; return; }
   busy[k]=false; if(k in pend)flush(k); }
+const SAVEFAIL={n:0,t:0}, DBMSG='Progress is saved to your Claude account, so it follows you across devices.';
+function flushAll(){ if(mode==='db')Object.keys(pend).forEach(flush); }
+addEventListener('online',()=>{ clearTimeout(SAVEFAIL.t); flushAll(); });
 const setStore=t=>$('store').textContent=t;
 async function initDb(){
   lsLoad();
@@ -386,7 +392,7 @@ async function initDb(){
       S.st[id]=m; if(up)put(id,m);});
     if(rmeta){const days=Object.assign({},S.meta.days,rmeta.days||{});S.meta=Object.assign({},S.meta,rmeta,{days});}
     put('meta',S.meta);
-    setStore('Progress is saved to your Claude account, so it follows you across devices.');
+    setStore(DBMSG);
     render();
   }catch(e){ setStore(LOCALMSG); }
 }
