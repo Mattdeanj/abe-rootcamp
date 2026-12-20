@@ -591,7 +591,7 @@ function vLessons(){
   if(L.table){ h+='<h2 id="ltab" tabindex="-1" style="font-size:22px">Summary table</h2><div class="scroll"><table class="stack"><thead><tr>'+L.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+L.table.rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-l="'+esc(L.table.head[i].replace(/\?$/,''))+'">'+(i?'':'<b>')+(i?lk(x,L.cites):esc(x))+(i?'':'</b>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(L.tablenote)h+='<p class="note">'+lk(L.tablenote,L.cites)+'</p>'; }
   h+=lChk(L,cs);
-  h+='<h2 id="lcit" tabindex="-1" style="font-size:22px">Citations to quote</h2><div class="cites">'+cs.map(c=>'<div class="cite">'+clink(c)+'<span class="ctop"><span class="cdot"> · </span>'+esc(c.topic)+'</span><p>'+esc(c.finding)+'</p></div>').join('')+'</div>';
+  h+='<h2 id="lcit" tabindex="-1" style="font-size:22px">Citations to quote</h2><div class="cites">'+cs.map(c=>'<div class="cite">'+clink(c)+'<span class="ctop"><span class="cdot"> · </span>'+esc(c.topic)+'</span><p>'+numB(esc(c.finding))+'</p></div>').join('')+'</div>';
   h+=lNums(cs);
   h+='<div class="act"><button class="btn main" data-drill="cards">Drill these '+cs.length+' citations <small>flashcards</small></button><button class="btn" data-drill="quiz">Quiz me on them <small>multiple choice</small></button></div>'+lessonFoot(L)+'</article>';
   ["ltab","lchkh"].forEach(k=>{ if(!h.includes('id="'+k+'"'))h=h.replace(new RegExp('<button class="linkb" data-ljump="'+k+'">[^<]*<\/button>'),''); }); return h; }
@@ -1407,7 +1407,7 @@ function selfWhy(s,n,of,cited,why,harm){ const base='Self-graded: '+n+' of '+of+
 function nextStep(G,it){ if(G.score>=3||it.kind==='p')return ''; const m=(G.missed||[])[0], c=(G.cites_missed||[]).filter(id=>it.cites.includes(id)).map(id=>S.data.find(x=>x.id===id)).filter(Boolean)[0];
   if(!m&&!c)return ''; return '<p class="nstep"><b>To reach '+(G.score+1)+':</b> '+(m?'cover “'+esc(m)+'”':'')+(m&&c?' and ':'')+(c?'cite '+study(c):'')+'.</p>'; }
 function E_probeAllowed(qi){const E=XS.ex;return !E.done&&E.mode==='practice'&&!(E.items[qi+1]&&E.items[qi+1].kind==='p');}
-function citeList(ids,title){ if(!ids.length)return ''; return '<p class="lbl2">'+esc(title)+'</p><ul class="cl">'+ids.map(id=>{const c=S.data.find(x=>x.id===id);return c?'<li>'+clink(c)+'<span class="clf">'+esc(c.finding)+'</span></li>':'';}).join('')+'</ul>'; } /* job 127: finding on its own line (a wrapped name left ': The…' dangling) */
+function citeList(ids,title){ if(!ids.length)return ''; return '<p class="lbl2">'+esc(title)+'</p><ul class="cl">'+ids.map(id=>{const c=S.data.find(x=>x.id===id);return c?'<li>'+clink(c)+'<span class="clf">'+numB(esc(c.finding))+'</span></li>':'';}).join('')+'</ul>'; } /* job 127: finding on its own line (a wrapped name left ': The…' dangling) */
 async function exGrade(qi){
   const E=XS.ex, it=E.items[qi], A=E.ans[qi], K=exCase();
   if(!A.text){ A.grade={score:0,hit:[],missed:it.key.slice(),wrong:[],cites_credited:[],cites_missed:it.cites.slice(),feedback:'Passed. On the real exam you can come back to a question if time allows.',probe:''}; return; }
@@ -1908,6 +1908,8 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-pace]'); 
 /* job 355: the exact figures in this lesson's cited findings, for 'what percentage?' follow-ups. Built from citations.json, nothing new */
 const NUMRX=/\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:%|mm\b|µSv|mg\b|-?fold\b|times\b|(?:years?|months?|weeks?|days?|hours?|minutes?)\b)/g;
 function numParts(c){ return String(c.finding).split(/(?<=[.;])\s+(?=[A-Z0-9(])|;\s+/).filter(x=>{NUMRX.lastIndex=0; return NUMRX.test(x);}); }
+/* job 359: figures in bold where findings are listed for quoting (mock exam model answers, lesson citations) */
+function numB(t){ return String(t).replace(NUMRX,m=>'<b>'+m+'</b>'); }
 function numText(c){ return numParts(c).map(x=>x.replace(/[.;]\s*$/,'')).join('; ')+'.'; }
 function lNums(cs){ const rows=[];
   cs.forEach(c=>{ const parts=numParts(c);
@@ -1940,8 +1942,8 @@ function lessonIndex(){ const read=S.meta.lessons||{}, chk=S.meta.lchk||{}, nRea
   return h; }
 
 /* ---------- listen mode ---------- */
-const LN={sec:0,src:'',gap:5,n:20,run:null};
-function lnPool(){ let a=S.data.filter(c=>!LN.sec||c.section===LN.sec);
+const LN={sec:0,src:'',gap:5,n:20,num:false,run:null};
+function lnPool(){ let a=S.data.filter(c=>(!LN.sec||c.section===LN.sec)&&(!LN.num||numParts(c).length)); /* job 358: Numbers only */
   if(LN.src==='star')a=a.filter(c=>starred(c.id));
   else if(LN.src==='learn')a=a.filter(c=>DIRS.some(d=>{ const s=getS(c.id,d); return s&&status(s)!=='mastered'; }));
   return a; }
@@ -1955,8 +1957,8 @@ function lnWait(ms,R,count){ return new Promise(r=>{ let left=ms, last=Date.now(
 async function lnSay(text,R){ if(R.stop||R.skip)return;
   if(XS.tts&&!R.mute){ try{ await XS.tts.speak(text,{rate:1}); return; }catch(e){ if(R.stop||R.skip)return; if(e&&e.code==='not_granted'){ XS.tts=null; R.mute=true; } else if(e&&e.code==='rate_limited'){ await lnWait(4000,R); } } }
   await lnWait(Math.min(12000,1500+text.length*60),R); }
-async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.jump=false; R.phase='q'; lnDraw(); if(R.mute)announce((R.i+1)+' of '+R.ids.length+'. Which study? '+plainMask(c,c.finding,'blank'));
-    await lnSay((R.i?'Next. ':'')+'Which study? '+plainMask(c,c.finding,'blank'),R);
+async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(x=>x.id===R.ids[R.i]); R.skip=false; R.jump=false; R.phase='q'; lnDraw(); const lq=R.num?'Which study found this? '+plainMask(c,numText(c),'blank'):'Which study? '+plainMask(c,c.finding,'blank'); if(R.mute)announce((R.i+1)+' of '+R.ids.length+'. '+lq);
+    await lnSay((R.i?'Next. ':'')+lq,R);
     if(!R.stop&&!R.skip){ R.phase='t'; R.left=LN.gap; lnDraw(); await lnWait(LN.gap*1000,R,true); }
     if(R.jump&&!R.stop){ R.skip=false; R.jump=false; }
     if(!R.stop&&!R.skip){ R.phase='a'; lnDraw(); if(R.mute)announce('The answer: '+sayName(c)+'.'); await lnSay(sayName(c)+'.',R); }
@@ -1964,7 +1966,7 @@ async function lnLoop(R){ while(R.i<R.ids.length&&!R.stop){ const c=S.data.find(
     if(!R.stop)R.i+=R.back?-1:1; R.back=false; if(R.i<0)R.i=0; }
   if(!R.stop){ R.done=true; announce('Session done: '+R.ids.length+' citations heard.'); } if(LN.run===R&&S.tab==='listen')render(); }
 function lnStart(){ const pool=lnPool().map(c=>c.id); if(!pool.length)return; for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-  lnStop(); const R={ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); const pb=document.querySelector('#view [data-ln="pause"]'); if(pb)pb.focus(); /* job 226: the Start button is gone, so focus lands on Pause, which stays through every step */ lnLoop(R); }
+  lnStop(); const R={num:LN.num,ids:pool.slice(0,LN.n||20),i:0,phase:'q',paused:false,stop:false,skip:false,jump:false,miss:{},mute:!XS.tts}; LN.run=R; render(); const pb=document.querySelector('#view [data-ln="pause"]'); if(pb)pb.focus(); /* job 226: the Start button is gone, so focus lands on Pause, which stays through every step */ lnLoop(R); }
 function lnStop(){ const R=LN.run; if(R&&!R.done){ R.stop=true; if(XS.tts)try{XS.tts.stop();}catch(e){} } LN.run=null; }
 function lnDraw(){ if(S.tab==='listen')render(); }
 function vListen(){ const R=LN.run;
@@ -1979,7 +1981,7 @@ function vListen(){ const R=LN.run;
     h+='<div class="bar" style="margin-top:0"><select id="lnsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===LN.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select>';
     h+='<select id="lnsrc" aria-label="Which citations">'+[['learn','Citations I am still learning'],['all','Every citation'],['star','Starred citations ('+nst+')']].map(([k,t])=>'<option value="'+k+'"'+(k===LN.src?' selected':'')+'>'+t+'</option>').join('')+'</select>';
     h+='<select id="lngap" aria-label="Thinking time">'+[3,5,8,12].map(k=>'<option value="'+k+'"'+(k===LN.gap?' selected':'')+'>'+k+' seconds to answer</option>').join('')+'</select>';
-    h+='<select id="lnn" aria-label="Session length">'+[10,20,40].map(k=>'<option value="'+k+'"'+(k===LN.n?' selected':'')+'>'+k+' citations (about '+Math.max(1,Math.round(k*(LN.gap+14)/60))+' min)</option>').join('')+'</select></div>';
+    h+='<select id="lnn" aria-label="Session length">'+[10,20,40].map(k=>'<option value="'+k+'"'+(k===LN.n?' selected':'')+'>'+k+' citations (about '+Math.max(1,Math.round(k*(LN.gap+14)/60))+' min)</option>').join('')+'</select><label><input type="checkbox" id="lnnum"'+(LN.num?' checked':'')+'> Numbers only</label></div>';
     if(pool.length)h+='<div class="act"><button class="btn main" data-ln="start">Start listening <small>'+Math.min(LN.n,pool.length)+' of '+pool.length+' citations, shuffled</small></button></div>';
     else h+='<div class="empty"><p class="big">Nothing in this selection yet.</p><p>'+(LN.src==='learn'?'Cards you have started but not mastered show up here. Do some flashcards first, or choose “Every citation”.':LN.src==='star'?'Star a citation from any flashcard or from All citations and it shows up here.':'Choose another section.')+'</p></div>';
     if(!XS.tts)h+='<p class="note">The voice is available when you open the course in Claude. Without it, this page still steps through the cards on a timer so you can answer out loud.</p>';
@@ -1988,7 +1990,7 @@ function vListen(){ const R=LN.run;
   let h='<div class="xbar"><div><b>Listening</b><span class="soft"> · '+(R.i+1)+' of '+R.ids.length+'</span></div><div class="testbar" style="margin:0;flex:1 1 200px"><span class="meter" aria-hidden="true"><i style="width:'+(100*R.i/R.ids.length)+'%"></i></span></div></div>';
   const ph=R.phase, st=[['q','Hear it'],['t','Your turn'],['a','Answer']];
   h+='<ol class="lnsteps" aria-label="Steps for this citation">'+st.map(([k,t])=>'<li'+(k===ph?' class="on" aria-current="step"':'')+'>'+t+(k==='t'&&ph==='t'?' <b id="lncount">'+Math.max(0,R.left==null?LN.gap:R.left)+' s</b>':'')+'</li>').join('')+'</ol>';
-  h+='<div class="film lnfilm" style="min-height:240px"><span class="tag">'+secName(c.section)+'</span><p class="lnow" role="status">'+(R.paused?'Paused':ph==='q'?'Which study showed this?':ph==='t'?'Say the study out loud…':'The answer')+'</p>'+promptP(masked(c))+(ph==='a'?'<div class="ans'+(hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'?' lnans':'')+'">'+(hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'?'<img class="lnpic" src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360">':'')+'<h3>'+study(c)+'</h3><p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p></div>':'')/* job 206: the memory picture comes with the answer */+'<div class="act" style="margin:12px 0 0">'+starBtn(c.id)+'</div></div>';
+  h+='<div class="film lnfilm" style="min-height:240px"><span class="tag">'+secName(c.section)+'</span><p class="lnow" role="status">'+(R.paused?'Paused':ph==='q'?(R.num?'Which study found this?':'Which study showed this?'):ph==='t'?'Say the study out loud…':'The answer')+'</p>'+promptP(R.num&&ph!=='a'?masked(c,numText(c)):masked(c))+(ph==='a'?'<div class="ans'+(hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'?' lnans':'')+'">'+(hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'?'<img class="lnpic" src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360">':'')+'<h3>'+study(c)+'</h3><p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p></div>':'')/* job 206: the memory picture comes with the answer */+'<div class="act" style="margin:12px 0 0">'+starBtn(c.id)+'</div></div>';
   h+='<div class="lnctl">'+(ph==='a'?'<button class="btn main" data-ln="miss" aria-pressed="'+(!!R.miss[c.id])+'">'+(R.miss[c.id]?'Marked to drill: tap to undo':'I missed it')+'</button>':'<button class="btn main" data-ln="reveal">Show the answer now</button>')+'<button class="btn" data-ln="pause">'+(R.paused?'Resume':'Pause')+'</button><button class="btn" data-ln="back"'+(R.i?'':' disabled')+'>Previous</button><button class="btn" data-ln="skip">Next</button><button class="btn" data-ln="stop">Stop</button></div>';
   h+='<p class="note lnkeys">Keys: Space pause, A show the answer, M missed it, arrow keys previous and next, Esc stop.</p>';
   if(R.mute)h+='<p class="note">Running on a timer without the voice.'+(R.autoP?' Paused while the screen was off, so you did not miss any cards. Press Resume to go on.':'')+'</p>';
@@ -2007,7 +2009,7 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-ln]'); i
   else if(x==='reveal'){ if(R.phase==='a')return; R.jump=true; R.skip=true; R.paused=false; if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} }
   else if(x==='miss'){ const id=R.ids[R.i]; if(R.miss[id])delete R.miss[id]; else R.miss[id]=1; announce(R.miss[id]?'Marked to drill':'Mark removed'); render(); }
   else if(x==='skip'||x==='back'){ if(x==='back')R.back=true; R.skip=true; if(R.paused){ R.paused=false; } if(XS.tts&&!R.mute)try{XS.tts.stop();}catch(err){} } });
-$('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else return; try{LSX.setItem(LS+'-listen',JSON.stringify({sec:LN.sec,src:LN.src,gap:LN.gap,n:LN.n}))}catch(x){} render(); }); /* job 301: Listen choices survive a reload */
+$('view').addEventListener('change',e=>{ const id=e.target.id; if(id==='lnsec')LN.sec=+e.target.value; else if(id==='lnsrc')LN.src=e.target.value; else if(id==='lngap')LN.gap=+e.target.value; else if(id==='lnn')LN.n=+e.target.value; else if(id==='lnnum')LN.num=e.target.checked; else return; try{LSX.setItem(LS+'-listen',JSON.stringify({sec:LN.sec,src:LN.src,gap:LN.gap,n:LN.n,num:LN.num}))}catch(x){} render(); if(id==='lnnum'){const r=$('lnnum'); if(r)r.focus();} }); /* job 301: Listen choices survive a reload */
 document.addEventListener('keydown',e=>{ const R=LN.run; if(S.tab!=='listen'||!R||R.done||dlg.open||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   const m={' ':'pause',a:'reveal',A:'reveal',m:'miss',M:'miss',ArrowRight:'skip',ArrowLeft:'back',Escape:'stop'}[e.key]; if(!m)return;
   if(m===' '&&e.target.tagName==='BUTTON')return; if(m==='miss'&&R.phase!=='a')return; if(m==='back'&&!R.i)return; e.preventDefault(); const b=document.querySelector('[data-ln="'+m+'"]'); if(b)b.click(); });
@@ -2150,7 +2152,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-retry]');
 /* ---------- boot ---------- */
 for(let k=1;k<=10;k++){const o=document.createElement('option');o.value=k;o.textContent=k+'. '+S.secs[k];$('sec').appendChild(o);}
 try{const d=LSX.getItem(LS+'-dir');if(d)S.dir=d;}catch(e){}
-try{const l=JSON.parse(LSX.getItem(LS+'-listen')||'null'); if(l&&typeof l==='object'){ if(l.sec>=0&&l.sec<=10)LN.sec=+l.sec; if(['learn','all','star'].includes(l.src))LN.src=l.src; if([3,5,8,12].includes(l.gap))LN.gap=l.gap; if([10,20,40].includes(l.n))LN.n=l.n; } }catch(e){}
+try{const l=JSON.parse(LSX.getItem(LS+'-listen')||'null'); if(l&&typeof l==='object'){ if(l.sec>=0&&l.sec<=10)LN.sec=+l.sec; if(['learn','all','star'].includes(l.src))LN.src=l.src; if([3,5,8,12].includes(l.gap))LN.gap=l.gap; if([10,20,40].includes(l.n))LN.n=l.n; LN.num=l.num===true; } }catch(e){}
 applyTheme(true);
 lsLoad();
 const bootT=setTimeout(()=>{ const b=$('boot'); if(b)b.textContent='Still loading the course. On a slow connection the first visit takes a little while; after that it opens faster.'; },6000);
