@@ -847,6 +847,8 @@ function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[X
   const film=visuals.films?.[x.id],layers={PA:film};
   if(XR.shown&&film?.key)layers.Findings={...film,src:film.key};
   let h='<article class="lesson radiology">'+filmPicker(xm)+'<div class="readGrid">'+viewer(layers,x.svg,XR.shown,'xray',true)+'<section><h2>'+esc(x.title)+'</h2><p class="lead">'+esc(x.q)+'</p>';
+  /* job 364: one reading order for every film, so the spoken read is systematic; remembered open or closed */
+  if(!XR.shown)h+='<details class="ftext xorder"'+(LSX.getItem(LS+'-xorder')==='0'?'':' open')+'><summary>Read it in this order</summary><ol><li>Which tooth and area, and the film type</li><li>Crown and restorations: depth, margins, posts</li><li>Canals and chamber: width, calcification, fillings</li><li>Root: shape, length, apex open or closed</li><li>PDL space and lamina dura along the root</li><li>Any lesion: where, size, borders, relation to the apex</li><li>Nearby structures: sinus, canal, neighbouring teeth</li><li>Your impression, then the test that confirms it</li></ol></details>';
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';
   else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
     h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="lbl2">Cite</p><ul class="xcites">'+cs.map(c=>'<li>'+clink(c)+' <span class="soft">· '+esc(c.topic)+'</span></li>').join('')+'</ul>'; /* job 140: one study per line, no ragged wrap on phones */
@@ -980,7 +982,7 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   for(const c of [...shuf(sc),...shuf(far)]){ if(opts.length>=8)break; if(!dup(opts,c))opts.push(c); }
   return shuf(opts); }
 const CDO={open:null};
-document.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('cdots'))CDO.open=e.target.open; },true);
+document.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('cdots'))CDO.open=e.target.open; if(e.target.classList&&e.target.classList.contains('xorder'))try{LSX.setItem(LS+'-xorder',e.target.open?'1':'0')}catch(x){} },true);
 function vCases(){
   if(!S.cases.length)return loadMsg('cases');
   const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
@@ -1647,8 +1649,8 @@ document.addEventListener('keydown',e=>{ if(S.tab!=='rapid'||!RS.run||RS.run.don
 const SH={sec:1};
 function vSheets(){ const k=SH.sec, rows=S.data.filter(c=>c.section===k);
   /* job 151: grouped by the lesson that teaches each study (same-section lessons first), numbers in bold, a jump list on top */
-  const numRe=/(\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?(?:\s?|-)(?:%|mm\b|years?\b|months?\b|weeks?\b|days?\b|minutes?\b|min\b|hours?\b|mg\b|mL\b|Gy\b|micrometres|µSv|°C|kg\b|times\b)|RR \d+(?:\.\d+)?)/g; /* job 282: also doses, temperatures, forces, 'n times', risk ratios and '3-mm' */
-  const bnum=t=>esc(t).replace(numRe,'<b>$1</b>');
+  const numRe=NUMRX;
+  const bnum=t=>numB(esc(t));
   const Ls=(S.lessons||[]).slice().sort((a,b)=>(a.section!==k)-(b.section!==k));
   const G=new Map(); rows.forEach(c=>{ const l=Ls.find(l=>(l.cites||[]).includes(c.id)); const key=l?l.id:''; if(!G.has(key))G.set(key,{l,items:[]}); G.get(key).items.push(c); });
   let groups=[...G.values()], other=[]; groups=groups.filter(g=>{ if(!g.l||g.items.length<2){other.push(...g.items);return false;} return true; }).sort((a,b)=>b.items.length-a.items.length);
@@ -1907,14 +1909,18 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-pace]'); 
 
 /* ---------- lesson extras ---------- */
 /* job 355: the exact figures in this lesson's cited findings, for 'what percentage?' follow-ups. Built from citations.json, nothing new */
-const NUMRX=/\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:%|mm\b|µSv|mg\b|-?fold\b|times\b|(?:years?|months?|weeks?|days?|hours?|minutes?)\b)/g;
-function numParts(c){ return String(c.finding).split(/(?<=[.;])\s+(?=[A-Z0-9(])|;\s+/).filter(x=>{NUMRX.lastIndex=0; return NUMRX.test(x);}); }
+const NUMRX=/\d+(?:[.,]\d+)?(?:\s?[-–]\s?\d+(?:[.,]\d+)?)?(?:\s?|-)(?:%|mm\b|years?\b|months?\b|weeks?\b|days?\b|minutes?\b|min\b|hours?\b|mg\b|mL\b|Gy\b|micrometres|µSv|°C|kg\b|times\b|fold\b)|RR \d+(?:\.\d+)?/g; /* job 365: one rule for Numbers to know, bold figures and Summaries (job 282's list) */
+function numParts(c){ /* clauses split at '. ' and '; ' outside brackets, so '(RR 1.66; 95% CI …)' stays whole */
+  const t=String(c.finding), out=[]; let d=0, st=0;
+  for(let i=0;i<t.length;i++){ const ch=t[i]; if(ch==='(')d++; else if(ch===')')d=Math.max(0,d-1); else if(!d&&(ch===';'||ch==='.')&&t[i+1]===' '&&(ch===';'||/[A-Z0-9(]/.test(t[i+2]||''))){ out.push(t.slice(st,i+1).trim()); st=i+2; } }
+  out.push(t.slice(st).trim()); return out.filter(x=>{NUMRX.lastIndex=0; return x&&NUMRX.test(x);}); }
+function numJoin(parts){ return parts.map(x=>x.replace(/[.;]\s*$/,'')).reduce((a,x)=>a?a+(/^[A-Z]/.test(x)&&!/^[A-Z]{2}/.test(x)?'. ':'; ')+x:x,''); }
 /* job 359: figures in bold where findings are listed for quoting (mock exam model answers, lesson citations) */
 function numB(t){ return String(t).replace(NUMRX,m=>'<b>'+m+'</b>'); }
-function numText(c){ return numParts(c).map(x=>x.replace(/[.;]\s*$/,'')).join('; ')+'.'; }
+function numText(c){ return numJoin(numParts(c))+'.'; }
 function lNums(cs){ const rows=[];
   cs.forEach(c=>{ const parts=numParts(c);
-    if(parts.length)rows.push('<li>'+clink(c)+': '+parts.map(x=>esc(x.replace(/[.;]\s*$/,'')).replace(NUMRX,m=>'<b>'+m+'</b>')).join('; ')+'</li>'); });
+    if(parts.length)rows.push('<li>'+clink(c)+': '+numB(esc(numJoin(parts)))+'</li>'); });
   if(!rows.length)return '';
   return '<details class="nums noprint"><summary>Numbers to know ('+rows.length+' '+(rows.length===1?'study':'studies')+')</summary><p class="note" style="margin:6px 0">The figures examiners ask for, taken from the findings above.</p><ul class="numl">'+rows.join('')+'</ul></details>'; }
 function related(L){ const set=new Set(L.cites);
