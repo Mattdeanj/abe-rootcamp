@@ -586,6 +586,7 @@ function vLessons(){
     if(L.tablenote)h+='<p class="note">'+lk(L.tablenote,L.cites)+'</p>'; }
   h+=lChk(L,cs);
   h+='<h2 id="lcit" tabindex="-1" style="font-size:22px">Citations to quote</h2><div class="cites">'+cs.map(c=>'<div class="cite">'+clink(c)+'<span class="ctop"><span class="cdot"> · </span>'+esc(c.topic)+'</span><p>'+esc(c.finding)+'</p></div>').join('')+'</div>';
+  h+=lNums(cs);
   h+='<div class="act"><button class="btn main" data-drill="cards">Drill these '+cs.length+' citations <small>flashcards</small></button><button class="btn" data-drill="quiz">Quiz me on them <small>multiple choice</small></button></div>'+lessonFoot(L)+'</article>';
   ["ltab","lchkh"].forEach(k=>{ if(!h.includes('id="'+k+'"'))h=h.replace(new RegExp('<button class="linkb" data-ljump="'+k+'">[^<]*<\/button>'),''); }); return h; }
 
@@ -1898,6 +1899,13 @@ function examPlan(){ const s=sett();
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-pace]'); if(t){ setSet('npd',+t.dataset.pace); toast('New cards set to '+t.dataset.pace+' a day.'); render(); } });
 
 /* ---------- lesson extras ---------- */
+/* job 355: the exact figures in this lesson's cited findings, for 'what percentage?' follow-ups. Built from citations.json, nothing new */
+const NUMRX=/\d+(?:\.\d+)?(?:\s?[-–]\s?\d+(?:\.\d+)?)?\s?(?:%|mm\b|µSv|mg\b|-?fold\b|times\b|(?:years?|months?|weeks?|days?|hours?|minutes?)\b)/g;
+function lNums(cs){ const rows=[];
+  cs.forEach(c=>{ const parts=String(c.finding).split(/(?<=[.;])\s+(?=[A-Z0-9(])|;\s+/).filter(x=>{NUMRX.lastIndex=0; return NUMRX.test(x);});
+    if(parts.length)rows.push('<li>'+clink(c)+': '+parts.map(x=>esc(x.replace(/[.;]\s*$/,'')).replace(NUMRX,m=>'<b>'+m+'</b>')).join('; ')+'</li>'); });
+  if(!rows.length)return '';
+  return '<details class="nums noprint"><summary>Numbers to know ('+rows.length+' '+(rows.length===1?'study':'studies')+')</summary><p class="note" style="margin:6px 0">The figures examiners ask for, taken from the findings above.</p><ul class="numl">'+rows.join('')+'</ul></details>'; }
 function related(L){ const set=new Set(L.cites);
   const dr=S.cases.map((k,i)=>({k,i,n:k.ans.filter(id=>set.has(id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3);
   const mk=XS.cases.map(K=>({K,n:new Set(K.sections.flatMap(s=>s.questions.flatMap(q=>q.cites)).filter(id=>set.has(id))).size})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,3);
