@@ -501,7 +501,13 @@ function vHome0(){
   const intro=returning?h:'';
   if(returning)h='';
   // returning users see today's work first; the exam plan and the rest follow (job 84)
-  h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">'; /* job 126: unfinished work first, above Today */
+  h+=contBar()+'<h2 style="margin-top:0">Today</h2><div class="hero">';
+  /* job 382: one next best step for a returning user, with the reason */
+  if(back){ const nm=nMiss(), st=due.length?['#cards','Review '+due.length+' due card'+(due.length>1?'s':''),'Due cards fade fastest, so they come first.']
+      :nm.length>=3?['#rapid','Drill '+nm.length+' figures you missed','Numbers only Rapid fire, just the studies whose figures you missed.','nmiss']
+      :wk&&Object.keys(ex).length?['#sprint','Section sprint on your weak spots','Your weakest section is '+wk+'. '+esc(S.secs[wk])+'. A sprint asks about 8 questions on your weakest sections.']
+      :nl?['#cards','Learn '+nl+' new cards','Nothing is due, so today is for new studies.']:null;
+    if(st)h=h.replace('<div class="hero">','<div class="nextstep deckbar"><span><b>Next best step:</b> '+st[2]+'</span>'+(st[3]?'<button class="btn main" data-r="nmiss">'+st[1]+'</button>':'<a class="btn main" href="'+st[0]+'">'+st[1]+'</a>')+'</div><div class="hero">'); } /* job 126: unfinished work first, above Today */
   /* job 152: after a break, a pile of due cards gets a daily target instead of one big number, and new cards wait */
   const dk=Object.keys(S.meta.days||{}).filter(k=>S.meta.days[k]&&S.meta.days[k].n).sort(), last=dk[dk.length-1], gap=last?Math.round((new Date(today()+'T12:00')-new Date(last+'T12:00'))/DAY):0, pile=due.length>80;
   const PI=paceInfo(), lateNew=!due.length&&nl&&PI.state==='late'; /* job 153 */
