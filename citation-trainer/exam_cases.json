@@ -2055,11 +2055,13 @@
     ],
     "followup": "What is the evidence on smoking and endodontic outcomes?",
     "fkey": [
-     "Evidence is limited: smoking has been associated with more apical periodontitis in cross-sectional studies, but not clearly with healing after RCT",
-     "It clearly raises the risk of periodontal disease and implant failure, which matters if the tooth is lost",
+     "Smoking has been associated with more apical periodontitis, and in a large matched comparison of root-filled teeth and single implants, smoking raised the failure rate of both",
+     "It also raises the risk of periodontal disease, so it matters whether he keeps the tooth or replaces it with an implant",
      "Encourage cessation; it does not contraindicate RCT"
     ],
-    "fcites": []
+    "fcites": [
+     "S09-013"
+    ]
    },
    {
     "n": 4,
@@ -9282,7 +9284,9 @@
      "Small perforations and early bone loss in the furcation do not show",
      "Angled films help; CBCT shows more but artifact from materials limits it"
     ],
-    "fcites": []
+    "fcites": [
+     "S01-007"
+    ]
    },
    {
     "n": 2,
