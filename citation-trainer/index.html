@@ -1128,6 +1128,7 @@ function vProgress(){
   const sp=S.meta.sprint; h+=part('#sprint','Section sprint',sp&&sp.mean!=null?'Last '+sp.mean+' of 3 on '+Object.keys(sp.secs||{}).length+' section'+(Object.keys(sp.secs||{}).length===1?'':'s')+' ('+esc(niceDay(sp.at))+')':'Not started'); /* job 338 */
   h+=part('#browse','Starred citations',nst?nst+' starred':'None yet');
   h+='</div>';
+  { const nm=nMiss(); if(nm.length)h+='<div class="deckbar" style="margin-top:12px"><span>'+nm.length+' stud'+(nm.length===1?'y':'ies')+' whose figures you missed in Rapid fire Numbers only.</span><button class="btn" data-r="nmiss">Drill the figures you missed</button></div>'; } /* job 378 */
   const runs=tried.filter(K=>ex[K.id].hist&&ex[K.id].hist.length>1);
   if(runs.length){ const lastT=K=>ex[K.id].hist[ex[K.id].hist.length-1].t||0, rs=runs.slice().sort((a,b)=>lastT(b)-lastT(a)), sh=rs.slice(0,6); /* job 124: newest first, capped, with the change */
     h+='<h2>Mock cases you have repeated</h2><p class="note" style="margin:0 0 8px">Score of each run, out of 3, oldest to newest. Cases you practised most recently come first.</p><ul class="pts reps">'+sh.map(K=>{ const H=ex[K.id].hist, d=H[H.length-1].m-H[0].m;
@@ -1602,6 +1603,7 @@ function rfStart(){ RE_SAID=''; const pool=S.data.filter(c=>(RS.ids?RS.ids.inclu
 function rfAnnounce(){ const R=RS.run,c=rfCur(); if(!c||RS.voice&&XS.tts)return; announce('Question '+(R.i+1)+' of '+R.items.length+'. '+rfPrompt(c,R.items[R.i].w)); }
 /* job 231: after Check the answer box is gone, after Next a new one appears: put focus where the next key press belongs */
 function rfFocus(sel){ const el=document.querySelector('#view '+sel); if(el&&el.offsetParent){ el.focus({preventScroll:true}); if(el.scrollIntoView)el.scrollIntoView({block:'nearest'}); } }
+function nMiss(){ return (((S.meta||{}).rapid||{}).nmiss||[]).filter(id=>{ const c=S.data.find(x=>x.id===id); return c&&numParts(c).length; }); }
 function rfCur(){ const R=RS.run; return R&&S.data.find(c=>c.id===R.items[R.i].id); }
 /* 'which study would you cite here?' prompts: a few cite-when notes name another study or the answer's own year, which gives it away (job 104) */
 const WQ={'S01-007':'Whenever you order or defend a CBCT.','S01-017':'When a film looks normal despite symptoms, or when a lesion looks different on an angled view.','S02-004':'When asked about the limitations of pulp testing.',
@@ -1615,14 +1617,15 @@ function rfTick(){ clearInterval(RS.timer); RS.timer=setInterval(()=>{ const R=R
 document.addEventListener('visibilitychange',()=>{ const R=RS.run; if(!R||R.done||R.ans[R.i])return; if(document.visibilityState==='hidden')R.hid=Date.now(); else if(R.hid){ R.t0+=Date.now()-R.hid; R.hid=0; } });
 function rfCheck(){ const R=RS.run; if(!R||R.ans[R.i])return; const c=rfCur(); const a=(($('rans')||{}).value??R.draft).trim(); stopMic();
   const s=rfScore(c,a); R.ans[R.i]={a,s,ms:Date.now()-R.t0}; record(c,'f',s?2:0,s>0); render(); rfFocus('[data-r="next"]'); announce(c.authors+' '+c.year+'. '+['0 points.','1 point: add the year.','2 points.'][s]); }
-function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();if(KBD)rfFocus('#rans');rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); if(!R.sub){ const p=S.meta.rapid||{}, of=R.items.length*2, bk=(R.num?'n':'')+of, by=Object.assign({},p.by||(p.of?{[p.of]:p.best}:{})); by[bk]=Math.max(by[bk]||0,pts); S.meta.rapid={best:by[bk],last:pts,of,by,at:today(),num:R.num||undefined}; /* job 330: a best per round length, so 35 of 40 is never shown as the best of a 10-question round */ put('meta',S.meta); } /* job 372: a one-case round keeps no best */ RE_SAID=''; render(); const hd=$('rerapid'); if(hd)hd.focus({preventScroll:true}); window.scrollTo(0,0); } }
+function rfNext(){ const R=RS.run; if(R.i<R.items.length-1){R.i++;R.draft='';R.t0=Date.now();rfSpeak();render();if(KBD)rfFocus('#rans');rfTick();rfAnnounce();} else { R.done=true; const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0); if(R.num){ let nm=((S.meta.rapid||{}).nmiss||[]).slice(); R.items.forEach((it,i)=>{ nm=nm.filter(x=>x!==it.id); if(!(R.ans[i]&&R.ans[i].s===2))nm.push(it.id); }); S.meta.rapid=Object.assign({},S.meta.rapid,{nmiss:nm.slice(-60)}); if(R.sub)put('meta',S.meta); } /* job 378: figures missed in Numbers only rounds, dropped once named in full */ if(!R.sub){ const p=S.meta.rapid||{}, of=R.items.length*2, bk=(R.num?'n':'')+of, by=Object.assign({},p.by||(p.of?{[p.of]:p.best}:{})); by[bk]=Math.max(by[bk]||0,pts); S.meta.rapid={best:by[bk],last:pts,of,by,at:today(),num:R.num||undefined,nmiss:p.nmiss}; /* job 330: a best per round length, so 35 of 40 is never shown as the best of a 10-question round */ put('meta',S.meta); } /* job 372: a one-case round keeps no best */ RE_SAID=''; render(); const hd=$('rerapid'); if(hd)hd.focus({preventScroll:true}); window.scrollTo(0,0); } }
 /* job 128/132: a prompt over 200 characters drops to body-size type (flashcards, Listen, Rapid fire) */
 function promptP(t){ return '<p class="prompt'+(t.replace(/<[^>]+>/g,'').length>200?' long':'')+'">'+t+'</p>'; }
 function vRapid(){ const R=RS.run;
   if(!R||R.done){ let h='<p class="note" style="margin:0 0 14px;font-size:16px;max-width:760px">Examiners expect you to name the study fast. You hear or read a finding, then have 20 seconds to say the author and year. Two points for author and year, one for the author alone.</p>';
     h+='<div class="bar" style="margin-top:0"><select id="rsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===RS.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select><label><input type="checkbox" id="rnum"'+(RS.num?' checked':'')+'> Numbers only</label>'+(XS.tts?'<label><input type="checkbox" id="rvoice"'+(RS.voice?' checked':'')+'> Read questions aloud</label>':'')+'</div>';
     h=h.replace('</div>','<select id="rn" aria-label="Round length">'+[10,20,30].map(k=>'<option value="'+k+'"'+(k===RS.n?' selected':'')+'>'+k+' questions (about '+Math.round(k*25/60)+' min)</option>').join('')+'</select></div>');
-    if(RS.ids)h+='<p class="note">This round uses the '+RS.ids.length+' studies with figures from <b>'+esc(RS.idsT||'the case')+'</b>. <button class="linkb" data-r="allids">Use every study instead</button></p>'; /* job 372 */
+    if(RS.ids)h+='<p class="note">This round uses the '+RS.ids.length+(RS.idsT==='\n'?' studies whose figures you missed':' studies with figures from <b>'+esc(RS.idsT||'the case')+'</b>')+'. <button class="linkb" data-r="allids">Use every study instead</button></p>'; /* job 372 */
+    else if(RS.num&&nMiss().length)h+='<p class="note">'+nMiss().length+' stud'+(nMiss().length===1?'y':'ies')+' whose figures you missed in earlier rounds. <button class="linkb" data-r="nmiss">Drill just those</button></p>'; /* job 378 */
     h+='<div class="act"><button class="btn main" data-r="start">Start '+(RS.ids?Math.min(RS.n,RS.ids.length):RS.n)+' questions</button></div>';
     const m=S.meta.rapid; if(m){ const of=RS.n*2, kind=RS.num?' numbers-only':'', bb=(m.by||{[m.of]:m.best})[(RS.num?'n':'')+of]; h+='<p class="note">'+(bb!=null?'Your best for '+RS.n+kind+' questions: '+bb+' of '+of:'No '+RS.n+kind+'-question round yet')+' · last round: '+m.last+' of '+m.of+'</p>'; }
     if(R&&R.done){ const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0), full=R.ans.filter(x=>x&&x.s===2).length, miss=R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>S.data.find(c=>c.id===it.id)).filter(Boolean);
@@ -1644,6 +1647,7 @@ function vRapid(){ const R=RS.run;
   return h; }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-r]'); if(!t)return; const x=t.dataset.r, R=RS.run;
   if(x==='allids'){ RS.ids=null; render(); return; }
+  if(x==='nmiss'){ RS.ids=nMiss(); RS.idsT='\n'; RS.num=true; RS.n=Math.min(30,Math.max(10,Math.ceil(RS.ids.length/10)*10)); RS.run=null; if(S.tab!=='rapid')location.hash='rapid'; else render(); return; } /* job 378 */
   if(x==='start')rfStart(); else if(x==='check')rfCheck(); else if(x==='next')rfNext();
   else if(x==='give'){ const A=R.ans[R.i]; A.s=1; render(); }
   else if(x==='speak')rfSpeak();
