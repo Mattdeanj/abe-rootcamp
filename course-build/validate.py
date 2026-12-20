@@ -48,6 +48,14 @@ for l in lessons:
     cites(w, l['cites']); svg(w, l['svg'])
     t = l.get('table')
     if t and any(len(r) != len(t['head']) for r in t['rows']): err(f'{w}: table row width differs from its head')
+    # job 352: a study named with its year in the lesson text must be in the lesson's cites (unless a same-name, same-year study is)
+    _txt = ' '.join(l['points'] + [l['lead']] + ([' '.join(r) for r in t['rows']] if t else []))
+    _nm = lambda c: re.split(r'[ ,&(]', c['authors'])[0]
+    _have = {(_nm(c), str(c['year'])) for c in cit if c['id'] in l['cites']}
+    for c in cit:
+        if c['id'] in l['cites'] or (_nm(c), str(c['year'])) in _have: continue
+        if re.search(r'(?<![\w-])' + re.escape(_nm(c)) + r'\b[^();.0-9]{0,40}?\b' + str(c['year']) + r'(?!\d)', _txt):
+            err(f"{w}: names {_nm(c)} {c['year']} ({c['id']}) but does not cite it")
 
 drills = load('citation-trainer', 'cases.json'); unique('cases.json', drills)
 for k in drills:
@@ -55,6 +63,11 @@ for k in drills:
     cites('drill ' + k['id'], k['ans'])
     cites('drill ' + k['id'] + ' alt', k.get('alt', []))
     if set(k.get('alt', [])) & set(k['ans']): err(f"drill {k['id']}: a citation is both an answer and an also-fits")
+    # job 351: a number with a unit in the explanation must come from a study it cites
+    _src = ' '.join(str(c.get(f, '')) for c in cit if c['id'] in set(k['ans']) | set(k.get('alt', [])) for f in ('finding', 'topic', 'cite_when'))
+    _srcn = set(re.findall(r'\d+(?:\.\d+)?', _src))
+    for _n in re.findall(r'(\d+(?:\.\d+)?)\s?(?:%|mm\b|years?\b|months?\b|weeks?\b|days?\b|minutes?\b|mg\b|times\b|hours?\b)', k['why']):
+        if _n not in _srcn: err(f"drill {k['id']}: 'why' quotes {_n} with a unit, but none of its cited findings has it")
 
 films = load('citation-trainer', 'xray.json'); unique('xray.json', films)
 for x in films:
