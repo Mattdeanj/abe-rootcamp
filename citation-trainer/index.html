@@ -456,7 +456,7 @@ function front(c,d){
   return tag+'<p class="kind">What did it find, and when would you cite it?</p><p class="prompt who">'+study(c)+'</p>'+(lookAlikes(c).length?'<p class="kind">The paper on '+esc(/^[A-Z][a-z]/.test(c.topic)?c.topic[0].toLowerCase()+c.topic.slice(1):c.topic)+' (it has a twin from the same year)</p>':''); /* job 283 */
 }
 function back(c,d){
-  return '<div class="ans">'+(d==='s'?'<h3>'+esc(c.topic)+'</h3><p>'+esc(c.finding)+'</p>':'<h3>'+study(c)+'</h3>'+(d==='w'?'<p><b>'+esc(c.topic)+'.</b> '+esc(c.finding)+'</p>':''))
+  return '<div class="ans">'+(d==='s'?'<h3>'+esc(c.topic)+'</h3><p>'+numB(esc(c.finding))+'</p>':'<h3>'+study(c)+'</h3>'+(d==='w'?'<p><b>'+esc(c.topic)+'.</b> '+numB(esc(c.finding))+'</p>':'')) /* job 360: figures in bold */
    +(d==='w'?'':'<p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p>')+lookNote(c)+'<p class="ref">'+esc(c.reference)+'</p>'+badge(c)+'</div>';
 }
 /* job 261: another paper by the same first author in the same year (Ng 2011, Heithersay 1999): say how to tell them apart when you cite it */
@@ -930,11 +930,11 @@ function vQuiz0(){
   if(!S.quiz){ const p=S.ahead||(T?randPick():pick(false)); S.ahead=null; if(!p)return testBar()+emptyState('quiz');
     const {c,d}=p; S.quiz={c,d,ch:quizOpts(c,d),a:null}; }
   const {c,d,ch,a}=S.quiz;
-  let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?(d==='s'?back(c,d).replace('<p>'+esc(c.finding)+'</p>','<p class="soft">The right finding is marked below.</p>'):back(c,d)):'')+'</div><div class="opts">'; /* job 128: the finding was printed twice, in the card and in the right option */
+  let h=testBar()+'<div class="film" aria-live="polite">'+front(c,d).replace('What did it find, and when would you cite it?','Which finding belongs to this study?')+(a!==null?(d==='s'?back(c,d).replace('<p>'+numB(esc(c.finding))+'</p>','<p class="soft">The right finding is marked below.</p>'):back(c,d)):'')+'</div><div class="opts">'; /* job 128: the finding was printed twice, in the card and in the right option */
   ch.forEach((x,i)=>{ let cl='opt'; if(a!==null){ if(x===c)cl+=' right'; else if(i===a)cl+=' wrong'; }
-    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':i===0?' data-af':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='s'?(a!==null?esc(x.finding):masked(x)):study(x))+'</span></button>'; });
+    h+='<button class="'+cl+'" data-i="'+i+'"'+(a!==null?' disabled':i===0?' data-af':'')+'><kbd>'+(i+1)+'</kbd><span>'+(d==='s'?(a!==null?numB(esc(x.finding)):masked(x)):study(x))+'</span></button>'; });
   h+='</div>';
-  if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+esc(w.finding))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act stk"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small class="kbd">Enter</small></button></div>';
+  if(a!==null&&ch[a]!==c){ const w=ch[a]; h+='<div class="qwhy" role="status"><p class="lbl2">Your pick</p><p>'+(d==='s'?'That finding is from <b>'+study(w)+'</b> ('+esc(w.topic)+').':'<b>'+study(w)+'</b> is about '+esc(/^[A-Z][a-z]/.test(w.topic)?w.topic.charAt(0).toLowerCase()+w.topic.slice(1):w.topic)+': '+numB(esc(w.finding)))+'</p><p class="soft" style="margin:6px 0 0">The answer is <b>'+study(c)+'</b>, shown above.</p></div>'; } if(a!==null)h+='<div class="act stk"><button class="btn main" id="nextq">'+(T&&T.n>=T.total?'See my score':'Next question')+' <small class="kbd">Enter</small></button></div>';
   return h;
 }
 /* Twins: citations whose findings say the same thing (course-build/audit_twins.py, job 91). Asked which study showed
@@ -1118,7 +1118,8 @@ function vProgress(){
   h+=part('#exam','Mock oral cases',tried.length?tried.length+' of '+XS.cases.length+' tried · average best '+(tried.reduce((a,K)=>a+ex[K.id].best,0)/tried.length).toFixed(1):'Not started');
   h+=part('#exam','Full exam day',ed?'Best '+ed.best.toFixed(1)+' of 3 · last '+esc(niceDay(ed.at)):'Not sat yet');
   if(Object.keys(S.pics||{}).length)h+=part('#pics','Picture quiz',S.meta.picq?'Best '+S.meta.picq.best+' of '+S.meta.picq.of+' · last round '+S.meta.picq.last:'Not started');
-  h+=part('#rapid','Rapid fire',rp?'Best '+rp.best+' of '+rp.of+' · last round '+rp.last+' ('+esc(niceDay(rp.at))+')':'Not started');
+  const rby=rp?(rp.by||{[rp.of]:rp.best}):{}, top=n=>Object.keys(rby).filter(k=>(k[0]==='n')===n).map(k=>({of:+k.replace('n',''),b:rby[k]})).sort((a,b)=>b.of-a.of)[0], ob=top(false), nb=top(true); /* job 361: normal and numbers-only bests apart */
+  h+=part('#rapid','Rapid fire',rp?[ob?'Best '+ob.b+' of '+ob.of:'',nb?'Numbers only best '+nb.b+' of '+nb.of:'','last round '+rp.last+' of '+rp.of+' ('+esc(niceDay(rp.at))+')'].filter(Boolean).join(' · '):'Not started');
   const sp=S.meta.sprint; h+=part('#sprint','Section sprint',sp&&sp.mean!=null?'Last '+sp.mean+' of 3 on '+Object.keys(sp.secs||{}).length+' section'+(Object.keys(sp.secs||{}).length===1?'':'s')+' ('+esc(niceDay(sp.at))+')':'Not started'); /* job 338 */
   h+=part('#browse','Starred citations',nst?nst+' starred':'None yet');
   h+='</div>';
@@ -1195,7 +1196,7 @@ function vSprint(){
     h+='</div>@@SPACT@@<h3 style="margin:16px 0 6px">Question by question</h3><ul class="pts">'; R.items.forEach((it,i)=>{ const x=spQ(it), a=R.ans[i]; if(!x)return; if(!a||a.s<2)x.q.cites.forEach(id=>{ if(!low.includes(id))low.push(id); });
       h+='<li><b>'+(a&&a.s!=null?a.s+' of 3':'Passed')+'</b> · '+esc(x.q.q)+' <span class="soft">('+esc(x.K.title)+')</span></li>'; });
     h+='</ul>'; const wk=R.secs.map(k=>({k,v:(R.items.map((it,i)=>it.sec===k&&R.ans[i]?R.ans[i].s:null).filter(v=>v!=null))})).map(o=>({k:o.k,v:o.v.length?o.v.reduce((a,b)=>a+b,0)/o.v.length:-1})).sort((a,b)=>a.v-b.v)[0], wl=wk&&wk.v<2?S.lessons.find(l=>l.section===wk.k):null;
-    h=h.replace('@@SPACT@@','<div class="act">'+(low.length?'<button class="btn main" data-sp="drill">Drill the '+low.length+' citations you missed</button>':'')+(wl?'<a class="btn" href="#lesson-'+wl.id+'">Read: '+esc(wl.title)+'</a>':'')+'<button class="btn" data-sp="again">New sprint</button></div>'); /* job 267 */
+    h=h.replace('@@SPACT@@','<div class="act">'+(low.length?'<button class="btn main" data-sp="drill">Drill the '+low.length+' citations you missed</button>':'')+(wl?'<a class="btn" href="#lesson-'+wl.id+'">Read: '+esc(wl.title)+'</a>':'')+(wk&&wk.v<2&&S.data.some(c=>c.section===wk.k&&numParts(c).length)?'<button class="btn" data-sp="nums" data-k="'+wk.k+'">Numbers only: Rapid fire on section '+wk.k+'</button>':'')+'<button class="btn" data-sp="again">New sprint</button></div>'); /* job 267; job 361: the figures for the weakest section */
     SP.low=low; return h; }
   const it=R.items[R.i], x=spQ(it); if(!x){ R.i++; if(R.i>=R.items.length)spFinish(); spSave(); return vSprint(); }
   const a=R.ans[R.i];
@@ -1213,7 +1214,7 @@ function spSay(){ const R=SP.run; if(!R||S.tab!=='sprint')return; const f=(sel,s
   if(R.shown){ const sb=f('[data-sp="score"]'); const row=sb&&sb.closest('.act'); if(row&&row.scrollIntoView)row.scrollIntoView({block:'nearest'}); /* job 303: all four scores in view, not just the first */ announce('Model answer shown: '+x.q.key.length+(x.q.key.length===1?' key point':' key points')+'. Score yourself from 0 to 3.'); }
   else { if(KBD)f('#spans'); announce('Question '+(R.i+1)+' of '+R.items.length+'. Section '+it.sec+'. '+x.q.q); } }
 $('view').addEventListener('click',e=>{ const j=e.target.closest('[data-ljump]'); if(!j)return; const h=$(j.dataset.ljump); if(h){ const bh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'; if(j.dataset.ljump==='ltop')window.scrollTo({top:0,behavior:bh}); else h.scrollIntoView({block:'start',behavior:bh}); h.focus({preventScroll:true}); } });
-$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); if(!t||S.tab!=='sprint')return; const v=t.dataset.sp, R=SP.run;
+$('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); if(!t||S.tab!=='sprint')return; const v=t.dataset.sp, R=SP.run; if(v==='nums'){ RS.sec=+t.dataset.k; RS.num=true; RS.n=10; RS.run=null; location.hash='rapid'; return; }
   if(v==='toggle'){ const k=+t.dataset.k, p=SP.pick||[]; SP.pick=p.includes(k)?p.filter(x=>x!==k):p.concat(k).slice(-3); render(); }
   else if(v==='start'){ if(SP.pick&&SP.pick.length){ spStart(SP.pick.slice()); spSay(); } }
   else if(v==='show'||v==='pass'){ const b=$('spans'); R.ans[R.i]={text:v==='pass'?'':(b?b.value.trim():''),s:v==='pass'?0:null}; if(v==='pass'){ R.i++; R.shown=false; if(R.i>=R.items.length)spFinish(); } else R.shown=true; spSave(); render(); spSay(); }
