@@ -575,7 +575,7 @@ function vLessons(){
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
   const cov=art(visuals.lessons?.[L.id],'cover noprint',''); /* job 125: title and lead beside the cover on desktop (the lead used to wrap under a floated image) */
-  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><div class="lhead'+(cov?' hascov':'')+'"><div><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2>'+esc(L.title)+'</h2><p class="lead">'+lk(L.lead,L.cites)+'</p></div>'+cov+'</div>';
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><div class="lhead'+(cov?' hascov':'')+'"><div><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2 id="ltop" tabindex="-1">'+esc(L.title)+'</h2><p class="lead">'+lk(L.lead,L.cites)+'</p></div>'+cov+'</div>';
   /* job 237: long lessons run to 8,000 px on a phone, so a jump row goes to each part */
   h+='<nav class="ljump noprint" aria-label="Parts of this lesson">'+[['lkp','Key points'],L.table?['ltab','Table']:null,['lchkh','Check yourself'],['lcit','Citations ('+cs.length+')']].filter(Boolean).map(([k,t])=>'<button class="linkb" data-ljump="'+k+'">'+t+'</button>').join('')+'</nav>';
   const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
@@ -1203,7 +1203,7 @@ function spSay(){ const R=SP.run; if(!R||S.tab!=='sprint')return; const f=(sel,s
   const it=R.items[R.i], x=spQ(it); if(!x)return;
   if(R.shown){ const sb=f('[data-sp="score"]'); const row=sb&&sb.closest('.act'); if(row&&row.scrollIntoView)row.scrollIntoView({block:'nearest'}); /* job 303: all four scores in view, not just the first */ announce('Model answer shown: '+x.q.key.length+(x.q.key.length===1?' key point':' key points')+'. Score yourself from 0 to 3.'); }
   else { if(KBD)f('#spans'); announce('Question '+(R.i+1)+' of '+R.items.length+'. Section '+it.sec+'. '+x.q.q); } }
-$('view').addEventListener('click',e=>{ const j=e.target.closest('[data-ljump]'); if(!j)return; const h=$(j.dataset.ljump); if(h){ h.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); h.focus({preventScroll:true}); } });
+$('view').addEventListener('click',e=>{ const j=e.target.closest('[data-ljump]'); if(!j)return; const h=$(j.dataset.ljump); if(h){ const bh=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'; if(j.dataset.ljump==='ltop')window.scrollTo({top:0,behavior:bh}); else h.scrollIntoView({block:'start',behavior:bh}); h.focus({preventScroll:true}); } });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-sp]'); if(!t||S.tab!=='sprint')return; const v=t.dataset.sp, R=SP.run;
   if(v==='toggle'){ const k=+t.dataset.k, p=SP.pick||[]; SP.pick=p.includes(k)?p.filter(x=>x!==k):p.concat(k).slice(-3); render(); }
   else if(v==='start'){ if(SP.pick&&SP.pick.length){ spStart(SP.pick.slice()); spSay(); } }
@@ -1906,7 +1906,7 @@ function lessonFoot(L){ const R=related(L), ord=lessonOrder(), i=ord.findIndex(l
     R.dr.forEach(o=>{h+='<li>Case drill: <button class="linkb" data-go="drill" data-v="'+o.i+'">'+esc(o.k.title)+'</button></li>';});
     R.mk.forEach(o=>{h+='<li>Mock oral case: <button class="linkb" data-go="mock" data-v="'+esc(o.K.id)+'">'+esc(o.K.title)+'</button> <span class="soft">('+o.n+' of these citations come up)</span></li>';});
     h+='</ul>'; }
-  h+='<div class="lnext">'+(prev?'<a href="#lesson-'+esc(prev.id)+'"><small>← Previous lesson</small><b>'+esc(prev.title)+'</b></a>':'')+(nxt?'<a href="#lesson-'+esc(nxt.id)+'"><small>Next lesson →</small><b>'+esc(nxt.title)+'</b></a>':'<a href="#lessons"><small>That was the last one</small><b>Back to all lessons</b></a>')+'</div>';
+  h+='<div class="lnext">'+(prev?'<a href="#lesson-'+esc(prev.id)+'"><small>← Previous lesson</small><b>'+esc(prev.title)+'</b></a>':'')+(nxt?'<a href="#lesson-'+esc(nxt.id)+'"><small>Next lesson →</small><b>'+esc(nxt.title)+'</b></a>':'<a href="#lessons"><small>That was the last one</small><b>Back to all lessons</b></a>')+'</div><p class="noprint" style="margin:14px 0 0"><button class="linkb" data-ljump="ltop">↑ Top of this lesson</button></p>'; /* job 344: lessons run to about 10 phone screens */
   return h; }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-go]'); if(t)goto(t.dataset.go,t.dataset.v); const f=e.target.closest('[data-lf]'); if(f){ S.lfilter=f.dataset.lf; render(); } const xf=e.target.closest('[data-xf]'); if(xf){ XS.filter=xf.dataset.xf; render(); } });
 function lessonIndex(){ const read=S.meta.lessons||{}, chk=S.meta.lchk||{}, nRead=S.lessons.filter(l=>read[l.id]).length, f=S.lfilter||'all';
