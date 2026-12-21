@@ -538,7 +538,7 @@ function vHome0(){
   return '<div class="homev">'+h+'</div>'; } /* job 126: Home panels share one width */
 
 /* ---------- lessons ---------- */
-function deckBar(){ if(!S.deck)return ''; return '<div class="deckbar"><span>Drilling <b>'+esc(S.deck.title)+'</b>: '+S.deck.ids.length+' citation'+(S.deck.ids.length===1?'':'s')+'. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }
+function deckBar(){ if(!S.deck){ const n=S.data.filter(c=>starred(c.id)).length; return n?'<div class="starbar"><span>'+STAR+' '+n+' starred</span><button class="btn sm" id="drillstar">Drill my starred</button></div>':''; } /* job 398 */ return '<div class="deckbar"><span>Drilling <b>'+esc(S.deck.title)+'</b>: '+S.deck.ids.length+' citation'+(S.deck.ids.length===1?'':'s')+'. New cards are not limited here.</span><button class="btn" id="deckoff">Back to all cards</button></div>'; }
 /* the figure's words as a list, for screen readers and for reading on a phone without swiping (job 80) */
 const FT={};
 function figText(L){ if(FT[L.id])return FT[L.id]; let out='';
@@ -1639,8 +1639,9 @@ function vRapid(){ const R=RS.run;
   if(!R||R.done){ let h='<p class="note" style="margin:0 0 14px;font-size:16px;max-width:760px">Examiners expect you to name the study fast. You hear or read a finding, then have 20 seconds to say the author and year. Two points for author and year, one for the author alone.</p>';
     h+='<div class="bar" style="margin-top:0"><select id="rsec" aria-label="Section"><option value="0">All 10 exam sections</option>'+Object.entries(S.secs).map(([k,v])=>'<option value="'+k+'"'+(+k===RS.sec?' selected':'')+'>'+k+'. '+esc(v)+'</option>').join('')+'</select><label><input type="checkbox" id="rnum"'+(RS.num?' checked':'')+'> Numbers only</label>'+(XS.tts?'<label><input type="checkbox" id="rvoice"'+(RS.voice?' checked':'')+'> Read questions aloud</label>':'')+'</div>';
     h=h.replace('</div>','<select id="rn" aria-label="Round length">'+[10,20,30].map(k=>'<option value="'+k+'"'+(k===RS.n?' selected':'')+'>'+k+' questions (about '+Math.round(k*25/60)+' min)</option>').join('')+'</select></div>');
-    if(RS.ids)h+='<p class="note">This round uses the '+RS.ids.length+(RS.idsT==='\n'?' studies whose figures you missed':' studies with figures from <b>'+esc(RS.idsT||'the case')+'</b>')+'. <button class="linkb" data-r="allids">Use every study instead</button></p>'; /* job 372 */
-    else if(RS.num&&nMiss().length)h+='<p class="note">'+nMiss().length+' stud'+(nMiss().length===1?'y':'ies')+' whose figures you missed in earlier rounds. <button class="linkb" data-r="nmiss">Drill just those</button></p>'; /* job 378 */
+    if(RS.ids)h+='<p class="note">This round uses the '+RS.ids.length+(RS.idsT==='\n'?' studies whose figures you missed':RS.idsT==='\t'?' studies you starred':' studies with figures from <b>'+esc(RS.idsT||'the case')+'</b>')+'. <button class="linkb" data-r="allids">Use every study instead</button></p>'; /* job 372 */
+    else if(!RS.num&&S.data.some(c=>starred(c.id)))h+='<p class="note">'+STAR+' <button class="linkb" data-r="star">Use only your '+S.data.filter(c=>starred(c.id)).length+' starred studies</button></p>'; /* job 398 */
+    if(!RS.ids&&RS.num&&nMiss().length)h+='<p class="note">'+nMiss().length+' stud'+(nMiss().length===1?'y':'ies')+' whose figures you missed in earlier rounds. <button class="linkb" data-r="nmiss">Drill just those</button></p>'; /* job 378 */
     h+='<div class="act"><button class="btn main" data-r="start">Start '+(RS.ids?Math.min(RS.n,RS.ids.length):RS.n)+' questions</button></div>';
     const m=S.meta.rapid; if(m){ const of=RS.n*2, kind=RS.num?' numbers-only':'', bb=(m.by||{[m.of]:m.best})[(RS.num?'n':'')+of]; h+='<p class="note">'+(bb!=null?'Your best for '+RS.n+kind+' questions: '+bb+' of '+of:'No '+RS.n+kind+'-question round yet')+' · last round: '+m.last+' of '+m.of+'</p>'; }
     if(R&&R.done){ const pts=R.ans.reduce((a,x)=>a+(x?x.s:0),0), full=R.ans.filter(x=>x&&x.s===2).length, miss=R.items.filter((it,i)=>!R.ans[i]||R.ans[i].s<2).map(it=>S.data.find(c=>c.id===it.id)).filter(Boolean);
@@ -1662,6 +1663,7 @@ function vRapid(){ const R=RS.run;
   return h; }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-r]'); if(!t)return; const x=t.dataset.r, R=RS.run;
   if(x==='allids'){ RS.ids=null; render(); return; }
+  if(x==='star'){ RS.ids=S.data.filter(c=>starred(c.id)).map(c=>c.id); RS.idsT='\t'; RS.sec=0; render(); return; }
   if(x==='nmiss'){ RS.ids=nMiss(); RS.idsT='\n'; RS.num=true; RS.n=Math.min(30,Math.max(10,Math.ceil(RS.ids.length/10)*10)); RS.run=null; if(S.tab!=='rapid')location.hash='rapid'; else render(); return; } /* job 378 */
   if(x==='start')rfStart(); else if(x==='check')rfCheck(); else if(x==='next')rfNext();
   else if(x==='give'){ const A=R.ans[R.i]; A.s=1; render(); }

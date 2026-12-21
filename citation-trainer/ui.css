@@ -393,3 +393,6 @@ html:has(.cshbar){scroll-padding-bottom:112px} /* job 380: focus and jumps stay 
 /* job 395: search results mark studies with figures */
 .sres .sfig{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:0 6px;border-radius:6px;border:1px solid currentColor;color:var(--ink);vertical-align:1px}
 .sres span b{font:inherit;font-weight:700}
+/* job 398: one tap to drill starred citations */
+.starbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:14px;color:var(--soft)}
+.starbar svg{width:14px;height:14px;vertical-align:-2px}
