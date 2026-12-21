@@ -457,11 +457,14 @@ function front(c,d){
 }
 function back(c,d){
   return '<div class="ans">'+(d==='s'?'<h3>'+esc(c.topic)+'</h3><p>'+numB(esc(c.finding))+'</p>':'<h3>'+study(c)+'</h3>'+(d==='w'?'<p><b>'+esc(c.topic)+'.</b> '+numB(esc(c.finding))+'</p>':'')) /* job 360: figures in bold */
-   +(d==='w'?'':'<p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p>')+lookNote(c)+'<p class="ref">'+esc(c.reference)+'</p>'+badge(c)+'</div>';
+   +(d==='w'?'':'<p><span class="lbl">When to cite: </span>'+esc(c.cite_when)+'</p>')+lookNote(c)+kinNote(c)+'<p class="ref">'+esc(c.reference)+'</p>'+badge(c)+'</div>';
 }
 /* job 261: another paper by the same first author in the same year (Ng 2011, Heithersay 1999): say how to tell them apart when you cite it */
 function lookAlikes(c){ const fa=x=>fold(x.authors).split(/[ ,&(]/)[0]; return S.data.filter(x=>x.id!==c.id&&fa(x)===fa(c)&&String(x.year)===String(c.year)); }
 function lookNote(c){ const L=lookAlikes(c), lc=t=>/^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t; if(!L.length)return ''; return '<p class="lookalike"><span class="lbl">Same author and year: </span>this is the one on <b>'+esc(lc(c.topic))+'</b>. Also '+L.map(x=>clink(x)+' on '+esc(lc(x.topic))).join('; ')+'. Name the topic when you cite it.</p>'; }
+/* job 390: other papers by the same first author in other years (Tamse 1999 vs 2006, Bender 1961 vs 1982), so the right year goes with the right finding; guideline bodies are left out */
+function authorKin(c){ const t=String(c.authors).trim().split(/[ ,&(]/)[0]; if(/^[A-Z]{2,}/.test(t)||/^(European|American|International)\b/.test(c.authors))return []; const fa=x=>fold(x.authors).split(/[ ,&(]/)[0]; return S.data.filter(x=>x.id!==c.id&&fa(x)===fa(c)&&String(x.year)!==String(c.year)).sort((x,y)=>x.year-y.year).slice(0,3); }
+function kinNote(c){ const K=authorKin(c); if(!K.length)return ''; return '<p class="lookalike"><span class="lbl">Don\'t confuse with: </span>'+K.map(x=>clink(x)+' on '+esc(x.topic.replace(/^[A-Z](?=[a-z])/,m=>m.toLowerCase()))).join('; ')+'.</p>'; }
 
 /* ---------- views ---------- */
 
