@@ -377,3 +377,11 @@ html:has(.cshbar){scroll-padding-bottom:112px} /* job 380: focus and jumps stay 
 .cites .cite p b,.cl .clf b,.sheet li b,.xgrade li b,.xgrade .chk span b{font:inherit;font-weight:700} /* job 359, 377: figures bold in the body font */
 .xorder ol{margin:6px 0 0;padding-left:22px;font-size:15px}.xorder li{margin:2px 0} /* job 364 */
 .xorder>summary{display:flex;align-items:center;gap:6px}.xorder>summary::-webkit-details-marker{display:none}.xorder>summary::before{content:"▸"}.xorder[open]>summary::before{content:"▾"}
+/* job 388: on a phone held upright the viewer's controls sit at the bottom, within thumb reach; Close stays top right */
+@media screen and (max-width:600px) and (orientation:portrait){
+#scope[open]{padding-top:58px}
+#scope .reader{order:1}
+#scope .scopebar,#scope .turnFigure{order:2}
+#scope .scopebar [data-close]{position:absolute;top:8px;right:8px;z-index:2;min-height:44px}
+#scope .scopebar:last-of-type{margin-bottom:max(6px,env(safe-area-inset-bottom))}
+}
