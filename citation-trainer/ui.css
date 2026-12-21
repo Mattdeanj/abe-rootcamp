@@ -396,3 +396,10 @@ html:has(.cshbar){scroll-padding-bottom:112px} /* job 380: focus and jumps stay 
 /* job 398: one tap to drill starred citations */
 .starbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:14px;color:var(--soft)}
 .starbar svg{width:14px;height:14px;vertical-align:-2px}
+/* job 401: sprint results open to the model answer */
+.sprev summary{cursor:pointer}
+.sprev[open]{padding-bottom:6px}
+.sprev ul.ok li b{font:inherit;font-weight:700}
+.sprl{list-style:none;padding-left:0}
+.sprl>li{margin:6px 0;padding:6px 0;border-bottom:1px solid var(--line)}
+.sprev .cl{padding-left:20px}
