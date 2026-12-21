@@ -1954,7 +1954,9 @@ function lNums(cs){ const rows=[];
   cs.forEach(c=>{ const parts=numParts(c);
     if(parts.length)rows.push('<li>'+clink(c)+': '+numB(esc(numJoin(parts)))+'</li>'); });
   if(!rows.length)return '';
-  return '<details class="nums noprint"><summary>Numbers to know ('+rows.length+' '+(rows.length===1?'study':'studies')+')</summary><p class="note" style="margin:6px 0">The figures examiners ask for, taken from the findings above.</p><ul class="numl">'+rows.join('')+'</ul></details>'; }
+  return '<details class="nums noprint"><summary>Numbers to know ('+rows.length+' '+(rows.length===1?'study':'studies')+')</summary><p class="note" style="margin:6px 0">The figures examiners ask for, taken from the findings above.</p><ul class="numl">'+rows.join('')+'</ul>'+(rows.length>=3?'<button class="btn sm" data-lnum="1">Quiz these figures</button>':'')+'</details>'; }
+/* job 396: Numbers only Rapid fire on this lesson's studies */
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-lnum]'))return; const L=S.lessons.find(l=>l.id===S.lesson); if(!L)return; const ids=(L.cites||[]).filter(id=>{ const c=S.data.find(x=>x.id===id); return c&&numParts(c).length; }); if(!ids.length)return; RS.ids=ids; RS.idsT=L.title; RS.sec=0; RS.num=true; RS.n=10; RS.run=null; location.hash='rapid'; });
 function related(L){ const set=new Set(L.cites);
   const dr=S.cases.map((k,i)=>({k,i,n:k.ans.filter(id=>set.has(id)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3);
   const mk=XS.cases.map(K=>({K,n:new Set(K.sections.flatMap(s=>s.questions.flatMap(q=>q.cites)).filter(id=>set.has(id))).size})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,3);
