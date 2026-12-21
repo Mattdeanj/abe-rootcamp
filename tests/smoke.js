@@ -120,7 +120,8 @@ const MOCK = () => {
     check(await p.evaluate(async () => { const cs = await fetch('citations.json').then(r => r.json()); const by = id => cs.find(c => c.id === id);
       return sayName(by('S07-016')) === 'Lockhart and colleagues, for the ADA, 2019' && sayName(by('S02-019')) === 'Miller and Glickman, 1950' && sayName(by('S06-022')) === 'AAE Position Statement on VPT, 2021, the one on VPT for irreversible pulpitis'
         && spoken('store in HBSS/milk/saline; MD -1.11') === 'store in H B S S or milk or saline; mean difference minus 1.11'
-        && spoken('types I-VIII; IL-1 and TMD/myofascial pain at 6 h; US and European') === 'types one to eight; interleukin 1 and T M D or myofascial pain at 6 hours; U S and European'; }), name + ' Listen wording wrong');
+        && spoken('types I-VIII; IL-1 and TMD/myofascial pain at 6 h; US and European') === 'types one to eight; interleukin 1 and T M D or myofascial pain at 6 hours; U S and European'
+        && spoken('above 7 kg; Micro-CT; 2× higher; 60 Gy') === 'above 7 kilograms; micro C T; 2 times higher; 60 gray'; }), name + ' Listen wording wrong');
     check(await p.evaluate(() => dayWeak({exs: []}, {rows: {1: [1, 1], 2: [0, null], 3: [3, 3], 4: [2, "p"], 5: [1.5, 2]}}).map(w => w.k).join() === "2,1,5"), name + " exam day weakest sections wrong");
     // twins (job 91): a citation whose finding says the same thing is never a wrong option for the other
     check(await p.evaluate(async () => { const data = await (await fetch('citations.json')).json(), ls = await (await fetch('lessons.json')).json(); const c = data.find(x => x.id === 'S01-001'), L = ls.find(l => l.id === 'radiographs'), cs = L.cites.map(id => data.find(x => x.id === id)).filter(Boolean);

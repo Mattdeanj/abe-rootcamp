@@ -1287,7 +1287,7 @@ const SAY_WORDS=[/* job 182 */[/\bRR\s*(?=\d)/g,'relative risk '],[/\bRCTs\b/g,'
   [/(\d)\s?[-–]\s?(\d)/g,'$1 to $2'],[/#(\d+)/g,'number $1'],[/~\s?/g,'about '],[/≈\s?/g,'about '],[/≥\s?/g,'at least '],[/≤\s?/g,'at most '],[/>\s?(?=\d)/g,'more than '],[/<\s?(?=\d)/g,'less than '],[/±\s?/g,'plus or minus '],
   [/(\d)\s?°C\b/g,'$1 degrees Celsius'],[/(\d)\s?mm\b/g,'$1 millimetres'],[/(\d)\s?mg\b/g,'$1 milligrams'],[/(\d)\s?mL\b/g,'$1 millilitres'],[/(\d)\s?[µμ]Sv\b/g,'$1 microsieverts'],[/(\d)\s?[µμ]m\b/g,'$1 micrometres'],
   [/\bIL-(\d)/g,'interleukin $1'],[/\bLA\b/g,'local anaesthetic'],[/\bMB2\b/g,'M B 2'],[/\b([A-Z]{2,})\/(?=[a-z])/g,'$1 or '],[/(\d)\s?min\b/g,'$1 minutes'],[/(\d)\s?h\b/g,'$1 hours'],[/\bCO2\b/g,'C O 2'],[/\b(I{1,3}|IV|VI{0,3}|V)\s?[-–]\s?(I{1,3}|IV|VI{0,3}|V)\b/g,(m,x,y)=>ROMW[x]+' to '+ROMW[y]], // job 132
-  [/(\d)\s?yr\b/g,'$1 years'],[/\btid\b/g,'three times a day'],[/\bRCTs\b/g,'R C Ts'],
+  [/(\d)\s?yr\b/g,'$1 years'],[/(\d)\s?kg\b/g,'$1 kilograms'],[/(\d)\s?Gy\b/g,'$1 gray'],[/\b[Mm]icro-?CT\b/g,'micro C T'],[/(\d)\s?[×x](?=\s|$)/g,'$1 times'], /* job 405 */[/\btid\b/g,'three times a day'],[/\bRCTs\b/g,'R C Ts'],
   [/\b(AAE|ESE|AHA|ADA|AAOMS|AAOMR|REP|IADT|MRONJ|IANB|VPT|VRF|ECR|ICR|EPT|PDL|RCT|CBCT|MTA|SR|RR|US|MB|VK|PUI|PAI|FOV|IRM|CEM|CEJ|ASA|PCO|EBA|IE|AP|GI|CT|BC|AH|ZX|ONJ|TNF|TMD|HBSS|RCS|AI|EDTA|CGRP)\b/g,m=>m.split('').join(' ')]];
 function spoken(t){ t=String(t||''); for(const [re,to] of SAY_WORDS)t=t.replace(re,to); return t.replace(/\s{2,}/g,' ').trim(); }
 function spokenTts(t){ return new Proxy(t,{get(o,k){ const v=o[k]; if(k==='speak')return (text,opt)=>o.speak(spoken(text),opt); return typeof v==='function'?v.bind(o):v; }}); }
