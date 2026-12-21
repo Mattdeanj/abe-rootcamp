@@ -252,7 +252,14 @@ const MOCK = () => {
     if (mock) { await p.goto(base + '#progress'); await p.waitForTimeout(400); await p.evaluate(() => document.getElementById('pexp').click()); await p.waitForTimeout(150);
       check((await p.evaluate(() => window.__saved)).some(f => /^abe-rootcamp-progress-/.test(f)), name + ' progress copy not saved');
       await p.setInputFiles('#pimp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await p.waitForTimeout(200);
-      check(/not an ABE Rootcamp progress copy/.test(await p.locator('#toast').innerText()), name + ' bad progress file not refused'); }
+      check(/not an ABE Rootcamp progress copy/.test(await p.locator('#toast').innerText()), name + ' bad progress file not refused');
+      // job 392: two saved copies combine Rapid fire's missed figures and figures by section
+      const pf = (nmiss, nsec, at) => Buffer.from(JSON.stringify({ app: 'abe-rootcamp', v: 1, st: {}, meta: { rapid: { best: 0, last: 0, of: 20, by: {}, at, nmiss, nsec } } }));
+      await p.setInputFiles('#pimp', { name: 'a.json', mimeType: 'application/json', buffer: pf(['S09-031'], { 3: [1, 4] }, '2026-01-01') }); await p.waitForTimeout(250);
+      await p.setInputFiles('#pimp', { name: 'b.json', mimeType: 'application/json', buffer: pf(['S09-037'], { 5: [2, 3] }, '2026-01-02') }); await p.waitForTimeout(300);
+      const pt = await p.locator('#view').innerText();
+      check(/2 studies whose figures you missed/.test(pt), name + ' saved copies did not combine missed figures');
+      check(/Figures by section[\s\S]*3\. [\s\S]*1 of 4[\s\S]*/.test(pt) && /2 of 3/.test(pt), name + ' saved copies did not combine figures by section'); }
     // case sheets: examiner scoring and the printable answer sheet
     await p.goto(base + '#casesheet/m05/examiner'); await p.waitForTimeout(300);
     check((await p.locator('.sheet details').count()) >= 20, name + ' examiner mode shows too few questions');
