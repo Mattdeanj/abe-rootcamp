@@ -979,7 +979,9 @@ function vCards0(){
 }
 // phones: the section and direction controls fold into one summary button (job 104)
 document.addEventListener('focusin',e=>{ if(e.target.matches?.('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.add('typing'); });
-document.addEventListener('focusout',e=>{ if(e.target.matches?.('textarea,input'))document.body.classList.remove('typing'); });
+/* Leaving the answer box by tapping Submit must not move Submit before the tap lands: the 'typing' layout ends after that click, or after 600 ms. */
+let typingT=0; const typingOff=()=>{ clearTimeout(typingT); document.removeEventListener('click',typingClick,true); const a=document.activeElement; if(!a||!a.matches?.('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.remove('typing'); }; const typingClick=()=>setTimeout(typingOff,0);
+document.addEventListener('focusout',e=>{ if(!e.target.matches?.('textarea,input'))return; clearTimeout(typingT); document.addEventListener('click',typingClick,{capture:true,once:true}); typingT=setTimeout(typingOff,600); });
 document.addEventListener('focusin',e=>{ if((e.target.id==='rans'||e.target.id==='xans'||e.target.id==='spans')&&innerWidth<=600){ const t=e.target, f=$('xq')||document.querySelector('#view .film');
   /* job 148: with the case details open the question sits above them, far from the box; scrolling to it hid the box being typed in */
   if($('xcase')&&$('xcase').open&&t.id==='xans'){ setTimeout(()=>t.scrollIntoView({block:'center',behavior:'smooth'}),250); return; }
