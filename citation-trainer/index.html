@@ -1685,7 +1685,8 @@ function vSheets(){ const k=SH.sec, rows=S.data.filter(c=>c.section===k);
   if(other.length)groups.push({l:null,items:other});
   const hasN=c=>{numRe.lastIndex=0; return numRe.test(c.finding);};
   const gid=(g,i)=>'shg'+i;
-  let h='<div class="bar noprint" style="margin-top:0"><select id="shsec" aria-label="Section">'+Object.entries(S.secs).map(([n,v])=>'<option value="'+n+'"'+(+n===k?' selected':'')+'>'+n+'. '+esc(v)+'</option>').join('')+'</select>'+printBtn('Print this page')+'</div>';
+  const nq=rows.filter(c=>numParts(c).length).length;
+  let h='<div class="bar noprint" style="margin-top:0"><select id="shsec" aria-label="Section">'+Object.entries(S.secs).map(([n,v])=>'<option value="'+n+'"'+(+n===k?' selected':'')+'>'+n+'. '+esc(v)+'</option>').join('')+'</select>'+printBtn('Print this page')+(nq>=3?'<button class="btn" data-x="numsec" data-k="'+k+'">Quiz this section\'s figures <small>'+nq+'</small></button>':'')+'</div>'; /* job 394: Numbers only Rapid fire on the section shown */
   h+='<article class="sheet"><h2 style="margin:0">'+k+'. '+esc(S.secs[k])+'</h2><p class="note" style="margin:4px 0 8px">ABE Rootcamp section summary · '+rows.length+' citations, grouped by topic. Numbers worth quoting are in bold.</p>';
   if(groups.length>1)h+='<nav class="shjump noprint" aria-label="Topics in this section">'+groups.map((g,i)=>'<a href="#'+gid(g,i)+'" data-shj="'+gid(g,i)+'">'+esc(g.l?g.l.title:'Also in this section')+' <span>'+g.items.length+'</span></a>').join('')+'</nav>';
   groups.forEach((g,i)=>{ const items=g.items.slice().sort((a,b)=>hasN(b)-hasN(a));
