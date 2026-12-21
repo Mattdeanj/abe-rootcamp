@@ -286,6 +286,7 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 @media(max-width:600px){.hright{display:block}.hbtns{position:absolute;top:12px;right:max(4vw,16px)}.wrap{position:relative}.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px calc(-1*max(4vw,16px)) 16px;padding:0 max(4vw,16px)}.subnav a{flex:none}h1{padding-right:104px}.ready thead{display:none}}
 /* job 293: on wider screens a long card back pushed the grade buttons below the fold; keep them in view */@media (min-width:641px){.opts~.act.stk,.cgrid+.act.stk:has(.grade){position:sticky;bottom:0;z-index:6;background:var(--bg);padding:10px 0 12px;margin-bottom:0;box-shadow:0 -8px 12px -10px rgb(0 0 0/.35)}}@media (max-width:640px){.act.stk{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-left:-6px;margin-right:-6px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 12px -10px rgb(0 0 0/.35);display:flex;flex-wrap:nowrap;gap:6px}.typing .act.stk{position:static;box-shadow:none}.act.stk>.btn{flex:1 1 0;min-width:0;padding:6px 8px;margin:0}.act.stk>.btn.main{flex:2 1 0}.act.stk>.btn.grade{flex:1 1 0;font-size:15px;line-height:1.2}.act.stk>.btn.grade small{font-size:11px}}
 @media (max-width:600px){.bar{gap:8px}.bar>label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;line-height:1.2}.bar>label:has(input:checked){border-color:var(--ink);background:var(--panel)}.bar>label input{width:18px;height:18px;margin:0;flex:none}} /* job 413: Browse filters as 40 px chips on a phone */
+#view .jSession #retire{order:5;border:0;padding:4px 8px;background:none;min-height:44px;color:var(--ink);white-space:nowrap}@media (max-width:600px){#view .jSession #retire .kn{display:none}} /* Matt, Dec 21: take a known study out of rotation */
 @media (max-width:600px){.nextstep.dupc{display:none}} /* job 408: on a phone the Review card just below says the same */
 </style>
 <!-- visual-upgrade: optional presentation layer -->
@@ -405,17 +406,20 @@ async function initDb(){
 const key=(id,d)=>id+'|'+d;
 const getS=(id,d)=>(S.st[id]||{})[d];
 const status=s=>!s?'new':s.i>=21?'mastered':'learning';
+/* Matt, Dec 21: the old steps (Good 2 then 3 days, Easy 4) brought known cards back too soon to reach the rest. Longer first steps now; a retired card (k) stays out until it is missed somewhere. */
+const RETIRE_I=3650;
 function next(s,g){ s=s?Object.assign({},s):{r:0,i:0,e:2.5,l:0};
+  if(s.k){ if(g>0){ s.t=Date.now(); return s; } delete s.k; s.i=Math.min(s.i,30); }
   if(g===0){s.r=0;s.l++;s.i=0;s.e=Math.max(1.3,s.e-.2);s.d=Date.now()+10*60e3;}
   else{ if(g===1){s.i=s.r===0?1:Math.max(s.i+1,Math.round(s.i*1.2));s.e=Math.max(1.3,s.e-.15);}
-    else if(g===2){s.i=s.r===0?2:s.r===1?3:Math.round(s.i*s.e);}
-    else{s.i=s.r===0?4:Math.round(s.i*s.e*1.3);s.e+=.15;}
+    else if(g===2){s.i=s.r===0?4:s.r===1?Math.max(8,Math.round(s.i*s.e)):Math.max(s.i+3,Math.round(s.i*s.e));}
+    else{s.i=s.r===0?10:Math.max(s.i+7,Math.round(s.i*s.e*1.5));s.e+=.15;}
     s.r++; s.d=Date.now()+s.i*DAY; }
   s.t=Date.now(); return s; }
 const ivl=s=>s.i===0?'10 min':s.i===1?'1 day':s.i<30?s.i+' days':Math.round(s.i/30)+' mo';
 // plain words for when a graded card comes back, and whether that is after the exam
-const dueWhen=s=>s.i===0?'again in 10 min':s.i===1?'back tomorrow':s.i<30?'back in '+s.i+' days':'back in '+Math.round(s.i/30)+' mo';
-const dueDate=s=>s.i===0?'in 10 minutes':new Date(s.d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+const dueWhen=s=>s.k?'retired':s.i===0?'again in 10 min':s.i===1?'back tomorrow':s.i<30?'back in '+s.i+' days':'back in '+Math.round(s.i/30)+' mo';
+const dueDate=s=>s.k?'never (retired)':s.i===0?'in 10 minutes':new Date(s.d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 function afterExam(s){ const e=(S.meta.set||{}).exam; if(!e||!s.i||daysTo(e)<0)return false; const p=e.split('-').map(Number); return s.d>new Date(p[0],p[1]-1,p[2]).getTime(); }
 function record(c,d,g,correct){
   const id=c.id; S.st[id]=Object.assign({},S.st[id]); const wasNew=!S.st[id][d];
@@ -968,13 +972,13 @@ function vCards0(){
   const remaining=queue();
   const count=remaining.due.length+(S.deck?remaining.fresh.length:Math.min(newLeft(),remaining.fresh.length));
   const total=L.length+count;
-  h+='<div class="jSession">'+starBtn(c.id)+'<span>'+L.length+' reviewed</span>'+
+  h+='<div class="jSession">'+starBtn(c.id)+(S.shown?'<button class="btn sm" id="retire" title="Takes this study out of your flashcards. Missing it anywhere, or Put back, brings it back.">✓ I know it<span class="vh">: retire this study</span> <span class="kn">(K)</span></button>':'')+'<span>'+L.length+' reviewed</span>'+
     (total?'<progress max="'+total+'" value="'+L.length+'" aria-label="Reviews completed this session"></progress>':'')+
     '<span>'+count+' left</span></div>';
   h+='<h2 class="vh">Flashcard</h2><div class="cgrid'+(pcol?' haspic':'')+'"><div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div>'+(pcol?(S.shown?'<button class="cardpic mn side" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360"><span><b>Memory picture</b>'+esc(picHook(c.id))+'</span></button>':'<div class="cpicph" aria-hidden="true"><span>Memory picture shows with the answer</span></div>'):'')+'</div><div class="act stk">';
   if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small class="kbd">Space</small></button>';
   else ['Again','Hard','Good','Easy'].forEach((n,g)=>{const x=next(s,g),ae=afterExam(x); h+='<button class="btn grade g'+g+'" data-g="'+g+'" aria-keyshortcuts="'+(g+1)+'" title="'+esc(n+': '+(x.i?'comes back '+dueDate(x):'comes back later in this session')+(ae?', after your exam date':''))+'">'+n+' <small><span class="kn">'+(g+1)+' · </span>'+dueWhen(x)+(ae?' <b class="aex">after exam</b>':'')+'</small></button>'});
-  h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy'][S.undo.g]+', '+(S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)&&sett().pic!=='off'?(isMn(c.id)?'<button class="cardpic mn below" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360"><span><b>Memory picture</b>'+esc(picHook(c.id))+'</span></button>':'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>'):'')+'<div class="cardtools">'+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">View citation →</button>':'')+'</div>';
+  h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy','I know it'][S.undo.g]+', '+(S.undo.nx.k?'retired':S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)&&sett().pic!=='off'?(isMn(c.id)?'<button class="cardpic mn below" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360"><span><b>Memory picture</b>'+esc(picHook(c.id))+'</span></button>':'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>'):'')+'<div class="cardtools">'+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy','I know it'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">View citation →</button>':'')+'</div>';
   return h+(!S.shown&&!L.length?'<p class="note">Say your answer out loud, then tap the card to check it.</p>':'');
 }
 // phones: the section and direction controls fold into one summary button (job 104)
@@ -1177,6 +1181,7 @@ function vProgress(){
   if(leech.length){ h+='<p class="note" style="margin:0 0 8px">Missed three times or more. Open one to see where it comes up, or drill them together.</p><ul class="pts">'+leech.slice(0,8).map(lli).join('')+'</ul>'+(leech.length>8?'<details class="lmore"><summary>Show '+(leech.length-8)+' more</summary><ul class="pts">'+leech.slice(8).map(lli).join('')+'</ul></details>':'') /* job 141: long histories folded, most missed first */+'<div class="act"><button class="btn" id="drillleech">Drill these '+leech.length+'</button></div>'; }
   else if(showReadiness)h+='<p class="soft">None yet. A card lands here once you have pressed Again on it three times.</p>';
   const cs=S.meta.cases||{}, cd=Object.keys(cs).length, cf=Object.values(cs).filter(v=>v===1).length, tried=XS.cases.filter(K=>ex[K.id]), xm=S.meta.xray||{}, ed=S.meta.examday, rp=S.meta.rapid, nst=S.data.filter(c=>starred(c.id)).length;
+  { const rt=S.data.filter(c=>retired(c.id)); if(rt.length)h+='<details class="howto"><summary><h2>Retired studies ('+rt.length+')</h2></summary><p class="note" style="margin:8px 0">You marked these “I know it”, so they stay out of your flashcards. Missing one in multiple choice, Rapid fire or a quiz brings it back by itself.</p><ul class="pts">'+rt.map(c=>'<li>'+clink(c)+' · '+esc(c.topic)+' <button class="linkb" data-unretire="'+esc(c.id)+'">Put back</button></li>').join('')+'</ul></details>'; } /* Matt, Dec 21 */
   h+='<h2>Course activity</h2><div class="parts">';
   const part=(href,t,sub)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><p>'+sub+'</p></a>';
   h+=part('#lessons','Lessons',S.lessons.filter(l=>read[l.id]).length+' of '+S.lessons.length+' read · '+Object.keys(S.meta.lchk||{}).length+' checked');
@@ -1227,7 +1232,7 @@ function render(){
   $('view').innerHTML={home:vHome,study:vStudy,lessons:vLessons,exam:vExam,cards:vCards,quiz:vQuiz,cases:vCases,browse:vBrowse,progress:vProgress,rapid:vRapid,sheets:vSheets,listen:vListen,pics:vPics,sprint:vSprint,casesheet:vCaseSheet}[S.tab]();
   if(fsig)focusBack(fsig); LASTR=S.tab+'/'+S.lesson;
   if(S.tab==='exam'&&XS.focus){ const el=document.querySelector('#view [data-cid="'+XS.focus+'"]'); XS.focus=null; if(el){ el.classList.add('focus'); el.scrollIntoView({block:'center'}); el.focus({preventScroll:true}); } }
-  $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',casesheet:location.hash.endsWith('/examiner')?'Keys: <kbd>0</kbd>–<kbd>3</kbd> score the section on screen, <kbd>N</kbd> next unscored section.':'',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.',pics:'Keys: <kbd>Space</kbd> show the answer, <kbd>H</kbd> hint, then <kbd>1</kbd> missed or <kbd>2</kbd> got it.',listen:'Keys: <kbd>Space</kbd> pause or resume, <kbd>A</kbd> answer now, <kbd>M</kbd> I missed it, <kbd>←</kbd> <kbd>→</kbd> previous / next, <kbd>Esc</kbd> stop.',sprint:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> show the model answer.',lessons:S.lesson==='xray'?'Keys: <kbd>Space</kbd> show the findings, <kbd>1</kbd> / <kbd>2</kbd> got it / missed parts, <kbd>N</kbd> or <kbd>→</kbd> next film, <kbd>P</kbd> or <kbd>←</kbd> previous, <kbd>Enter</kbd> on the film opens it full screen.':''}[S.tab]||'';
+  $('keys').innerHTML={cards:'Keys: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy, <kbd>Z</kbd> undo, <kbd>K</kbd> I know it (retire), <kbd>S</kbd> star.',quiz:'Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.',cases:'Keys: <kbd>Enter</kbd> next case after checking.',exam:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> submit an answer, <kbd>Enter</kbd> next question.',casesheet:location.hash.endsWith('/examiner')?'Keys: <kbd>0</kbd>–<kbd>3</kbd> score the section on screen, <kbd>N</kbd> next unscored section.':'',rapid:'Keys: <kbd>Enter</kbd> check, then <kbd>Enter</kbd> next.',pics:'Keys: <kbd>Space</kbd> show the answer, <kbd>H</kbd> hint, then <kbd>1</kbd> missed or <kbd>2</kbd> got it.',listen:'Keys: <kbd>Space</kbd> pause or resume, <kbd>A</kbd> answer now, <kbd>M</kbd> I missed it, <kbd>←</kbd> <kbd>→</kbd> previous / next, <kbd>Esc</kbd> stop.',sprint:'Keys: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> show the model answer.',lessons:S.lesson==='xray'?'Keys: <kbd>Space</kbd> show the findings, <kbd>1</kbd> / <kbd>2</kbd> got it / missed parts, <kbd>N</kbd> or <kbd>→</kbd> next film, <kbd>P</kbd> or <kbd>←</kbd> previous, <kbd>Enter</kbd> on the film opens it full screen.':''}[S.tab]||'';
   if(S.tab==='lessons'&&S.lesson){ const L0=S.lessons.find(l=>l.id===S.lesson); if(L0)try{LSX.setItem(LS+'-last',JSON.stringify({h:'lesson-'+L0.id,t:L0.title,at:Date.now()}));}catch(e){} }
   if(keepQ){const q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length);}
   const E=XS.ex; if(S.tab==='exam'&&E&&E.day&&!E.done&&XS.tts&&XS.voice&&!E.ans[E.qi]){ const k=E.cid+':'+E.qi; if(XS.spoke!==k){ XS.spoke=k; const K0=XS.cases.find(c=>c.id===E.cid); XS.tts.speak((E.qi===0&&K0?dayIntro(E,K0)+' ':'')+E.items[E.qi].q).catch(()=>{}); } }
@@ -1896,7 +1901,7 @@ function usage(id){ return { lessons:S.lessons.filter(l=>l.cites.includes(id)), 
   mocks:XS.cases.map((K,i)=>({K,i})).filter(o=>o.K.sections.some(s=>s.questions.some(q=>q.cites.includes(id))||(s.fcites||[]).includes(id))), films:XR.items.map((x,i)=>({x,i})).filter(o=>o.x.cites.includes(id)) }; }
 function openCite(id){ const c=S.data.find(x=>x.id===id); if(!c)return; DL.kind='cite'; DL.id=id; const U=usage(id);
   let h=(DL.back==='search'?'<button class="linkb dback" data-d="sback">← Back to results'+(SR.q?' for “'+esc(SR.q)+'”':'')+'</button>':'')+(hasPic(id)?'<figure class="dfig"><img class="dpic'+(isMn(id)?' mn':'')+'" src="'+picSrc(id)+'" alt="'+esc(picAlt(id))+'" title="Tap to enlarge">'+(isMn(id)?'<figcaption class="dhook">'+esc(picHook(id))+'</figcaption>':'')+'</figure>':'')+'<p class="kicker">'+secName(c.section)+' · '+esc(c.topic)+'</p><p class="dfind">'+esc(c.finding)+'</p><p><b>When to cite it.</b> '+esc(c.cite_when)+'</p>'+lookNote(c)+'<p class="ref2">'+esc(c.reference)+'</p><p>'+badge(c)+'</p>';
-  h+='<h3>Your cards</h3><div class="cstat">'+DIRS.map(d=>{ const s=getS(id,d), st=status(s); return '<span><i class="dot d-'+st[0]+'"></i>'+DNAME[d]+': '+(s?(st==='mastered'?'mastered':'learning')+', due '+(s.d<=Date.now()?'now':'in '+dueIn(s.d))+(s.l>=3?', missed '+s.l+' times':''):'not seen yet')+'</span>'; }).join('')+'</div>';
+  h+='<h3>Your cards</h3>'+(retired(id)?'<p class="note">You retired this study from your flashcards. <button class="btn sm" data-unretire="'+esc(id)+'">Put it back in rotation</button></p>':'')+'<div class="cstat">'+DIRS.map(d=>{ const s=getS(id,d), st=status(s); return '<span><i class="dot d-'+st[0]+'"></i>'+DNAME[d]+': '+(s?(s.k?'retired':(st==='mastered'?'mastered':'learning')+', due '+(s.d<=Date.now()?'now':'in '+dueIn(s.d)))+(s.l>=3?', missed '+s.l+' times':''):'not seen yet')+'</span>'; }).join('')+'</div>';
   const n=U.lessons.length+U.drills.length+U.mocks.length+U.films.length;
   if(n){ const li=(k,v)=>'<li><span class="ul">'+k+'</span><span>'+v+'</span></li>';
     h+='<h3>Where it comes up</h3><ul class="uses">';
@@ -2007,6 +2012,7 @@ function openSettings(focusSel){ DL.kind='set'; const s=sett(), th=themePref(), 
   h+='<h3>Your progress</h3><p class="note" style="margin:0">'+esc($('store').textContent)+' To save a copy of your progress, load one, or start over, go to the <a href="#progress">Progress</a> page.</p>';
   openDlg('Settings',h); if(focusSel){ const f=dlg.querySelector(focusSel); if(f)f.focus(); } }
 document.addEventListener('click',e=>{ const c=e.target.closest('[data-cite]'); if(c){ e.preventDefault(); openCite(c.dataset.cite); return; }
+  const ur=e.target.closest('[data-unretire]'); if(ur){ unretire(ur.dataset.unretire); render(); if(DL.kind==='cite')openCite(DL.id); toast('Back in rotation. It comes up again in 4 days.'); return; }
   const st=e.target.closest('[data-star]'); if(st){ toggleStar(st.dataset.star); render(); if(DL.kind==='cite')openCite(DL.id); return; }
   const op=e.target.closest('[data-open]'); if(op){ if(op.dataset.open==='set')openSettings(); else openSearch(); return; } });
 dlg.addEventListener('click',e=>{ if(e.target===dlg){ closeDlg(); return; } if(e.target.classList&&e.target.classList.contains('dpic')){ e.target.classList.toggle('zoom'); return; } const t=e.target.closest('[data-d]'); if(!t){ if(e.target.closest('a[href^="#"]'))closeDlg(); return; } const x=t.dataset.d;
@@ -2227,8 +2233,18 @@ $('view').addEventListener('change',e=>{ if(e.target.id!=='pimp')return; const f
    status element inside it is new each time and screen readers may not read it */
 function announce(t){ const el=$('sr'); if(!el)return; el.textContent=''; setTimeout(()=>{ el.textContent=String(t||'').replace(/<[^>]+>/g,''); },60); }
 function grade(g){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); S.undo={id:c.id,d,prev:getS(c.id,d)?Object.assign({},getS(c.id,d)):null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN,g,name:c.authors+' ('+c.year+')'}; record(c,d,g,g>0); S.undo.nx=getS(c.id,d); if(S.tab==='cards'){ if(!S.sess||S.sess.day!==t)S.sess={day:t,start:Date.now(),log:[]}; S.sess.log.push({id:c.id,d,g}); } S.cur=null;S.shown=false; render(); announce(['Again','Hard','Good','Easy'][g]+'. '+(S.cur?'Next card.':'')); }
-function undo(){ const u=S.undo; if(!u)return; const c=S.data.find(x=>x.id===u.id); if(!c)return; const m=Object.assign({},S.st[u.id]); if(u.prev)m[u.d]=u.prev; else delete m[u.d]; S.st[u.id]=m; put(u.id,m);
+function undo(){ const u=S.undo; if(!u)return; const c=S.data.find(x=>x.id===u.id); if(!c)return; let m=Object.assign({},S.st[u.id]); if(u.all)m=Object.assign({},u.all); else if(u.prev)m[u.d]=u.prev; else delete m[u.d]; S.st[u.id]=m; put(u.id,m);
   const days=Object.assign({},S.meta.days); if(u.day)days[u.t]=u.day; else delete days[u.t]; S.meta.days=days; S.meta.newDay=u.newDay; S.meta.newN=u.newN; put('meta',S.meta); S.undo=null; if(S.sess&&S.sess.log.length)S.sess.log.pop(); S.cur={c,d:u.d}; S.shown=true; render(); toast('Grade undone. Grade the card again.'); announce('Grade undone. Grade '+sayName(c)+' again.'); }
+/* Matt, Dec 21: "I know it" takes the study out of rotation, all three card directions; a miss anywhere, or Put back, brings it back */
+const retired=id=>DIRS.every(d=>{ const s=getS(id,d); return s&&s.k; });
+function retire(id){ const c=S.data.find(x=>x.id===id); if(!c)return; const prev=Object.assign({},S.st[id]||{}), m=Object.assign({},S.st[id]), now=Date.now();
+  DIRS.forEach(d=>{ const s=Object.assign({r:0,i:0,e:2.5,l:0},m[d]); s.k=1; s.i=RETIRE_I; s.d=now+RETIRE_I*DAY; s.t=now; s.r++; m[d]=s; });
+  S.st[id]=m; put(id,m); return prev; }
+function unretire(id){ const m=Object.assign({},S.st[id]), now=Date.now(); DIRS.forEach(d=>{ if(m[d]&&m[d].k){ const s=Object.assign({},m[d]); delete s.k; s.i=4; s.d=now+4*DAY; s.t=now; m[d]=s; } }); S.st[id]=m; put(id,m); }
+function retireCur(){ if(!S.cur||!S.shown)return; const c=S.cur.c,d=S.cur.d,t=today(); const prev=retire(c.id);
+  S.undo={id:c.id,d,all:prev,prev:null,t,day:S.meta.days[t]?Object.assign({},S.meta.days[t]):null,newDay:S.meta.newDay,newN:S.meta.newN,g:4,name:c.authors+' ('+c.year+')'}; S.undo.nx=getS(c.id,d);
+  const day=S.meta.days[t]||{n:0,c:0}; S.meta.days=Object.assign({},S.meta.days,{[t]:{n:day.n+1,c:day.c+1}}); put('meta',S.meta);
+  if(S.tab==='cards'){ if(!S.sess||S.sess.day!==t)S.sess={day:t,start:Date.now(),log:[]}; S.sess.log.push({id:c.id,d,g:3}); } S.cur=null;S.shown=false; render(); announce(sayName(c)+' retired. It will not come back unless you miss it or put it back.'); }
 function answer(i){ const z=S.quiz; if(!z||z.a!==null)return; z.a=i; const ok=z.ch[i]===z.c; record(z.c,z.d,ok?2:0,ok);
   if(S.test){S.test.n++; if(ok)S.test.right++; else S.test.miss.push(z.c);} render(); announce(ok?'Right.':z.d==='s'?'Not right. The right finding is marked.':'Not right. The answer is '+sayName(z.c)+'.');
   /* job 296: the card back opens above the options and pushed the result out of view; bring the explanation (or the right option) up and put the keyboard on Next */
@@ -2249,6 +2265,7 @@ $('view').addEventListener('click',e=>{ const f=e.target.closest('.film.flip'); 
 $('view').addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t)return;
   if(t.id==='reveal')cardReveal();
   else if(t.id==='undo')undo();
+  else if(t.id==='retire')retireCur();
   else if(t.dataset.g)grade(+t.dataset.g);
   else if(t.dataset.i!==undefined)answer(+t.dataset.i);
   else if(t.id==='nextq'){S.quiz=null;render();}
@@ -2277,7 +2294,7 @@ $('sec').addEventListener('change',e=>{S.sec=+e.target.value;S.cur=null;S.quiz=n
 $('dir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dir=b.dataset.v;S.cur=null;S.quiz=null;S.shown=false;try{LSX.setItem(LS+'-dir',S.dir)}catch(x){}render();});
 document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
   if(dlg.open)return;
-  if(S.tab==='cards'){ if(e.key===' '&&!S.shown&&S.cur&&!e.target.closest('button,a,summary')){e.preventDefault();cardReveal();} else if(S.shown&&/^[1-4]$/.test(e.key))grade(+e.key-1); else if(e.key==='z'||e.key==='Z')undo(); else if((e.key==='s'||e.key==='S')&&S.cur){toggleStar(S.cur.c.id);render();announce(starred(S.cur.c.id)?'Starred.':'Star removed.');} }
+  if(S.tab==='cards'){ if(e.key===' '&&!S.shown&&S.cur&&!e.target.closest('button,a,summary')){e.preventDefault();cardReveal();} else if(S.shown&&/^[1-4]$/.test(e.key))grade(+e.key-1); else if(e.key==='z'||e.key==='Z')undo(); else if(S.shown&&(e.key==='k'||e.key==='K'))retireCur(); else if((e.key==='s'||e.key==='S')&&S.cur){toggleStar(S.cur.c.id);render();announce(starred(S.cur.c.id)?'Starred.':'Star removed.');} }
   else if(S.tab==='cases'&&S.cpick&&S.cpick.done&&e.key==='Enter'&&!e.target.closest('button,a,summary,[tabindex]:not(#cres):not(#cwhyh)')){e.preventDefault();caseGo(S.ci+1,true);} /* job 221: Enter on Try again or a study link did Next instead */
   else if(S.tab==='quiz'&&S.quiz){ if(S.quiz.a===null&&/^[1-4]$/.test(e.key)&&+e.key<=S.quiz.ch.length)answer(+e.key-1); else if(S.quiz.a!==null&&e.key==='Enter'&&!e.target.closest('a,summary,button:not(#nextq)')){e.preventDefault();S.quiz=null;render();} } });
 /* job 308: the skip link's #view hash was routed as an unknown tab and sent you Home; move focus to the content instead */
