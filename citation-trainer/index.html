@@ -998,7 +998,7 @@ function caseOpts(k){ // the right answers plus same-section distractors, stable
   for(const c of [...shuf(sc),...shuf(far)]){ if(opts.length>=8)break; if(!dup(opts,c))opts.push(c); }
   return shuf(opts); }
 const CDO={open:null};
-document.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('cdots'))CDO.open=e.target.open; if(e.target.classList&&e.target.classList.contains('xorder'))try{LSX.setItem(LS+'-xorder',e.target.open?'1':'0')}catch(x){} },true);
+const PGO={}; document.addEventListener('toggle',e=>{ if(e.target.dataset&&e.target.dataset.pf)PGO[e.target.dataset.pf]=e.target.open; if(e.target.classList&&e.target.classList.contains('cdots'))CDO.open=e.target.open; if(e.target.classList&&e.target.classList.contains('xorder'))try{LSX.setItem(LS+'-xorder',e.target.open?'1':'0')}catch(x){} },true);
 function vCases(){
   if(!S.cases.length)return loadMsg('cases');
   const best=S.meta.cases||{}; const k=S.ci, K=S.cases[k], opts=caseOpts(k), done=S.cpick&&S.cpick.done;
@@ -1113,7 +1113,8 @@ function vProgress(){
   const sruns=[]; Object.values(ex).forEach(v=>(v&&v.hist||[]).forEach(r=>{ if(r.s)sruns.push(r); })); sruns.sort((a,b)=>a.t-b.t);
   const trend=k=>{ const xs=sruns.filter(r=>r.s[k]!=null).map(r=>r.s[k]); if(xs.length<4)return ''; const h2=Math.floor(xs.length/2), a=xs.slice(0,h2).reduce((p,q)=>p+q,0)/h2, b=xs.slice(h2).reduce((p,q)=>p+q,0)/(xs.length-h2), d=b-a;
     return Math.abs(d)<0.2?'':' <span class="'+(d>0?'up':'down')+'" title="Earlier runs '+a.toFixed(1)+', recent runs '+b.toFixed(1)+'">'+(d>0?'▲ +':'▼ ')+d.toFixed(1)+'</span>'; };
-  if(Object.keys(days).length)h+=reviewChart(days);
+  const PH=matchMedia('(max-width:600px)').matches, pfold=(k,title,body)=>PH?'<details class="howto pfold" data-pf="'+k+'"'+(PGO[k]?' open':'')+'><summary><h2>'+title+'</h2></summary>'+body+'</details>':body; /* job 407: on a phone the chart and the saved-copy panel fold, so the section table comes sooner */
+  if(Object.keys(days).length)h+=pfold('chart','Review history',reviewChart(days));
   const nMax=Math.max(0,...Object.values(bySec).map(b=>b.n)); /* job 184: case count once in the legend, per row only when it differs */
   if(showReadiness){
   h+='<h2>Readiness by exam section</h2><div class="legend"><span><i class="dot d-m"></i>Mastered</span><span><i class="dot d-l"></i>In progress</span><span><i class="dot"></i>Not seen</span><span>Mock score: average of your latest run of each case, out of 3. Aim for 2.0 or higher. Once you have 4 or more runs, ▲ or ▼ marks a section whose recent runs moved 0.2 or more from earlier ones.'+(nMax?' Based on '+nMax+' case'+(nMax>1?'s':'')+'.':'')+'</span></div>';
@@ -1148,9 +1149,11 @@ function vProgress(){
     h+='<h2>Mock cases you have repeated</h2><p class="note" style="margin:0 0 8px">Score of each run, out of 3, oldest to newest. Cases you practised most recently come first.</p><ul class="pts reps">'+sh.map(K=>{ const H=ex[K.id].hist, d=H[H.length-1].m-H[0].m;
       return '<li><a href="#exam" data-xcase="'+esc(K.id)+'"><b>'+esc(K.title)+'</b></a><br><span class="num">'+H.map(x=>x.m.toFixed(1)).join(' → ')+'</span> '+(Math.abs(d)<0.05?'<span class="soft">same as the first run</span>':'<span class="'+(d>0?'up':'down')+'">'+(d>0?'▲&nbsp;+':'▼&nbsp;')+d.toFixed(1)+'</span>')+'</li>'; }).join('')+'</ul>'+(rs.length>6?'<p class="note">And '+(rs.length-6)+' more on the <a href="#exam">Mock exam page</a>.</p>':''); }
   const ncards=Object.values(S.st).reduce((n,v)=>n+Object.keys(v||{}).length,0);
+  { let hs=h; h='';
   h+='<h2>Keep your progress safe</h2><p class="note" style="margin:0 0 4px">'+(mode==='db'?'Your progress is saved to your Claude account, so it follows you across devices.':LSX._mem?'<b>This browser is blocking storage</b> (often a private window or blocked cookies), so your progress lasts only until you close this tab. Save a copy before you leave, and load it next time.':'Your progress is saved in this browser only. Clearing your browser data would erase it, so save a copy now and then.')+' You have '+ncards+' card review'+(ncards===1?'':'s')+' on record.</p>';
   h+='<p class="note" style="margin:0 0 8px">A saved copy is a small file you can load on another device or after a reset. Loading one adds to what is here: for each card the newer review wins, and best mock scores are kept.</p>';
   h+='<div class="act" id="resetBox"><button class="btn" id="pexp">Save a copy of my progress</button><label class="btn" for="pimp">Load a saved copy</label><input type="file" id="pimp" accept=".json,application/json" class="vh"><button class="btn danger" id="reset">Reset my progress</button></div>';
+  const sb=h; h=hs+(LSX._mem?sb:pfold('safe','Save or move your progress',sb.replace('<h2>Keep your progress safe</h2>',PH?'':'<h2>Keep your progress safe</h2>'))); }
   return h;
 }
 function streak(){ let n=0; for(let i=0;;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(S.meta.days[k])n++; else if(i>0)break; if(i>3650)break;} return n; }
