@@ -863,8 +863,9 @@ function vXray(){ if(!XR.items.length)return loadMsg('xray'); const x=XR.items[X
   if(!XR.shown)h+='<div class="act"><button class="btn main" data-xr="show">Show answer <small class="shortcut">Space</small></button></div>';
   else { const cs=x.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
     h+='<ul class="pts" tabindex="-1" data-af aria-label="Film findings">'+x.ans.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul><p class="lbl2">Cite</p><ul class="xcites">'+cs.map(c=>'<li>'+clink(c)+' <span class="soft">· '+esc(c.topic)+'</span></li>').join('')+'</ul>'; /* job 140: one study per line, no ragged wrap on phones */
-    h+='<div class="act"><button aria-pressed="'+(xm[x.id]===1)+'" class="btn'+(xm[x.id]===1?' main':'')+'" data-xr="got">I got it</button><button aria-pressed="'+(xm[x.id]===0)+'" class="btn'+(xm[x.id]===0?' main':'')+'" data-xr="miss">I missed parts</button></div>'; }
-  h+='<div class="act"><button class="btn" data-xr="prev"'+(XR.i?'':' disabled')+'>Previous</button><button class="btn" data-xr="next"'+(XR.i<XR.items.length-1?'':' disabled')+'>Next film</button></div></section></div></article>';
+    h+='<div class="act"><button aria-pressed="'+(xm[x.id]===1)+'" class="btn'+(xm[x.id]===1?' main':'')+'" data-xr="got">I got it</button><button aria-pressed="'+(xm[x.id]===0)+'" class="btn'+(xm[x.id]===0?' main':'')+'" data-xr="miss">I missed parts</button></div>'+(xm[x.id]===0&&cs.length?'<div class="deckbar"><span>Lock in what this film tests.</span><button class="btn main" data-xr="deck">'+(cs.length===1?'Drill this study':'Drill its '+cs.length+' studies')+'</button></div>':''); } /* job 403 */
+  const nxm=XR.items.findIndex((f,i)=>i!==XR.i&&xm[f.id]===0&&(i>XR.i||!XR.items.slice(XR.i+1).some(g=>xm[g.id]===0))); /* job 403: the next missed film, wrapping round */
+  h+='<div class="act"><button class="btn" data-xr="prev"'+(XR.i?'':' disabled')+'>Previous</button><button class="btn" data-xr="next"'+(XR.i<XR.items.length-1?'':' disabled')+'>Next film</button>'+(nxm>=0?'<button class="btn" data-xr="redo">Next missed film <small>'+XR.items.filter(f=>xm[f.id]===0).length+'</small></button>':'')+'</div></section></div></article>';
   const count=XR.items.filter(f=>xm[f.id]===1).length;
   const missed=XR.items.filter(f=>xm[f.id]===0).length;
   h+='<details class="filmIndex"><summary>All films · '+count+' correct · '+missed+' missed</summary><div class="filmChoices">'+XR.items.map((f,i)=>{
@@ -880,10 +881,12 @@ $('view').addEventListener('click',e=>{
 });
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-xr]'); if(!t)return; const v=t.dataset.xr;
   if(v==='show')XR.shown=true; else if(v==='next'){XR.i++;XR.shown=false;window.scrollTo(0,0);} else if(v==='prev'){XR.i--;XR.shown=false;window.scrollTo(0,0);}
+  else if(v==='redo'){ const xm=S.meta.xray||{}; let j=XR.items.findIndex((f,i)=>i>XR.i&&xm[f.id]===0); if(j<0)j=XR.items.findIndex((f,i)=>i!==XR.i&&xm[f.id]===0); if(j<0)return; XR.i=j; XR.shown=false; window.scrollTo(0,0); }
+  else if(v==='deck'){ const x=XR.items[XR.i]; goDeck('Film: '+x.title,(x.cites||[]).filter(id=>S.data.some(c=>c.id===id))); return; }
   else if(v==='got'||v==='miss'){ const m=Object.assign({},S.meta.xray); m[XR.items[XR.i].id]=v==='got'?1:0; S.meta.xray=m; put('meta',S.meta); }
   render();
   /* job 222: a new film starts at its title, and screen readers hear what changed */
-  if(v==='next'||v==='prev'){ const h=document.querySelector('#view .radiology section h2'); if(h){h.tabIndex=-1; h.focus({preventScroll:true});} announce('Film '+(XR.i+1)+' of '+XR.items.length+': '+XR.items[XR.i].title+'.'); }
+  if(v==='next'||v==='prev'||v==='redo'){ const h=document.querySelector('#view .radiology section h2'); if(h){h.tabIndex=-1; h.focus({preventScroll:true});} announce('Film '+(XR.i+1)+' of '+XR.items.length+': '+XR.items[XR.i].title+'.'); }
   else if(v==='got'||v==='miss')announce(v==='got'?'Marked as got it.':'Marked as missed parts.'); });
 const LZ={on:false};
 document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('[data-cz]');if(!f)return;const z=f.classList.toggle('zoom');f.setAttribute('aria-pressed',z);f.setAttribute('aria-label',(z?'Shrink':'Enlarge')+' the film');const n=f.parentNode.querySelector('.note');if(n)n.textContent='Schematic drawing of the periapical film, not a real radiograph. Tap it to '+(z?'shrink':'enlarge')+'.';});
