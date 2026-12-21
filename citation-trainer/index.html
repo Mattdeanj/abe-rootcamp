@@ -1834,7 +1834,7 @@ const SBODY={lesson:[l=>l.title,l=>l.lead+' '+l.points.join(' ')+' '+(l.table?l.
 function sCount(t,q){ const f=salias(fold(t)); let n=0; q.map(sforms).forEach(v=>v.forEach(w=>{ let k=wpos(f,w); while(k>=0){ n++; k=wpos(f,w,k+w.length); } })); return n; }
 function sRank(A,q,kind){ const hit=sHit(q), [T,B]=SBODY[kind]; return A.map((x,i)=>({x,i})).filter(o=>hit(T(o.x)+' '+B(o.x))).map(o=>(o.t=hit(T(o.x))?1:0,o.n=sCount(T(o.x)+' '+B(o.x),q),o.s=q.map(sforms).some(v=>v.some(w=>salias(fold(T(o.x))).indexOf(w)===0))?1:0,o)).sort((a,b)=>b.t-a.t||b.s-a.s||b.n-a.n||a.i-b.i); } /* job 325: a title that starts with the query comes first ('pain': Pain, anesthesia and antibiotics) */
 function searchHits(q){ const hit=sHit(q), cs=citeRank(S.data,q);
-  return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+' · '+snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q)]),
+  return { cite:cs.map(c=>['cite',c.id,study(c).replace(esc(c.authors),hl(c.authors,q)),hl(c.topic,q)+(numParts(c).length?' <span class="sfig">figures</span>':'')+' · '+numB(snip(c.finding+(hit(c.finding)?'':' When to cite: '+c.cite_when),q))]), /* job 395: figures bold and marked */
     lesson:sRank(S.lessons,q,'lesson').map(o=>o.x).map(l=>['lesson',l.id,hl(l.title,q),esc(secName(l.section))+' · '+l.minutes+' min · '+snip(l.lead,q,90)]),
     mock:sRank(XS.cases,q,'mock').map(o=>({K:o.x,i:o.i})).map(o=>['mock',o.K.id,hl(o.K.title,q),'Case '+(o.i+1)+' · '+hl(o.K.teeth,q)+' · '+snip(o.K.patient+'. '+o.K.cc+' '+o.K.history+' '+o.K.exam+' '+o.K.images,q,90)]),
     drill:sRank(S.cases,q,'drill').map(o=>({k:o.x,i:o.i})).map(o=>['drill',o.i,hl(o.k.title,q),snip(o.k.stem,q)]),
