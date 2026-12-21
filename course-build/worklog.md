@@ -424,7 +424,7 @@ Scheduled run hourly at :41 (Matt asked for every 30 min; the minimum allowed is
 401. [x] Section sprint results: each question's model answer and citations show figures bold, plus "Drill these citations" for the ones scored under 2; check 390.
 402. [x] Home "Your weakest section" coach: add the section's Numbers only accuracy (from figures by section) next to cards and mock scores when there is data, linking to a Numbers only round.
 403. [x] Radiograph drill: after "I missed parts", offer the film's cited studies as a short flashcard deck, and remember missed films for a "Redo missed films" button; check 390.
-404. [ ] Guide doc refresh: add the features since Dec 20 (figures drills from lessons, summaries, cases and Progress; missed figures; starred one-tap; Listen resume; examiner keys; Next missed film; Next best step) to "How to use ABE Rootcamp", in the existing rows.
+404. [x] Guide doc refresh: add the features since Dec 20 (figures drills from lessons, summaries, cases and Progress; missed figures; starred one-tap; Listen resume; examiner keys; Next missed film; Next best step) to "How to use ABE Rootcamp", in the existing rows.
 405. [ ] Listen Numbers only: audit how figures are spoken (%, mm, ranges like 12-48 months, RR 2.02, ×) on 30 studies and fix spoken() so the voice reads them naturally.
 406. [ ] Case drill on a phone: with 10-12 options the Check button falls off screen; keep a compact sticky "Check my answer" bar at the bottom at 390 until answered; check light and dark.
 407. [ ] Progress on a phone: audit the page order and length at 390; fold the less-used panels (heat map, saved copy) so the section table and next steps come first.
