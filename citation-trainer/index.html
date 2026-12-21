@@ -291,8 +291,10 @@ input[type=date]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 <!-- visual-upgrade: optional presentation layer -->
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="journal.css" media="screen">
-<link rel="icon" href="img/brand/favicon.svg">
-<link rel="apple-touch-icon" href="img/brand/icon-192.png">
+<meta name="theme-color" content="#fcf8f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191715" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/brand/journal-icon.png">
+<link rel="apple-touch-icon" href="img/brand/journal-icon.png">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -474,8 +476,6 @@ function kinNote(c){ const K=authorKin(c); if(!K.length)return ''; return '<p cl
 function contBar(){ // one-tap way back into unfinished work
   const J=k=>{ try{return JSON.parse(LSX.getItem(LS+k)||'null');}catch(e){return null;} };
   const bar=(t,href,b,soft)=>'<div class="deckbar cont'+(soft?' quiet':'')+'"><span>'+t+'</span><a class="btn'+(soft?' sm':' main')+'" href="#'+href+'">'+b+'</a></div>'; /* job 126: unfinished work stands out; the last lesson is a quiet link */
-  const d=J('-day'); if(d&&!d.done&&d.cids)return bar('<b>Exam day in progress:</b> session '+(d.i+1)+' of 3.','exam','Resume exam day');
-  const e=J('-exam'); if(e&&!e.done&&e.items){ const K=(XS.cases||[]).find(k=>k.id===e.cid); return bar('<b>Unfinished mock case'+(K?':</b> '+esc(K.title):'.</b>')+' · question '+(Math.min(e.items.length,(e.ans||[]).filter(Boolean).length+1))+' of '+e.items.length+'.','exam','Resume the case'); }
   const r=J('-sprint'); if(r&&!r.done&&r.items)return bar('<b>Section sprint in progress:</b> question '+Math.min(r.items.length,(r.i||0)+1)+' of '+r.items.length+(r.secs&&r.secs.length?' · sections '+r.secs.join(' and '):'')+'.','sprint','Resume the sprint'); /* job 271 */
   const l=J('-last'); if(l&&l.h&&Date.now()-l.at<7*DAY)return bar('<b>Last lesson you opened:</b> '+esc(l.t)+'.',l.h,'Go back to it',true);
   return ''; }
@@ -505,12 +505,16 @@ function journalHome(next,due,fresh){
   else if(XS.ex?.done)next=exCase()||next;
   const action=XS.day?.done&&XS.day.view==null?'View exam report':inDay?'Resume exam day':current?'Resume case':XS.ex?.done?'View report':'View case';
   const section=current&&saved?.cid===current.id?saved.items?.[saved.qi]?.sec:null;
+  const resume=current&&!XS.ex?(inDay?'dayresume':'resume'):'';
+  let link='';
+  if(resume)link='data-jresume="'+resume+'"';
+  else if(next&&!current&&!inDay&&!XS.ex&&!XS.day?.done)link='data-suggested="'+esc(next.id)+'"';
   const missed=Object.values(S.meta.xray||{}).filter(v=>v===0).length;
   const feature=next?`<section class="jLead">
     <img width="430" height="783" alt="" src="img/brand/molar.webp">
     <div><p class="jLabel">Mock oral exam</p><h2>${esc(next.title)}</h2>
     <p class="jMeta">Case ${String(XS.cases.indexOf(next)+1).padStart(2,'0')} · ${section?"Section "+section+" of "+next.sections.length:next.sections.length+" sections"}</p>
-    <a class="jAction" href="#exam" ${current||inDay||XS.ex?"":'data-suggested="'+esc(next.id)+'"'}>${action} <span aria-hidden="true">→</span></a></div>
+    <a class="jAction" href="#exam" ${link}>${action} <span aria-hidden="true">→</span></a></div>
     </section>`:loadMsg('exam');
   return `<div class="jHome">${feature}<section class="jToday"><h2>Today</h2>
     ${journalRow('cards','Flashcards',due?due+' due':fresh?fresh+' new':'Caught up','01')}
@@ -541,12 +545,8 @@ function vHome0(){
     +'<a href="#cases"><span class="n">3</span><b>Try a case drill</b><em class="tm">5 min</em>'+okm(cd)+'<span class="s">5 min. Pick the citations that back up the answer.</span></a>'
     +'</div><button class="btn" id="introdone">Got it, hide this</button></section>'
     :'';
-  /* visual-upgrade: keep onboarding available after the daily plan */
-
   const intro=h;
-  h='';
-  // returning users see today's work first; the exam plan and the rest follow (job 84)
-  h+='<div class="hero">';
+  h='<div class="hero">';
   /* job 382: one next best step for a returning user, with the reason */
   if(back){ const nm=nMiss(), st=due.length?['#cards','Review '+due.length+' due card'+(due.length>1?'s':''),'Due cards fade fastest, so they come first.']
       :nm.length>=3?['#rapid','Drill '+nm.length+' figures you missed','Numbers only Rapid fire, just the studies whose figures you missed.','nmiss']
@@ -715,7 +715,7 @@ function viewer(entries,svg,answer=false,cid='',quiz=false){
   const controls=images.map(([k])=>'<button type="button" data-layer="'+k+'" aria-pressed="'+(pick===k)+'">'+k+'</button>').join('');
   const panes=images.map(([k,a])=>'<span data-pane="'+k+'"'+(k===pick?'':' hidden')+'>'+(a?art(a,'',hideAlt?qAlt:a.alt):svg)+'</span>').join('');
   return '<section class="reader" data-case-view="'+esc(cid)+'"><div class="xfilm"  role="button" tabindex="0" data-expand aria-haspopup="dialog" aria-label="Open full-screen viewer">'+panes+'</div>'+
-    '<div class="tools">'+(images.length>1?controls:'')+'<button data-expand aria-label="Zoom: open the film full screen">Zoom</button></div>'+
+    '<div class="tools" role="group" aria-label="Image controls">'+(images.length>1?controls:'')+'<button data-expand aria-label="Zoom: open the film full screen"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Zoom</button></div>'+
     '<div class="viewLabel">'+planeLabel(cid,pick)+'</div><div class="disclaimer">Illustration, not a real patient radiograph</div></section>';
 }
 function selectLayer(box,key){
@@ -888,7 +888,7 @@ document.addEventListener('keydown',e=>{
   }
 },true);
 function filmPicker(xm){
-  return '<label class="picker">Radiograph drill <select id="filmPick" aria-label="Choose a film">'+XR.items.map((f,i)=>
+  return '<label class="picker"><span>Radiograph drill</span><select id="filmPick" aria-label="Choose a film">'+XR.items.map((f,i)=>
     '<option value="'+i+'"'+(i===XR.i?' selected':'')+'>Film '+(i+1)+' / '+XR.items.length+' · '+esc(f.title)+(xm[f.id]===1?' ✓ Got it':xm[f.id]===0?' ↻ Missed':'')+'</option>').join('')+'</select></label>';
 }
 $('view').addEventListener('change',e=>{
@@ -1341,7 +1341,7 @@ const SAY_WORDS=[/* job 182 */[/\bRR\s*(?=\d)/g,'relative risk '],[/\bRCTs\b/g,'
 function spoken(t){ t=String(t||''); for(const [re,to] of SAY_WORDS)t=t.replace(re,to); return t.replace(/\s{2,}/g,' ').trim(); }
 function spokenTts(t){ return new Proxy(t,{get(o,k){ const v=o[k]; if(k==='speak')return (text,opt)=>o.speak(spoken(text),opt); return typeof v==='function'?v.bind(o):v; }}); }
 /* ---------- mock oral exam ---------- */
-const XS={thumbs:false,dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
+const XS={resumeRequested:null,thumbs:false,dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
 const SCORE=['Unsafe or not answered','Borderline','Competent','Excellent'];
 function citeLabel(id){const c=S.data.find(x=>x.id===id);return c?c.authors+' ('+c.year+')':id;}
 function exSave(){ const E=XS.ex; if(E){ try{LSX.setItem(LS+'-exam',JSON.stringify(E));}catch(e){} } daySave(); }
@@ -1384,9 +1384,9 @@ function exBuild(K,mode){ const q=[];
   return {cid:K.id,mode,qi:0,items:q,ans:[],start:Date.now(),done:false,caseOpen:true,draft:''}; }
 function exCase(){ return XS.cases.find(k=>k.id===XS.ex.cid); }
 function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
-function caseBlock(K,open){
+function caseBlock(K,open,reading=false){
   const row=(l,v)=>'<p><b>'+l+':</b> '+esc(v)+'</p>';
-  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'<span class="xcgl">'+esc(clip(K.cc.replace(/^[^"“]*["“]/,'').replace(/["”]\s*$/,''),90))+'<br><b>History:</b> '+esc(clip(K.history,90))+'</span></summary><div class="caseLayout"><div>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+row('Images',K.images)+'</div>'+caseFilm(K)+'</div></details>'; }
+  return '<details class="xcase"'+(open?' open':'')+' id="xcase"><summary>Case details: '+esc(K.patient)+', '+esc(K.teeth)+'<span class="xcgl">'+esc(clip(K.cc.replace(/^[^"“]*["“]/,'').replace(/["”]\s*$/,''),90))+'<br><b>History:</b> '+esc(clip(K.history,90))+'</span></summary><div class="caseLayout"><div>'+row('Chief complaint',K.cc)+row('Medical history',K.history)+row('Clinical exam',K.exam)+row('Tests',K.tests)+(reading?'<details class="jReport"><summary>Read image description</summary>'+row('Images',K.images)+'</details>':row('Images',K.images))+'</div>'+caseFilm(K)+'</div></details>'; }
 /* visual-upgrade: retain the original schematic in printable sheets and saved copies */
 function caseFilm(K){
   const f=XS.films&&XS.films[K.id],item=visuals.cases?.[K.id];
@@ -1398,8 +1398,11 @@ function originalFilm(f){ if(!f)return '';
   return '<div class="cfwrap"><div class="xfilm cfilm" data-cz="1" role="button" tabindex="0" aria-pressed="false" aria-label="Enlarge the film">'+f.svg.replace('role="img"','role="img" focusable="false"')+'</div><p class="note">Schematic drawing of the periapical film, not a real radiograph.<span class="noprint"> Tap it to enlarge.</span></p></div>'; }
 /* visual-upgrade: move from Today's recommendation to the corresponding case card */
 $('view').addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+  const resume=e.target.closest('[data-jresume]');
+  if(resume&&!XS.ex)XS.resumeRequested=resume.dataset.jresume;
   const a=e.target.closest('[data-suggested]');
-  if(a&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){XS.filter='all';XS.focus=a.dataset.suggested;}
+  if(a&&!XS.ex){XS.filter='all';XS.focus=a.dataset.suggested;}
 });
 function caseThumb(K){
   const a=visuals.cases?.[K.id]?.pa;
@@ -1439,10 +1442,10 @@ function vExam(){
   const K=exCase(); if(E.done)return exReport(E,K);
   const it=E.items[E.qi], A=E.ans[E.qi];
   const secs=[...new Set(E.items.map(x=>x.sec))];
-  let h='<div class="xbar"><div><b>'+esc(K.title)+'</b><span class="soft"> · '+(E.day?'Exam day, session '+E.day+' of 3':E.mode==='exam'?'Exam mode':'Practice mode')+'</span></div><div class="xdots" role="img" aria-label="Section '+it.sec+' of 10">'+secs.map(n=>'<i class="'+(n<it.sec?'done':n===it.sec?'on':'')+'"></i>').join('')+'</div><div>'+(E.day?'<span class="soft">Left </span><b id="xclock">'+mmss(30*60000-(Date.now()-E.start))+'</b>':'<span class="soft">Time </span><b id="xclock">'+mmss(Date.now()-E.start)+'</b><span class="soft"> / 30:00</span>')+' <button class="btn sm" data-x="quit">'+(E.day?'End session':'Stop')+'</button></div></div>';
+  let h='<div class="xbar jExamBar"><div><b>'+esc(K.title)+'</b><span class="soft"> · '+(E.day?'Exam day, session '+E.day+' of 3':E.mode==='exam'?'Exam mode':'Practice mode')+'</span></div><div class="xdots" role="img" aria-label="Section '+it.sec+' of 10">'+secs.map(n=>'<i class="'+(n<it.sec?'done':n===it.sec?'on':'')+'"></i>').join('')+'</div><div>'+(E.day?'<span class="soft">Left </span><b id="xclock">'+mmss(30*60000-(Date.now()-E.start))+'</b>':'<span class="soft">Time </span><b id="xclock">'+mmss(Date.now()-E.start)+'</b><span class="soft"> / 30:00</span>')+' <button class="btn sm" data-x="quit">'+(E.day?'End session':'Stop')+'</button></div></div>';
   if(E.day&&E.qi===0&&!A)h+='<p class="note" style="margin:0 0 10px"><b>Examiner:</b> '+esc(dayIntro(E,K))+'</p>';
   if(E.caseOpen&&!A)h+='<button class="btn sm phq" data-x="toq">Skip to the question ↓</button>';
-  h+=caseBlock(K,E.caseOpen);
+  h+=caseBlock(K,E.caseOpen,!A&&it.sec===1&&!!(XS.films?.[K.id]?.svg||visuals.cases?.[K.id]?.pa));
   h+='<div class="film" id="xq" style="min-height:0"><span class="tag">Section '+it.sec+' · '+esc(S.secs[it.sec])+'</span><p class="kind">'+(it.kind==='f'?'Examiner follow-up':it.kind==='p'?'Examiner probes further (not scored)':'Question '+it.n+' of '+it.of)+'</p><p class="prompt">'+esc(it.q)+'</p>'+(XS.tts?'<button class="btn sm ghost" data-x="speak" style="margin-top:14px">Read it aloud</button>':'')+'</div>';
   if(!A&&E.caseOpen)h+='<button class="btn sm toans" data-x="toans">Write your answer ↓</button>'; /* job 148: phones, case details open */
   if(!A){ h+='<p class="xmini" aria-hidden="true"><span class="xmq">'+esc(it.q)+'</span><span class="xmt">Section '+it.sec+' · '+(E.day?'left ':'')+'<b class="xclk">'+(E.day?mmss(30*60000-(Date.now()-E.start)):mmss(Date.now()-E.start))+'</b></span></p>'; /* job 211: phones, keyboard open: the clock and the question stay beside the box */
@@ -1562,19 +1565,41 @@ function exReport(E,K){
 function micNote(alt){ return '<p class="note">'+(XS.micBlocked?'The microphone is blocked for this page. Allow it in your browser\'s site settings and reload to answer by voice. ':'Voice answers work in Chrome or the Claude desktop app. ')+alt+'</p>'; }
 function micFail(err){ const blocked=err&&err.code==='not_granted'; if(blocked){XS.dict=null; XS.micBlocked=true;} XS.listening=false; render(); const b=$('xans')||$('rans'); if(b){b.focus(); b.setSelectionRange(b.value.length,b.value.length);} announce(blocked?'The microphone is blocked. You can type your answer.':'Voice input could not start. You can type your answer.'); }
 function stopMic(){ if(XS.dict&&XS.listening){ XS.dict.stop().catch(()=>{}); } }
+// Both the Home feature and the picker restore the same saved answer and clock.
+function resumeExam(isDay){
+  if(XS.ex)return;
+  let saved;
+  try{saved=JSON.parse(LSX.getItem(LS+(isDay?'-day':'-exam'))||'null');}catch{return;}
+  if(!saved||saved.done)return;
+  const active=isDay?saved.exs?.[saved.i]:saved;
+  const valid=exam=>exam&&Array.isArray(exam.ans)&&Array.isArray(exam.items)&&exam.items[exam.qi]&&XS.cases.some(k=>k.id===exam.cid);
+  if(isDay){
+    if(!Array.isArray(saved.exs)||!saved.cids?.[saved.i]||saved.exs.some(e=>e&&!valid(e)))return;
+    XS.day=saved;
+    if(!active){dayOpen();return;}
+  }else if(!valid(active))return;
+  XS.ex=active;
+  for(const exam of isDay?saved.exs:[active]){
+    if(!exam)continue;
+    XS.ex=exam;
+    exam.items.forEach((_,i)=>{
+      if(exam.ans[i]?.pending){exam.ans[i].pending=false;exGrade(i);}
+    });
+  }
+  XS.ex=active;
+}
 function exUpdateDraft(t){ const E=XS.ex; if(!E)return; E.draft=t; const b=$('xans'); if(b&&b.value!==t)b.value=t; exSave(); }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data-xm]'); if(!t)return;
   if(t.dataset.xm){XS.mode=t.dataset.xm;render();return;}
   const x=t.dataset.x, E=XS.ex;
   if(x==='revall'){ const ds=[...document.querySelectorAll('#view details.xcase')], open=!ds.every(d=>d.open); ds.forEach(d=>d.open=open); t.textContent=open?'Close every answer':'Open every answer'; return; }
   if(x==='start'){ const K=XS.cases.find(k=>k.id===t.dataset.cid); if(!K)return; XS.ex=exBuild(K,XS.mode==='exam'?'exam':'practice'); exSave(); render(); window.scrollTo(0,0); exShowBox(); exSay(); }
-  else if(x==='resume'){ try{XS.ex=JSON.parse(LSX.getItem(LS+'-exam')); XS.ex.items.forEach((it,i)=>{const A=XS.ex.ans[i]; if(A&&A.pending){A.pending=false; exGrade(i);}}); }catch(e){} render(); }
+  else if(x==='resume'||x==='dayresume'){resumeExam(x==='dayresume');render();}
   else if(x==='quit'){ stopMic(); if(E&&(E.day||E.ans.some(a=>a))){exFinish(); render(); window.scrollTo(0,0); exSay(); const h=document.querySelector('#view h2'); if(h){h.tabIndex=-1; h.focus({preventScroll:true});}} else {const cid=E&&!E.day&&E.cid; XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} if(cid)XS.focus=cid; render(); announce('Case stopped. Nothing was saved.');} }
   else if(x==='again'){ const cid=XS.ex&&!XS.ex.day&&XS.ex.cid; XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} if(cid){ XS.focus=cid; if(XS.filter!=='all'&&!document.querySelector('#view [data-cid]'))XS.filter='all'; } render(); if(!cid)window.scrollTo(0,0); } /* job 304: back to the list at the case you just did */
   else if(x==='toans'){ const b=$('xans'); if(b){ b.focus({preventScroll:true}); b.scrollIntoView({block:'center',behavior:'smooth'}); } }
   else if(x==='toq'){ const q=$('xq'); if(q)q.scrollIntoView({block:'start',behavior:'smooth'}); }
   else if(x==='daystart')dayStart();
-  else if(x==='dayresume'){ try{ XS.day=JSON.parse(LSX.getItem(LS+'-day')); const D=XS.day; XS.ex=D.exs[D.i]; if(!XS.ex){dayOpen();return;} D.exs.forEach(E=>E&&E.items.forEach((it,i)=>{const A=E.ans[i]; if(A&&A.pending){A.pending=false; const keep=XS.ex; XS.ex=E; exGrade(i); XS.ex=keep;}})); }catch(e){XS.day=null;} render(); }
   else if(x==='dayabandon'){ XS.day=null; XS.ex=null; try{LSX.removeItem(LS+'-day');LSX.removeItem(LS+'-exam');}catch(e){} render(); }
   else if(x==='daynext'){ const D=XS.day; if(D.i<2){D.i++; dayOpen();} else { D.done=true; D.end=Date.now(); D.view=null; XS.ex=null; try{LSX.removeItem(LS+'-exam')}catch(e){} dayStore(); daySave(); render(); window.scrollTo(0,0);} }
   else if(x==='dayweak'){ goDeck('Exam day: weakest sections',t.dataset.ids.split(','),'cards'); }
@@ -1605,7 +1630,25 @@ $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-x],[data
     if(XS.listening){ d.stop().catch(()=>{}); return; }
     d.start().catch(micFail); }
 });
-let draftT=0; $('view').addEventListener('input',e=>{ if(e.target.id==='xans'&&XS.ex){ XS.ex.draft=e.target.value; clearTimeout(draftT); draftT=setTimeout(exSave,600); } }); /* job 148: a half-typed answer survives a reload */
+// Flush a pending draft when iOS suspends the page or the user switches tabs.
+let draftT=0;
+function flushExamDraft(){
+  if(!draftT)return;
+  clearTimeout(draftT);
+  draftT=0;
+  if(XS.ex&&!XS.ex.done)exSave();
+}
+$('view').addEventListener('input',e=>{
+  if(e.target.id!=='xans'||!XS.ex)return;
+  XS.ex.draft=e.target.value;
+  clearTimeout(draftT);
+  draftT=setTimeout(flushExamDraft,600);
+});
+window.addEventListener('pagehide',flushExamDraft);
+window.addEventListener('hashchange',flushExamDraft);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden')flushExamDraft();
+});
 addEventListener('pagehide',()=>{ if(XS.ex&&!XS.ex.done){ const b=$('xans'); if(b)XS.ex.draft=b.value; exSave(); } });
 $('view').addEventListener('change',e=>{ if(e.target.id==='xvoice')XS.voice=e.target.checked; });
 $('view').addEventListener('toggle',e=>{ if(e.target.id==='xcase'&&XS.ex)XS.ex.caseOpen=e.target.open; },true);
@@ -2239,8 +2282,14 @@ document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(e.targe
 document.querySelector('a.skip')?.addEventListener('click',e=>{ e.preventDefault(); const v=$('view'), t=v.querySelector('h1,h2,h3')||v; if(!t.hasAttribute('tabindex'))t.tabIndex=-1; t.focus(); });
 let ROUTED=false; window.addEventListener('hashchange',()=>{ROUTED=true;},true); /* on first load leave focus alone, so Tab starts at the skip link */
 const route=()=>{ let h=location.hash.slice(1),sub=null; if(h.startsWith('lesson-')){sub=h.slice(7);h='lessons';} else if(h==='xray'){h='lessons';sub='xray';} else if(h.includes('/')){[h,sub]=h.split('/');}
+  document.body.classList.remove('typing');
   const prev=S.tab+'/'+S.lesson; S.tab=['home','study','lessons','exam','cards','quiz','cases','browse','progress','rapid','sheets','listen','pics','sprint','casesheet'].includes(h)?h:'home'; S.lesson=S.tab==='lessons'?(sub||null):S.lesson;
-  if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg(); render(); if(prev!==S.tab+'/'+S.lesson){ window.scrollTo(0,0);
+  const restore=XS.resumeRequested;
+  XS.resumeRequested=null;
+  if(S.tab!=='listen'&&LN.run)lnStop(); if(S.tab!=='cards')S.undo=null; closeDlg();
+  if(S.tab==='exam'&&restore)resumeExam(restore==='dayresume');
+  render();
+  if(prev!==S.tab+'/'+S.lesson){ window.scrollTo(0,0);
     /* job 306: a link that changes the screen left focus on the page; start screen readers and keyboards at the new screen's heading */
     if(ROUTED)setTimeout(()=>{ const a=document.activeElement; if(a&&a!==document.body&&a.isConnected)return; const hd=document.querySelector('#view h1, #view h2, #view h3'); if(hd){ if(!hd.hasAttribute('tabindex'))hd.tabIndex=-1; hd.focus({preventScroll:true}); } },0); } };
 window.addEventListener('hashchange',route);

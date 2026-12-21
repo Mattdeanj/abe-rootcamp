@@ -224,6 +224,15 @@ const MOCK = () => {
     await p.click('[data-ln="drillmiss"]'); await p.waitForTimeout(300); check(/Missed in Listen/.test(await p.locator('#view').innerText()), name + ' listen missed deck did not open');
     // mock exam: answer one question, see grading and the model answer
     await p.goto(base + '#exam'); await p.waitForTimeout(300); await p.click('[data-x="start"]');
+    // A quick switch to Home followed by a reload must keep the draft and original case.
+    await p.fill('#xans', 'Journal resume check');
+    await p.goto(base + '#home');
+    await p.waitForSelector('.jAction');
+    await p.reload();
+    await p.click('.jAction[data-jresume="resume"]');
+    await p.waitForSelector('#xans');
+    check(await p.inputValue('#xans') === 'Journal resume check', name + ' case draft lost after Home and reload');
+    check(await p.locator('#xcase .jReport:not([open])').count() === 1, name + ' image description exposed before interpretation');
     await p.fill('#xans', 'Deep distal caries near the pulp horn, widened PDL, no lesion (Bender and Seltzer 1961).'); await p.click('[data-x="submit"]'); await p.waitForTimeout(300);
     if (mock) check(/2 of 3/.test(await p.locator('.xgrade').innerText()), name + ' Claude grade not shown');
     else { await p.click('.xgrade input[data-kp] >> nth=0'); await p.click('[data-x="selfdone"]'); check(/You missed/.test(await p.locator('.xgrade').innerText()), name + ' self-grade lost the missed points'); }

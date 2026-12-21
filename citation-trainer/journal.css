@@ -240,3 +240,64 @@ header .icon,.hbtns .icon{border:0;background:none;color:var(--ink)}
 #view .opts button{border-radius:4px}
 #view .btn:disabled{cursor:not-allowed;opacity:.62}
 @media(max-width:360px){#view .jSession{font-size:14px;gap:6px}}
+
+/* Films and oral examination */
+#view .radiology .picker{border-bottom:1px solid var(--ink);padding-bottom:12px;gap:8px;margin:0 0 15px}
+#view .radiology .picker span{font:italic 600 clamp(26px,3.8vw,38px)/1.1 var(--serif);letter-spacing:-.025em}
+#filmPick{font-size:16px;min-height:44px;background:var(--bg);border-color:var(--line);color:var(--ink)}
+#view .readGrid h2{font:600 clamp(24px,3vw,32px)/1.13 var(--serif);letter-spacing:-.025em}
+#view .readGrid .lead{font:500 19px/1.42 var(--serif)}
+#view .readGrid .act{gap:8px}
+#view .readGrid .act button{flex:auto;min-width:0}
+#view .reader,#scope,#scope .reader,#scope .tools{background:#181715;color:#fff9ee}
+#scope .turnFigure{background:#302d2a;color:white;border-color:#9e9486;border-radius:3px}
+#scope .scopebar .scale,.jExamBar #xclock,.xclk{font-variant-numeric:tabular-nums}
+#scope input[type=range]{accent-color:#f6d4b4}
+#scope .scopebar label{color:#fff9ef}
+#scope .scopebar button[aria-pressed=true],.reader .tools button[aria-pressed=true]{color:#251c18;background:#fff6e9;text-decoration:none;font-weight:700;border-color:#fff6e9}
+.reader .tools button{font-size:14px;line-height:1.2;flex:1 1 auto}
+.reader .tools button[data-expand]{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.reader .tools button[data-expand] svg{width:17px;height:17px;flex:none}
+.reader .viewLabel:empty{display:none}
+.reader .viewLabel,.reader .disclaimer{color:#ece2d8}
+.reader .disclaimer{padding:3px 0 5px;line-height:1.3;font-size:13px}
+#view .filmIndex>summary{font:600 19px/1.3 var(--serif);padding-block:14px}
+#view .filmChoices button{border-radius:2px}
+#view .filmChoices button b{font:600 17px/1.25 var(--serif)}
+#view .filmChoices button[aria-current=true]{border-color:var(--gp);background:var(--gp-soft)}
+#view .jExamBar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;max-width:none;padding:8px 0 12px;margin-bottom:8px}
+.jExamBar>div:first-child{grid-column:1;overflow-wrap:anywhere}
+.jExamBar>div:last-child{grid-column:2;grid-row:1/3;white-space:nowrap}
+.jExamBar #xclock{font:600 23px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--gp)}
+.jExamBar .xdots{width:min(100%,360px);display:flex;grid-column:1}
+.jExamBar .xdots i{flex:1;min-width:0;border-radius:1px}
+.jExamBar .xdots .done{background:var(--okt)}
+#view #xcase{border:0;border-block:1px solid var(--line);border-radius:0;padding-inline:0;background:transparent}
+#view #xcase>summary{padding:12px 0;color:var(--gp)}
+#view #xcase .caseLayout p{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+#view #xcase .caseLayout p b{display:block;color:var(--gp);font:600 17px/1.35 var(--serif);margin-bottom:3px}
+#view #xcase .jReport summary{padding:12px 0;color:var(--gp);text-decoration:underline;text-underline-offset:4px}
+#view #xq .tag{margin:0 0 4px}
+#view #xq .kind{margin:0 0 9px}
+#view #xans,#view #spans{font-size:17px;line-height:1.48;background:var(--bg);color:var(--ink);border:1px solid var(--soft);padding:14px;border-radius:3px}
+#view :is(.xgrade,.xyours,.model,.xnext,.sprev,.xrevsec,.xrevbar){border-radius:3px}
+#view .xgrade .model{padding:14px;background:var(--panel);font:500 18px/1.5 var(--serif)}
+#view .xgrade .model b{color:var(--gp)}
+@media(max-width:740px){
+ #view .radiology .picker{gap:10px}
+ #view .radiology #filmPick{width:100%}
+ #view .jExamBar{grid-template-columns:1fr;gap:8px;padding-top:12px}
+ .jExamBar>div:last-child{grid-row:2;grid-column:1;display:flex;align-items:center;gap:6px}
+ .jExamBar [data-x=quit]{margin-left:auto}
+ .jExamBar .xdots{grid-row:3;width:100%}
+ #view #xcase[open]+#xq{margin:0;padding:12px 0 18px;border-bottom:none}
+ #view .caseLayout .caseReader{padding-bottom:10px}
+ .caseReader .xfilm :is(img,svg){height:clamp(185px,31dvh,320px)}
+ #view #xcase .caseLayout p{font-size:16px}
+ #view #xans{min-height:125px}
+}
+@media(max-width:370px){
+ .reader .tools button{padding:4px 6px;font-size:13px}
+ #view .act.stk:has([data-x=submit]){flex-wrap:wrap}
+ #view .act.stk [data-x=submit]{flex-basis:90px}
+}
