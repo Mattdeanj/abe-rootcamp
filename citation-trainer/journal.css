@@ -1,0 +1,135 @@
+/* ABE Rootcamp — journal edition. Screen only; keep printed review sheets independent. */
+:root{
+ --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+ --bg:light-dark(#fcf8f0,#191715);--ink:light-dark(#201a17,#faf2e5);
+ --soft:light-dark(#625951,#c7bcb1);--line:light-dark(#c4b8a8,#615750);
+ --panel:light-dark(#f3ede2,#28241f);--gp:light-dark(#801721,#ffafa9);
+ --gpb:#78151b;--gp-soft:light-dark(#f6e6df,#442927);
+ --film:#29211e;--film2:#392c26;--bone:#fff8ee;
+ --ok:#285649;--okt:light-dark(#205547,#a8dec9);--ok-soft:light-dark(#e3eee5,#1e342f);
+ --bad:light-dark(#9d1634,#ff9da9);--dock:0px;
+ scroll-padding-block:12px calc(var(--dock) + 16px)
+}
+body{font-family:"Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:1120px;padding:24px clamp(18px,4vw,48px) calc(40px + var(--dock))}
+header{padding:0 0 14px;border-bottom:1px solid var(--ink)}
+header h1 a{font:700 clamp(30px,4vw,46px)/1.08 var(--serif);letter-spacing:-.055em;color:var(--ink)}
+header .icon,.hbtns .icon{border:0;background:none;color:var(--ink)}
+.hbtns .icon svg{width:24px;height:24px}
+#sub{display:none}
+#tabs{margin:0 0 22px;gap:22px}
+#tabs a{font:500 18px/1.1 var(--serif);color:var(--ink);padding:13px 4px}
+#tabs a.on{border-color:var(--gp)}
+#tabs .glyph{width:21px;height:21px}
+#subnav:not(:empty){margin:0 0 12px;padding:0;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+#subnav a{border:0;padding:0;color:var(--gp);font-size:17px}
+#subnav span{font:600 20px var(--serif);border-left:1px solid var(--line);padding-left:14px}
+.jHome{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;align-items:center;padding:20px 0 34px;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.jLead{display:grid;grid-template-columns:42% 1fr;gap:6%;align-items:center}
+.jLead img,.jHead img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+:root[data-theme=dark] :is(.jLead,.jHead) img{filter:invert(1) sepia(.3);mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]) :is(.jLead,.jHead) img{filter:invert(1) sepia(.3);mix-blend-mode:screen}
+}
+.jLabel,.jStudy .jLabel{margin:0;color:var(--gp);font:700 14px/1.3 var(--serif);letter-spacing:.13em;text-transform:uppercase}
+.jLead .jLabel{padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.07em}
+.jLead h2{font:600 clamp(29px,3.25vw,42px)/1.06 var(--serif);letter-spacing:-.04em;margin:14px 0;text-wrap:pretty;overflow-wrap:anywhere}
+.jMeta{font:italic 500 17px/1.3 var(--serif);margin:0 0 20px}
+.jAction{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;color:white;background:var(--gpb);padding:10px 18px;text-decoration:none;min-height:48px;font:500 19px/1.2 var(--serif)}
+.jAction:hover{background:#541016}
+.jAction span{font:24px/1 system-ui}
+.jToday h2,.jHead h2,.jTitle{font:italic 600 44px/1.1 var(--serif);letter-spacing:-.04em;margin:0 0 14px}
+.jRow{display:flex;align-items:center;gap:12px;padding:10px 2px;min-height:52px;text-decoration:none;color:var(--ink);font:500 21px/1.22 var(--serif);letter-spacing:-.02em}
+.jRow+.jRow{border-top:1px solid var(--line)}
+.jRow:hover,.jRow:focus-visible{color:var(--gp);background:var(--panel)}
+.jRow svg,.jRow small{flex:none}
+.jRow small{font-size:16px;color:var(--gp);border-right:1px solid var(--line);padding:3px 14px 3px 0}
+.jRow em{font-size:17px;white-space:nowrap;margin-left:auto}
+.jToday .jRow{min-height:65px}
+.jStudy{max-width:800px;margin:auto}
+.jHead{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px}
+.jHead img{width:min(43%,240px)}
+.jHead h2{font-size:clamp(46px,8vw,68px);margin:0}
+.jStudy section{padding:18px 0 8px;border-top:1px solid var(--ink)}
+.jStudy h3.jLabel{margin-bottom:4px}
+.journalPlan{border-block:1px solid var(--line);margin:24px auto}
+.journalPlan>summary{cursor:pointer;padding:16px 0;color:var(--gp);font:600 21px var(--serif)}
+.journalPlan>summary::marker{font-size:14px}
+#view :is(.lcard,.xopt,.starthere,.part,.todo,.deckbar,.xcase,.starbar,.howto,.empty,.qwhy,.reader,.casePreview,.thumb,.meter,.btn,.btn.sm),.btn,dialog,.seg,select,input,textarea{border-radius:4px;box-shadow:none}
+#view :is(.lcard,.xopt,.todo,.part,.starthere){background:var(--bg);border-color:var(--line)}
+#view :is(.lcard,.todo,.part):hover{background:var(--panel);border-color:var(--gp)}
+#view h3,.nums>summary{font-family:var(--serif)}
+#view .btn.main,.btn.main{background:var(--gpb);color:#fff;border-color:var(--gpb)}
+#view .btn.main:hover{background:#551016}
+#view .film{box-shadow:none;border-radius:3px}
+#view .film::before{display:none}
+#view .film .tag{position:static;display:block;margin-bottom:12px;font-size:14px}
+#view .film{padding:22px}
+#view .film .kind{color:#ffbdb1}
+#view .film .prompt{font-family:var(--serif);font-weight:500}
+#view .cgrid .film,#view #xq{background:none;color:var(--ink);padding:18px 0 26px;border-block:1px solid var(--line);min-height:0;border-radius:0}
+#view :is(.cgrid .film,#xq) :is(.tag,.lbl,.ref){color:var(--soft)}
+#view :is(.cgrid .film,#xq) .kind{color:var(--gp);font:600 16px/1.35 var(--serif);margin-bottom:14px}
+#view :is(.cgrid .film,#xq) .prompt{font:500 clamp(25px,3vw,34px)/1.18 var(--serif);letter-spacing:-.024em}
+#view :is(.cgrid .film,#xq) .prompt.long{font-size:clamp(20px,2.6vw,25px);line-height:1.35}
+.cgrid .ans{border-color:var(--line)}
+.cgrid .ans:before{content:"Answer";display:block;color:var(--gp);font:700 13px var(--serif);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
+.cgrid .ans h3{color:var(--gp);font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin-bottom:12px}
+.cgrid .ans .ref{font:italic 500 16px/1.4 var(--serif)}
+.cgrid .ans .lbl{font-size:16px}
+#view .reader,.casePreview,#scope .tools{background:#191817}
+.tools button,.scopebar button{background:#322e2c;border-radius:3px;border-color:#978b80}
+#view .tools [aria-pressed=true],.scopebar [aria-pressed=true]{background:var(--gpb);color:white}
+@media(max-width:880px){
+ .jHome{display:block;padding:0 0 12px}
+ .jLead{border-bottom:1px solid var(--ink);padding:22px 0}
+ .jLead img{max-width:190px;justify-self:center}
+ .jToday h2{margin:18px 0 8px;font-size:37px}
+ .jLead h2{font-size:clamp(26px,7.4vw,38px)}
+}
+@media(max-width:700px){
+ :root{--dock:calc(64px + env(safe-area-inset-bottom))}
+ .wrap{padding-top:12px}
+ header{display:grid;grid-template-columns:1fr auto;gap:0;align-items:center;padding:0 0 9px}
+ header .hright{display:contents}
+ header .hbtns{position:static;gap:0;margin-right:-9px}
+ header h1 a{font-size:clamp(25px,8vw,35px);white-space:nowrap}
+ body[data-route] header .today{display:none}
+ #tabs{position:fixed;z-index:9;inset:auto 0 0;margin:0;gap:0;background:var(--bg);border:0;border-top:1px solid var(--ink);padding:0 12px env(safe-area-inset-bottom);height:var(--dock)}
+ #tabs a{flex:1;flex-direction:column;gap:4px;padding:6px 0;border:none;margin:0;font:500 14px/1.1 var(--serif)}
+ #tabs .glyph{width:23px;height:23px}
+ #tabs a.on{font-weight:700}
+ body.typing #tabs{display:none}
+ body.typing{--dock:0px}
+ #view .act.stk,#view .cshbar{bottom:var(--dock);padding-bottom:8px}
+ .toast{bottom:calc(var(--dock) + 12px)}
+ #subnav:not(:empty){margin:2px 0 12px}
+ .jLead{gap:5%;grid-template-columns:43% 1fr}
+ .jLead .jLabel{font-size:clamp(11px,3.2vw,14px)}
+ .jLead .jMeta{font-size:clamp(14px,4vw,17px);margin:0 0 14px}
+ .jAction{width:100%;font-size:18px;min-height:46px;padding:10px 14px}
+ .jRow{gap:9px;min-height:46px;font-size:clamp(18px,5.3vw,21px)}
+ .jRow small{padding-right:10px}
+ .jRow em{font-size:clamp(14px,4.2vw,17px)}
+ .jToday .jRow{min-height:57px}
+ .jHead{padding:16px 0}
+ .jStudy section{padding:13px 0 6px}
+ .jTitle{font-size:34px;margin-top:18px}
+ #view .cgrid .film{padding-top:12px}
+}
+@media(max-width:355px){
+ .wrap{padding-inline:12px}
+ .jRow{gap:6px;font-size:17px}
+ .jLead h2{font-size:24px}
+ .jAction{font-size:16px;padding-inline:10px}
+}
+#view .todo.first{color:var(--ink)}
+#view .todo.first span{color:var(--soft)}
+#view .todo.first .k{color:var(--gp)}
+.jStats{font-size:14px;color:var(--soft);max-width:74ch;margin:18px 0}
+#view .jAction{color:white}
+#view .jRow{color:var(--ink)}
+#view .jRow:hover{color:var(--gp)}
+
+.cgrid .ans .lookalike{color:var(--soft)}
+.cgrid .ans .lookalike b{color:var(--ink)}
