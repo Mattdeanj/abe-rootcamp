@@ -1005,11 +1005,11 @@ function vCases(){
   h+='<div class="chk">';
   opts.forEach(c=>{ const on=sel.includes(c.id), ok=K.ans.includes(c.id); let cl='';
     if(done)cl=on&&ok?'right':on&&!ok?'wrong':ok?'miss':'';
-    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span>'+(done?clink(c):'<b>'+study(c)+'</b>')+' · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&(ok||on)?'<small>'+esc(c.finding)+'</small>':'')+'</span></label>'; });
+    h+='<label class="'+cl+'"><input type="checkbox" data-cid="'+esc(c.id)+'"'+(on?' checked':'')+(done?' disabled':'')+'><span>'+(done?clink(c):'<b>'+study(c)+'</b>')+' · '+esc(c.topic)+(done?'<em class="cv">'+(on&&ok?'Right':ok?'Missed: this one applies':on?'Not for this case':'')+'</em>':'')+(done&&(ok||on)?'<small>'+numB(esc(c.finding))+'</small>':'')+'</span></label>'; });
   h+='</div>';
   if(!done)h+='<div class="act stk"><button class="btn main" id="csub">Check my answer</button><button class="btn" id="cskip">Skip case</button></div>';
   else{ const right=sel.filter(id=>K.ans.includes(id)).length, wrong=sel.length-right;
-    h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+lk(K.why,K.ans.concat(K.alt||[]))+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
+    h+='<h2 class="score" id="cwhyh" tabindex="-1">How to use them in your answer</h2><div class="why"><p>'+numB(lk(K.why,K.ans.concat(K.alt||[])))+'</p>'+(K.alt&&K.alt.length?'<p class="note" style="margin:8px 0 0">Also fair to quote here: '+K.alt.map(id=>{ const c=S.data.find(z=>z.id===id); return c?clink(c):''; }).filter(Boolean).join('; ')+'.</p>':'')+'</div>'
      +'<div class="act stk"><button class="btn main" id="cnext">Next case <small class="kbd">Enter</small></button><button class="btn" id="cagain">Try again</button></div>'; }
   return h; }
 let RE_SAID='';
