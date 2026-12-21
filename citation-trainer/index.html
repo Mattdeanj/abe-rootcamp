@@ -502,7 +502,8 @@ function journalHome(next,due,fresh){
   const active=inDay?day.cids[day.i]:saved&&!saved.done?saved.cid:null;
   const current=XS.cases.find(c=>c.id===active);
   if(current)next=current;
-  const action=inDay?'Resume exam day':current?'Resume case':XS.ex?.done?'View report':'View case';
+  else if(XS.ex?.done)next=exCase()||next;
+  const action=XS.day?.done&&XS.day.view==null?'View exam report':inDay?'Resume exam day':current?'Resume case':XS.ex?.done?'View report':'View case';
   const section=current&&saved?.cid===current.id?saved.items?.[saved.qi]?.sec:null;
   const missed=Object.values(S.meta.xray||{}).filter(v=>v===0).length;
   const feature=next?`<section class="jLead">
@@ -541,7 +542,7 @@ function vHome0(){
     +'</div><button class="btn" id="introdone">Got it, hide this</button></section>'
     :'';
   /* visual-upgrade: keep onboarding available after the daily plan */
-  
+
   const intro=h;
   h='';
   // returning users see today's work first; the exam plan and the rest follow (job 84)
@@ -557,15 +558,15 @@ function vHome0(){
   const PI=paceInfo(), lateNew=!due.length&&nl&&PI.state==='late'; /* job 153 */
   const per=Math.max(60,Math.ceil(due.length/7)), ndays=Math.ceil(due.length/per);
   if(gap>=7&&seen)h+='<p class="wback" role="status"><b>Welcome back.</b> Your last review was '+(gap>=14?Math.round(gap/7)+' weeks':gap+' days')+' ago. Nothing is lost: cards you knew well come back quickly, and the ones you were still learning come first.</p>';
-  h+='<a class="todo first" href="#cards">'+art(visuals.brand?.progress,'dailyArt','')+'<span class="k">Review</span><b>'+(pile?'About '+per+' cards today':due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(pile?due.length+' are due. At about '+per+' a day (roughly '+Math.round(per/4)+' minutes) you are caught up in '+ndays+' day'+(ndays>1?'s':'')+'. New cards wait until the pile is down. ':(due.length&&nl?'Plus '+nl+' new cards. ':''))+(pile?'':lateNew?'Optional with '+(PI.D===0?'the exam today':PI.D+' day'+(PI.D===1?'':'s')+' to go')+': Rapid fire and the section summaries are a better use of the time.':seen||due.length?'Spaced repetition keeps the citations you have learned from slipping.':'Read a finding, say the study out loud, then flip. About 10 minutes.')+'</span></a>';
+  h+='<a class="todo first" href="#cards">'+'<span class="k">Review</span><b>'+(pile?'About '+per+' cards today':due.length?due.length+' card'+(due.length>1?'s':'')+' due':nl?nl+' new cards ready':'All caught up')+'</b><span>'+(pile?due.length+' are due. At about '+per+' a day (roughly '+Math.round(per/4)+' minutes) you are caught up in '+ndays+' day'+(ndays>1?'s':'')+'. New cards wait until the pile is down. ':(due.length&&nl?'Plus '+nl+' new cards. ':''))+(pile?'':lateNew?'Optional with '+(PI.D===0?'the exam today':PI.D+' day'+(PI.D===1?'':'s')+' to go')+': Rapid fire and the section summaries are a better use of the time.':seen||due.length?'Spaced repetition keeps the citations you have learned from slipping.':'Read a finding, say the study out loud, then flip. About 10 minutes.')+'</span></a>';
   /* job 235: in the last week the plan says no new material, so Learn revisits a lesson already read (weakest section first) */
   const exD=sett().exam?daysTo(sett().exam):null, lastWk=exD!=null&&exD>=0&&exD<=7, revL=lastWk&&nRead?(L.find(l=>read[l.id]&&l.section===wk)||L.filter(l=>read[l.id]).sort((x,y)=>read[x.id]-read[y.id])[0]):null;
-  if(revL)h+='<a class="todo" href="#lesson-'+esc(revL.id)+'">'+art(visuals.lessons?.[revL.id],'dailyArt','')+'<span class="k">Revisit</span><b>'+esc(revL.title)+'</b><span>'+(revL.section===wk?'Your weakest section, '+wk+'. '+esc(S.secs[wk])+' · ':'Read longest ago · ')+'re-read it and drill its citations, no new lessons this week</span></a>';
+  if(revL)h+='<a class="todo" href="#lesson-'+esc(revL.id)+'">'+'<span class="k">Revisit</span><b>'+esc(revL.title)+'</b><span>'+(revL.section===wk?'Your weakest section, '+wk+'. '+esc(S.secs[wk])+' · ':'Read longest ago · ')+'re-read it and drill its citations, no new lessons this week</span></a>';
   else if(!L.length){ const fe=FILES.lessons&&FILES.lessons.st==='err'; h+='<div class="todo" role="status"><span class="k">Learn</span><b>'+(fe?'Lessons did not load':'Loading lessons…')+'</b><span>'+(fe?'Check your connection. ':'Your next lesson shows here in a moment.')+'</span>'+(fe?'<button class="btn sm" data-retry="lessons" style="margin-top:6px;align-self:flex-start">Try again</button>':'')+'</div>'; } /* job 245: never 'All 0 lessons read' while lessons load or after they fail */
-  else h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+art(visuals.lessons?.[nextL.id],'dailyArt','')+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
-  h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+art(visuals.lessons?.diagnosis,'dailyArt','')+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
+  else h+=nextL?'<a class="todo" href="#lesson-'+esc(nextL.id)+'">'+'<span class="k">Learn</span><b>'+esc(nextL.title)+'</b><span>'+(nextL===wkL?forWk:'Next unread lesson · ')+nextL.minutes+' min · '+nRead+' of '+L.length+' read</span></a>':'<a class="todo" href="#lessons"><span class="k">2 · LEARN</span><b>All '+L.length+' lessons read</b><span>Go back over any lesson and drill its citations.</span></a>';
+  h+=nextC?'<a class="todo" href="#exam" data-suggested="'+esc(nextC.id)+'">'+'<span class="k">Practise</span><b>'+esc(nextC.title)+'</b><span>'+(ex[nextC.id]?'Your lowest mock case, best '+ex[nextC.id].best.toFixed(1)+' of 3':'Mock oral case, about 30 minutes'+(nextC===wkC&&hits(wkC)>0?' · also works section '+wk:''))+'</span></a>':'';
   const blank=fresh0&&!nRead&&!seen&&!cd&&!tried.length; /* job 188: a brand-new account already has Start here and Today; skip the section plan and the all-zero course tiles */
-  h+='</div>'+examPlan()+cotd()+(blank?'':coach(revL?revL.id:nextL===wkL&&wkL?wkL.id:null));
+  h+='</div>'+(blank?'':coach(revL?revL.id:nextL===wkL&&wkL?wkL.id:null));
   if(back){ h+='<a class="part cours" href="#progress"><h3>Your course so far</h3><p>'+nRead+' of '+L.length+' lessons read · '+mast+' of '+all.length+' cards mastered · '+cd+' of '+S.cases.length+' case drills · '+tried.length+' of '+XS.cases.length+' mock cases'+(tried.length?' (average best '+(tried.reduce((a,k)=>a+ex[k.id].best,0)/tried.length).toFixed(1)+' of 3)':'')+'</p><span class="soft">Section by section on Progress →</span></a>'; }
   else if(!blank){ h+='<h2>Your course</h2><div class="parts">';
   const part=(href,t,sub,frac)=>'<a class="part" href="'+href+'"><h3>'+t+'</h3><div class="meter"><i style="width:'+Math.round(100*frac)+'%"></i></div><p>'+sub+'</p></a>';
@@ -577,7 +578,7 @@ function vHome0(){
   h+='<details class="howto"'+(fresh0?' open':'')+'><summary><h2>How to use it</h2></summary><ol class="pts" style="max-width:760px"><li>Do your due cards every day. They take 10 to 15 minutes, and say each answer out loud before you flip.</li><li>Read a lesson, then press <b>Drill these citations</b> to lock in the studies behind it.</li><li>Once a week, run a mock case in Exam mode, then drill the citations it flags. In the last month, sit a full <b>exam day</b> (three cases, 90 minutes) from the Mock exam tab.</li><li>Check <a href="#progress">Progress</a> to see which exam sections need work.</li><li>Press <kbd>/</kbd> or the search button to find any study, lesson or case. Tap a study name anywhere to see its details and where it comes up.</li><li>Before a study session, do a <b>Rapid fire</b> round out loud, and print the <b>Summaries</b> page for a section to review on the go.</li></ol></details>';
   h+='<p class="note">A course for endodontic residents preparing for the ABE oral exam. Built from the ABE oral exam guidelines (September 2025), the Oral Boards Study Guide and Blicher\'s Endodontics Review, updated with the 2025 AAE/AAOMR CBCT statement and the 2026 AAE trauma guidelines. Cases are original practice cases, not real exam content.</p>';
   const planOpen=document.querySelector('.journalPlan')?.open;
-  return journalHome(nextC,due.length,nl)+contBar()+intro+
+  return journalHome(nextC,due.length,nl)+contBar()+intro+cotd()+examPlan()+
     '<p class="jStats">'+esc($('nStreak').textContent)+' day streak · '+esc($('sub').textContent)+'</p>'+
     '<details class="homev journalPlan"'+(planOpen?' open':'')+'><summary>Study plan &amp; course details</summary>'+h+'</details>'; } /* job 126: Home panels share one width */
 
@@ -622,10 +623,6 @@ function figText(L){ if(FT[L.id])return FT[L.id]; let out='';
   return FT[L.id]=out; }
 const secName=k=>'Section '+k+' · '+esc(S.secs[k]);
 /* visual-upgrade: preserve the source diagram if cover art is unavailable */
-function lessonThumb(id,svg){
-  if(id==='drill')return '<div class="thumb drillCover" style="background:#091b21">'+art(visuals.films?.x08,'','')+svg+'<small>Illustration, not a real patient radiograph</small></div>';
-  return '<div class="thumb">'+art(visuals.lessons?.[id],'','')+svg+'</div>';
-}
 function vLessons(){
   if(S.lesson==='xray')return vXray();
   if(!S.lessons.length)return loadMsg('lessons');
@@ -633,8 +630,7 @@ function vLessons(){
   if(!L)return lessonIndex();
   const cs=L.cites.map(id=>S.data.find(c=>c.id===id)).filter(Boolean);
   if(!(S.meta.lessons||{})[L.id]){S.meta.lessons=Object.assign({},S.meta.lessons,{[L.id]:today()});put('meta',S.meta);}
-  const cov=art(visuals.lessons?.[L.id],'cover noprint',''); /* job 125: title and lead beside the cover on desktop (the lead used to wrap under a floated image) */
-  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><div class="lhead'+(cov?' hascov':'')+'"><div><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2 id="ltop" tabindex="-1">'+esc(L.title)+'</h2><p class="lead">'+lk(L.lead,L.cites)+'</p></div>'+cov+'</div>';
+  let h='<article class="lesson"><a class="backl" href="#lessons">← All lessons</a><div class="lhead"><div><p class="kicker">'+secName(L.section)+' · '+L.minutes+' min</p><h2 id="ltop" tabindex="-1">'+esc(L.title)+'</h2><p class="lead">'+lk(L.lead,L.cites)+'</p></div></div>';
   /* job 237: long lessons run to 8,000 px on a phone, so a jump row goes to each part */
   h+='<nav class="ljump noprint" aria-label="Parts of this lesson">'+[['lkp','Key points'],L.table?['ltab','Table']:null,['lchkh','Check yourself'],['lcit','Citations ('+cs.length+')']].filter(Boolean).map(([k,t])=>'<button class="linkb" data-ljump="'+k+'">'+t+'</button>').join('')+'</nav>';
   const vbw=((L.svg.match(/viewBox="0 0 ([\d.]+)/)||[])[1])||720;
@@ -969,11 +965,17 @@ function vCards0(){
   const L=(S.sess&&S.sess.day===today())?S.sess.log:[]; let h='';
   if(L.length&&L.length%25===0&&!S.shown){ const ok=L.filter(x=>x.g>0).length, left=queue().due.length; h+='<p class="sessck" role="status"><b>'+L.length+' cards done this session</b>, '+ok+' recalled. '+(left?left+' still due. A good place for a break: anything you leave stays due and comes first next time.':'Nothing else is due.')+'</p>'; }
   const pcol=hasPic(c.id)&&isMn(c.id)&&sett().pic!=='off'; /* job 205: on wide screens the memory picture sits beside the card (a placeholder keeps the width steady before the flip) */
+  const remaining=queue();
+  const count=remaining.due.length+(S.deck?remaining.fresh.length:Math.min(newLeft(),remaining.fresh.length));
+  const total=L.length+count;
+  h+='<div class="jSession">'+starBtn(c.id)+'<span>'+L.length+' reviewed</span>'+
+    (total?'<progress max="'+total+'" value="'+L.length+'" aria-label="Reviews completed this session"></progress>':'')+
+    '<span>'+count+' left</span></div>';
   h+='<h2 class="vh">Flashcard</h2><div class="cgrid'+(pcol?' haspic':'')+'"><div class="film'+(S.shown?'':' flip')+'" aria-live="polite">'+front(c,d)+(S.shown?back(c,d):'')+'</div>'+(pcol?(S.shown?'<button class="cardpic mn side" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360"><span><b>Memory picture</b>'+esc(picHook(c.id))+'</span></button>':'<div class="cpicph" aria-hidden="true"><span>Memory picture shows with the answer</span></div>'):'')+'</div><div class="act stk">';
   if(!S.shown)h+='<button class="btn main" id="reveal">Show answer <small class="kbd">Space</small></button>';
   else ['Again','Hard','Good','Easy'].forEach((n,g)=>{const x=next(s,g),ae=afterExam(x); h+='<button class="btn grade g'+g+'" data-g="'+g+'" aria-keyshortcuts="'+(g+1)+'" title="'+esc(n+': '+(x.i?'comes back '+dueDate(x):'comes back later in this session')+(ae?', after your exam date':''))+'">'+n+' <small><span class="kn">'+(g+1)+' · </span>'+dueWhen(x)+(ae?' <b class="aex">after exam</b>':'')+'</small></button>'});
-  h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy'][S.undo.g]+', '+(S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)&&sett().pic!=='off'?(isMn(c.id)?'<button class="cardpic mn below" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360"><span><b>Memory picture</b>'+esc(picHook(c.id))+'</span></button>':'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>'):'')+'<div class="cardtools">'+starBtn(c.id)+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">Details</button>':'')+'</div>';
-  return h+'<p class="note">Say the answer out loud before you flip, the way you would to an examiner. Tap the card to flip it.</p>';
+  h+='</div>'+(S.undo&&S.undo.nx?'<p class="lastg" role="status">Last card: '+esc(S.undo.name)+', '+['Again','Hard','Good','Easy'][S.undo.g]+', '+(S.undo.nx.i?'back '+dueDate(S.undo.nx):'back later in this session')+'.</p>':'')+(S.shown&&hasPic(c.id)&&sett().pic!=='off'?(isMn(c.id)?'<button class="cardpic mn below" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'" width="480" height="360"><span><b>Memory picture</b>'+esc(picHook(c.id))+'</span></button>':'<button class="cardpic" data-cite="'+esc(c.id)+'"><img src="'+picSrc(c.id)+'" alt="'+esc(picAlt(c.id))+'"><span><b>Memory picture</b>Your illustration for this study. Tap to enlarge.</span></button>'):'')+'<div class="cardtools">'+(S.undo?'<button class="btn sm" id="undo">Undo “'+['Again','Hard','Good','Easy'][S.undo.g]+'” <span class="kn">(Z)</span></button>':'')+(S.shown?'<button class="btn sm" data-cite="'+esc(c.id)+'">View citation →</button>':'')+'</div>';
+  return h+(!S.shown&&!L.length?'<p class="note">Say your answer out loud, then tap the card to check it.</p>':'');
 }
 // phones: the section and direction controls fold into one summary button (job 104)
 document.addEventListener('focusin',e=>{ if(e.target.matches?.('textarea,input[type=text],input[type=search],input:not([type])'))document.body.classList.add('typing'); });
@@ -1135,14 +1137,14 @@ function vProgress(){
   const cnt=a=>({m:a.filter(x=>status(x.s)==='mastered').length,l:a.filter(x=>status(x.s)==='learning').length,n:a.length});
   const T=cnt(all); const days=S.meta.days; let n7=0,c7=0;
   for(let i=0;i<7;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(days[k]){n7+=days[k].n;c7+=days[k].c;}}
-  let h=(T.m+T.l===0&&!Object.keys(S.meta.exams||{}).length)?'<div class="emptyst">'+spot('progress')+'<p><b>Nothing to show yet.</b> These numbers fill in as you review citation cards, read lessons and run mock cases. Start with today\'s cards.</p><a class="btn main" href="#cards">Start today\'s cards</a></div>':'';
+  let h=(T.m+T.l===0&&!Object.keys(S.meta.exams||{}).length)?'<div class="emptyst"><p><b>Nothing to show yet.</b> These numbers fill in as you review citation cards, read lessons and run mock cases. Start with today\'s cards.</p><a class="btn main" href="#cards">Start today\'s cards</a></div>':'';
   const showReadiness=!h;
   if(h){
     const activity=[['lessons','lesson'],['cases','case drill'],['xray','film'],['exams','mock case']]
       .map(([k,label])=>[Object.keys(S.meta[k]||{}).length,label]).concat([[((S.meta.sprint||{}).hist||[]).length,'section sprint'],[S.meta.examday?1:0,'full exam day'],[S.meta.rapid?1:0,'rapid-fire round'],[S.meta.picq?1:0,'picture quiz']]).filter(([n])=>n) /* job 338: mock cases and sprints count too */
       .map(([n,label])=>n+' '+label+(n===1?'':'s')).join(' · ');
     if(activity||S.meta.picq||S.meta.rapid||S.meta.examday||Object.keys(days).length){
-      h='<div class="emptyst">'+spot('progress')+'<p><b>Study activity</b><br>'+
+      h='<div class="emptyst"><p><b>Study activity</b><br>'+
         (activity||'Practice recorded')+'<br>Mastery and readiness start with your first citation card: each one you review is tracked by section.</p><a class="btn main" href="#cards">Review cards</a></div>';
     }
   }
@@ -1198,7 +1200,7 @@ function vProgress(){
   h+='<p class="note" style="margin:0 0 8px">A saved copy is a small file you can load on another device or after a reset. Loading one adds to what is here: for each card the newer review wins, and best mock scores are kept.</p>';
   h+='<div class="act" id="resetBox"><button class="btn" id="pexp">Save a copy of my progress</button><label class="btn" for="pimp">Load a saved copy</label><input type="file" id="pimp" accept=".json,application/json" class="vh"><button class="btn danger" id="reset">Reset my progress</button></div>';
   const sb=h; h=hs+(LSX._mem?sb:pfold('safe','Save or move your progress',sb.replace('<h2>Keep your progress safe</h2>',PH?'':'<h2>Keep your progress safe</h2>'))); }
-  return h;
+  return '<div class="jProgress"><h2 class="jTitle">Progress</h2>'+h+'</div>';
 }
 function streak(){ let n=0; for(let i=0;;i++){const d=new Date(Date.now()-i*DAY);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); if(S.meta.days[k])n++; else if(i>0)break; if(i>3650)break;} return n; }
 /* Keep keyboard focus in place when a view re-renders: back to the same control, else the view's main button. */
@@ -1339,7 +1341,7 @@ const SAY_WORDS=[/* job 182 */[/\bRR\s*(?=\d)/g,'relative risk '],[/\bRCTs\b/g,'
 function spoken(t){ t=String(t||''); for(const [re,to] of SAY_WORDS)t=t.replace(re,to); return t.replace(/\s{2,}/g,' ').trim(); }
 function spokenTts(t){ return new Proxy(t,{get(o,k){ const v=o[k]; if(k==='speak')return (text,opt)=>o.speak(spoken(text),opt); return typeof v==='function'?v.bind(o):v; }}); }
 /* ---------- mock oral exam ---------- */
-const XS={dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
+const XS={thumbs:false,dl:null,filter:'all',focus:null,cases:[],rubric:null,ex:null,sample:undefined,dict:null,tts:null,listening:false,partial:'',day:null,voice:true,spoke:''};
 const SCORE=['Unsafe or not answered','Borderline','Competent','Excellent'];
 function citeLabel(id){const c=S.data.find(x=>x.id===id);return c?c.authors+' ('+c.year+')':id;}
 function exSave(){ const E=XS.ex; if(E){ try{LSX.setItem(LS+'-exam',JSON.stringify(E));}catch(e){} } daySave(); }
@@ -1403,6 +1405,12 @@ function caseThumb(K){
   const a=visuals.cases?.[K.id]?.pa;
   return a?'<span class="casePreview" aria-hidden="true">'+art({src:'img/cases/thumb/'+K.id+'.webp',w:480,h:360},'','')+'<small>Illustration, not a real patient radiograph</small></span>':''; /* job 246: inside the case button the picture is decoration, so screen readers hear the case first */
 }
+$('view').addEventListener('click',event=>{
+  if(!event.target.closest('[data-jfilms]'))return;
+  XS.thumbs=!XS.thumbs;
+  render();
+  document.querySelector('[data-jfilms]')?.focus({preventScroll:true});
+});
 function vExam(){
   if(!XS.cases.length)return loadMsg('exam');
   if(XS.day&&XS.day.done&&XS.day.view==null)return dayReport();
@@ -1411,7 +1419,7 @@ function vExam(){
     let h='<h2 class="jTitle">Mock oral exam</h2><p class="note" style="margin:0 0 14px">One case, all 10 ABE sections, about 30 minutes. Answer out loud or type. '+(XS.sample?'Claude grades each answer against the key points and citations.':'Grading is not available here, so you mark your own answers against the key points.')+'</p>';
     const ed=S.meta.examday, first=!Object.keys(best).length&&!ed; // job 133: nothing tried yet
     if(first)h+='<div class="deckbar cont"><span><b>New to mock cases?</b> Start with one case in Practice mode: you get feedback after every answer. Save the full exam day for later.</span><button class="btn main" data-x="start" data-cid="'+esc(XS.cases[0].id)+'">Try case 1 in Practice</button></div>';
-    h+='<div class="xopts">';
+    h+='<div class="xopts jModes">';
     h+='<div class="xopt"><b>Full exam day</b><span>3 cases, 30 minutes each, clock running'+(XS.tts?', examiner reads aloud':'')+'. One combined report.'+(ed?' Best '+ed.best.toFixed(1)+' of 3.':'')+'</span><div class="xbtns">'+(XS.tts?'<label class="soft" style="font-size:14px"><input type="checkbox" id="xvoice"'+(XS.voice?' checked':'')+'> Voice</label>':'')+'<button class="btn'+(first?'':' main')+'" data-x="daystart">Start exam day</button></div></div>';
     h+='<div class="xopt"><b>Section sprint</b><span>About 8 questions on '+(first?'two sections, chosen from your scores once you have some':'your two weakest sections')+', 15 minutes.</span><div class="xbtns"><a class="btn" href="#sprint">Start a sprint</a></div></div>';
     h+='<div class="xopt"><b>Study with a partner</b><span>Printable answer sheets, or examiner mode on a co-resident\'s phone.</span><div class="xbtns"><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'">Answer sheets</a><a class="btn" href="#casesheet/'+esc(XS.cases[0].id)+'/examiner">Examiner mode</a></div></div>';
@@ -1420,8 +1428,9 @@ function vExam(){
     const nNo=XS.cases.filter(K=>!best[K.id]).length, nLow=XS.cases.filter(K=>best[K.id]&&best[K.id].best<2).length, xf=XS.filter;
     h+=' <div class="seg" role="group" aria-label="Show cases" style="margin-bottom:14px"><button data-xf="all" aria-pressed="'+(xf==='all')+'">All '+XS.cases.length+'</button><button data-xf="new" aria-pressed="'+(xf==='new')+'">Not tried '+nNo+'</button><button data-xf="low" aria-pressed="'+(xf==='low')+'">Best below 2.0 · '+nLow+'</button></div>';
     const shown=XS.cases.filter(K=>xf==='all'||(xf==='new'?!best[K.id]:best[K.id]&&best[K.id].best<2)); if(!shown.length)h+='<p class="note">'+(xf==='new'?'You have tried every case.':'No case with a best score below 2.0.')+'</p>';
-    h+='<div class="lgrid examGrid">'; XS.cases.forEach((K,i)=>{ if(!shown.includes(K))return; const b=best[K.id];
-      h+='<button class="lcard" data-x="start" data-cid="'+esc(K.id)+'">'+caseThumb(K)+'<p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Case '+(i+1)+' · '+(/ and |-#/.test(K.teeth)?'Teeth ':'Tooth ')+esc(K.teeth)+'</p><h3>'+esc(K.title)+'</h3><p>'+esc(K.patient)+'. '+esc(K.history.split(/\.\s/)[0])+'.</p><p class="attempt '+(b?'scored':'')+'">'+(b?(b.best>=2?'✓ Best ':'Best ')+b.best.toFixed(1)+' of 3 · last tried '+esc(niceDay(b.at)):'Not tried yet')+'</p></button>'; });
+    h+='<div class="jCaseBar"><span>'+shown.length+' of '+XS.cases.length+' cases</span><button class="linkb" data-jfilms aria-pressed="'+!!XS.thumbs+'">Film previews</button></div>';
+    h+='<div class="lgrid examGrid'+(XS.thumbs?'':' jCaseList')+'">'; XS.cases.forEach((K,i)=>{ if(!shown.includes(K))return; const b=best[K.id];
+      h+='<button class="lcard" data-x="start" data-cid="'+esc(K.id)+'">'+(XS.thumbs?caseThumb(K):'')+'<p class="kicker" style="color:var(--gp);font-weight:700;font-size:13px;margin:0 0 4px">Case '+(i+1)+' · '+(/ and |-#/.test(K.teeth)?'Teeth ':'Tooth ')+esc(K.teeth)+'</p><h3>'+esc(K.title)+'</h3><p>'+esc(K.patient)+'. '+esc(K.history.split(/\.\s/)[0])+'.</p><p class="attempt '+(b?'scored':'')+'">'+(b?(b.best>=2?'✓ Best ':'Best ')+b.best.toFixed(1)+' of 3 · last tried '+esc(niceDay(b.at)):'Not tried yet')+'</p></button>'; });
     h+='</div>';
     if(R){ h+='<details class="xcase" style="margin-top:22px"><summary>How answers are scored</summary><div class="scroll"><table class="stack"><thead><tr><th>Score</th><th>Level</th><th>What it looks like</th></tr></thead><tbody>'+R.scale.map(x=>'<tr><td data-l="Score"><b>'+x.score+'</b></td><td data-l="Level">'+esc(x.label)+'</td><td data-l="What it looks like">'+esc(x.desc)+'</td></tr>').join('')+'</tbody></table></div><ul class="pts">'+R.criteria.map(c=>'<li><b>'+esc(c.name)+':</b> '+esc(c.desc)+'</li>').join('')+'</ul><p class="note">'+esc(R.format)+' '+esc(R.selfcheck)+'</p></details>'; }
     try{const od=JSON.parse(LSX.getItem(LS+'-day')||'null'); if(od&&!od.done&&od.cids) return '<div class="deckbar"><span>You are in the middle of an exam day (session '+(od.i+1)+' of 3). Pick up where you left off?</span><button class="btn main" data-x="dayresume">Resume exam day</button><button class="btn" data-x="dayabandon">Abandon it</button></div>'+h;}catch(e){}
@@ -1787,7 +1796,9 @@ function shell(){
     else a.removeAttribute('aria-current');
   });
   const page=GROUPS[group]?.find(([v])=>v===vk);
-  $('subnav').innerHTML=page?'<a href="#study">‹ Study</a><span>'+esc(page[1])+'</span>':'';
+  const title=vk==='browse'?'Literature map':page?.[1]||({home:'Home',study:'Study',progress:'Progress',exam:'Mock oral exam',sprint:'Section sprint',casesheet:'Answer sheet'})[vk];
+  document.title=title?title+' · ABE Rootcamp':'ABE Rootcamp';
+  $('subnav').innerHTML=page?'<a href="#study">‹ Study</a><span>'+esc(title)+'</span>':'';
   document.body.dataset.route=vk;
   $('sub').hidden=S.tab!=='home'; }
 const sett=()=>S.meta.set||{};
@@ -2031,13 +2042,13 @@ function lessonFoot(L){ const R=related(L), ord=lessonOrder(), i=ord.findIndex(l
   return h; }
 $('view').addEventListener('click',e=>{ const t=e.target.closest('[data-go]'); if(t)goto(t.dataset.go,t.dataset.v); const f=e.target.closest('[data-lf]'); if(f){ S.lfilter=f.dataset.lf; render(); } const xf=e.target.closest('[data-xf]'); if(xf){ XS.filter=xf.dataset.xf; render(); } });
 function lessonIndex(){ const read=S.meta.lessons||{}, chk=S.meta.lchk||{}, nRead=S.lessons.filter(l=>read[l.id]).length, f=S.lfilter||'all';
-  let h='<p class="note" style="margin:0 0 12px;font-size:16px">Short visual lessons on high-yield topics, in exam-section order. Each one ends with the citations to quote, and you can drill just those cards.</p>';
+  let h='<h2 class="jTitle">Lessons</h2>';
   h+='<div class="xbar" style="max-width:none"><div class="seg" role="group" aria-label="Show lessons"><button data-lf="all" aria-pressed="'+(f==='all')+'">All '+S.lessons.length+'</button><button data-lf="unread" aria-pressed="'+(f==='unread')+'">Unread '+(S.lessons.length-nRead)+'</button></div><span class="soft">'+nRead+' of '+S.lessons.length+' read</span></div>';
   let any=false;
   for(let k=1;k<=10;k++){ const ls=S.lessons.filter(l=>l.section===k&&(f==='all'||!read[l.id])); const film=k===1&&f==='all'&&XR.items.length; if(!ls.length&&!film)continue; any=true;
-    h+='<h2 class="lsec">'+secName(k)+'</h2><div class="lgrid">';
-    if(film){ const xm=S.meta.xray||{}, got=XR.items.filter(x=>xm[x.id]===1).length; h+='<a class="lcard" href="#xray">'+lessonThumb('drill',XR.items[6].svg)+'<h3>Radiograph drill</h3><p>'+XR.items.length+' films · '+got+' read correctly</p></a>'; }
-    ls.forEach(l=>{ h+='<a class="lcard" href="#lesson-'+esc(l.id)+'">'+lessonThumb(l.id,l.svg)+'<h3>'+esc(l.title)+(read[l.id]?' <span class="readmark">Read</span>':'')+(chk[l.id]!==undefined?' <span class="readmark">'+chk[l.id]+'/3</span>':'')+'</h3><p>'+l.minutes+' min · '+l.cites.length+' citations</p></a>'; });
+    h+='<h2 class="lsec"><span>'+String(k).padStart(2,'0')+'</span>'+esc(S.secs[k])+'</h2><div class="jLessons">';
+    if(film){ const xm=S.meta.xray||{}, got=XR.items.filter(x=>xm[x.id]===1).length; h+='<a class="lcard" href="#xray"><span class="jOrdinal" aria-hidden="true">'+glyph('xray')+'</span><h3>Radiograph drill</h3><p>'+XR.items.length+' films · '+got+' read correctly</p></a>'; }
+    ls.forEach(l=>{ h+='<a class="lcard" href="#lesson-'+esc(l.id)+'"><span class="jOrdinal" aria-hidden="true">'+String(S.lessons.indexOf(l)+1).padStart(2,'0')+'</span><h3>'+esc(l.title)+(read[l.id]?' <span class="readmark">Read</span>':'')+(chk[l.id]!==undefined?' <span class="readmark">'+chk[l.id]+'/3</span>':'')+'</h3><p>'+l.minutes+' min · '+l.cites.length+' citations</p></a>'; });
     h+='</div>'; }
   if(!any)h+='<div class="empty"><p class="big">Every lesson read.</p><p>Go back over any of them, or drill their citations.</p><div class="act"><button class="btn main" data-lf="all">Show all lessons</button></div></div>';
   return h; }

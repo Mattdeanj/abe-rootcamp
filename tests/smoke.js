@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 });
 const fails = [];
 const check = (ok, msg) => { if (!ok) { fails.push(msg); console.log('FAIL', msg); } };
-const VIEWS = ['home', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lesson-replant', 'lesson-emergencies', 'lesson-pulpbio', 'lesson-lookalikes', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'casesheet/m02', 'casesheet/m02/examiner', 'progress'];
+const VIEWS = ['home', 'study', 'lessons', 'lesson-vpt', 'lesson-retreat', 'lesson-replant', 'lesson-emergencies', 'lesson-pulpbio', 'lesson-lookalikes', 'lessons/trauma', 'xray', 'sheets', 'browse', 'listen', 'cards', 'quiz', 'cases', 'rapid', 'pics', 'exam', 'sprint', 'casesheet/m02', 'casesheet/m02/examiner', 'progress'];
 // A stand-in for the artifact runtime: no database (so progress stays in localStorage), instant voice, canned grading.
 const MOCK = () => {
   window.__saved = []; window.__spoken = [];
@@ -50,6 +50,28 @@ const MOCK = () => {
     check(await p.locator('.starthere').count() === 1, name + ' Start here panel missing on first run'); await shot('home_start');
     await p.click('#introdone'); await p.waitForTimeout(150);
     check(await p.locator('.starthere').count() === 0, name + ' Start here panel did not hide');
+    // Journal navigation preserves study links, the rating bar and optional case films.
+    await p.click('#tabs a[href="#study"]');
+    await p.waitForSelector('.jStudy');
+    check(await p.locator('.jStudy .jRow').count() === 10, name + ' study index incomplete');
+    await p.click('.jStudy a[href="#cards"]');
+    await p.waitForSelector('#reveal');
+    check(await p.locator('#tabs [aria-current="location"][href="#study"]').count() === 1, name + ' Study not active');
+    await p.click('#reveal');
+    await p.waitForSelector('.grade.g2');
+    check(await p.locator('button.grade').count() === 4, name + ' flashcard grades missing');
+    if (w <= 700) {
+      const dock = await p.locator('#tabs').boundingBox();
+      const rating = await p.locator('.grade.g2').boundingBox();
+      check(rating.y + rating.height <= dock.y + 1, name + ' dock covers grading buttons');
+    }
+    await p.click('#tabs a[href="#exam"]');
+    await p.waitForSelector('.jCaseList');
+    const casesBefore = await p.locator('.examGrid [data-cid]').count();
+    await p.click('[data-jfilms]');
+    await p.waitForSelector('.examGrid:not(.jCaseList)');
+    check(casesBefore > 0 && casesBefore === await p.locator('.examGrid [data-cid]').count(), name + ' preview toggle changed cases');
+    await p.click('[data-jfilms]');
     // radiograph drill: tap the film to enlarge it, tap again to shrink
     await p.goto(base + '#xray'); await p.waitForTimeout(300);
     // job 121: before the answer, the film's description must not give the finding away
@@ -158,7 +180,7 @@ const MOCK = () => {
     check(await p.locator('#undo').count() === 1, name + ' undo button missing after a grade');
     check(/Good/.test(await p.locator('#undo').innerText()) && /^Last card: .+, Good, back /.test(await p.locator('.lastg').innerText()), name + ' last-grade line or undo label wrong');
     await p.click('#undo'); await p.waitForSelector('[data-g="2"]', { timeout: 5000 }).catch(() => {}); check(await p.locator('[data-g="2"]').count() === 1, name + ' undo did not bring the card back');
-    await p.click('[data-g="0"]'); await p.click('.cardtools [data-star]');
+    await p.click('[data-g="0"]'); await p.click('.jSession [data-star]');
     check(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('endo-trainer-v1')).meta.star || {}).length) === 1, name + ' star not saved');
     // search -> citation details -> where it comes up
     await p.click('[data-open="search"]'); await p.fill('#sq', 'sjogren 1990'); await p.waitForTimeout(100);
