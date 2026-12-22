@@ -312,5 +312,9 @@ header .icon,.hbtns .icon{border:0;background:none;color:var(--ink)}
 .samiStage canvas{position:absolute;inset:0}
 .samiMotion{font:400 12px/1.3 var(--sans,system-ui,sans-serif);color:inherit;opacity:.75;background:transparent;border:0;padding:6px 8px;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .samiMotion:disabled{text-decoration:none;cursor:default}
-@media(max-width:880px){.jLead .samiSlot{max-width:230px;justify-self:center}}
+/* Matt, Dec 22: bigger, and no Pause motion link (the system reduced-motion setting still stops him) */
+.samiMotion{display:none}
+.jLead:has(.samiSlot){grid-template-columns:54% 1fr;gap:3%}
+.jLead .samiStage{transform:scale(1.12);transform-origin:50% 55%;overflow:visible}
+@media(max-width:700px){.jLead:has(.samiSlot){grid-template-columns:50% 1fr;gap:3%}}
 @media print{.samiMotion{display:none}}
