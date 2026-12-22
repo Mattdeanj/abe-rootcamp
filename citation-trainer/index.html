@@ -515,7 +515,7 @@ function journalHome(next,due,fresh){
   else if(next&&!current&&!inDay&&!XS.ex&&!XS.day?.done)link='data-suggested="'+esc(next.id)+'"';
   const missed=Object.values(S.meta.xray||{}).filter(v=>v===0).length;
   const feature=next?`<section class="jLead">
-    <img width="430" height="783" alt="" src="img/brand/molar.webp">
+    <div class="samiSlot" data-sami-slot="home"><img class="samiFallback" width="320" height="320" alt="Sami, a smiling tooth with orange shoes" src="sami/assets/sami-still.webp"></div>
     <div><p class="jLabel">Mock oral exam</p><h2>${esc(next.title)}</h2>
     <p class="jMeta">Case ${String(XS.cases.indexOf(next)+1).padStart(2,'0')} · ${section?"Section "+section+" of "+next.sections.length:next.sections.length+" sections"}</p>
     <a class="jAction" href="#exam" ${link}>${action} <span aria-hidden="true">→</span></a></div>
@@ -2351,5 +2351,6 @@ boot();
 document.addEventListener('click',e=>{ if(!e.target.closest('[data-boot]'))return; $('view').innerHTML='<p class="note" role="status">Loading the course…</p>'; boot(); }); /* job 142 */
 }
 </script>
+<script type="module" src="sami/sami-home.js"></script>
 </body>
 </html>
