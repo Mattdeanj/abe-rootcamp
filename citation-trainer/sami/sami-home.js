@@ -2,7 +2,8 @@
 // Matt's Search & Score project (sami-scene.js and its parts); this file only mounts him.
 // Home is re-rendered as HTML, so one persistent host is moved into the slot each time it appears.
 const host=document.createElement('div');host.className='sami';
-const stage=document.createElement('button');stage.type='button';stage.className='samiStage';stage.setAttribute('aria-label','Say hello to Sami');stage.title='Say hello to Sami';
+// Matt, Dec 22: a click on Sami opens his Search & Score site; he waves when the pointer arrives instead.
+const stage=document.createElement('a');stage.href='https://bu-search-and-score.vercel.app/';stage.target='_blank';stage.rel='noopener';stage.className='samiStage';stage.setAttribute('aria-label','Sami: open Search & Score in a new tab');stage.title='Open Search & Score';
 const fallback=document.createElement('img');fallback.src=new URL('./assets/sami-still.webp',import.meta.url).href;fallback.alt='Sami, a smiling tooth with orange shoes';fallback.className='samiFallback';fallback.width=320;fallback.height=320;
 const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;stage.append(fallback,canvas);
 const motion=document.createElement('button');motion.type='button';motion.className='samiMotion';
@@ -47,7 +48,7 @@ new IntersectionObserver(entries=>{intersecting=entries[entries.length-1].isInte
 new ResizeObserver(resize).observe(stage);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetLook();resume();});media.addEventListener('change',apply);
 motion.onclick=()=>{paused=!paused;try{localStorage.setItem('samiMotionPaused',String(paused));}catch{}apply();};
-stage.onclick=()=>{if(!reduced()){scene?.wave();resume();}};
+const hello=()=>{if(!reduced()){scene?.wave();resume();}};stage.addEventListener('pointerenter',hello);stage.addEventListener('focus',hello);
 document.addEventListener('pointermove',trackPointer,{passive:true});
 document.addEventListener('pointerout',e=>{if(!e.relatedTarget)resetLook();},{passive:true});
 window.addEventListener('blur',resetLook);
