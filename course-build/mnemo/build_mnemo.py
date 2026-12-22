@@ -10,6 +10,8 @@ P=os.path.join(A,'pics.json'); pics=json.load(open(P))
 import re, unicodedata
 from parts import tag as mktag
 from name_links import LINKS, BRIDGE, AT
+FAB=os.path.join(HERE,'fable')  # Matt, Dec 21: every picture redrawn as a richer scene (same tag, same hook)
+FALT=json.load(open(os.path.join(FAB,'alt.json'))) if os.path.exists(os.path.join(FAB,'alt.json')) else {}
 CIT={c['id']:c for c in json.load(open(os.path.join(A,'citations.json')))}
 BODY={'American Association of Endodontists':'AAE','European Society of Endodontology':'ESE'}
 NAME={'S06-006':'Patiño','S07-006':'Fan','S05-008':'Evans'}
@@ -50,6 +52,8 @@ for f in sorted(glob.glob(os.path.join(HERE,'batch*.py'))):
     m=importlib.import_module(os.path.basename(f)[:-3])
     for i,v in m.M.items():
         v=link(i,dict(v))
+        fp=os.path.join(FAB,i+'.svg')
+        if os.path.exists(fp) and i in FALT: v['svg']=open(fp).read(); v['alt']=FALT[i]
         xml.dom.minidom.parseString(v['svg'])  # a broken SVG shows as a broken image in the app
         open(os.path.join(A,'img','mn',i+'.svg'),'w').write(v['svg'])
         pics[i]={'t':v['hook'],'alt':v['alt'],'f':'mn'}; n+=1

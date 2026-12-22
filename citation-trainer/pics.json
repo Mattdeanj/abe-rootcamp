@@ -1,1327 +1,1327 @@
 {
  "S01-001": {
   "t": "BENDER: the lesion hides in spongy bone; the film shows it only once it bends into the cortex.",
-  "alt": "Two jaw slices. On the left a lesion inside spongy bone and a blank film with a question mark; on the right the lesion touches the cortex and the film shows a dark spot.",
+  "alt": "Two jaw cross-sections with a tooth: on the left a small lesion sits inside the yellow spongy bone and the film below shows nothing but a question mark; on the right the lesion has eaten into the white cortical plate and the film shows a dark spot at the root tip.",
   "f": "mn"
  },
  "S01-002": {
   "t": "Brynolf → BRING ONE more film: periapical status is read better from more than one angle.",
-  "alt": "Two films at different tilts show the same root; a hand brings the second one in.",
+  "alt": "A light box holds one film where a premolar looks like a single clean root with a question mark; a hand brings in a second film shot from another angle that splits the two roots and reveals a dark lesion at one tip.",
   "f": "mn"
  },
  "S01-003": {
   "t": "Goldman → GOLD MEN disagree: several examiners read the same film differently.",
-  "alt": "Three small figures with gold crowns look at one film. Their bubbles say lesion, normal and not sure.",
+  "alt": "Three golden statue men stand beside a light box holding a single periapical film; their speech bubbles disagree: lesion, normal and not sure.",
   "f": "mn"
  },
  "S01-004": {
   "t": "Ørstavik → OAR-stave scale: the Periapical Index scores 1 (normal) to 5 (severe, exacerbating) against reference films.",
-  "alt": "Five root tips in a row with lesions growing from none to large, numbered 1 to 5, under an oar.",
+  "alt": "Five periapical films hang from a rowing oar like a scale, numbered 1 to 5: the dark area at the root tip grows from none on film 1 (normal) to a large flaring lesion on film 5 (severe).",
   "f": "mn"
  },
  "S01-005": {
   "t": "ESTRELA means STAR: the CBCT index rates lesions 0 to 5 by size, plus E for expansion and D for destruction.",
-  "alt": "A row of six stars numbered 0 to 5 above a CBCT slice; two badges read E and D.",
+  "alt": "A CBCT screen shows six root tips numbered 0 to 5, each with a bigger star-shaped lesion than the last; below, a star bulging the cortex is marked E for expansion and a star breaking through the cortex is marked D for destruction.",
   "f": "mn"
  },
  "S01-006": {
   "t": "Ludlow → LOUD-LOW: a limited-field CBCT dose is a few to a few dozen microsieverts, like a handful of periapicals.",
-  "alt": "A volume knob turned nearly to low beside a small CBCT unit, and a few periapical films stacked.",
+  "alt": "A volume knob turned down to low sits beside a patient in a CBCT unit with a small field marked on the jaw; a hand holds a fan of four periapical films, labelled about a handful of PAs.",
   "f": "mn"
  },
  "S01-007": {
   "t": "AAE → 12 RULES on the clipboard: the AAE/AAOMR update allows limited-field CBCT only when exam and 2D films leave the question open, ALADAIP.",
-  "alt": "A clipboard of ticked rules labelled 12, with a small CBCT field of view circle and the word ALADAIP.",
+  "alt": "A clipboard of ticked rules wears a badge reading 12; a periapical film with a question mark points to a small CBCT field over one tooth, above the word ALADAIP and a crossed-out lead apron.",
   "f": "mn"
  },
  "S01-008": {
   "t": "LOW behind the sinus: compared with CBCT, periapicals missed about a third of lesions in upper posterior teeth.",
-  "alt": "An upper molar with its roots under a grey sinus cloud; one lesion shows and two hide behind the cloud. A label reads 1/3 missed.",
+  "alt": "Three upper molars hang in a row with dark lesions at their root tips; a sleepy grey sinus-and-zygoma cloud sags down over the third molar and hides its lesions, and a label says the periapical missed about 1/3.",
   "f": "mn"
  },
  "S01-009": {
   "t": "Bornstein → STEIN = stone, the lower jaw: in mandibular molars CBCT found more lesions than periapicals and showed the canal.",
-  "alt": "A lower molar in a stone-grey jaw block, with two lesions and the mandibular canal drawn below; a CBCT arch sits above.",
+  "alt": "A lower molar sits in a jaw carved from grey stone, with a dark lesion at each root tip and the mandibular canal running underneath; a CBCT unit scans it and the label reads CBCT: more lesions plus the canal.",
   "f": "mn"
  },
  "S01-010": {
   "t": "EE! New plan: adding a CBCT changed the treatment plan in about 62% of cases.",
-  "alt": "A startled face next to a plan card with its first choice crossed out and a new one circled, and a 62% badge.",
+  "alt": "A startled face with hair on end shouts EE! at a treatment-plan clipboard where plan A is crossed out and plan B is circled after a CBCT scan, with a badge reading about 62% changed.",
   "f": "mn"
  },
  "S01-011": {
   "t": "Hassan → HAS AN AXIAL slice: CBCT found vertical root fractures better than periapicals, axial slices best; root filling lowers specificity.",
-  "alt": "A loaf of bread with axial slices; one slice shows a root with a crack line.",
+  "alt": "A root-filled tooth lies on a board and is sliced like a loaf by a knife; one axial slice, magnified, shows the round root with a fracture line running across it, and labels read CBCT 79.4% sensitivity against 37.1% for the periapical.",
   "f": "mn"
  },
  "S01-012": {
   "t": "RUDDER parallel: a root fracture shows on film only when the beam runs nearly parallel to the fracture.",
-  "alt": "Beam lines from an X-ray cone run parallel through a crack in a root; a second cone at an angle sees nothing.",
+  "alt": "Two X-ray heads ride little boats with rudders: the top one beams parallel to the fracture across a root seen end-on and its film shows the crack line; the bottom one meets the fracture at an angle and its film shows nothing.",
   "f": "mn"
  },
  "S01-013": {
   "t": "Blattner → BLADE or scanner: CBCT found MB2 canals about as often as sectioning, the gold standard.",
-  "alt": "A knife cutting a root and a CBCT unit side by side with an equals sign; both show two canals.",
+  "alt": "A blade slices a maxillary molar mesiobuccal root on a plate next to a gold medal; an equals sign joins it to a CBCT monitor, and both cross-sections show the same two canals with MB2 marked.",
   "f": "mn"
  },
  "S01-014": {
   "t": "Patel → a PALE TALLY: CBCT shows more persistent lesions after treatment, so success judged on CBCT looks lower than on films.",
-  "alt": "A magnifying glass over a root-filled tooth finds extra dark holes; a success bar drops.",
+  "alt": "A chalkboard tally of healed teeth: the 2D film column has a full bundle of bright marks beside a clean-looking root-filled tooth, while the CBCT column has fewer, paler marks beside the same tooth showing a dark lesion at its tip.",
   "f": "mn"
  },
  "S01-015": {
   "t": "Soh → SO LOW: digital periapicals match film quality with less radiation.",
-  "alt": "A film and a digital sensor side by side with equal quality stars; the sensor has a smaller radiation bar.",
+  "alt": "A film packet and a digital sensor on its cable show the same tooth picture with an equals sign between them, but the radiation symbol over the film is big and the one over the sensor is tiny.",
   "f": "mn"
  },
  "S01-016": {
   "t": "Patel (ESE) → PAT THE BRAKE on CBCT: the ESE says CBCT only when 2D imaging is not enough, with a limited field, case by case.",
-  "alt": "A blue flag with a ring of yellow stars over a small CBCT unit and a sign reading only if 2D fails.",
+  "alt": "A hand pats a brake pedal in front of a striped barrier that guards a CBCT unit flying a flag with a ring of stars; signs read only if 2D fails, small FOV and case by case.",
   "f": "mn"
  },
  "S01-017": {
   "t": "BENDER bends the beam: a lesion shows only when cortex is lost, the film understates its size, and it changes with angulation.",
-  "alt": "Two X-ray cones aimed at the same jaw from different angles; one film shows a small faint spot, the other a different shape.",
+  "alt": "Two X-ray heads fire bendy beams from different angles at a jaw block where a large lesion has eaten into the cortex; the two films show only a small dark spot, round on one and flattened on the other.",
   "f": "mn"
  },
  "S01-018": {
   "t": "Ludlow → LOUD or LOW depends on the field: CBCT doses ran about 5-652 µSv small, 9-560 medium and 46-1073 large field.",
-  "alt": "Three dose bars for small, medium and large fields of view, the large one tallest, under a volume knob.",
+  "alt": "Three heads are scanned with a small, a medium and a large field of view, each with a louder loudspeaker beneath; the labels give 5 to 652, 9 to 560 and 46 to 1073 microsieverts.",
   "f": "mn"
  },
  "S01-019": {
   "t": "PATEL's PAIR: before treatment periapicals showed lesions in about 20% of roots, CBCT in about 48%.",
-  "alt": "A flat film and a CBCT scanner side by side over two bars: 20% for the film and 48% for CBCT.",
+  "alt": "A pair of spectacles: the grey periapical lens shows one small lesion and reads 20%, while the blue CBCT lens shows lesions on more of the same roots and reads 48%.",
   "f": "mn"
  },
  "S01-020": {
   "t": "Edlund → ED in the LAND of real patients: in 32 root-filled teeth CBCT found vertical root fractures with 88% sensitivity and 75% specificity.",
-  "alt": "A patient in a CBCT scanner beside a split root; badges 88% sensitivity and 75% specificity.",
+  "alt": "A real patient stands in a CBCT unit that scans a root-filled tooth with a vertical fracture line running down its root; badges read sensitivity 88%, specificity 75% and accuracy 84% in 32 root-filled teeth.",
   "f": "mn"
  },
  "S01-021": {
   "t": "Chogle (cho-GOGGLE) → CBCT GOGGLES change the view: adding CBCT changed the apical diagnosis in 30% and the treatment plan in 49%.",
-  "alt": "A pair of goggles above four bars: pulp 19, apical 30, cause 55, plan 49.",
+  "alt": "A face wearing big CBCT goggles looks at four bars showing what changed once CBCT was added: pulp diagnosis 19%, apical diagnosis 30%, cause 55% and treatment plan 49%.",
   "f": "mn"
  },
  "S02-001": {
   "t": "Petersson → PET podium: cold was about 86% accurate, EPT 81% and heat 71%; a negative cold or EPT is the more reliable sign of necrosis.",
-  "alt": "A podium: cold on top at 86%, EPT second at 81%, heat third at 71%, with a dog sitting on top.",
+  "alt": "Pets on a podium: a dog with snowflakes stands on the top step marked cold 86%, a cat with a lightning bolt on the EPT step at 81%, and a goldfish bowl beside a flame on the heat step at 71%.",
   "f": "mn"
  },
  "S02-002": {
   "t": "Mainkar → MAIN CAR: in a meta-analysis laser Doppler and pulse oximetry were the most accurate pulp tests; cold beat EPT and heat.",
-  "alt": "A car carries a laser and a pulse-oximeter clip in front; behind it, a small trailer holds a snowflake, a lightning bolt and a flame.",
+  "alt": "A race car out in front carries a laser Doppler probe and a pulse oximeter clip on its roof with a gold star; behind it a snowflake on a skateboard labelled cold runs ahead of a cart carrying the EPT bolt and the heat flame.",
   "f": "mn"
  },
  "S02-003": {
   "t": "Ricucci → RICH match: clinical diagnosis agreed with histology in about 96% of normal or reversible cases and 84% of irreversible pulpitis.",
-  "alt": "Two gold coin stacks, a taller one labelled 96% normal or reversible and a shorter one 84% irreversible.",
+  "alt": "A rich molar in a top hat, monocle and bow tie stands beside two stacks of gold coins: a tall stack marked 96% for normal or reversible pulps and a shorter one marked 84% for irreversible pulpitis.",
   "f": "mn"
  },
  "S02-004": {
   "t": "SELTZER fizzles: signs, symptoms and tests matched pulp histology poorly, except total necrosis.",
-  "alt": "A fizzing glass beside two puzzle pieces that do not fit, labelled symptoms and histology.",
+  "alt": "A soda siphon fizzes out weakly toward two puzzle pieces, signs and histology, whose tab and notch do not fit; a note says only total necrosis matched.",
   "f": "mn"
  },
  "S02-005": {
   "t": "Dummer → DUMMY clues: clinical signs and symptoms did not reliably predict the histologic pulp state.",
-  "alt": "A crash-test dummy points at a tooth with a question mark; its symptom cards are blank.",
+  "alt": "A crash-test dummy holds up two clue cards, signs and symptoms, but the arrow to the microscope is crossed out and the microscope answers with a question mark.",
   "f": "mn"
  },
  "S02-006": {
   "t": "READ the mask: ibuprofen hid palpation in 40% and cold and percussion in 25% of vital teeth.",
-  "alt": "An ibuprofen pill wearing a party mask stands in front of a tooth, hiding a snowflake and a hammer. A tag says READ.",
+  "alt": "An ibuprofen tablet marked IBU holds a party mask over a tooth, and the three tests it hides are listed beside it: palpation 40%, percussion 25% and cold 25%.",
   "f": "mn"
  },
  "S02-007": {
   "t": "FUSSY young tooth: immature teeth often ignore EPT because A-delta fibres mature late; cold is more reliable.",
-  "alt": "A young tooth with a wide open apex in a baby bonnet frowns at an EPT probe but shivers at a snowflake.",
+  "alt": "A young tooth with a wide open apex wears a baby bonnet and frowns: it ignores the electric pulp tester on one side but shivers when a cold pellet touches the other.",
   "f": "mn"
  },
  "S02-008": {
   "t": "Bhaskar & Rappaport → NO RAPPORT yet, but alive: a traumatized vital tooth may not respond. Call it vital until a lesion, sinus tract or abscess shows.",
-  "alt": "A tooth with a cut telephone wire on one side and a flowing red pipe on the other.",
+  "alt": "A bandaged, traumatized tooth gets no answer on the pulp tester, which calls hello: its yellow nerve line is cut, but the red blood supply still flows into the root, so the label says call it vital and wait.",
   "f": "mn"
  },
  "S02-009": {
   "t": "Närhi → NARROW and SLOW: EPT mainly fires A-delta fibres, and a slowly rising current gives steadier readings.",
-  "alt": "An EPT dial with a slow ramp arrow and a narrow fibre lighting up.",
+  "alt": "An electric pulp tester touches a tooth whose beaded A-delta nerve fibre sparks, while a snail climbs a long narrow ramp of slowly rising current.",
   "f": "mn"
  },
  "S02-010": {
   "t": "Jones → JONESING for SPRAY: refrigerant spray is an effective cold stimulus, as good as or better than CO2 snow and better than ice.",
-  "alt": "A spray can sits on top of the podium, above a CO2 cylinder and an ice cube that comes last.",
+  "alt": "A drooling, star-eyed tooth craves the refrigerant spray can standing on the top podium step, level with or above the CO2 snow cylinder, while a sad melting ice cube sits on the lowest step.",
   "f": "mn"
  },
  "S02-011": {
   "t": "Falace → FALSE PLACE: referred pain is common with pulpal pain, rises with intensity, and most often goes to the tooth next door.",
-  "alt": "Two teeth side by side; the right one is the culprit with a lightning bolt, but the pain arrow points to the left one.",
+  "alt": "Two neighbouring molars: the right one is the real culprit with a decayed crown and an inflamed red pulp, but its pain arcs over to the innocent tooth next door, where the patient points.",
   "f": "mn"
  },
  "S02-012": {
   "t": "Gazelius → GAZE at the flow: laser Doppler measures pulpal blood flow and can confirm vitality when sensibility tests fail.",
-  "alt": "A large eye looks at a laser beam hitting a tooth; a wavy flow line appears on a small screen.",
+  "alt": "A big eye gazes along a laser beam into a tooth where red blood cells flow through the pulp; a monitor shows the flow wave and reads flow = vital, while the pulp tester beside it stays silent.",
   "f": "mn"
  },
  "S02-013": {
   "t": "Schnettler & Wallace → the oximeter is WALL-ACE: pulse oximetry can read pulpal oxygen saturation and tell vital from necrotic pulps.",
-  "alt": "A pulse-oximeter clip on a tooth with a screen reading O2.",
+  "alt": "An ace playing card with an oxygen drop sits beside two molars wearing pulse-oximeter clips: the vital tooth with a pink pulp gives a pulsing trace, and the necrotic tooth with a dark pulp gives a flat line.",
   "f": "mn"
  },
  "S02-014": {
   "t": "Cameron → CAMERA flash on a crack: cracked tooth syndrome, pain on biting and to cold, most often in lower molars.",
-  "alt": "A camera flashes at a lower molar biting on a stick; a crack line runs down the crown.",
+  "alt": "A camera on a tripod fires its flash at a wincing lower molar that is biting on a stick and touched by an ice cube, with a red crack running down its crown.",
   "f": "mn"
  },
  "S02-015": {
   "t": "Rivera → RIVER of cracks: craze line, fractured cusp, cracked tooth, split tooth and vertical root fracture.",
-  "alt": "A wavy river flows past five teeth showing each crack type in order.",
+  "alt": "Five molars stand along a river, each with a deeper crack: craze lines in the enamel, a fractured cusp, a cracked tooth, a tooth split in two, and a root-filled tooth with a vertical root fracture.",
   "f": "mn"
  },
  "S02-016": {
   "t": "Tamse → TAME the J: VRF signs are a narrow isolated pocket, a sinus tract near the margin and a J-shaped or halo lesion, mostly with posts.",
-  "alt": "A post-retained root with a J-shaped dark line hugging one side, a probe deep in a narrow pocket.",
+  "alt": "A ringmaster cracks a whip at a J-shaped dark lesion that hugs one side of a post-and-crown root, with a probe sunk deep in a narrow pocket and a small sinus tract on the gum near the margin.",
   "f": "mn"
  },
  "S02-017": {
   "t": "Pitts → TWO PITS: buccal and lingual sinus tracts, or a narrow isolated pocket, strongly suggest a vertical root fracture.",
-  "alt": "A root in cross-section with two dark pits, one on each side, and arrows to them.",
+  "alt": "A root-filled tooth with a fracture line down its root sits in the gum, and two sinus tract pits open on the gum, one on the buccal side and one on the lingual side.",
   "f": "mn"
  },
  "S02-018": {
   "t": "Harrison → a HARE'S TUNNEL closes itself: most sinus tracts are lined by granulation tissue, not epithelium, so they heal once the source is treated.",
-  "alt": "A tunnel from a root tip to the gum, with pink granulation lining and a closing curtain at its exit.",
+  "alt": "A hare pops out of a tunnel that runs from the dark lesion at a root tip up to the gum surface; the tunnel is lined with red granulation tissue, and the label says it closes when the source is treated.",
   "f": "mn"
  },
  "S02-019": {
   "t": "Miller → MILL and GLICK scales: mobility 0 to 3 and furcation I to IV for the perio part of the exam.",
-  "alt": "A windmill with four sails numbered 0 to 3 beside a molar with a furcation gauge marked I to IV.",
+  "alt": "A windmill whose four sails are numbered 0 to 3 stands for the mobility scale, beside a molar with a curved probe in its furcation and a gauge marked I to IV for the furcation scale.",
   "f": "mn"
  },
  "S02-020": {
   "t": "Fowler → A FOWL with ice: the cold test still bites after acetaminophen with hydrocodone.",
-  "alt": "A chicken holds an ice cube against a tooth that shouts OUCH, while a capsule with a crossed-out mask stands by.",
+  "alt": "A chicken presses an ice-cold pellet against a molar that shouts OUCH, while the painkiller tablets stand by next to a crossed-out mask: the pills did not hide the cold response.",
   "f": "mn"
  },
  "S02-021": {
   "t": "Jones → Keep up with the JONESES: go big. Refrigerant on a large #2 cotton pellet cooled the tooth more than smaller carriers.",
-  "alt": "A big fluffy cotton pellet frosted with snowflakes sits on a tooth next to a deep-blue thermometer; a small swab beside a second tooth barely cools its thermometer.",
+  "alt": "Two extracted teeth wired to thermometers: the big frosty #2 cotton pellet drives its thermometer far down into the cold, while the small #4 pellet barely cools the other tooth.",
   "f": "mn"
  },
  "S03-001": {
   "t": "Wilson (the castaway VOLLEYBALL from the film Cast Away) → The castaway VOLLEYBALL guards only the highest risk: prophylaxis for prosthetic valves, prior IE and some heart defects.",
-  "alt": "A volleyball with a face sits beside a heart with a metal valve under a shield; ordinary hearts outside the shield get no pill.",
+  "alt": "A smiling volleyball on a sand island hands a pill to a heart with a mechanical valve behind a shield, while an ordinary heart outside the shield gets a crossed-out pill.",
   "f": "mn"
  },
  "S03-002": {
   "t": "Sollecito → SOLO joint, no pill: the ADA guideline does not generally recommend antibiotics before dental work for prosthetic joints.",
-  "alt": "A hip replacement standing alone with a crossed-out pill beside it.",
+  "alt": "A hip replacement sings a solo at a microphone in a spotlight, while the antibiotic capsule at the side of the stage is crossed out.",
   "f": "mn"
  },
  "S03-003": {
   "t": "Fouad → FOE + SUGAR: diabetic patients with a preoperative lesion had lower odds of a successful outcome.",
-  "alt": "A sugar cube with a scowl stands on a root tip lesion; a success meter dips.",
+  "alt": "A scowling sugar cube with horns and a cape jabs a trident at the dark lesions under a root-filled molar, and the needle on the success gauge dips into the red.",
   "f": "mn"
  },
  "S03-004": {
   "t": "Segura-Egea → SUGAR-A takes its toll: diabetes went with a greater risk of losing root-filled teeth.",
-  "alt": "A sugar bowl on one side; a root-filled tooth walks out the door on the other.",
+  "alt": "Root-filled teeth queue at a toll booth run by a sugar bowl; the toll is a tooth, and forceps lift one root-filled tooth out of the line.",
   "f": "mn"
  },
  "S03-005": {
   "t": "Aminoshariae → AMINO, maybe: diabetes and some systemic diseases may mean poorer outcomes, but the evidence is limited.",
-  "alt": "A balance scale tipping slightly toward a sugar cube, with a large question mark above.",
+  "alt": "A balance scale tips only slightly toward a sugar cube and a heart, away from a root-filled tooth, under a large question mark and beside a thin stack of evidence.",
   "f": "mn"
  },
  "S03-006": {
   "t": "Jakovljevic → JACK's UMBRELLA links, it does not prove: an umbrella review tied apical periodontitis to cardiovascular disease without proving causation.",
-  "alt": "A heart and a tooth with a lesion joined by a dotted chain; a sign reads not proven cause.",
+  "alt": "A big umbrella with a small crown on top and a J-shaped handle shelters a tooth with a root-tip lesion and a heart, joined only by a dotted line with a question mark; a jack card stands by and the label reads association is not cause.",
   "f": "mn"
  },
  "S03-007": {
   "t": "Ruggiero → RUG over the bone: AAOMS says MRONJ risk is low at osteoporosis doses, higher at cancer doses; choose root canal over extraction.",
-  "alt": "A bone with a patch exposed; a tooth gets a root canal file while forceps are crossed out. Two pill bottles read low dose and high dose.",
+  "alt": "A rug lies over the jaw bone and a tooth standing through it gets a root canal file and a tick, while the forceps are crossed out; a small bottle is marked osteoporosis, low risk, and a big one cancer dose, higher risk.",
   "f": "mn"
  },
  "S03-008": {
   "t": "Katz → The CAT guards the tooth: case reports of jaw necrosis in bisphosphonate patients favour root canal therapy over extraction.",
-  "alt": "A cat stands in front of a tooth, hissing at an approaching pair of forceps.",
+  "alt": "An arched, hissing cat stands guard in front of a tooth that has an endodontic file in it and a tick, keeping the extraction forceps away; a bisphosphonate bottle stands in the corner.",
   "f": "mn"
  },
  "S03-009": {
   "t": "Costa → the SICKLE COAST: sickle cell anaemia patients had more pulp necrosis in intact teeth.",
-  "alt": "A crescent sickle moon above an intact tooth with a grey dead pulp.",
+  "alt": "On a sandy coast with a palm tree stands a clean, intact molar whose pulp is dark and dead, while sickle-shaped red cells wash in on the waves.",
   "f": "mn"
  },
  "S03-010": {
   "t": "Napeñas → Let it NAP: do not routinely stop aspirin or clopidogrel before dental surgery; bleeding is handled locally.",
-  "alt": "An aspirin pill sleeps on a pillow while gauze and a suture sit ready beside it.",
+  "alt": "An aspirin tablet marked ASA and a clopidogrel capsule sleep tucked up in bed with z z z rising, left undisturbed, while gauze and a suture wait on a tray for local bleeding control.",
   "f": "mn"
  },
  "S03-011": {
   "t": "Kaplovitch → CAPLET stays put: most dental work goes ahead without stopping anticoagulants, with local haemostatic measures.",
-  "alt": "A blood-thinner caplet with a keep sign beside gauze and a cold pack.",
+  "alt": "A blood-thinner caplet in a baseball cap stays buckled into its armchair, while next to it an extraction socket is managed with a stitch and a gauze pad pressed down by hand.",
   "f": "mn"
  },
  "S03-012": {
   "t": "Wilson → the castaway VOLLEYBALL keeps PACE: apex locators and pulp testers did not upset pacemakers or defibrillators in the patients tested.",
-  "alt": "A heart with a pacemaker box gives a thumbs up to an apex locator.",
+  "alt": "A smiling volleyball watches a heart with a pacemaker keep a steady rhythm and a tick while an apex locator runs right next to it; the label reads no interference.",
   "f": "mn"
  },
  "S03-013": {
   "t": "Kreiner → CRY-ner from the HEART: cardiac ischaemia can feel like jaw or tooth pain, and local anaesthetic does not relieve it.",
-  "alt": "A heart shoots a lightning bolt up to the jaw; an anaesthetic syringe beside it has no effect.",
+  "alt": "A crying heart sends its pain up an arrow to the lower jaw and teeth, and the local anaesthetic syringe aimed at the jaw is marked with a cross: no relief.",
   "f": "mn"
  },
  "S03-014": {
   "t": "Aminoshariae (AMINO says CAUTION) → Three CAUTION signs: short NSAID courses are fairly safe, but watch the gut, kidneys and heart.",
-  "alt": "Three yellow warning triangles over a stomach, a kidney and a heart; an ibuprofen pill in front.",
+  "alt": "An NSAID tablet with a tick for a short course at low risk sits above three yellow caution triangles standing over a stomach, a kidney and a heart.",
   "f": "mn"
  },
  "S03-015": {
   "t": "Haas → HAZ-ard check: paresthesia with articaine and prilocaine, methaemoglobinaemia with prilocaine, lower doses in liver disease.",
-  "alt": "Local anaesthetic cartridges under a hazard sign, with a small liver and a blue-tinged face.",
+  "alt": "A yellow hazard triangle holds a local anaesthetic cartridge and points to three dangers: tingling numb lips for paresthesia, a blue-faced patient for methaemoglobinaemia, and a liver with a down arrow for lower doses.",
   "f": "mn"
  },
  "S03-016": {
   "t": "Baumgartner → Baum-gärtner is a tree GARDENER who keeps the hose INSIDE the bed: bacteraemia was rare within the canal but appeared when necrotic canals were over-instrumented.",
-  "alt": "A file pokes through the root tip and bugs slip into a red blood vessel below.",
+  "alt": "A gardener in a straw hat watches two teeth: on the left the file stays inside the canal and the blood vessel below is clean; on the right the file pokes through a dead tooth's root tip and bugs spill into the blood vessel.",
   "f": "mn"
  },
  "S03-017": {
   "t": "Little → The LITTLE book: the standard reference for managing medically compromised patients, ASA status, interactions and emergencies.",
-  "alt": "A small thick book with a stethoscope draped over it and an ASA ladder beside it.",
+  "alt": "A little thick medical handbook with a red cross sits on a desk under a stethoscope, beside an emergency siren, two clashing pills for drug interactions and a staircase of ASA classes I to IV.",
   "f": "mn"
  },
  "S03-018": {
   "t": "Wilson (AHA) → the castaway VOLLEYBALL says BRUSH beats PILLS: the newest AHA statement kept the same highest-risk groups, stressed oral hygiene, and dropped clindamycin for penicillin allergy.",
-  "alt": "A toothbrush stands tall beside a pill marked CLINDA that is crossed out.",
+  "alt": "The smiling volleyball on its sand island now holds up a toothbrush and shouts hygiene, beside the same shielded valve heart for the highest-risk groups and a pill marked CLINDA that is crossed out.",
   "f": "mn"
  },
  "S04-001": {
   "t": "Levin (AAE consensus) → LEAVIN' the old words: the AAE consensus set the pulpal and periapical terms used on the exam.",
-  "alt": "An open dictionary with entries reading normal, reversible, irreversible and necrosis.",
+  "alt": "Old labels such as phoenix and chronic AP are leaving into a bin whose lid has blown off, while a fresh open book lists the current pulpal terms (normal, reversible, irreversible, necrosis) and apical terms (normal, SAP, AAP, AAA, CAA, condensing osteitis).",
   "f": "mn"
  },
  "S04-002": {
   "t": "Nair → NEAR half granuloma: about half the lesions were granulomas, a third abscesses and 15% cysts (about 9% true, 6% pocket).",
-  "alt": "A pie chart: half teal granuloma, a third coral abscess, a small blue slice cyst.",
+  "alt": "A magnifier over the lesion at a root tip leads to a pie chart: half the pie is granuloma, a third is abscess, and a 15% cyst slice is split into 9% true and 6% pocket cysts.",
   "f": "mn"
  },
  "S04-003": {
   "t": "SIMON SAYS five endo-perio types: primary endo, primary perio, endo then perio, perio then endo, and true combined.",
-  "alt": "A figure points to five small teeth labelled endo, perio, E then P, P then E and true combined.",
+  "alt": "A teacher with a pointer says the five endo-perio types along a row of teeth: a dead pulp with a root-tip lesion, a gum pocket alone, a lesion that then gains a pocket, a pocket that then kills the pulp, and a true combined lesion where the two meet.",
   "f": "mn"
  },
  "S04-004": {
   "t": "Herrera → HERE's the ERROR: look for ROOT DAMAGE first: ROOT DAMAGE? The world workshop sorts endo-perio lesions by root damage first, then periodontitis status.",
-  "alt": "A signpost forks into root damage yes and root damage no, each with a small tooth.",
+  "alt": "A magnifier and a red arrow point out a crack in a root, here is the error, beside a two-step chart that asks first about root damage and second about periodontitis, each with yes and no branches.",
   "f": "mn"
  },
  "S04-005": {
   "t": "Eliasson → ELI'S SUN melts it: most condensing osteitis partly or fully regresses after root canal treatment.",
-  "alt": "A root tip with a big white sclerotic cloud, an arrow, then the same root with a small cloud.",
+  "alt": "A sun in sunglasses shines on two films: before, a big white cloud of dense bone hugs the root tip; after root canal treatment the canal is filled and the white cloud has melted to a small patch with drips.",
   "f": "mn"
  },
  "S04-006": {
   "t": "Blicher → BLINK-er on: VITAL? Then WATCH: cemento-osseous dysplasia looks like apical periodontitis but the teeth test vital; monitor only.",
-  "alt": "Three lower incisors with round shadows at their tips respond to cold with smiles; a pair of binoculars sits beside them.",
+  "alt": "A film of three lower incisors with round shadows at their root tips; an ice stick touches one and a bubble says vital, and a wristwatch with a blinking eye on its face says to just keep watching.",
   "f": "mn"
  },
  "S04-007": {
   "t": "Kontogiannis → a CON in a TOGA: of 1,521 biopsies treated as periapical, a small but important share were not endodontic.",
-  "alt": "A lesion at a root tip wears a disguise with glasses and a moustache.",
+  "alt": "A lesion at a root tip poses as a con artist in a toga, laurel wreath and burglar mask, while a microscope labelled 1,521 biopsies shows that a few such lesions are not endodontic at all.",
   "f": "mn"
  },
  "S04-008": {
   "t": "Maillet → SINUS MAIL: CBCT often shows sinus mucosal thickening with apical periodontitis on upper back teeth.",
-  "alt": "An upper molar root pokes into a sinus shaped like a mailbox whose floor lining is thickened.",
+  "alt": "An upper molar with dark lesions at its root tips sits under the sinus floor, where the lining has swollen into a thick dome; a letter flies from the lesion to a mailbox inside the sinus.",
   "f": "mn"
  },
  "S04-009": {
   "t": "Nixdorf → NIX the pain? About 5% of teeth still hurt 6 months or more after treatment, and about half of that is not from the tooth.",
-  "alt": "Twenty small teeth in a grid; one has a lightning bolt. A split badge reads half non-odontogenic.",
+  "alt": "A grid of twenty teeth with one red aching tooth for about 5%, a calendar reading 6+ months, and a circle split in half between a tooth and a question mark because half of that pain is not from the tooth.",
   "f": "mn"
  },
  "S04-010": {
   "t": "Wright → The RIGHT trigger: masseter trigger points refer pain to teeth, especially lower molars.",
-  "alt": "A face profile with a red trigger dot in the jaw muscle and an arrow to a lower molar.",
+  "alt": "A head in profile with a trigger-point star in the masseter muscle of the jaw; dashed arrows carry the pain to a wincing lower molar that aches although the tooth itself is fine.",
   "f": "mn"
  },
  "S04-011": {
   "t": "Robertson → a ROBBED canal: canal obliteration follows many luxations, only about 1 in 10-20 become necrotic, so treat only with disease.",
-  "alt": "A front tooth with a nearly closed canal, a yellow crown, and binoculars; a small badge reads 1 in 10-20.",
+  "alt": "A masked robber runs off with a sack holding the pink pulp, leaving a yellowed front tooth with only a faint dotted line where its canal was; labels read 1 in 10 to 20 necrose and no disease, leave it.",
   "f": "mn"
  },
  "S04-012": {
   "t": "Heithersay → HEIGHT-SAY 1 to 4: invasive cervical resorption is classed by how deep it invades; ortho, trauma and bleaching predispose.",
-  "alt": "Four teeth with a resorption bite growing deeper at the neck, numbered 1 to 4.",
+  "alt": "Four front teeth stand against a height chart like a line-up, numbered 1 to 4, as the red resorption at the neck of the tooth bites deeper each time; a label lists ortho, trauma and bleaching.",
   "f": "mn"
  },
  "S04-013": {
   "t": "Patel → a 3D PAT-TERN: the ESE classifies external cervical resorption on CBCT by height, spread around the root and pulp proximity.",
-  "alt": "A cube with three labelled axes: height, circumference and pulp proximity.",
+  "alt": "A front tooth with red resorption at its neck is measured three ways on CBCT: an arrow up the root for height, a curved arrow around a cross-section slice for spread, and an arrow from the defect toward the pulp for how near it is.",
   "f": "mn"
  },
  "S04-014": {
   "t": "Gartner → the GARTER SHIFT test: internal resorption is an even oval that stays centred on angled films; external resorption moves with the angle.",
-  "alt": "Two pairs of root films: in one the oval stays on the canal, in the other the defect slides sideways between views.",
+  "alt": "Two rows of films, straight and angled, with a frilly garter beside them: the internal resorption oval stays centred on the canal in both views, while the external defect slides off to the side when the angle changes.",
   "f": "mn"
  },
  "S04-015": {
   "t": "Seo → SEE-O who cracks: older patients, lower molars and teeth with non-bonded restorations.",
-  "alt": "An older person with glasses chews; a lower molar with a silver filling shows a crack.",
+  "alt": "An older patient with grey hair and glasses holds a big round magnifier over a lower molar whose metal, non-bonded filling has a red crack running down from it.",
   "f": "mn"
  },
  "S04-016": {
   "t": "Brady → a BROAD-Y gap shows: CBCT detected fractures better once the separation was over about 50 micrometres.",
-  "alt": "A root split by a crack whose gap is measured with calipers reading 50 µm.",
+  "alt": "A CBCT scanner between two root-filled teeth: the hairline crack on the left gets only a question mark, while the broad Y-shaped gap on the right, wider than 50 micrometres, is spotted.",
   "f": "mn"
  },
  "S04-017": {
   "t": "Wolters → WOLF grades the pulpitis: initial, mild, moderate or severe, each matched to a vital pulp therapy instead of automatic RCT.",
-  "alt": "A four-step ladder from initial to severe; small icons for capping, partial and full pulpotomy and root canal sit on each step.",
+  "alt": "A wolf in a mortarboard marks four molars whose red pulp inflammation spreads further each time, graded initial, mild, moderate and severe, with a note to match the vital pulp therapy rather than default to root canal treatment.",
   "f": "mn"
  },
  "S04-018": {
   "t": "Patel (ESE) → PAT picks one of four PATHS: four roads: classify on CBCT, then external repair, internal repair, monitoring or extraction.",
-  "alt": "A crossroads with four signposts: external repair, internal repair, monitor and extract.",
+  "alt": "A signpost with four arms reading external repair, internal repair, monitor and extract stands beside a CBCT scanner marked CBCT first and a little tooth with resorption at its neck choosing a path.",
   "f": "mn"
  },
  "S04-019": {
   "t": "Bhaskar → BASKET of lesions: of 2,308 periapical lesions about 48% were granulomas and 42% radicular cysts.",
-  "alt": "A woven basket holds a bunch of grapes labelled granuloma 48% and balloons labelled cyst 42%.",
+  "alt": "A woven basket holds 2,308 lesions: a pile of red granulomas labelled 48%, a pile of blue fluid-filled cysts labelled 42%, and one grey ball for the rest.",
   "f": "mn"
  },
  "S05-001": {
   "t": "Kakehashi → A CAKE for the germ-free rat: no bacteria, no lesion; ordinary rats with exposed pulps got necrosis.",
-  "alt": "A rat inside a clear bubble eats cake beside a healthy tooth; outside, a tooth covered in bugs has a dark lesion.",
+  "alt": "A rat in a party hat holds a cake inside a germ-free dome beside a molar whose exposed pulp has healed under a dentin bridge; outside the dome, bugs swarm an exposed molar with a dead dark pulp and lesions at both root tips.",
   "f": "mn"
  },
  "S05-002": {
   "t": "Sundqvist → SUNDAY QUEST: traumatized necrotic teeth with lesions held bacteria, mostly anaerobes; those without lesions were sterile.",
-  "alt": "A sun shines over two dead front teeth: the one with a lesion is full of bugs, the one without is clean.",
+  "alt": "A smiling sun shines on two knocked, dead but intact front teeth: the one with a dark lesion at its root tip is full of bugs, mostly anaerobes, and the one with no lesion is sparkling clean.",
   "f": "mn"
  },
  "S05-003": {
   "t": "MÖLLER sounds like MOLAR: in monkeys a sterile necrotic pulp caused no lesion; an infected one did.",
-  "alt": "Two monkey molars. The left has a dead but clean pulp and healthy bone. The right has bugs in the pulp and a dark lesion at the root. A banana sits between them.",
+  "alt": "A monkey with a banana sits between two molars with dead pulps: the sterile one on the left has healthy bone at its root tips, the infected one on the right has bugs in the pulp and dark lesions at both root tips.",
   "f": "mn"
  },
  "S05-004": {
   "t": "Fabricius → FABRIC shift: over time canal flora moves from facultative to obligate anaerobes, most of all near the apex.",
-  "alt": "A striped fabric strip changes colour from left to right along a timeline, from facultative to anaerobe bugs.",
+  "alt": "A roll of fabric whose stripes shift from yellow at the top to dark at the bottom hangs beside a root canal whose bugs shift the same way over time, from yellow facultative bugs near the crown to dark obligate anaerobes at the apex.",
   "f": "mn"
  },
  "S05-005": {
   "t": "Figdor → FIG DOOR: primary infections are mixed and anaerobic; persistent ones have fewer species, mostly Gram-positive like E. faecalis.",
-  "alt": "A door with a fig on it: before treatment a crowd of bugs, after treatment one tough purple bug.",
+  "alt": "A door with a fig on it marked RCT: before it a crowd of many different bugs, mostly anaerobes, and after it just one tough Gram-positive pair flexing its arms, E. faecalis.",
   "f": "mn"
  },
  "S05-006": {
   "t": "Ricucci → a RICH BIOFILM CITY inside the root: intraradicular biofilms in most roots with apical periodontitis, extraradicular only about 6%.",
-  "alt": "A root canal filled with tiny bug buildings like a city; outside the root tip only one small cluster.",
+  "alt": "A root lying on its side with a whole city skyline of biofilm buildings packed inside the canal, labelled inside: most roots, and a single tiny tent with one bug in the lesion outside the root tip, labelled outside: about 6%.",
   "f": "mn"
  },
  "S05-007": {
   "t": "Nair → NEAR the cause of persistence: mostly bugs left in the canal; less often extraradicular infection, cysts or foreign bodies.",
-  "alt": "A root tip lesion ringed by five small icons: bugs in the canal, a star-shaped actinomyces colony, a cyst balloon, a splinter and a crystal.",
+  "alt": "A root-filled tooth with a persistent lesion and five causes pointed out: bugs left in the canal as the main one, bugs outside the root shown as a ray-shaped colony, a foreign body, a true cyst and cholesterol crystals.",
   "f": "mn"
  },
  "S05-008": {
   "t": "Evans → EVEN starving, E. faecalis survives: it invades tubules, pumps out protons against high pH and forms biofilms.",
-  "alt": "A muscular purple bug with a shield labelled pH sits in a dentinal tubule, ignoring an empty plate.",
+  "alt": "A muscular bug in a biofilm cape flexes inside a dentinal tubule beside an empty plate, pumping out H+ protons against a wave of high pH.",
   "f": "mn"
  },
  "S05-009": {
   "t": "Griffee → GRIEF from the black bugs: black-pigmented anaerobes went with pain, swelling, sinus tracts and foul odour.",
-  "alt": "Black bugs gather at a swollen, crying tooth with stink lines.",
+  "alt": "Black bugs in mourning hats crowd around a crying molar with a lightning bolt of pain, a swollen gum, a draining sinus tract and stink lines of foul odour.",
   "f": "mn"
  },
  "S05-010": {
   "t": "Baumgartner → the tree GARDENER's MIXED BAG: endodontic abscesses are polymicrobial, mostly anaerobes, with variable antibiotic susceptibility.",
-  "alt": "A drawstring bag spills many different-coloured bugs; a pill with a question mark sits beside it.",
+  "alt": "A gardener in a straw hat pushes a wheelbarrow heaped with many different bugs, most of them dark anaerobes, past two pills, one ticked and one crossed, because antibiotic susceptibility varies.",
   "f": "mn"
  },
  "S05-011": {
   "t": "Reeves → 0.5 mm REEF: inflammation turned severe and irreversible once bacteria were within about 0.5 mm of the pulp.",
-  "alt": "A cavity of bugs reaches toward a pulp chamber; a ruler marks the last 0.5 mm.",
+  "alt": "Beside a little coral reef and a fish, a funnel of caries bugs has pushed through the dentin to within 0.5 mm of the pulp, measured by a bracket, and the pulp below now scowls with lightning bolts of irreversible inflammation.",
   "f": "mn"
  },
  "S05-012": {
   "t": "Van Hassel → LOCAL HASSLE: raised pulp pressure stays local; the pulp does not strangle itself.",
-  "alt": "A pulp chamber with one red, swollen horn and a pressure gauge on it; the rest of the pulp is calm.",
+  "alt": "A molar with decay over one pulp horn: a pressure gauge on that red, inflamed horn reads high but local, a second gauge on the rest of the pulp reads calm, and a label says no self-strangulation.",
   "f": "mn"
  },
  "S05-013": {
   "t": "Kim → blood SKIMS past: arteriovenous shunts and collateral circulation let the pulp keep pressure rises to the inflamed area.",
-  "alt": "A road with a detour bypass around a red traffic jam.",
+  "alt": "Inside a pulp, a red blood cell surfs across an arteriovenous shunt from the artery straight to the vein, skimming past the jammed, inflamed capillary loop above so the pressure stays local.",
   "f": "mn"
  },
  "S05-014": {
   "t": "Brännström → BRAIN-STORM in the tubules: cold or heat moves the dentin fluid, which fires the nerve.",
-  "alt": "A storm cloud drops snow onto a long tube. Arrows show fluid moving inside, and a lightning bolt strikes a nerve at the end.",
+  "alt": "A brain-shaped storm cloud snows cold onto open dentin tubules; arrows show the fluid moving in each tubule and a lightning bolt fires the A-delta nerve running along the pulp below.",
   "f": "mn"
  },
  "S05-015": {
   "t": "Byers → SPROUT BUYERS: inflammation makes CGRP and substance P nerve fibres sprout, widening the painful field.",
-  "alt": "A nerve trunk sprouts many new branches near an inflamed spot, like a plant growing.",
+  "alt": "A zoom into an inflamed pulp shows a nerve trunk sprouting new branches like a seedling, labelled CGRP and SP, while a shopper carries off a basket of sprouts; a label reads wider pain field.",
   "f": "mn"
  },
  "S05-016": {
   "t": "Stashenko → STASH of cytokines: IL-1 and TNF drive periapical bone loss.",
-  "alt": "Two bulldozers labelled IL-1 and TNF push away bone at a root tip.",
+  "alt": "A treasure chest hidden in the lesion at a root tip spills two big coins marked IL-1 and TNF, and osteoclasts on either side chomp away the surrounding bone.",
   "f": "mn"
  },
  "S05-017": {
   "t": "STERN T-cells: lymphocytes dominate periapical lesions, more T than B cells.",
-  "alt": "A strict T-shaped officer stands taller than a B-shaped one in front of a lesion.",
+  "alt": "Inside the round lesion at a root tip stand stern-faced lymphocytes: five marked T and only one marked B, more T than B.",
   "f": "mn"
  },
  "S05-018": {
   "t": "Murray → MORE-AY dentin, please: remaining dentin thickness decides pulp survival after cavity prep; under 0.5 mm odontoblast injury rises.",
-  "alt": "A cavity floor with a thin dentin layer over the pulp; a ruler marks 0.5 mm and odontoblasts look worried.",
+  "alt": "A moray eel rises between two cavity preparations: on the left plenty of dentin remains over the pulp and the odontoblasts are fine; on the right the bur has left under 0.5 mm and the odontoblasts beneath are injured.",
   "f": "mn"
  },
  "S05-019": {
   "t": "Zach & Cohen → ZAP the pulp: a 5.5 degree rise inside the pulp damaged some monkey pulps irreversibly; bigger rises killed more.",
-  "alt": "A thermometer reading plus 5.5 degrees next to a tooth fanned by flames.",
+  "alt": "A dry bur zaps a monkey molar whose pulp glows red while a thermometer reads plus 5.5 degrees Celsius; a label says some pulps suffer irreversible damage.",
   "f": "mn"
  },
  "S05-020": {
   "t": "LOVE crack: bacteria can enter the cracked enamel and dentin of intact traumatized teeth, so a pulp can be infected without caries.",
-  "alt": "An intact front tooth with a heart-shaped crack; bugs slip in through it.",
+  "alt": "A ball strikes an intact front tooth with no caries, leaving a heart-shaped crack in the crown; a line of bugs marches in through the crack to the dead pulp.",
   "f": "mn"
  },
  "S05-021": {
   "t": "Tronstad → TWO KEYS to the THRONE: loss of the protective precementum or predentin, plus a stimulus such as infection or pressure.",
-  "alt": "A padlocked root needs two keys: one labelled lost layer, one labelled stimulus.",
+  "alt": "A crowned osteoclast sits on a throne that takes two keys: one labelled layer lost, precementum or predentin, and one labelled a stimulus, infection or pressure; resorption needs both.",
   "f": "mn"
  },
  "S05-022": {
   "t": "Delivanis → NO DELIVERY: bloodborne bacteria did not settle in unfilled canals in an animal model, doubting anachoresis.",
-  "alt": "A delivery van of bugs drives along a blood vessel past a tooth with an open canal; a sign reads no delivery.",
+  "alt": "A delivery van carrying a bug drives along a blood vessel straight past the open root tip of a tooth with an empty, unfilled canal that stays sparkling clean; a no-bugs sign hangs beside it.",
   "f": "mn"
  },
  "S05-023": {
   "t": "PRICE too high: the focal infection theory led to mass extractions; later evidence does not support it.",
-  "alt": "A big price tag hangs on a heap of extracted teeth.",
+  "alt": "A heap of needlessly extracted teeth wears a price tag reading dollar signs, while the supposed arrow from a tooth to the heart is crossed out because later evidence does not support focal infection.",
   "f": "mn"
  },
  "S05-024": {
   "t": "Torneck → TORN NECK tubes: sterile empty tubes in rat tissue barely inflamed and tissue grew in; contaminated tubes inflamed.",
-  "alt": "A bottle with a torn neck lies in pink tissue that grows calmly into its open end; a second tube with bugs is ringed in red.",
+  "alt": "A rat looks over two tubes with torn necks buried in tissue: the sterile empty tube sits calmly with tissue growing into both open ends, while the tube holding contaminated tissue and bugs is ringed by red inflammation.",
   "f": "mn"
  },
  "S05-025": {
   "t": "FISH in the target: four zones around a focus of infection, infection, contamination, irritation and stimulation.",
-  "alt": "A fish sits in the centre of a four-ring target labelled infection, contamination, irritation and stimulation from inside out.",
+  "alt": "A fish sits in the bullseye of a four-ring target whose rings are labelled from the centre outward: 1 infection, 2 contamination, 3 irritation with an osteoclast, and 4 stimulation with new bone bricks.",
   "f": "mn"
  },
  "S05-026": {
   "t": "Andreasen JO → AND the REASON it GOES DEEP: once surface resorption opens the tubules, bacteria from an infected pulp reach the PDL and resorption turns inflammatory.",
-  "alt": "A root in cross-section: the cementum has a small bite; tubules run from the infected pulp with bugs to the bite, which grows into a large inflamed crater.",
+  "alt": "A slice through a replanted root from dead, infected pulp across dentin tubules and cementum to the ligament: above, a shallow surface bite stays in cementum; below, a bite through the cementum opens the tubules, bugs and toxins stream out and the crater turns inflammatory, which can start in about 2 weeks.",
   "f": "mn"
  },
  "S06-001": {
   "t": "SCHILDER'S SHIELD of five: continuous taper, narrower apically, keep the canal path, keep the foramen where it is, keep it small.",
-  "alt": "A shield shaped like a tapering canal, with five numbered goals around it.",
+  "alt": "A shield carrying a tapered, curved canal with five numbered goals: 1 continuous taper, 2 narrower apically, 3 canal path kept, 4 foramen in place and 5 foramen kept small.",
   "f": "mn"
  },
  "S06-002": {
-  "t": "Roane → ROW the file, balanced: clockwise to cut, counterclockwise with pressure keeps it centred.",
-  "alt": "A file stands in a curved canal like an oar, with a curved arrow each way and a balance scale on top.",
+  "t": "Roane → ROW the file, balanced: clockwise to engage, counterclockwise with pressure to cut, and the file stays centred.",
+  "alt": "A rower in a boat works an oar beside a level balance scale, while a file is rotated one way then the other with pressure in a curved canal and stays centred, with less transportation.",
   "f": "mn"
  },
  "S06-003": {
   "t": "Walia → Over the WALL: nickel-titanium files flex 2 to 3 times more than stainless steel and resist twisting better.",
-  "alt": "A brick wall. A bendy NiTi file curves easily over it while a straight steel file hits it with a clang.",
+  "alt": "A springy NiTi file bends in a smooth arc right over a brick wall, 2 to 3 times more flexible, while a stiff steel file runs straight into the wall with a clang.",
   "f": "mn"
  },
  "S06-004": {
   "t": "Peters → PETER's PET left a third untouched: on micro-CT every technique left about 35% or more of the canal walls unprepared.",
-  "alt": "A dog walks through a root canal leaving paw prints on most of the wall, but about a third of the wall is clean and untouched.",
+  "alt": "A pet dog with a file in its mouth has left paw prints around most of the wall of a canal seen in cross-section, but a dotted red stretch of the wall is labelled 35% untouched, as micro-CT shows for every technique.",
   "f": "mn"
  },
  "S06-005": {
   "t": "Sattapan → SAT ON A PAN and it snapped: rotary NiTi breaks two ways, torsion (tip locked and twisted) or cyclic fatigue (bending round a curve).",
-  "alt": "Two snapped files: one twisted like a corkscrew with its tip stuck, one bent round a curve with fatigue lines; a frying pan sits behind them.",
+  "alt": "A startled person sits on a frying pan with a snap, beside two broken rotary files: one twisted and snapped with its tip locked in a vise, labelled torsion, and one broken at the bend of a curved canal, labelled cyclic fatigue.",
   "f": "mn"
  },
  "S06-006": {
   "t": "Patiño → PATÍN means skate: a hand glide path first, then rotary NiTi glides with fewer separations and aberrations.",
-  "alt": "A roller skate glides down a smooth curved canal path made by a small hand file.",
+  "alt": "A roller skate carrying a rotary file glides down a smooth curved canal behind a small hand file that has gone first to make the path.",
   "f": "mn"
  },
  "S06-007": {
   "t": "Shabahang → SHA-BANG on the apex: the electronic apex locator hit the foramen within 0.5 mm in about 96% of canals.",
-  "alt": "A target with its bullseye on the root tip; a file hits the centre, labelled 0.5 mm, 96%.",
+  "alt": "A file runs down a tooth to a starburst exactly at the root tip, wired to an apex locator whose screen reads within 0.5 mm, with a 96% badge.",
   "f": "mn"
  },
  "S06-008": {
   "t": "Clegg → A KEG of 6%: 6% sodium hypochlorite was the only irrigant that both killed and removed the biofilm.",
-  "alt": "A keg labelled 6% sprays onto a slimy biofilm; the bugs wash away while other bottles only kill some.",
+  "alt": "A keg marked 6% pours onto a dentin surface and washes the dead bugs right off it, while two plain bottles leave a slimy biofilm of dead bugs still stuck on.",
   "f": "mn"
  },
  "S06-009": {
   "t": "Stojicic → STOVE it up: hypochlorite dissolves more tissue when it is stronger, warmer, agitated and has a surfactant.",
-  "alt": "A pot of bleach on a stove: a flame for heat, a stirring spoon, a percent sign and soap bubbles, dissolving a piece of tissue.",
+  "alt": "A pot of hypochlorite sits over a flame on a stove with a spoon stirring it, soap bubbles and a bottle marked with a rising percent sign, and the piece of tissue in the pot is dissolving.",
   "f": "mn"
  },
  "S06-010": {
   "t": "Zehnder → TEN-DER the bar: hypochlorite is the main irrigant, EDTA lifts the smear layer, chlorhexidine adds substantivity; know how they react.",
-  "alt": "A bartender stands behind three bottles labelled NaOCl, EDTA and CHX, mixing a canal drink.",
+  "alt": "A bartender with a shaker stands behind a bar holding a big starred bottle of NaOCl marked main, a bottle of EDTA for smear and a bottle of CHX with a clock for lasting effect.",
   "f": "mn"
  },
  "S06-011": {
   "t": "Yamada → YA MOPPED A smear: a final flush of EDTA followed by hypochlorite removed the smear layer.",
-  "alt": "A mop cleans a dentin wall: first an EDTA bucket, then a hypochlorite bucket; the tubules open up.",
+  "alt": "A mop wipes a grey smear layer off a dentin surface, leaving open tubules behind it, with two buckets to use in order: EDTA, then NaOCl.",
   "f": "mn"
  },
  "S06-012": {
   "t": "Basrani → BROWN RAIN: mixing hypochlorite and chlorhexidine forms a brown precipitate (para-chloroaniline) that can plug tubules.",
-  "alt": "Two bottles pour into one canal; a brown cloud rains brown drops that block the tubules.",
+  "alt": "Bottles of NaOCl and CHX pour into each other and form a brown cloud that rains brown drops onto dentin, plugging the tubule openings.",
   "f": "mn"
  },
  "S06-013": {
   "t": "van der Sluis → SLUICE it with ultrasound: passive ultrasonic irrigation cleared more debris from canal irregularities than syringe alone.",
-  "alt": "A sluice gate opens and water rushes into a canal side branch; sound waves ripple from a thin tip.",
+  "alt": "Two canals with side fins: the syringe canal still has debris stuck in its fins, while in the other an ultrasonic file sends out waves and the debris pours out through an open sluice gate.",
   "f": "mn"
  },
  "S06-014": {
   "t": "Sjögren → SHOW GREEN after 7 days: a week of calcium hydroxide killed bacteria that survived instrumentation; 10 minutes did not.",
-  "alt": "A calendar showing 7 days with a green check beside a clock showing 10 minutes with a red cross.",
+  "alt": "Left, a tooth dressed with calcium hydroxide for 7 days has only dead bugs and the traffic light shows green; right, after a 10 minute dressing the bugs are still alive and the light is red.",
   "f": "mn"
  },
  "S06-015": {
   "t": "Schilder → NOT CHILLED: warm vertical compaction heats gutta-percha and packs it down to fill canal irregularities in 3D.",
-  "alt": "A hot plugger with steam lines pushes softened pink gutta-percha down a canal into its side branches.",
+  "alt": "A hot plugger pushes softened gutta-percha down a canal so it flows out into the side canals for a 3D fill, with heat waves and a flame, and a snowflake crossed out.",
   "f": "mn"
  },
  "S06-016": {
   "t": "Ray → A RAY OF hope on a ROPE: the coronal restoration mattered as much as the root filling for periapical health.",
-  "alt": "Four bars for root filling and restoration quality, tallest when both are good; a sun ray shines on the tooth with the good crown.",
+  "alt": "A sun ray shines on the first of four root-filled teeth: 91% healthy with good root filling and good crown, 68% with a poor root filling under a good crown, 44% with a good root filling under a leaky crown, 18% with both poor, the dark lesion at the tip growing each time.",
   "f": "mn"
  },
  "S06-017": {
   "t": "Aquilino → CAP it: root-filled teeth without crowns were lost about six times more often than crowned ones.",
-  "alt": "A tooth wearing a cap stands tall; an uncapped tooth falls over, with 6x beside it.",
+  "alt": "A root-filled molar wearing a gold baseball cap as its crown sits firmly in the gum, while a cracked uncrowned one has popped out of its socket, labelled 6 times lost.",
   "f": "mn"
  },
  "S06-018": {
   "t": "Juloski → A JEWEL ring: a 1.5–2 mm circumferential ferrule raises fracture resistance of the restored root-filled tooth.",
-  "alt": "A gold band like a ring wraps the neck of a prepared tooth under its crown, labelled 1.5 to 2 mm.",
+  "alt": "A post-and-core tooth under a dashed crown outline wears a gold ring with a jewel around its neck, the band of dentin all the way round, marked 1.5 to 2 mm.",
   "f": "mn"
  },
  "S06-019": {
   "t": "Bogen → A BOW on the cap: MTA direct pulp caps of carious exposures in young teeth were favourable in about 98% for up to 9 years.",
-  "alt": "A molar with a grey MTA cap over a pink pulp exposure, tied with a bow; a badge says 98%.",
+  "alt": "A young molar with a grey MTA cap over its pulp exposure and a living pink pulp is tied with a red bow like a gift, beside a 98% badge and the words up to 9 years.",
   "f": "mn"
  },
  "S06-020": {
   "t": "Cvek → CHECK it: partial pulpotomy of traumatic exposures worked in about 96%, whatever the exposure size or delay.",
-  "alt": "A front tooth with the top 2 mm of pulp removed and capped, next to a big green check and 96%.",
+  "alt": "A chipped front tooth with its exposed pulp tip trimmed, capped and rebuilt stands beside a clipboard reading partial pulpotomy, 96%, with any size and any delay both ticked and a big check mark.",
   "f": "mn"
  },
  "S06-021": {
   "t": "Nair → NOT NARROW: MTA made thicker, more even dentin bridges with less inflammation than calcium hydroxide.",
-  "alt": "Two bridges over a pulp river: a thick sturdy MTA bridge and a thin wobbly calcium hydroxide bridge.",
+  "alt": "Two capped pulp exposures in close-up: under MTA a thick, even dentin bridge covers a calm pink pulp, while under calcium hydroxide the bridge is thin and broken over a red, inflamed pulp.",
   "f": "mn"
  },
  "S06-022": {
   "t": "AAE → KEEP IT ALIVE: vital pulp therapy, even full pulpotomy with calcium silicate, is an option in mature teeth with irreversible pulpitis.",
-  "alt": "A molar with its pulp chamber capped and the root pulps still pink and alive, with a heart above.",
+  "alt": "A mature molar with pain bolts has its chamber filled with calcium silicate cement after a full pulpotomy while the root pulps stay pink and alive, beside a beating heart.",
   "f": "mn"
  },
  "S06-023": {
   "t": "Asgary → AS GARY said, EQUAL: pulpotomy with CEM cement was non-inferior to root canal treatment for irreversible pulpitis in molars at 5 years.",
-  "alt": "A level balance: a pulpotomy molar on one pan and a root-filled molar on the other, 5 years.",
+  "alt": "A perfectly level balance holds a pulpotomy molar with living root pulps on one pan and a root-filled molar on the other, marked 5 years.",
   "f": "mn"
  },
  "S06-024": {
   "t": "Mente → MINT PLUG: an MTA apical barrier in open-apex teeth healed in about 90%.",
-  "alt": "A wide-open root tip sealed with a mint-green plug; badge 90%.",
+  "alt": "An open-apex tooth has a mint-green MTA plug sealing its wide root end under the root filling, beside a peppermint candy and mint leaves, labelled about 90% healed.",
   "f": "mn"
  },
  "S06-025": {
   "t": "Jeeruphan → GIRAFFE neck roots: regenerative treatment gave more root length and width than MTA or calcium hydroxide apexification.",
-  "alt": "A giraffe beside two roots: a long, thick regenerated root and a short, thin apexified one.",
+  "alt": "A long-necked giraffe stands beside a regenerated tooth with a long, thick-walled root, next to a short, thin-walled root treated by apexification with an apical plug.",
   "f": "mn"
  },
  "S06-026": {
   "t": "Martin → A MILD MARTINI for stem cells: 1.5% hypochlorite then 17% EDTA keeps the apical papilla stem cells alive.",
-  "alt": "A martini glass labelled 1.5% toasts a group of smiling stem cells at an open root tip; a strong bottle is crossed out.",
+  "alt": "A martini glass marked 1.5% is followed by a bottle of 17% EDTA, and the stem cells in the apical papilla under an open root end are smiling.",
   "f": "mn"
  },
  "S06-027": {
   "t": "Petrino → PETRI-NO epi: at the second regenerative visit use an anaesthetic without vasoconstrictor so the canal will bleed.",
-  "alt": "A syringe with a crossed-out epi bottle beside it, and a red blood drop filling an open root canal.",
+  "alt": "A syringe with the epi vial crossed out sits beside an immature tooth at the second visit, where a file past the open apex has let blood fill the canal: bleeding is wanted.",
   "f": "mn"
  },
  "S06-028": {
   "t": "Kim → KIM's TRIM: resecting 3 mm of root end removes about 98% of apical ramifications and 93% of lateral canals.",
-  "alt": "A root tip with many little branches; a dashed line 3 mm up and scissors cut off the branchy end.",
+  "alt": "Scissors cut a root tip along a dashed line 3 mm from the end, removing the branchy part: 98% of ramifications and 93% of lateral canals go with it.",
   "f": "mn"
  },
  "S06-029": {
   "t": "Carr → A CAR down the canal: ultrasonic tips cut a 3 mm class I root-end preparation parallel to the canal, with little bevel.",
-  "alt": "A small car drives straight up into a root end from below, following the canal; sound waves trail behind.",
+  "alt": "A little car drives straight up the canal from a flat-cut root end on an angled ultrasonic tip, making a root-end cavity 3 mm deep, parallel to the canal, with little bevel.",
   "f": "mn"
  },
  "S06-030": {
   "t": "Torabinejad → TORA-BIN with a TIGHT LID: as a root-end filling, MTA leaked less dye than amalgam, IRM and Super EBA.",
-  "alt": "Four root-end fillings under dye: amalgam, IRM and EBA let blue dye seep in; MTA stays clean.",
+  "alt": "Four resected root-ends stand like bins under dripping blue dye: the crooked lids on amalgam, IRM and Super EBA all let the same amount of dye run down into the canal, while the MTA bin has a clamped tight lid and stays clean.",
   "f": "mn"
  },
  "S06-031": {
   "t": "Heithersay → HIGHER class, lower success: acid, curettage and glass ionomer worked for class 1–2 cervical resorption, less for 3, rarely 4.",
-  "alt": "A staircase of four steps going down from class 1 to class 4, with a smiling tooth at the top and a sad tooth at the bottom.",
+  "alt": "Four teeth stand on a staircase that steps down from class 1 to class 4 as the cervical resorption on each grows deeper: ticks for classes 1 and 2, less for class 3, rarely for class 4, treated with TCA, curettage and glass ionomer.",
   "f": "mn"
  },
  "S06-032": {
   "t": "IADT → GOT MILK? Avulsion: replant at once, else store in HBSS, milk or saline; flexible splint 2 weeks; start RCT within 2 weeks in mature teeth.",
-  "alt": "A milk carton next to a knocked-out tooth, a flexible splint wire, and a calendar showing 2 weeks.",
+  "alt": "A knocked-out tooth that cannot be replanted at once dives toward a milk carton and a jar of HBSS; beside it three front teeth wear a flexible wire splint and a calendar reads 2 weeks for the splint and for starting RCT.",
   "f": "mn"
  },
  "S06-033": {
   "t": "Trope → EARLY TROOPS: in replanted teeth, pulp extirpation and calcium hydroxide within 1–2 weeks prevented inflammatory resorption.",
-  "alt": "Two replanted teeth: one gets calcium hydroxide early and stays smooth; the untreated one has a root eaten away.",
+  "alt": "Little helmeted troops march calcium hydroxide into a replanted tooth within 1 to 2 weeks and its root stays smooth, while the untreated replanted tooth beside it has craters eaten into its root.",
   "f": "mn"
  },
  "S06-034": {
   "t": "Torabinejad → out of the BIN and straight back, a BOOMERANG tooth: intentional replantation, out and straight back, survived about 88%; an option when surgery is not feasible.",
-  "alt": "A tooth thrown like a boomerang in a curved arrow from the socket and back into it, labelled 88%.",
+  "alt": "A molar rides a boomerang out of its socket and loops straight back into it, beside an open bin, with an 88% badge.",
   "f": "mn"
  },
  "S06-035": {
   "t": "Setzer → MICRO SET: microsurgery with a microscope and ultrasonic tips healed about 94%, against about 59% for traditional root-end surgery.",
-  "alt": "A microscope next to two bars: tall for microsurgery, shorter for traditional surgery.",
+  "alt": "A microscope stands beside two root-ends: the microsurgery one has a small window, a flat cut and a deep root-end filling, 94%, and the traditional one a big cavity, a steep bevel and a shallow filling, 59%.",
   "f": "mn"
  },
  "S06-036": {
   "t": "Duncan → DUNK the S3: the first GRADE-based endodontic guideline, from diagnosis to surgery, includes pulpotomy for symptomatic vital teeth.",
-  "alt": "A book labelled S3 is dunked through a basketball hoop; graded stars appear beside it.",
+  "alt": "An arm slam-dunks a book marked S3 through a basketball hoop, beside a clipboard headed GRADE with rows of three, two and one stars for graded recommendations.",
   "f": "mn"
  },
  "S06-037": {
   "t": "Duncan → DUNK only the soft stuff: remove deep caries selectively; cap or pulpotomise exposed vital pulps with calcium silicate.",
-  "alt": "A molar with a deep cavity: the leathery caries next to the pulp is left in place under a grey calcium silicate layer.",
+  "alt": "A spoon excavator flicks the soft caries from a deep cavity through a basketball hoop, but the deepest dark layer over the pulp of the molar is left in place.",
   "f": "mn"
  },
  "S06-038": {
   "t": "AAE → NEW PLAYBOOK: the AAE trauma guidelines adapt the international protocols for endodontists, with longer follow-up and CBCT when needed.",
-  "alt": "An open playbook with a tooth, a calendar and a CBCT scanner drawn on its pages, labelled revised.",
+  "alt": "An open playbook: one page diagrams a play of crosses and circles around a fractured tooth, the other shows a follow-up calendar and a CBCT scanner, with a stamp reading revised.",
   "f": "mn"
  },
  "S06-039": {
   "t": "Chybowski → SKI down ONE CONE: single-cone obturation with bioceramic sealer succeeded in about 91%, like warm vertical; sealer puffs did not lower success.",
-  "alt": "An ice cream cone of gutta-percha sits in a canal with a small puff of sealer at the apex, labelled 91%.",
+  "alt": "A skier rides down one giant gutta-percha cone, beside a tooth filled with a single cone and sealer with a small puff past the apex marked OK, and a 91% badge.",
   "f": "mn"
  },
  "S06-040": {
   "t": "Cushley → CUSHY result, soft evidence: pulpotomy in mature teeth with irreversible pulpitis succeeded over 90% at 12 months; low-quality evidence.",
-  "alt": "A molar resting on a soft cushion with >90% above it, and a wobbly, low-quality evidence block beside it.",
+  "alt": "A pulpotomised molar rests comfortably on a plump cushion, labelled over 90% at 12 months, beside a wobbly little stack of evidence labelled low quality.",
   "f": "mn"
  },
  "S06-041": {
   "t": "Ather → FEATHER-light differences: pooled pulpotomy success 86% in irreversible pulpitis (84% symptomatic vs 91% not; 83% closed vs 96% open apex).",
-  "alt": "A feather above four bars: symptomatic 84, asymptomatic 91, closed apex 83, open apex 96; pooled 86%.",
+  "alt": "A feather drifts above four bars of pulpotomy success: symptomatic 84%, asymptomatic 91%, closed apex 83%, open apex 96%, with pooled 86% on a card.",
   "f": "mn"
  },
  "S06-042": {
   "t": "Krastl → A CASTLE consensus: the ESE position on endodontics after trauma covers keeping the pulp and when to start RCT.",
-  "alt": "A castle made of a front tooth, with a flag, guarding a living pink pulp inside.",
+  "alt": "A castle whose two towers are front teeth guards a smiling pink pulp in its gateway, under a banner reading pulp first, after trauma.",
   "f": "mn"
  },
  "S06-043": {
   "t": "Connert → CONNECT the dots: a printed guide found calcified canals faster and with less tooth loss than freehand access.",
-  "alt": "A 3D-printed template with a sleeve sits on a front tooth; a dotted line connects the sleeve straight to a hidden canal.",
+  "alt": "A printed guide with a metal sleeve sits on a calcified front tooth and the bur follows a line of dots straight to the hidden canal, with a stopwatch for faster and a label for less tooth lost.",
   "f": "mn"
  },
  "S06-044": {
   "t": "AAE → THE RECIPE: visit 1, 1.5% hypochlorite and a medicament; visit 2, EDTA, bleeding, a matrix and a calcium silicate cap.",
-  "alt": "A recipe card with two steps: visit 1 bottle and paste; visit 2 blood drop and cap.",
+  "alt": "A recipe card with a chef hat: visit 1 shows an immature tooth with paste, 1.5% NaOCl and paste for 1 to 4 weeks; visit 2 lists no epi, 17% EDTA, bleed, matrix, 3 to 4 mm of MTA and a bonded seal beside a tooth layered that way.",
   "f": "mn"
  },
  "S06-045": {
   "t": "Taha → TA-DA, both 93%: Biodentine full pulpotomy matched RCT at one year in irreversible pulpitis, with less pain.",
-  "alt": "Two molars both labelled 93%: the pulpotomy one smiling with a magic wand and sparkles, the RCT one calm.",
+  "alt": "A magic wand taps an upturned top hat and two molars pop out, a pulpotomy one and a root-filled one, both labelled 93%, with less pain beside the pulpotomy.",
   "f": "mn"
  },
  "S06-046": {
   "t": "Sathorn → one THORN or two, same healing: in a meta-analysis single-visit healed about 6% more often, not a significant difference.",
-  "alt": "A calendar page with one visit and another with two visits sit level on a balance; an approximately-equal sign between them.",
+  "alt": "A level balance holds a rose with one thorn for one visit and a rose with two thorns for two visits; the label says plus about 6%, not significant.",
   "f": "mn"
  },
  "S06-047": {
   "t": "Tewari (te-WARI = TWO WAYS) → TWO WAYS up: regeneration and apexification both succeeded over 85%; regeneration grew more root thickness and length.",
-  "alt": "Two paths up a hill both reach a flag at 85%+; one path passes a root getting thicker and longer.",
+  "alt": "Two dotted paths climb opposite sides of a mountain to the same flag, marked both over 85%: the regeneration side has a root growing thicker and longer, the apexification side a short root with a plug.",
   "f": "mn"
  },
  "S06-048": {
   "t": "Weine → Do not WHINE about the ZIP: every technique straightened curved canals, leaving a narrow elbow and a teardrop apical zip.",
-  "alt": "A curved canal drawn as a zipper ends in a teardrop flare. A narrow pinch higher up is labelled elbow. A sad file whines.",
+  "alt": "A clear block shows a canal that was curved, now straightened into an hourglass with a narrow elbow and a flared teardrop apical zip, while a crying file whines beside it.",
   "f": "mn"
  },
  "S06-049": {
   "t": "Walton → WALL-TON mopping: step-back filing cleaned walls best, yet no technique planed every wall, and curves fared worse.",
-  "alt": "A mop scrubs inside a canal; most of the wall is clean but dark patches remain, more on the curved side.",
+  "alt": "A mop scrubs down a curved canal: the straight part is nearly clean but dark patches of debris still cling to the walls, most of them around the curve; no technique cleans every wall.",
   "f": "mn"
  },
  "S06-050": {
   "t": "Harrison → A HAND that waters it down: diluting 5.25% hypochlorite cut its kill, and blood or protein weakened it too.",
-  "alt": "A hand pours water into a bleach bottle; the bottle flexes a tired arm. A blood drop sits beside it.",
+  "alt": "A hand tips a glass of water into a weary bottle of 5.25% NaOCl while drops of blood fall in too, and the bugs around it grin: diluted or dirtied, it kills less.",
   "f": "mn"
  },
  "S06-051": {
   "t": "Li → a LEEWAY between clinic and film: pulpotomy for irreversible pulpitis had 92.9% clinical but 78.5% radiographic success beyond 24 months.",
-  "alt": "Two leaves on a stem: a big green leaf labelled clinical 93 and a smaller one labelled X-ray 79.",
+  "alt": "Two bars for pulpotomy beyond 24 months: a tall one with a smiling molar for clinical success, 92.9%, and a shorter one with an X-ray film for radiographic success, 78.5%, with the gap between them marked.",
   "f": "mn"
  },
  "S06-052": {
   "t": "Sigurdsson → SEA-GURD rides a GENTLE WAVE: 97.4% healed or healing at 6 months in a single-arm study; it cannot show superiority.",
-  "alt": "A gentle ocean wave washes a tooth; a sign beside it reads no control group.",
+  "alt": "A smiling gourd surfs a gentle sea wave that washes over a happy molar, labelled 97.4% at 6 months, while a signpost warns no control group.",
   "f": "mn"
  },
  "S06-053": {
   "t": "Doğan → DOG fetch race: CBCT lesion shrinkage was 87% with laser activation, 85% PUI, 80% manual agitation, 75% syringe alone.",
-  "alt": "A dog beside four bars: laser 86.9, PUI 85.4, manual 80.4, syringe 74.5.",
+  "alt": "A dog chases a bone above four race lanes of lesion shrinkage on CBCT: laser 86.9%, PUI 85.4%, manual 80.4% and syringe 74.5%, marked not significant.",
   "f": "mn"
  },
  "S07-001": {
   "t": "VERTUCCI goes VERTICAL: eight canal types, I to VIII, from cleared teeth.",
-  "alt": "Eight root outlines in a row, numbered one to eight, each with a different canal pattern.",
+  "alt": "Eight upright cleared roots in a row, numbered I to VIII, each showing a different canal pattern from one single canal to three separate canals.",
   "f": "mn"
  },
  "S07-002": {
   "t": "KUTTLER cuts short: the apical constriction sits short of the foramen, and the foramen is off the root tip.",
-  "alt": "A root tip with a pair of scissors closing at the narrowest point, just short of a side exit.",
+  "alt": "A close-up root tip where scissors cut at the narrow apical constriction, 0.5 to 0.7 mm short of the foramen, which opens on the side of the root rather than at the tip.",
   "f": "mn"
  },
  "S07-003": {
   "t": "Krasner → RANK the LAWS of the chamber: centrality, concentricity, the CEJ and symmetry tell you where the access and orifices are.",
-  "alt": "A cross-section of a molar at the CEJ: the pulp chamber sits in the centre with concentric rings, a symmetry line, and orifices at the corners.",
+  "alt": "A molar cut across at the CEJ: the dark chamber floor sits in the centre, its outline concentric with the outer tooth surface, with the orifices mirrored either side of a dashed symmetry line; a gavel stands for the laws.",
   "f": "mn"
  },
  "S07-004": {
   "t": "Weller → A WELL between canals: isthmuses join most mesial roots of molars, especially 3–5 mm from the apex.",
-  "alt": "Two canals in a root joined by a band of water like a well channel, 3 to 5 mm above the root tip.",
+  "alt": "A well with a roof and bucket is sunk between the two canals of a molar root, and its water is the isthmus joining them 3 to 5 mm from the apex.",
   "f": "mn"
  },
  "S07-005": {
   "t": "Kulild → COOL KID with a second canal: on sectioning about 95% of maxillary first molars had two mesiobuccal canals.",
-  "alt": "A molar wearing sunglasses whose mesiobuccal root shows two canals; 95% badge.",
+  "alt": "An upper first molar in sunglasses rides a skateboard with its roots in the air; a magnifier on the cut mesiobuccal root shows two canals joined by an isthmus, labelled two MB canals, about 95%.",
   "f": "mn"
  },
  "S07-006": {
   "t": "Fan → A FAN of shapes: extra distolingual roots and C-shaped canals are most common in East Asian and Indigenous patients.",
-  "alt": "A folding fan shaped like a C beside a lower molar with an extra third root.",
+  "alt": "An open folding fan carries two pictures on its panels: a lower molar with an extra red distolingual root and a root cross-section with a C-shaped canal, under the words varies by ethnicity.",
   "f": "mn"
  },
  "S07-007": {
   "t": "Hülsmann → The HULL folds in: dens invaginatus, graded by how deep the fold goes (Oehlers type I, II, III).",
-  "alt": "Three front teeth with an enamel fold going deeper each time, labelled I, II and III.",
+  "alt": "Three front teeth float like boats, each with an enamel-lined fold dipping in from the crown: shallow in I, down into the root in II, and right through the root to a dark lesion in III; a little ship with a dented hull sails above.",
   "f": "mn"
  },
  "S07-008": {
   "t": "Reader → READ the HOT TOOTH: the IANB often fails in irreversible pulpitis (roughly 20–60% success), so plan supplemental injections.",
-  "alt": "A red hot molar with flames; a syringe beside it and a gauge showing only 20 to 60 percent.",
+  "alt": "A red-hot molar topped with flames reads a book through round glasses while a block syringe bounces off it; a gauge beside it reads works 20 to 60 percent.",
   "f": "mn"
  },
  "S07-009": {
   "t": "Kanaa → YES WE CAN: after a failed block, articaine buccal infiltration worked most often (~84%), ahead of intraosseous, PDL and repeat block.",
-  "alt": "A tin can labelled articaine beside a lower molar with a buccal infiltration needle; 84% badge.",
+  "alt": "A smiling tin can of articaine stands on the top podium step marked about 84 percent and gives a buccal infiltration beside a lower molar, while intraosseous, PDL and repeat block wait on the lower step.",
   "f": "mn"
  },
  "S07-010": {
   "t": "Parirokh → The PARROT pre-medicates: ibuprofen or indomethacin an hour before treatment improved block success in irreversible pulpitis.",
-  "alt": "A parrot holding an ibuprofen pill; a clock shows one hour before the appointment.",
+  "alt": "A parrot on a perch holds out an NSAID pill, a clock marks an hour before, and the hot molar then takes the block with a green tick: block works better.",
   "f": "mn"
  },
  "S07-011": {
   "t": "Stanley → The STANLEY CUP of nitrous: block success rose from 28% to 50% in irreversible pulpitis.",
-  "alt": "A trophy cup holding a nose hood marked N2O, next to two bars at 28 and 50 percent.",
+  "alt": "A grinning trophy cup wears a nitrous nose hood piped from an N2O tank, beside two bars for block success: 28 percent with the block alone and 50 percent with nitrous.",
   "f": "mn"
  },
  "S07-012": {
   "t": "Hillerup → A HILL of pins and needles: nerve injury after blocks was over-represented with 4% articaine.",
-  "alt": "A nerve runs over a hill and gets zapped with lightning near a cartridge labelled 4%.",
+  "alt": "A yellow nerve runs over a green hill stuck with pins and needles and sparking; beside it a cartridge marked 4% articaine block and a tingling lower lip labelled more nerve injuries.",
   "f": "mn"
  },
  "S07-013": {
   "t": "Hargreaves → the GRIEF LADDER: NSAID first, add acetaminophen next, opioid only for severe pain.",
-  "alt": "A ladder with three rungs: NSAID at the bottom, plus acetaminophen in the middle, opioid at the top.",
+  "alt": "A tearful tooth looks up a ladder with three rungs: first NSAID, then add acetaminophen, and an opioid bottle on the top rung for severe pain only.",
   "f": "mn"
  },
  "S07-014": {
   "t": "Menhinick → MEN HIgh-five: ibuprofen 600 plus acetaminophen 1000 beat ibuprofen alone after treatment.",
-  "alt": "Two smiling pills high-five: IBU 600 and APAP 1000. Sparks fly from their hands.",
+  "alt": "Two capsule men, IBU 600 mg and APAP 1000 mg, slap a high five with a starburst between them, over the label beats ibuprofen alone.",
   "f": "mn"
  },
  "S07-015": {
   "t": "Marshall → The MARSHAL holds back inflammation: systemic corticosteroids cut post-op pain by blocking arachidonic acid release.",
-  "alt": "A sheriff star badge stands in front of a fire of inflammation and blocks the arachidonic acid arrow.",
+  "alt": "A marshal in a hat with a star badge, labelled steroid, holds up a hand to stop the arachidonic acid arrow leaving a cell membrane; behind the marshal the fire is out and a calm tooth has less post-op pain.",
   "f": "mn"
  },
  "S07-016": {
   "t": "Lockhart → LOCKED cabinet: no antibiotics for pulpitis, apical periodontitis or a localised abscess; only for spreading or systemic infection.",
-  "alt": "A cabinet with antibiotic bottles locked with a padlock; a key labelled spreading or systemic.",
+  "alt": "A medicine cabinet full of antibiotic bottles is shut with a big padlock; a list says no antibiotics for pulpitis, apical periodontitis or local abscess, and the only key is tagged spreading or systemic.",
   "f": "mn"
  },
  "S07-017": {
   "t": "Fouad → DRAIN the FOE: penicillin added nothing to debridement and drainage of a localised acute apical abscess.",
-  "alt": "A swollen abscess drains through an open canal; a penicillin pill beside it is crossed out.",
+  "alt": "An opened lower molar and its apical abscess drain a stream of pus and bugs down a floor drain, labelled debride and drain, while a penicillin capsule dozes on a bench: adds nothing.",
   "f": "mn"
  },
  "S07-018": {
   "t": "Nagle → STILL NAGS: penicillin did not reduce pain in untreated irreversible pulpitis.",
-  "alt": "A tooth with a nagging speech bubble that says ow ow ow, ignoring a pill.",
+  "alt": "A hot red tooth shouts ow ow ow through a megaphone, again and again, ignoring the penicillin pill beside it: untreated pulpitis, no pain relief.",
   "f": "mn"
  },
  "S07-019": {
   "t": "Baumgartner (Baum-gärtner is German for tree GARDENER) → TREE GARDENER's hoses: amoxicillin with clavulanate and clindamycin covered nearly all abscess bacteria; metronidazole alone covered fewer.",
-  "alt": "Three hoses water a garden of bugs: two cover everything, the third covers only part.",
+  "alt": "A gardener by a tree sprays three hoses over rows of bugs: amox-clav and clinda knock out nearly every bug, while metro alone reaches only some.",
   "f": "mn"
  },
  "S07-020": {
   "t": "Siqueira → OH- SEEKERS: calcium hydroxide releases hydroxyl ions that damage bacterial membranes, proteins and DNA.",
-  "alt": "Hydroxyl ion missiles labelled OH- fly at a bug, hitting its membrane, proteins and DNA.",
+  "alt": "Three seeker missiles marked OH minus launch from a jar of calcium hydroxide and strike a big bacterium at its membrane, its protein and its DNA.",
   "f": "mn"
  },
  "S07-021": {
   "t": "Estrela → A STAR with three points: hypochlorite works by saponification, amino-acid neutralisation and chloramination.",
-  "alt": "A three-pointed star with each point labelled: soap, neutralise, chloramine.",
+  "alt": "A smiling three-pointed star labelled NaOCl has a job at each point: a soap bar for saponification, a chain of amino acids neutralised, and a chlorine atom for chloramination.",
   "f": "mn"
  },
  "S07-022": {
   "t": "Andreasen → AND the REASON it snaps: long-term calcium hydroxide in immature teeth lowered dentin fracture strength.",
-  "alt": "A thin-walled immature root packed with calcium hydroxide develops a crack; a calendar shows months.",
+  "alt": "A thin-walled immature front tooth packed with calcium hydroxide snaps at the neck while calendar pages marked months pile up: long-term calcium hydroxide, weaker dentin.",
   "f": "mn"
  },
  "S07-023": {
   "t": "Parirokh → the PARROT says SET and HEAL: MTA is a calcium silicate that forms calcium hydroxide on setting, is biocompatible and induces hard tissue.",
-  "alt": "A grey cement block releases calcium hydroxide bubbles; a new hard tissue bridge grows beneath it.",
+  "alt": "A parrot squawks set and heal beside a molar whose exposed pulp is capped with grey MTA: bubbles of calcium hydroxide rise from the set cement and a yellow hard-tissue bridge has formed beneath it.",
   "f": "mn"
  },
  "S07-024": {
   "t": "Iqbal → EAGLE GEL: enamel matrix derivative improved PDL healing and reduced replacement resorption after delayed replantation (dogs).",
-  "alt": "An eagle squeezes a tube of gel onto the root of a knocked-out tooth before replanting it.",
+  "alt": "An eagle squeezes a tube of EMD gel over the root of a knocked-out tooth before a delayed replant, watched by a dog: PDL heals better, less replacement resorption.",
   "f": "mn"
  },
  "S07-025": {
   "t": "Sae-Lim → SAY LIME: systemic tetracycline cut inflammatory resorption in replanted teeth; a doxycycline soak helps revascularisation.",
-  "alt": "A knocked-out tooth bathes in a lime-green doxycycline soak; a capsule sits beside it.",
+  "alt": "A lime with a camera says say lime to a knocked-out tooth soaking in a glass of doxycycline, which revascularises, while a dog takes a tetracycline capsule for less inflammatory resorption.",
   "f": "mn"
  },
  "S07-026": {
   "t": "Coccia → A COCOA SOAK: fluoride soaking of delayed-replant roots slowed replacement resorption.",
-  "alt": "A tooth soaks in a mug of cocoa labelled NaF.",
+  "alt": "A happy knocked-out tooth dips its root in a steaming mug of cocoa labelled NaF before a delayed replant, and a snail carries the message: replacement resorption slows down.",
   "f": "mn"
  },
  "S07-027": {
   "t": "Carrasco-Labra → The CAR has a speed limit: ibuprofen 2400 mg, acetaminophen 4000 mg a day. NSAIDs first; opioids ride in the back only if needed.",
-  "alt": "A small car between two speed-limit signs: IBU MAX 2400 and APAP MAX 4000. An opioid bottle sits in the back seat.",
+  "alt": "A car drives between two speed-limit signs, IBU max 2400 and APAP max 4000 mg a day; an NSAID pill is at the wheel, the door reads NSAIDs first, and an opioid bottle rides in the back seat only if needed.",
   "f": "mn"
  },
  "S07-028": {
   "t": "Segura-Egea → SECURE the rules: antibiotics only as an adjunct for spreading or systemic infection, avulsion or the immunocompromised.",
-  "alt": "A shield guards an antibiotic bottle; a short list beside it: spreading, systemic, avulsion, immune.",
+  "alt": "A security guard with a padlocked shield stands at the antibiotics vault holding a short guest list, adjunct only for: spreading infection, systemic signs, avulsion and at-risk prophylaxis.",
   "f": "mn"
  },
  "S07-029": {
   "t": "AAE → AMOX FIRST, and only when it spreads: no antibiotics for pulpitis or a drained local abscess; first line is amoxicillin.",
-  "alt": "A podium with amoxicillin on the top step; a spreading-swelling face beside it.",
+  "alt": "An amoxicillin 500 mg capsule cheers on the first-line podium step beside a calendar reading 3 to 7 days, three times daily; the lower step says no better, add clav or metro, and a swollen feverish face shows when to use it: spreading infection with systemic signs.",
   "f": "mn"
  },
  "S07-030": {
   "t": "Rujirawan → a REDO-JI shot DOUBLES UP: after a failed block a supplemental injection doubled the chance of success (RR 2.02) in a 28-trial network meta-analysis.",
-  "alt": "Two syringes side by side with ×2 between them, aimed at a lower molar.",
+  "alt": "Two panels: on the left a failed block, a redo arrow circling a smiley and a second shot that works, RR 2.02; on the right two syringes given together from the start, RR 1.86; an about-equal sign sits between them and both beat the block alone.",
   "f": "mn"
  },
  "S07-031": {
   "t": "Alajlan → A-LA-JOLT of steroid: a corticosteroid before treatment raised block success in irreversible pulpitis (RR 1.66, moderate certainty).",
-  "alt": "A steroid pill launches a rocket-style boost under a syringe pointing at a lower molar.",
+  "alt": "A steroid tablet given beforehand fires a lightning jolt into the block syringe, which now numbs the pulpitic lower molar: block success RR 1.66.",
   "f": "mn"
  },
  "S07-032": {
   "t": "Weine → WINE for two: more than half of upper first molar mesiobuccal roots held two canals (MB2).",
-  "alt": "Two wine glasses stand inside the outline of a mesiobuccal root. A label reads more than half.",
+  "alt": "Two wine glasses clink above three cut mesiobuccal roots with wine-red canals: one canal 48%, two merging 38%, two separate 14%, bracketed as more than half with two canals.",
   "f": "mn"
  },
  "S07-033": {
   "t": "Andreasen → AND the REASON to MOVE HOUSE: autotransplanted premolars usually showed PDL healing by 8 weeks; resorption, when it came, mostly showed within 6 months.",
-  "alt": "A premolar moves along an arrow from one socket to a new one; calendars say 8 weeks heal and 6 months watch.",
+  "alt": "A moving truck carries a smiling premolar to a new socket with a roof on it; a calendar reads 8 weeks for PDL healing and a magnifier watches for resorption, which shows within 6 months.",
   "f": "mn"
  },
  "S07-034": {
   "t": "Ohashi → OH, it is in the HEAD: acetaminophen barely touches COX; it works in the brain and cord (AM404 at TRPV1 and CB1).",
-  "alt": "A head in profile with a capsule glowing inside the brain. Outside, a small COX sign is only lightly crossed.",
+  "alt": "A surprised head in profile says OH as a capsule marked AM404 lights up inside the brain above the spinal cord, labelled TRPV1 and CB1, while a tiny pill merely bounces off a COX sign.",
   "f": "mn"
  },
  "S07-035": {
   "t": "Emmanouil → QUACK goes the laughing gas: N2O releases your own opioids, which switch on descending noradrenaline; GABA-A calms.",
-  "alt": "A laughing duck breathes from a nose hood marked N2O. An arrow runs down its spine to a calm tooth.",
+  "alt": "A laughing duck breathes N2O through a nose hood from a blue tank, and three branches list what the gas does: opioids to noradrenaline for pain relief, the GABA-A site for calm, and NMDA block for anaesthesia.",
   "f": "mn"
  },
  "S07-036": {
   "t": "TRONSTAD sits on a THRONE of high pH: hydroxyl ions reach the root surface and the osteoclasts stop.",
-  "alt": "A root wrapped in blue alkaline glow sits on a throne. A round osteoclast beside it sleeps, zzz. A meter reads pH high.",
+  "alt": "A crowned root sits on a throne with calcium hydroxide in its canal; OH minus arrows pass out through the dentine to a blue alkaline halo on the root surface, the pH meter reads high, and an osteoclast sleeps beside it: osteoclasts stop.",
   "f": "mn"
  },
  "S08-001": {
   "t": "Walton → FIREWALL: flare-ups hit only about 3% of cases, more with pre-op pain or swelling and in necrotic teeth with lesions.",
-  "alt": "A brick wall stops most of a fire; one small flame labelled 3% gets over.",
+  "alt": "A brick firewall holds back a blaze fed by pre-op pain, swelling and necrotic teeth with lesions; only one small flame, about 3% flare-ups, hops over to the happy tooth on the safe side.",
   "f": "mn"
  },
  "S08-002": {
   "t": "Tsesis → TSETSE fly count: pooled flare-up incidence about 8%; single and multiple visits did not differ.",
-  "alt": "A small fly hovers over two calendars, one visit and two visits, with an equals sign and 8%.",
+  "alt": "A tsetse fly counts flare-ups over two calendars, single visit and multiple visits, each with the same small flame and an equals sign between them: about 8% flare-ups, no significant difference.",
   "f": "mn"
  },
  "S08-003": {
   "t": "Torabinejad → the TORA-BIN of RISKS: female sex, pre-op pain, allergies and retreatment.",
-  "alt": "A clipboard with four checked risks: female, pre-op pain, allergies, retreatment.",
+  "alt": "A bin marked RISKS holds four flags, female, pre-op pain, allergies and retreatment, while an alarm bell rings for an emergency between visits.",
   "f": "mn"
  },
  "S08-004": {
   "t": "Ng → 40% OUCH-ING: about 40% feel some pain after obturation, rarely severe; pre-op pain and female sex raise the risk.",
-  "alt": "A pie chart with 40% shaded beside a tooth wincing a little.",
+  "alt": "Ten teeth after obturation: four of them wince with a small bolt of pain and six stay calm, beside a card reading 40% some pain, rarely severe, more with pre-op pain and female sex.",
   "f": "mn"
  },
  "S08-005": {
   "t": "Sathorn → SAME THORN either way: single and multiple visits gave no real difference in post-op pain or flare-ups.",
-  "alt": "Two calendars, 1 visit and 2 visits, each with the same small thorn; an equals sign between.",
+  "alt": "A level balance holds two wincing teeth, each stuck with the same thorn: single visit on one pan and multiple visits on the other, with an equals sign: same pain, same flare-ups.",
   "f": "mn"
  },
  "S08-006": {
   "t": "Spili → SPILLED but fine: a retained instrument fragment did not lower healing much; the pre-op lesion mattered more.",
-  "alt": "A root with a small broken file tip left in the apical part; the tooth smiles; a lesion icon is circled as the real factor.",
+  "alt": "A tipped cup spills hand files; one tooth with a broken file tip left in its apical canal smiles in healthy bone, fragment still heals, while a tooth with a dark apical lesion frowns: the pre-op lesion decides.",
   "f": "mn"
  },
  "S08-007": {
   "t": "Iqbal → the EAGLE hears 7× more SNAPS: rotary NiTi separated about seven times more often than hand files, mostly in the apical third of molars.",
-  "alt": "A rotary file snapped in the apical third of a molar root, with a big 7x; a hand file next to it is intact.",
+  "alt": "A listening eagle hears snap: seven broken rotary files line up against a single intact hand file, and a molar shows the fragment stuck in the apical third of a root.",
   "f": "mn"
  },
  "S08-008": {
   "t": "Madarati → three MAD DOORS: retrieve it, bypass it, or leave and monitor; choose by location, pulp status and risk.",
-  "alt": "Three doors labelled retrieve, bypass and leave and watch.",
+  "alt": "Three crazy-faced doors for a separated instrument: retrieve, with the fragment pulled out; bypass, with a file slipping past it; and leave and watch, with an eye on it; choose by location, pulp status and risk.",
   "f": "mn"
  },
  "S08-009": {
   "t": "Nevares → NEVER-ES blind: SEE IT, remove it: fragments visible under the microscope were removed or bypassed far more often (85% vs 48%).",
-  "alt": "An eye looks through a microscope; bars show 85% when visible and 48% when hidden.",
+  "alt": "A microscope with an eye looks down two roots: in the straight canal the broken fragment is in plain view, seen 85%, while in the curved canal it hides round the bend under a blindfold, hidden 48%, for fragments removed or bypassed.",
   "f": "mn"
  },
  "S08-010": {
   "t": "Fuss → Don't FUSS late: perforation prognosis depends on time to repair, size, and location; the crestal zone is the worst.",
-  "alt": "A root with three zones: coronal, crestal (red) and apical; a clock, a ruler and a pin show time, size and location.",
+  "alt": "A fussing, crying root in bone has three perforations, with the one in the highlighted crestal band flagged worst; a clock, a ruler and a map pin stand for time to repair, size and location.",
   "f": "mn"
  },
  "S08-011": {
   "t": "Mente → MINT PATCH: MTA perforation repairs healed in about 86%.",
-  "alt": "A molar floor with a hole patched by a mint-green plug; 86% badge.",
+  "alt": "A root-filled molar has the perforation in its furcation floor sealed with a stitched mint-green MTA patch, next to a sprig of mint and a label reading about 86% healed.",
   "f": "mn"
  },
  "S08-012": {
   "t": "Hülsmann → a BLEACH BURST through the HULL: hypochlorite extrusion means sudden pain, swelling and bruising; support, analgesics, cold then warm compresses.",
-  "alt": "A swollen bruised cheek with a lightning bolt; an ice pack, then a warm pack, shown with an arrow.",
+  "alt": "A ship whose mast is an irrigating syringe of NaOCl bursts through the bottom of its hull; beside it a face with a swollen bruised cheek shows pain, swelling and bruising, treated with a cold pack and then a warm pack.",
   "f": "mn"
  },
  "S08-013": {
   "t": "Wesson → A GALE of numbness: about 20% had temporary lip numbness after mandibular molar surgery, about 1% permanent.",
-  "alt": "A gust of wind blows over a lower lip; tags say 20% temporary, 1% permanent.",
+  "alt": "A cloud blows a gale across the lower half of a face, leaving one side of the lower lip and chin marked numb: 20% temporary, about 1% permanent, after lower molar surgery.",
   "f": "mn"
  },
  "S08-014": {
   "t": "Tataryn → TA-TA to the hole, the SINUS SEALS itself: in dogs, surgical openings into the maxillary sinus healed without lasting problems.",
-  "alt": "A sinus cavity above a molar root has a small opening that is closing with a green check; a dog face beside it.",
+  "alt": "Two views of an upper molar under the maxillary sinus: after root-end surgery a hole opens into the sinus floor, then the floor has closed over with a green tick, while a dog waves ta-ta: healed, no lasting trouble.",
   "f": "mn"
  },
  "S08-015": {
   "t": "Holcomb → HOLD-COMB it gently: lateral compaction spreader forces above about 7 kg could fracture roots; go gentle.",
-  "alt": "A heavy weight labelled 7 kg presses on a spreader in a root, which cracks.",
+  "alt": "A comb is pressed down so that its long end tine acts as a spreader between gutta-percha cones in a root, which cracks; a force gauge swings into the red at 7 kg: above it, roots crack.",
   "f": "mn"
  },
  "S08-016": {
   "t": "Rotstein → the bleach ROTS the STONE: hydrogen peroxide can diffuse through cervical dentin to the PDL and trigger external cervical resorption, worse with heat.",
-  "alt": "Bleach drips from a dark front tooth down through its neck and nibbles the outside of the root.",
+  "alt": "A grey stone-like front tooth holds hydrogen peroxide in its crown; arrows carry it out through the cervical dentin, where a resorbing cell has eaten a notch in the root at the neck, and a flame warns heat makes it worse.",
   "f": "mn"
  },
  "S08-017": {
   "t": "Nixdorf → NIX it? Not always: persistent pain after endodontic procedures happens in about 5% of cases.",
-  "alt": "A tooth with a small cloud of lingering pain; a badge says 5%.",
+  "alt": "Twenty treated teeth stand in rows and one of them stays red with a bolt of pain; beside them a sad tooth sits under a pain cloud: about 5% lingers, persistent pain.",
   "f": "mn"
  },
  "S08-018": {
   "t": "Hosoya → HOSE IT OUT: leftover calcium hydroxide changes how sealer sets and thickens its film.",
-  "alt": "A garden hose washes white calcium hydroxide out of a canal before the sealer goes in.",
+  "alt": "A garden hose flushes white calcium hydroxide out of a root canal, rinse it all out, beside a root where leftover white patches sit in the sealer: sealer set and film change.",
   "f": "mn"
  },
  "S08-019": {
   "t": "Pak → PACK it in a week: pain before RCT drops moderately by day 1 and to minimal by day 7.",
-  "alt": "A line falling from high pain on day 0 to near zero by day 7.",
+  "alt": "Three teeth in a row fade from a flaming red tooth before treatment, to a smaller sore one at 1 day, to a small smiling one at 7 days with the pain packed away in a suitcase: common, moderate drop, minimal.",
   "f": "mn"
  },
  "S08-020": {
   "t": "Almohaimede → ALL-MO' COLD RINSE: a final cold saline irrigation lowered post-op pain at 6 and 24 hours, with a small effect at 48 hours.",
-  "alt": "A syringe of icy saline with snowflakes rinses a canal; a small pain bar goes down at 6 h and 24 h.",
+  "alt": "A syringe of icy saline among snowflakes and ice cubes rinses an opened lower molar, final cold saline rinse; three red down arrows show pain dropping at 6 h and 24 h and only a small drop at 48 h, with low certainty.",
   "f": "mn"
  },
  "S09-001": {
   "t": "Ng → the eNGine has FOUR GEARS: initial RCT succeeded 83–89%; the gears are pre-op lesion, patency, extent of fill and coronal restoration.",
-  "alt": "Four meshing gears labelled lesion, patency, fill and crown; a badge reads 83 to 89%.",
+  "alt": "An engine block with a smoking exhaust drives four meshing gears labelled lesion, patency, fill and crown, and its plate reads 83% strict, 89% loose.",
   "f": "mn"
  },
  "S09-002": {
   "t": "Ng → RE-eNGINE it: retreatment succeeded about 80% (strict) to 86% (loose) on the same criteria.",
-  "alt": "A tooth inside a circular recycle arrow, labelled 80 to 86%.",
+  "alt": "An engine block gets a rebuild: a wrench and a redo arrow circle a molar mounted on top whose old root filling is being pulled out, and the plate reads 80% strict, 86% loose.",
   "f": "mn"
  },
  "S09-003": {
   "t": "Ng → the eNGine STAYS: about 95% of root-filled teeth survived 4 years; loss came with pre-op pain, cracks, missing contacts and no crown.",
-  "alt": "A tooth standing proud with 95%, next to a list of four risks: pain, crack, no contacts, no crown.",
+  "alt": "A crowned root-filled molar sits bolted firmly into an engine block whose plate reads 95% at four years, beside a dashboard of four red warning lamps: pre-op pain, crack, no contact and no crown.",
   "f": "mn"
  },
  "S09-004": {
   "t": "de Chevigny → The CHEVY runs: Toronto initial RCT healed 86%, functional 95%; lower with a lesion, several roots or complications.",
-  "alt": "A car carrying a tooth, with gauges 86% healed and 95% functional.",
+  "alt": "A classic pickup truck drives along with a smiling root-filled molar riding in the back, past a signpost reading 86% healed and 95% functional; a note says lower with a lesion, many roots or lateral compaction.",
   "f": "mn"
  },
  "S09-005": {
   "t": "de Chevigny → the CHEVY is FIXABLE: Toronto retreatment healed 82%, functional 94%; poorly filled teeth did better because the cause could be fixed.",
-  "alt": "A car on a lift with a wrench; notes say 82% healed, 94% functional, poor fill does better.",
+  "alt": "A pickup truck is up on a garage lift with its hood open and a wrench at work, beside a tooth whose short, poor root filling left a lesion; signs read 82% healed and 94% functional, and poor fill means the cause is fixable.",
   "f": "mn"
  },
  "S09-006": {
   "t": "Barone → The BARON's surgery: apical surgery healed 74%, functional 94%; better over 45, with a smaller crypt or a poor prior filling.",
-  "alt": "A man in a top hat and monocle beside badges 74% healed and 94% functional.",
+  "alt": "A baron in a top hat and monocle holds a scalpel beside a tooth with a resected root tip, a root-end filling and a small bony crypt; signs read 74% healed and 94% functional, better over 45 and with a small crypt.",
   "f": "mn"
  },
  "S09-007": {
   "t": "Rubinstein → A RUBY that lasts: about 92% of microsurgery cases healed at 5–7 years, and early healed cases stayed healed.",
-  "alt": "A red gem labelled 92% on a long ribbon marked 5 to 7 years.",
+  "alt": "A sparkling red ruby sits on a pedestal reading 92% healed under an operating microscope, between a calendar marked 5 to 7 years and a healed resected root end labelled stays healed.",
   "f": "mn"
  },
  "S09-008": {
   "t": "Setzer → The SETTER points at the scope: microsurgery about 94% vs 59% for traditional root-end surgery (meta-analysis).",
-  "alt": "Two bars, microsurgery 94% and traditional 59%, with a pointing dog arrow towards the taller bar.",
+  "alt": "A red setter dog stands on point, nose aimed at a tall bar reading 94% topped by an operating microscope for microsurgery, next to a short 59% bar topped by a naked eye for traditional root-end surgery.",
   "f": "mn"
  },
  "S09-009": {
   "t": "Tsesis → the TSETSE fly under MAGnification: magnification and an MTA root-end filling went with better surgical outcomes (meta-analysis).",
-  "alt": "A magnifying glass and a mint MTA root-end filling, joined by a plus sign, with a check.",
+  "alt": "A tsetse fly with red eyes and a long proboscis sits under a big magnifying glass, plus a resected root tip sealed with a mint MTA root-end filling and a tick: magnification and MTA root-end.",
   "f": "mn"
  },
  "S09-010": {
   "t": "Salehrabi → MEGA SALE count: of 1.46 million root-filled teeth, about 97% were still there at 8 years; most extractions were teeth without crowns.",
-  "alt": "A big crowd of small teeth with a sale tag 97% at 8 years; the few lost ones have no crowns.",
+  "alt": "Shop shelves packed with rows of crowned root-filled teeth, out of 1.46 million, under a sale burst reading 97% at 8 years, while the bargain bin holds the few lost teeth, which have no crowns.",
   "f": "mn"
  },
  "S09-011": {
   "t": "Sjögren → SHOW-GREEN light: stop 0 to 2 mm short and the lesion heals best; overfills and fills more than 2 mm short heal less often.",
-  "alt": "A root with a ruler at its tip: the zone just short of the apex is green, beyond the apex and far short are red. A traffic light glows green.",
+  "alt": "A green traffic light beside a root in bone whose filling stops just short of the apex: the ruler zone 0 to 2 mm short is green for heals best, while more than 2 mm short and overfill are red for heals less.",
   "f": "mn"
  },
  "S09-012": {
   "t": "Iqbal → the EAGLE calls a TIE: restored single implants and restored root-filled teeth survived equally.",
-  "alt": "A tooth and an implant shake hands under a banner reading tie.",
+  "alt": "A bald eagle wearing a necktie perches on a perfectly level balance scale, with a crowned root-filled tooth in one pan and a crowned implant in the other: restored, equal survival.",
   "f": "mn"
  },
  "S09-013": {
   "t": "Doyle → D'OIL SMOKE hurts both: implants and endodontic restorations failed at similar rates (about 6%); smoking raised failure for both.",
-  "alt": "A tooth and an implant side by side, each with 6%, and a cigarette sending smoke over both.",
+  "alt": "A burning oil drum and a lit cigarette send a cloud of smoke over a crowned root-filled tooth and an implant, both unhappy and each tagged 6% fail: smoking raises failure in both.",
   "f": "mn"
  },
  "S09-014": {
   "t": "Tan → A TAN that lasts 2 years: about 85% of cracked teeth with pulpitis survived 2 years after RCT; terminal teeth did worse.",
-  "alt": "A cracked molar wearing sunglasses under a sun; badge 85% at 2 years.",
+  "alt": "A tanned, cracked, root-filled molar in sunglasses lounges on a beach towel under the sun beside a sign reading 85% at 2 years, with a note that terminal teeth and deep pockets do worse.",
   "f": "mn"
  },
  "S09-015": {
   "t": "Krell → a CRACK-ELL: 1 in 5: about 21% of cracked teeth with reversible pulpitis needed RCT within 6 months of crowning.",
-  "alt": "Five crowned cracked teeth; one of them glows red and needs a root canal.",
+  "alt": "Five cracked teeth wearing new gold crowns stand in a row; one of the five has an inflamed red pulp and a file going in for RCT, with a note that 21% needed RCT within 6 months.",
   "f": "mn"
  },
  "S09-016": {
   "t": "Heithersay → HEAT SCALE of invasive resorption: success 100% for class 1–2, about 78% class 3, about 12.5% class 4 at 3 years.",
-  "alt": "Bars falling from 100% for classes 1 and 2 to 78% for class 3 and 12.5% for class 4.",
+  "alt": "Four teeth numbered 1 to 4 show cervical resorption creeping deeper along a thermometer that runs from cool to hot: success at 3 years is 100% for class 1 to 2, 78% for class 3 and 12.5% for class 4.",
   "f": "mn"
  },
  "S09-017": {
   "t": "Andreasen FM → AND the REASON intrusion is WORST: pulp necrosis risk climbs with injury severity, from concussion to intrusion, and is higher in mature teeth.",
-  "alt": "A thermometer-like scale from concussion at the bottom to intrusion at the top.",
+  "alt": "A rising red arrow for risk of pulp necrosis runs from a tooth merely seeing stars after a concussion, lowest, to a tooth hammered deep into its socket by intrusion with a dead grey pulp, highest; mature teeth are higher.",
   "f": "mn"
  },
  "S09-018": {
   "t": "Andreasen → AND the REASON is DRY time: after avulsion, PDL healing depends on dry time and storage; over 60 minutes dry predicts replacement resorption.",
-  "alt": "A clock at 60 minutes beside a dried-out tooth turning to bone.",
+  "alt": "On the left a smiling knocked-out tooth sits in a glass of milk, PDL heals; on the right a stopwatch under a hot sun reads over 60 min dry and the replanted root is being eaten away and replaced by bone: replacement resorption.",
   "f": "mn"
  },
  "S09-019": {
   "t": "Andreasen → AND FOUR REASONS a root fracture heals: hard tissue, PDL, bone with PDL, or non-healing; depends on root development, displacement and splinting.",
-  "alt": "A root with a horizontal fracture line and four small labels around it: hard tissue, PDL, bone + PDL, none.",
+  "alt": "Four teeth in bone, each with a horizontal root fracture healed a different way: fused by hard tissue, joined by a band of PDL, separated by bone plus PDL, and not healed with a dead coronal pulp and dark inflamed tissue in the gap.",
   "f": "mn"
  },
  "S09-020": {
   "t": "PACE keeps up: MTA apexification healed in about 94% of immature teeth at 10 years.",
-  "alt": "A running shoe beside an open-apex tooth with an MTA plug; badge 94% at 10 years.",
+  "alt": "An immature tooth with an open apex sealed by a mint MTA plug jogs along a track in red running shoes toward a finish gate marked 10 years, with a card reading 94% healed.",
   "f": "mn"
  },
  "S09-021": {
   "t": "Tamse → you CAN'T TAME a split root: a vertical root fracture means extraction or root resection.",
-  "alt": "A root split top to bottom with forceps beside it.",
+  "alt": "A startled circus tamer cracks a whip at a snarling tooth whose root is split from top to bottom, while extraction forceps wait alongside: hopeless root, extract or resect.",
   "f": "mn"
  },
  "S09-022": {
   "t": "Gillen → GILLS need both: good root filling and good coronal restoration each help; both good gives the best periapical health.",
-  "alt": "A fish with two gills, one labelled root filling and one crown, both checked.",
+  "alt": "A fish with two big gill slits, one tagged good root filling and the other good restoration, swims up to a happy crowned root-filled molar sitting in healthy bone: both good gives the best periapical health.",
   "f": "mn"
  },
  "S09-023": {
   "t": "Allen → ALL-IN on a COIN FLIP: teeth needing a second retreatment succeeded only about 47%.",
-  "alt": "A coin in the air with heads and tails, labelled 47%.",
+  "alt": "At a card table all the chips are pushed in while a thumb flips a gold coin stamped with a root-filled tooth: second retreatment, 47% success.",
   "f": "mn"
  },
  "S09-024": {
   "t": "Leong → The LION survives: root-filled cracked teeth had 84% survival at 5 years; possibly worse with probing over 3 mm and terminal abutments.",
-  "alt": "A lion-maned molar with 84% at 5 years.",
+  "alt": "A root-filled molar with a lion face, mane and tail stands proudly on a podium reading 84% at 5 years despite the crack in its crown; a probe with a down arrow warns about probing over 3 mm.",
   "f": "mn"
  },
  "S09-025": {
   "t": "Torabinejad → the TORA-BIN says the BRIDGE LAGS: at 6+ years restored root-filled teeth and single implants survived about 97% each, fixed partial dentures about 82%.",
-  "alt": "Three bars: RCT 97, implant 97, bridge 82.",
+  "alt": "Three wheelie bins race to a chequered finish: the bins carrying a crowned root-filled tooth and an implant arrive level at 97% each, while the bin carrying a bridge lags behind at 82%, at 6+ years.",
   "f": "mn"
  },
  "S09-026": {
   "t": "Sjögren → SHOW-GREEN light for a CLEAN CULTURE: lesions healed 94% when the canal culture was negative at filling, only 68% when bacteria remained.",
-  "alt": "Two petri dishes: an empty one over a tall 94% bar and one with bugs over a 68% bar.",
+  "alt": "Left, a clean culture dish and a green light over a healed root tip, 94% healed; right, a dish crawling with bacteria and a red light over a root tip with a dark lesion, 68% healed.",
   "f": "mn"
  },
  "S09-027": {
   "t": "Patel → ECR PATROL: survival 95% at 1 year, about 86% at 5; internal repair and lesions over 180° did worse.",
-  "alt": "A line falling from 95% at year 1 to 86% at year 5, with a warning on lesions over 180 degrees.",
+  "alt": "A patrol officer shines a flashlight on a tooth with a pink cervical resorption defect; a signpost gives survival of 95% at 1 year and 86% at 5 years, and a root cross-section with a lesion wrapping more than halfway round warns that over 180 degrees or internal repair does worse.",
   "f": "mn"
  },
  "S09-028": {
   "t": "Vitali → Stay VITAL: regeneration healed over 81% whatever the pre-operative factor in a 20-study meta-analysis.",
-  "alt": "An immature tooth with a growing root and a badge over 81%.",
+  "alt": "A smiling immature tooth with an open apex is wired to a vital-signs monitor showing a steady heartbeat while its root grows longer; a card reads over 81% healed, with a note that root growth fails more often after trauma.",
   "f": "mn"
  },
  "S09-029": {
   "t": "Zhang S → don't CHANGE it, KEEP IT VITAL: cracked teeth kept vital had 92.8–97.8% tooth survival at 1–6 years and 85.6–90.4% pulp survival at 1–3 years.",
-  "alt": "A cracked molar with a healthy pink pulp and a heart; two bars for tooth and pulp survival ranges.",
+  "alt": "A cracked molar with a healthy pink pulp, a full crown and a heart turns away a crossed-out endodontic file; cards read tooth survival 92.8 to 97.8% and pulp survival 85.6 to 90.4%: keep it vital, cover the cusps.",
   "f": "mn"
  },
  "S09-030": {
   "t": "Patel SR → a PAT on the back for the LONG HAUL: root-filled posterior teeth survived 91% at 4–7 years and 87% at 8–20 years; remaining tooth structure matters.",
-  "alt": "A long road with two milestones: 91% at 4 to 7 years and 87% at 8 to 20 years.",
+  "alt": "A hand gives a pat to the cab of a long-haul truck carrying crowned root-filled molars past a signpost reading 91% at 4 to 7 years and 87% at 8 to 20 years; remaining tooth structure matters.",
   "f": "mn"
  },
  "S09-031": {
   "t": "Zhang MM → the CBCT PIE CHANGES the verdict: after microsurgery, 59.5% complete and 28.4% limited healing on CBCT, a clinical success of 87.8%.",
-  "alt": "A pie chart: 59.5% complete, 28.4% limited, the rest unhealed.",
+  "alt": "A pie with loose change beside it sits by a CBCT scanner: the biggest slice is 59.5% complete healing, the next 28.4% limited healing and a small slice unhealed, for a clinical success of 87.8% at 12 to 48 months after microsurgery.",
   "f": "mn"
  },
  "S09-032": {
   "t": "Ramani → A RAMEN bowl at 5 years: complete and partial pulpotomy for symptomatic irreversible pulpitis both succeeded, 83% overall.",
-  "alt": "A noodle bowl with two chopsticks labelled complete and partial; 83% at 5 years.",
+  "alt": "Two molars sit in a steaming bowl of ramen with chopsticks, one with a complete pulpotomy filling the whole chamber and one with a partial pulpotomy capping only the top of the pulp; the bowl reads 83% at five years, no difference.",
   "f": "mn"
  },
  "S09-033": {
   "t": "Torabinejad → the TORA-BIN TOWER of evidence: of 306 outcome studies only 6 were high-quality randomized trials; most were case series.",
-  "alt": "A tall pyramid tower: a tiny gold tip labelled 6 RCTs, and a wide base labelled case series. A small flag reads 306 studies.",
+  "alt": "A tall pyramid of grey bins with a single small gold bin at the very top: a flag reads 306 studies, the gold bin is the only 6 RCTs, and the wide base is labelled most were case series, level 4.",
   "f": "mn"
  },
  "S09-034": {
   "t": "Rohof → ROW-OFF to a new home: autotransplanted teeth with incomplete roots survived 97.4% at 1 year, 97.8% at 5 and 96.3% at 10.",
-  "alt": "Three nearly equal bars for survival at 1, 5 and 10 years.",
+  "alt": "An immature tooth with an open apex rows a little boat past three buoys marking survival of 97.4% at 1 year, 97.8% at 5 years and 96.3% at 10 years: transplanted with an open apex.",
   "f": "mn"
  },
  "S09-035": {
   "t": "Elmsmari → the ELMS MARRY and the GAP CLOSES: bioceramic single-cone beat traditional obturation early (88.7 vs 76.4% at 6 months) but by 18 months it was 92.0 vs 90.7%.",
-  "alt": "Two pairs of bars: at 6 months single-cone is clearly taller; at 18 months the bars are nearly equal.",
+  "alt": "Two elm trees marry, a bride tree labelled single cone and a groom tree labelled traditional; beside them the bars read 88.7 versus 76.4 at 6 months but 92.0 versus 90.7 at 18 months, and the gap is not significant.",
   "f": "mn"
  },
  "S09-036": {
   "t": "Pažin → PASSIN' the redo, BIO WINS: in single-visit retreatment, 1-year success was 94.7% with a calcium silicate sealer vs 82.9% with AH Plus.",
-  "alt": "Two bars: calcium silicate sealer 94.7% and epoxy sealer 82.9%.",
+  "alt": "On a two-lane road a mint syringe-car labelled calcium silicate overtakes a yellow syringe-car labelled AH Plus, 94.7% against 82.9% success in retreatment at 1 year, though the outcomes were judged comparable.",
   "f": "mn"
  },
  "S09-037": {
   "t": "Andreasen FM → AND the REASON it lives: a WIDE DOOR: after intrusion a foramen of 1.2 mm or more did far better than 0.7 mm or less.",
-  "alt": "Two roots: one with a wide-open apex like a big doorway and a smiling pink pulp, one with a narrow apex and a grey dead pulp.",
+  "alt": "Two intruded teeth: one with a wide-open apex like double doors letting a blood vessel in, 1.2 mm or more, keeps a happy pink pulp; one with a narrow shut door at its apex, 0.7 mm or less, has a dead dark pulp.",
   "f": "mn"
  },
  "S10-001": {
   "t": "Ørstavik → OAR-STAVE: row on to 4 years. Most lesions show healing by 1 year, but some take up to 4 years to heal completely.",
-  "alt": "A rowing boat with two oars moves along a timeline from 1 year to 4 years; a lesion shrinks along the way.",
+  "alt": "A rower pulls a boat with two oars past a 1 year marker, where the lesion at the root tip is already smaller, toward a 4 years marker where it is completely healed; some lesions take up to 4 years.",
   "f": "mn"
  },
  "S10-002": {
   "t": "Strindberg → A STRING on the finger: the classic outcome criteria say keep recalling until healing is complete, up to 4 years.",
-  "alt": "A finger with a string tied in a bow, beside a calendar showing 4 years.",
+  "alt": "A hand with a red string tied in a bow round its index finger as a reminder, with the string leading to a calendar reading up to 4 years and a ticked clipboard of criteria: recall until healed.",
   "f": "mn"
  },
  "S10-003": {
   "t": "Friedman → FREED-MAN from 'success' and 'failure': say healed, healing, disease or functional instead of success or failure.",
-  "alt": "Four labels, healed, healing, disease and functional, replace the crossed-out words success and failure.",
+  "alt": "A freed man throws up his arms, his broken chains still attached to two heavy balls marked success and failure, both struck out, while four winged words fly free: healed, healing, disease and functional.",
   "f": "mn"
  },
  "S10-004": {
   "t": "ESE → 1 THEN 4: review clinically and radiographically at 1 year at least, and keep going up to 4 years if healing is incomplete.",
-  "alt": "A timeline with a big checkpoint at 1 year and a second one at 4 years.",
+  "alt": "A timeline with a film and a mouth mirror for a clinical and radiographic review leads to a first signpost at 1 year, then a dotted stretch continues to a second signpost at 4 years, if not healed, under a ring of stars.",
   "f": "mn"
  },
  "S10-005": {
   "t": "Brynolf → BRING the microscope slide: histology often showed inflammation where the radiograph looked normal.",
-  "alt": "A clean-looking radiograph next to a microscope view full of red inflammatory cells.",
+  "alt": "A film showing a normal-looking root tip gets a tick, but a hand brings a glass slide to a microscope whose view is full of red inflammatory cells: film normal, histology inflamed.",
   "f": "mn"
  },
  "S10-006": {
   "t": "GREEN LIGHT: in cadaver teeth, radiographs and histology agreed better than the older study suggested.",
-  "alt": "A traffic light showing green between a film and a microscope icon, with a handshake line.",
+  "alt": "A traffic light showing go stands between a film and a microscope view that show the same lesion at the root tip, joined by equals signs above a small skull: in cadaver teeth, film and histology agree.",
   "f": "mn"
  },
  "S10-007": {
   "t": "MURPHY's slow law: periapical healing often takes more than 1 year, so do not judge too early.",
-  "alt": "A snail carries a shrinking lesion past the 1-year mark on a timeline.",
+  "alt": "A snail crawls slowly past a signpost marked 1 year, its shell a slice of bone holding a root tip with a lesion that is still shrinking: healing often takes more than 1 year.",
   "f": "mn"
  },
  "S10-008": {
   "t": "van der Borden (BORDEN sounds like BORDER) → The BORDER moves with CBCT: teeth judged healed on periapicals were often non-healed on CBCT (about 88% vs 77%).",
-  "alt": "Two bars: 88% healed on periapicals and 77% on CBCT.",
+  "alt": "A border post with a striped barrier stands between a periapical film with a tick, 88% judged healed, and a CBCT scanner that still sees a dark spot, 77%; an arrow shows the line moving.",
   "f": "mn"
  },
  "S10-009": {
   "t": "RUD-E report card: healing after apical surgery is graded complete, incomplete (scar), uncertain or unsatisfactory.",
-  "alt": "A report card with four boxes, each with a root tip: a fully healed one, one with a scar, one uncertain and one with a lesion.",
+  "alt": "A rude face sticks out its tongue beside a surgery report card with four resected root tips: complete healing, incomplete healing with a scar, uncertain with a small dark area, and unsatisfactory with a large lesion.",
   "f": "mn"
  },
  "S10-010": {
   "t": "Rubinstein → RUBY FAST: with a microscope and Super-EBA root-end fills about 97% of surgical cases healed within 1 year, most by 7 months.",
-  "alt": "A red gem beside a timeline: most healed by 7 months, 97% by 1 year.",
+  "alt": "A ruby speeds along on a skateboard under an operating microscope, past a signpost reading most healed by 7 months, toward a chequered finish reading 97% by 1 year: microscope plus Super-EBA root-end fill.",
   "f": "mn"
  },
  "S10-011": {
   "t": "IADT → The RECALL TRAIN after trauma: checks at about 2 and 4 weeks, then months, 1 year, and yearly up to 5 years.",
-  "alt": "A train track with stations labelled 2 wk, 4 wk, 6-8 wk, 4 mo, 6 mo, 1 yr and yearly to 5 yrs.",
+  "alt": "A little locomotive with a tooth at the window sets off along a looping track after trauma, with station signs at 2 weeks, 4 weeks, 6 to 8 weeks, 4 months, 6 months, 1 year and then yearly to 5 years.",
   "f": "mn"
  },
  "S10-012": {
   "t": "Andreasen → AND the REASON it rings: replacement resorption is often heard (high percussion tone) before it shows on a film.",
-  "alt": "A mirror handle taps a tooth that rings like a bell, with sound lines; a film beside it still looks normal.",
+  "alt": "A mirror handle taps a replanted tooth whose root is fusing to the bone and it rings with a high tone, while the film beside it still shows nothing but a question mark: heard before it is seen.",
   "f": "mn"
  },
  "S10-013": {
   "t": "AAE → LONGER WATCH: the newest trauma guidelines expand injury-specific follow-up beyond the older recall schedule.",
-  "alt": "A pair of binoculars over a longer timeline running from 2020 to now.",
+  "alt": "A wristwatch with an injured tooth on its dial has an extra-long strap: the first stretch is the older schedule and a new yellow stretch is marked expanded, for injury-specific follow-up.",
   "f": "mn"
  },
  "S10-014": {
   "t": "Kruse → CRUISE past the SCAR: SCAR or not? After apical surgery, 42% of persisting radiolucencies were scar tissue on histology, yet CBCT called every one non-healed.",
-  "alt": "A CBCT scanner points at a radiolucency with a question mark; under the microscope it is a stitched scar.",
+  "alt": "A cruise ship sails past a resected root tip whose leftover dark area is stitched like a scar: the CBCT calls it non-healed, but on histology 42% were scar.",
   "f": "mn"
  }
 }

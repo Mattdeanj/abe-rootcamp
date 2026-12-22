@@ -84,7 +84,7 @@ add('S05-014','BRAIN-STORM in the tubules: cold or heat moves the dentin fluid, 
  +arrow(120,225,200,225,TEAL,5)+arrow(220,225,300,225,TEAL,5)
  +P('M360 225 Q390 200 400 230 Q410 260 440 240','none',6)+bolt(420,180,1.2)+tag(330,80,'BRAIN-STORM',22))
 
-add('S06-002','ROW the file, balanced: clockwise to cut, counterclockwise with pressure keeps it centred.',
+add('S06-002','ROW the file, balanced: clockwise to engage, counterclockwise with pressure to cut, and the file stays centred.',
  'A file stands in a curved canal like an oar, with a curved arrow each way and a balance scale on top.',
  P('M150 320 Q160 220 220 160 Q260 120 300 110','none',30,' stroke-linecap="round" opacity="0.25"')
  +P('M160 320 Q170 222 226 166 Q262 130 300 118','none',5)
